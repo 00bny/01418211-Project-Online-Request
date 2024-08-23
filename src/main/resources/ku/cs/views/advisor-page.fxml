@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Point3D?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdvisorController">
+    <children>
+        <Rectangle fill="#1e6f69" height="81.0" stroke="#1e6f69" strokeType="INSIDE" width="1024.0">
+            <rotationAxis>
+                <Point3D />
+            </rotationAxis></Rectangle>
+        <ImageView fx:id="settingImageView" fitHeight="10.0" fitWidth="10.0" layoutX="921.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" />
+        <ImageView fx:id="kuImageView" fitHeight="70.0" fitWidth="70.0" layoutX="31.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true" />
+        <Label layoutX="301.0" layoutY="26.0" text="รายละเอียดคำร้อง" textFill="WHITE">
+            <font>
+                <Font name="Sarabun Regular" size="20.0" />
+            </font>
+        </Label>
+        <Label layoutX="340.0" layoutY="115.0" text="ระบบยื่นคำร้อง - อาจารย์ที่ปรึกษา" textFill="#1e6f69">
+            <font>
+                <Font name="Sarabun Regular" size="24.0" />
+            </font>
+        </Label>
+        <TextField layoutX="344.0" layoutY="156.0" style="-fx-background-radius: 50;">
+            <font>
+                <Font size="24.0" />
+            </font>
+        </TextField>
+        <TableView layoutX="24.0" layoutY="247.0" prefHeight="418.0" prefWidth="981.0">
+            <columns>
+                <TableColumn style="-fx-font-family: Sarabun;" text="โปรไฟล์" />
+                <TableColumn prefWidth="150.0" style="-fx-font-family: Sarabun;" text="ชื่อ นามสกุล" />
+                <TableColumn prefWidth="100.0" style="-fx-font-family: Sarabun;" text="รหัสนิสิต" />
+                <TableColumn prefWidth="133.71017456054688" style="-fx-font-family: Sarabun;" text="คณะ" />
+                <TableColumn prefWidth="157.9822998046875" style="-fx-font-family: Sarabun;" text="สาขา" />
+                <TableColumn prefWidth="185.51763916015625" style="-fx-font-family: Sarabun;" text="อีเมล" />
+                <TableColumn prefWidth="173.89892578125" style="-fx-font-family: Sarabun;" text="อาจารย์ที่ปรึกษา" />
+            </columns>
+        </TableView>
+        <Label layoutX="413.0" layoutY="164.0" text="ค้นหาบัญชีผู้ใช้" textFill="#1e6f69">
+            <font>
+                <Font name="Sarabun Regular" size="24.0" />
+            </font>
+        </Label>
+        <Label layoutX="832.0" layoutY="11.0" text="nameLabel" textFill="WHITE">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <Label layoutX="861.0" layoutY="39.0" text="roleLabel" textFill="WHITE">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <Label layoutX="934.0" layoutY="54.0" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
+            <font>
+                <Font size="9.0" />
+            </font>
+        </Label>
+        <ImageView fx:id="profileImageView" fitHeight="40.0" fitWidth="40.0" layoutX="940.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true" />
+        <Label layoutX="73.0" layoutY="140.0" />
+        <Button layoutX="650.0" layoutY="156.0" mnemonicParsing="false" onAction="#studentpersonalprofileButton" text="Search" textFill="#1e6f69">
+            <font>
+                <Font size="24.0" />
+            </font>
+        </Button>
+        <Button layoutX="131.0" layoutY="-4.0" mnemonicParsing="false" prefHeight="84.0" prefWidth="141.0" style="-fx-background-color: #076156;" text="รายชื่อนิสิต" textFill="WHITE">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Button>
+    </children>
+</AnchorPane>
