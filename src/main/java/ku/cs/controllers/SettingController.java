@@ -1,13 +1,20 @@
 package ku.cs.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
+import java.util.Stack;
+
 
 public class SettingController {
     @FXML
@@ -25,16 +32,6 @@ public class SettingController {
     }
 
     @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("login");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-
-    @FXML
     public void onAboutUsButtonClick() {
         try {
             FXRouter.goTo("aboutus");
@@ -42,6 +39,7 @@ public class SettingController {
             throw new RuntimeException(e);
         }
     }
+
 }
 
 

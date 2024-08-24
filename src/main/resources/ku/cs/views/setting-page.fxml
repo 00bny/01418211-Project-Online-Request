@@ -94,7 +94,7 @@
             <Font name="Sarabun Bold" size="22.0" />
          </font>
       </Label>
-      <Button layoutX="218.0" layoutY="655.0" mnemonicParsing="false" onAction="#onSettingButtonClick" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #1E6F69; -fx-background-radius: 50;" text="ยืนยัน" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="218.0" layoutY="655.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #1E6F69; -fx-background-radius: 50;" text="ยืนยัน" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="24.0" />
          </font>
@@ -144,7 +144,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
+      <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onClickBack" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
