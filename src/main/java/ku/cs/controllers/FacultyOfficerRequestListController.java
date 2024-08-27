@@ -5,8 +5,11 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.services.FXRouter;
 
-public class FacultyOfficerFirstPageController {
+import java.io.IOException;
+
+public class FacultyOfficerRequestListController {
     @FXML
     private ImageView KULogoView;
     @FXML
@@ -21,5 +24,13 @@ public class FacultyOfficerFirstPageController {
         circle.setFill(new ImagePattern(profile));
     }
 
+    @FXML
+    public void onApproverMenuButtonClick() {
+        try {
+            FXRouter.goTo("faculty-officer-manage-approver-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 }
