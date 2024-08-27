@@ -14,14 +14,19 @@ public class MainApplication extends Application {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
         FXRouter.goTo("faculty-officer-first-page");
+
     }
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
+
+        FXRouter.when("dashboard", viewPath + "dashboard.fxml");
+
         FXRouter.when("hello", viewPath + "hello-view.fxml");
         FXRouter.when("login", viewPath + "login-page.fxml");
         FXRouter.when("register", viewPath + "register-page.fxml");
         FXRouter.when("faculty-officer-first-page", viewPath + "faculty-officer-first-page-view.fxml");
+
     }
 
     public static void main(String[] args) {
