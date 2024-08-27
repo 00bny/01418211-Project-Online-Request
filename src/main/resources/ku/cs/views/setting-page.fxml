@@ -144,7 +144,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onClickBack" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
+      <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
