@@ -50,7 +50,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="827.0" layoutY="243.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="827.0" layoutY="243.0" mnemonicParsing="false" onAction="#onAddReplaceCertificateRequestButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -61,7 +61,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="827.0" layoutY="317.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="827.0" layoutY="317.0" mnemonicParsing="false" onAction="#onAddChangeNameRequestButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -72,7 +72,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="827.0" layoutY="391.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="827.0" layoutY="391.0" mnemonicParsing="false" onAction="#onAddChangeSurnameRequestButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -83,7 +83,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="828.0" layoutY="466.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="828.0" layoutY="466.0" mnemonicParsing="false" onAction="#onAddOtherRequestButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -100,12 +100,12 @@
             <Font name="Sarabun Bold" size="24.0" />
          </font>
       </Label>
-      <Button layoutX="828.0" layoutY="548.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="828.0" layoutY="548.0" mnemonicParsing="false" onAction="#onAddLeaveOfAbsenceButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="828.0" layoutY="636.0" mnemonicParsing="false" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="828.0" layoutY="636.0" mnemonicParsing="false" onAction="#onAddResignButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

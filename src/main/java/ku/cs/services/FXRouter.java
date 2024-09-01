@@ -10,6 +10,7 @@ import javafx.util.Duration;
 import java.io.IOException;
 import java.util.AbstractMap;
 import java.util.HashMap;
+import java.util.Stack;
 
 public final class FXRouter {
     private static final String WINDOW_TITLE = "";
@@ -26,6 +27,7 @@ public final class FXRouter {
     private static Double animationDuration;
     private static AbstractMap<String, RouteScene> routes = new HashMap();
     private static RouteScene currentRoute;
+    private static Stack<RouteScene> history = new Stack<>();
 
     private FXRouter() {
     }
@@ -99,6 +101,10 @@ public final class FXRouter {
     }
 
     private static void loadNewRoute(RouteScene route) throws IOException {
+        if (currentRoute != null) {
+            history.push(currentRoute); // Save current route to history before navigating
+        }
+
         currentRoute = route;
         String scenePath = "/" + route.scenePath;
         Parent resource = (Parent)FXMLLoader.load((new Object() {
@@ -107,6 +113,23 @@ public final class FXRouter {
         window.setScene(new Scene(resource, route.sceneWidth, route.sceneHeight));
         window.show();
         routeAnimation(resource);
+    }
+
+    public static void back() throws IOException {
+        if (!history.isEmpty()) {
+
+            RouteScene previousRoute = history.pop();
+
+            //In case user click about us page
+            if(previousRoute.scenePath.equals("ku/cs/views/about-us-page.fxml")) {
+                if (!history.isEmpty()) {
+                    history.pop();
+                    previousRoute = history.pop();
+                }
+            }
+
+            loadNewRoute(previousRoute);
+        }
     }
 
     public static void startFrom(String routeLabel) throws Exception {

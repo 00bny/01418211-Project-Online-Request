@@ -13,14 +13,11 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("track-request");
-
+        FXRouter.goTo("create-request");
     }
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
-
-        FXRouter.when("dashboard", viewPath + "dashboard.fxml");
 
         FXRouter.when("hello", viewPath + "hello-view.fxml");
         FXRouter.when("login", viewPath + "login-page.fxml");
@@ -29,7 +26,14 @@ public class MainApplication extends Application {
         FXRouter.when("aboutus", viewPath + "about-us-page.fxml");
         FXRouter.when("track-request", viewPath + "track-request-page.fxml");
         FXRouter.when("create-request", viewPath + "create-request-page.fxml");
+        FXRouter.when("replace-certificate-request", viewPath + "replace-certificate-request-page.fxml");
+        FXRouter.when("change-name-request", viewPath + "change-name-request-page.fxml");
+        FXRouter.when("change-surname-request", viewPath + "change-surname-request-page.fxml");
+        FXRouter.when("other-request", viewPath + "other-request-page.fxml");
+        FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
+        FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
         FXRouter.when("faculty-officer-first-page", viewPath + "faculty-officer-first-page-view.fxml");
+        FXRouter.when("dashboard", viewPath + "dashboard.fxml");
     }
 
     public static void main(String[] args) {

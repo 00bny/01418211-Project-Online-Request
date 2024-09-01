@@ -40,6 +40,15 @@ public class SettingController {
         }
     }
 
+    @FXML
+    public void onBackButtonClick() {
+        try {
+            FXRouter.back();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
 
 
