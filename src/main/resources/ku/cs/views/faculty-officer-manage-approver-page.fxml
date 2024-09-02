@@ -13,44 +13,16 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.FacultyOfficerManageApproverController">
     <children>
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-        <Button layoutX="98.0" mnemonicParsing="false" onAction="#onRequisitionListMenuButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1e6f69;" text="รายการคำร้อง" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="15.0" />
-            </font>
-        </Button>
-        <Button layoutX="209.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="จัดการผู้อนุมัติ" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="15.0" />
-            </font>
-        </Button>
-        <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-        <Label layoutX="843.0" layoutY="20.0" text=" nameLabel" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="15.0" />
-            </font>
-        </Label>
-        <Label layoutX="857.0" layoutY="41.0" text="roleLabel" textFill="#e9e9e9">
-            <font>
-                <Font name="Sarabun Regular" size="15.0" />
-            </font>
-        </Label>
-        <Circle fx:id="circle" fill="WHITE" layoutX="964.0" layoutY="32.0" radius="23.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-        <Label layoutX="930.0" layoutY="59.0" text="ตั้งค่าโปรไฟล์" textAlignment="CENTER" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="12.0" />
-            </font>
-        </Label>
         <Label alignment="CENTER" contentDisplay="CENTER" layoutX="440.0" layoutY="136.0" text="รายการผู้อนุมัติ" textAlignment="CENTER" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Bold" size="24.0" />
             </font>
         </Label>
-        <TableView fx:id="requisitionTableView" layoutX="112.0" layoutY="196.0" prefHeight="250.0" prefWidth="805.0">
+        <TableView fx:id="approverTableView" layoutX="112.0" layoutY="196.0" prefHeight="250.0" prefWidth="805.0">
             <columns>
-                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-background-color: #e9e9e9;" text="ชื่อผู้อนุมัติ" />
-                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-background-color: #e9e9e9;" text="ตำแหน่งผู้อนุมัติ" />
-                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-background-color: #e9e9e9;" text="คณะที่ผู้อนุมัติสังกัด" />
+                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="ชื่อผู้อนุมัติ" />
+                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="ตำแหน่งผู้อนุมัติ" />
+                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="คณะที่ผู้อนุมัติสังกัด" />
             </columns>
         </TableView>
         <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="485.0" text="เพิ่มข้อมูลผู้อนุมัติ" textAlignment="CENTER" textFill="#1e6f69">
@@ -78,7 +50,35 @@
                 <Font name="Sarabun Regular" size="20.0" />
             </font>
         </Label>
-        <ChoiceBox layoutX="404.0" layoutY="597.0" prefHeight="26.0" prefWidth="364.0" style="-fx-background-color: #e9e9e9;" />
+        <ChoiceBox layoutX="404.0" layoutY="597.0" prefHeight="26.0" prefWidth="364.0" />
         <Button layoutX="783.0" layoutY="597.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="68.0" text="SAVE" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+      <Button layoutX="98.0" mnemonicParsing="false" onAction="#onRequestListMenuButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1E6F69;" text="รายการคำร้อง" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
+      <Button layoutX="209.0" mnemonicParsing="false" onAction="#onApproverMenuButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="จัดการผู้อนุมัติ" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
+      <Label layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
+      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="12.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>

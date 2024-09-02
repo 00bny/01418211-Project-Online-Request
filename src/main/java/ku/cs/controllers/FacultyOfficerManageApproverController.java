@@ -25,9 +25,18 @@ public class FacultyOfficerManageApproverController {
     }
 
     @FXML
-    public void onRequisitionListMenuButtonClick() {
+    public void onRequestListMenuButtonClick() {
         try {
             FXRouter.goTo("faculty-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onApproverMenuButtonClick() {
+        try {
+            FXRouter.goTo("faculty-officer-manage-approver-page");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
