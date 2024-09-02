@@ -34,6 +34,11 @@ public class MainApplication extends Application {
         FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
         FXRouter.when("faculty-officer-first-page", viewPath + "faculty-officer-first-page-view.fxml");
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");
+        FXRouter.when("faculty-officer-request-list-page", viewPath + "faculty-officer-request-list-page.fxml");
+        FXRouter.when("faculty-officer-manage-approver-page", viewPath + "faculty-officer-manage-approver-page.fxml");
+        FXRouter.when("faculty-officer-manage-request-page", viewPath + "faculty-officer-manage-request-page.fxml");
+        FXRouter.when("faculty-officer-manage-request-send-to-dean-page", viewPath + "faculty-officer-manage-request-send-to-dean-page.fxml");
+        FXRouter.when("faculty-officer-manage-request-reject-page", viewPath + "faculty-officer-manage-request-reject-page.fxml");
     }
 
     public static void main(String[] args) {
