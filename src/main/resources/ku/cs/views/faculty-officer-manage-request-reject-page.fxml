@@ -2,7 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Circle?>
@@ -39,78 +39,73 @@
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="394.0" layoutY="146.0" text="รายละเอียดคำร้องที่เลือก" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="384.0" layoutY="136.0" text="รายละเอียดคำร้องที่เลือก" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="24.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="124.0" layoutY="220.0" text="หมายเลขคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="210.0" text="หมายเลขคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="124.0" layoutY="270.0" text="ชื่อ-นามสกุลนิสิตผู้ยื่นคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="310.0" text="ชื่อ-นามสกุลนิสิตผู้ยื่นคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="124.0" layoutY="320.0" text="คณะ-สาขาของนิสิตผู้ยื่นคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="360.0" text="คณะ-สาขาของนิสิตผู้ยื่นคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="480.0" layoutY="220.0" text="requestIDLabel">
+      <Label layoutX="470.0" layoutY="210.0" text="requestIdLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="480.0" layoutY="270.0" text="studentNameLabel">
+      <Label layoutX="470.0" layoutY="310.0" text="senderNameLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="710.0" layoutY="270.0" text="studentLastNameLabel">
+      <Label layoutX="470.0" layoutY="360.0" text="senderFacultyLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="480.0" layoutY="320.0" text="studentFacultyLabel">
+      <Label layoutX="700.0" layoutY="360.0" text="senderDepartmentLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="710.0" layoutY="320.0" text="studentDepartmentLabel">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="124.0" layoutY="370.0" text="สถานะของคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="410.0" text="สถานะของคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="480.0" layoutY="370.0" text="requestStatusLabel">
+      <Label layoutX="470.0" layoutY="410.0" text="requestStatusLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="841.0" layoutY="600.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="68.0" text="SAVE" />
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="124.0" layoutY="420.0" text="วัน-เวลาที่ปฏิเสธคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
+      <Button layoutX="831.0" layoutY="640.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="68.0" text="SAVE" />
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="460.0" text="วัน-เวลาที่ปฏิเสธคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="480.0" layoutY="420.0" text="dateRejectLabel">
+      <Label layoutX="470.0" layoutY="460.0" text="dateRejectLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="710.0" layoutY="420.0" text="timeRejectLabel">
+      <Label layoutX="700.0" layoutY="460.0" text="timeRejectLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="124.0" layoutY="470.0" text="บันทึกเหตุผลที่ปฏิเสธ:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="510.0" text="บันทึกเหตุผลที่ปฏิเสธ:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
@@ -120,6 +115,16 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TextField layoutX="480.0" layoutY="475.0" prefHeight="108.0" prefWidth="430.0" />
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="260.0" text="ประเภทคำร้อง:" textAlignment="CENTER" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="18.0" />
+         </font>
+      </Label>
+      <Label fx:id="requestTypeLabel" layoutX="470.0" layoutY="260.0" text="requestTypeLabel">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Label>
+      <TextArea layoutX="470.0" layoutY="515.0" prefHeight="108.0" prefWidth="430.0" />
    </children>
 </AnchorPane>
