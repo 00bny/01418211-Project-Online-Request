@@ -32,9 +32,6 @@ public class ReplaceCertificateRequestController {
     private ToggleGroup group = new ToggleGroup();
 
     @FXML
-    private DatePicker datePicker;
-
-    @FXML
     public void initialize() {
         // Setting up images
         Image user = new Image(getClass().getResource("/images/user.png").toString());
@@ -72,10 +69,6 @@ public class ReplaceCertificateRequestController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public void getDate(ActionEvent event) {
-        LocalDate localDate = datePicker.getValue();
     }
 }
 
