@@ -76,7 +76,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="senderDepartmentLabel" layoutX="700.0" layoutY="360.0" text="senderDepartmentLabel">
+      <Label fx:id="senderDepartmentLabel" layoutX="650.0" layoutY="360.0" text="senderDepartmentLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

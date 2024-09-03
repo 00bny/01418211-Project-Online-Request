@@ -102,11 +102,9 @@ public class FacultyOfficerRequestListController {
 
         requestsTableView.getItems().clear();
 
-        // ใส่ข้อมูล Student ทั้งหมดจาก studentList ไปแสดงใน TableView
         for (Request request: requestList.getRequests()) {
             requestsTableView.getItems().add(request);
         }
     }
-
 
 }

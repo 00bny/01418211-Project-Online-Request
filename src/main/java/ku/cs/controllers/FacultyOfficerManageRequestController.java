@@ -2,13 +2,17 @@ package ku.cs.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 import ku.cs.models.Request;
 import ku.cs.models.RequestList;
 import ku.cs.services.Datasource;
@@ -66,17 +70,32 @@ public class FacultyOfficerManageRequestController implements Initializable {
         senderDepartmentLabel.setText(request.getSenderDepartment());
     }
 
+
     public void onOperationChoice(ActionEvent actionEvent) {
         String operation = operationChoiceBox.getValue();
         if (operation.equals("อนุมัติโดยคณบดี")) {
             try {
-                FXRouter.goTo("faculty-officer-manage-request-send-to-dean-page");
+                Request request = new Request(
+                        requestIdLabel.getText(),
+                        requestTypeLabel.getText(),
+                        senderNameLabel.getText(),
+                        senderFacultyLabel.getText(),
+                        senderDepartmentLabel.getText()
+                );
+                FXRouter.goTo("faculty-officer-manage-request-send-to-dean-page", request);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         } else if (operation.equals("คำร้องถูกปฏิเสธ")) {
             try {
-                FXRouter.goTo("faculty-officer-manage-request-reject-page");
+                Request request = new Request(
+                        requestIdLabel.getText(),
+                        requestTypeLabel.getText(),
+                        senderNameLabel.getText(),
+                        senderFacultyLabel.getText(),
+                        senderDepartmentLabel.getText()
+                );
+                FXRouter.goTo("faculty-officer-manage-request-reject-page", request);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

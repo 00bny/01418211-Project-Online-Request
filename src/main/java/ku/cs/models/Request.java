@@ -32,6 +32,14 @@ public class Request {
         this.status = status;
     }
 
+    public Request(String id, String type, String senderName, String senderFaculty, String senderDepartment) {
+        this.id = id;
+        this.type = type;
+        this.senderName = senderName;
+        this.senderFaculty = senderFaculty;
+        this.senderDepartment = senderDepartment;
+    }
+
     public boolean isId(String id) {
         return this.id.equals(id);
     }
