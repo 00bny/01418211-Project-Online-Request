@@ -21,9 +21,6 @@ public class LeaveOfAbsenceRequestController {
     private ImageView KULogoView;
 
     @FXML
-    private DatePicker datePicker;
-
-    @FXML
     public void initialize() {
         // Setting up images
         Image user = new Image(getClass().getResource("/images/user.png").toString());
@@ -59,7 +56,4 @@ public class LeaveOfAbsenceRequestController {
         }
     }
 
-    public void getDate(ActionEvent event) {
-        LocalDate localDate = datePicker.getValue();
-    }
 }
