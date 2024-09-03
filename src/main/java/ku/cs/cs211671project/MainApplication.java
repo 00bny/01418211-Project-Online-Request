@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("protest-reject-page");
+        FXRouter.goTo("track-request");
     }
 
     private void configRoutes() {
@@ -28,6 +28,19 @@ public class MainApplication extends Application {
         FXRouter.when("aboutus", viewPath + "about-us-page.fxml");
         FXRouter.when("track-request", viewPath + "track-request-page.fxml");
         FXRouter.when("create-request", viewPath + "create-request-page.fxml");
+        FXRouter.when("replace-certificate-request", viewPath + "replace-certificate-request-page.fxml");
+        FXRouter.when("change-name-request", viewPath + "change-name-request-page.fxml");
+        FXRouter.when("change-surname-request", viewPath + "change-surname-request-page.fxml");
+        FXRouter.when("other-request", viewPath + "other-request-page.fxml");
+        FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
+        FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
+        FXRouter.when("dashboard", viewPath + "dashboard.fxml");
+
+        FXRouter.when("faculty-officer-request-list-page", viewPath + "faculty-officer-request-list-page.fxml");
+        FXRouter.when("faculty-officer-manage-approver-page", viewPath + "faculty-officer-manage-approver-page.fxml");
+        FXRouter.when("faculty-officer-manage-request-page", viewPath + "faculty-officer-manage-request-page.fxml");
+        FXRouter.when("faculty-officer-manage-request-send-to-dean-page", viewPath + "faculty-officer-manage-request-send-to-dean-page.fxml");
+        FXRouter.when("faculty-officer-manage-request-reject-page", viewPath + "faculty-officer-manage-request-reject-page.fxml");
         FXRouter.when("faculty-officer-first-page", viewPath + "faculty-officer-first-page-view.fxml");
         FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");
         FXRouter.when("student-personal", viewPath + "student-personal.fxml");

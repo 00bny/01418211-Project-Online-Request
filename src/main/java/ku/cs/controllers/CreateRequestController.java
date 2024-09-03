@@ -43,5 +43,59 @@ public class CreateRequestController {
         }
     }
 
+    @FXML
+    public void onAddReplaceCertificateRequestButtonClick() {
+        try {
+            FXRouter.goTo("replace-certificate-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onAddChangeNameRequestButtonClick() {
+        try {
+            FXRouter.goTo("change-name-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onAddChangeSurnameRequestButtonClick() {
+        try {
+            FXRouter.goTo("change-surname-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onAddOtherRequestButtonClick() {
+        try {
+            FXRouter.goTo("other-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onAddLeaveOfAbsenceButtonClick() {
+        try {
+            FXRouter.goTo("leave-of-absence-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onAddResignButtonClick() {
+        try {
+            FXRouter.goTo("resign-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 }

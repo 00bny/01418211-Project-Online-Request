@@ -16,7 +16,6 @@ public class LoginController {
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-logo-full.png").toString());
         kuLogoView.setImage(image);
-
     }
 
     @FXML
