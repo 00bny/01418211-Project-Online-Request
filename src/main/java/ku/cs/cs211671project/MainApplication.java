@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("track-request");
+        FXRouter.goTo("dashboard");
     }
 
     private void configRoutes() {
@@ -32,7 +32,15 @@ public class MainApplication extends Application {
         FXRouter.when("other-request", viewPath + "other-request-page.fxml");
         FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
         FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
+
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");
+        FXRouter.when("admin-manage-user", viewPath + "admin-manage-user.fxml");
+        FXRouter.when("admin-add-faculty", viewPath + "admin-add-faculty.fxml");
+        FXRouter.when("admin-add-department", viewPath + "admin-add-department.fxml");
+        FXRouter.when("admin-manage-officer-teacher", viewPath + "admin-manage-officer-teacher.fxml");
+        FXRouter.when("admin-add-officer-teacher", viewPath + "admin-add-officer-teacher.fxml");
+        FXRouter.when("admin-edit-officer-teacher", viewPath + "admin-edit-officer-teacher.fxml");
+
 
         FXRouter.when("faculty-officer-request-list-page", viewPath + "faculty-officer-request-list-page.fxml");
         FXRouter.when("faculty-officer-manage-approver-page", viewPath + "faculty-officer-manage-approver-page.fxml");
