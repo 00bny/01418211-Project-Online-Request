@@ -17,6 +17,8 @@ import ku.cs.services.FXRouter;
 import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class FacultyOfficerRequestListController {
     @FXML
@@ -24,9 +26,12 @@ public class FacultyOfficerRequestListController {
     @FXML
     private Circle circle;
 
+    private RequestListFileDatasource datasource;
+    private RequestList requestListContainer;
+    private ArrayList<Request> requestList;
+    private ArrayList<Request> filteredRequestList;
+
     @FXML private TableView<Request> requestsTableView;
-    private RequestList requestList;
-    private Datasource<RequestList> datasource;
 
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
@@ -37,7 +42,6 @@ public class FacultyOfficerRequestListController {
     @FXML TableColumn<Request, String> typeColumn;
     @FXML TableColumn<Request, String> statusColumn;
 
-
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -46,9 +50,18 @@ public class FacultyOfficerRequestListController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
+        String userFaculty = "วิทยาศาสตร์";
+
         datasource = new RequestListFileDatasource("data", "request-list.csv");
-        requestList = datasource.readData();
-        showTable(requestList);
+        requestListContainer = datasource.readData();
+
+        requestList = requestListContainer.getRequests();
+
+        filteredRequestList = requestList.stream()
+                .filter(request -> userFaculty.equals(request.getSenderFaculty()))
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        showTable(filteredRequestList);
 
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
@@ -82,29 +95,17 @@ public class FacultyOfficerRequestListController {
         }
     }
 
-
-    private void showTable(RequestList requestList) {
+    private void showTable(ArrayList<Request> requestList) {
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
-
         timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
-
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-
         senderNameColumn.setCellValueFactory(new PropertyValueFactory<>("senderName"));
-
         senderFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("senderFaculty"));
-
         senderDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("senderDepartment"));
-
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
-
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         requestsTableView.getItems().clear();
-
-        for (Request request: requestList.getRequests()) {
-            requestsTableView.getItems().add(request);
-        }
+        requestsTableView.getItems().addAll(requestList);
     }
-
 }
