@@ -62,7 +62,14 @@ public class DepartmentOfficerManageRequestController {
 
     public void onSendToHeadMenuItemClick(ActionEvent actionEvent) {
         try {
-            FXRouter.goTo("department-officer-manage-request-send-to-head-page");
+            Request request = new Request(
+                    requestIdLabel.getText(),
+                    requestTypeLabel.getText(),
+                    senderNameLabel.getText(),
+                    senderFacultyLabel.getText(),
+                    senderDepartmentLabel.getText()
+            );
+            FXRouter.goTo("department-officer-manage-request-send-to-head-page", request);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -73,7 +80,14 @@ public class DepartmentOfficerManageRequestController {
 
     public void onRejectMenuItemClick(ActionEvent actionEvent) {
         try {
-            FXRouter.goTo("department-officer-manage-request-reject-page");
+            Request request = new Request(
+                    requestIdLabel.getText(),
+                    requestTypeLabel.getText(),
+                    senderNameLabel.getText(),
+                    senderFacultyLabel.getText(),
+                    senderDepartmentLabel.getText()
+            );
+            FXRouter.goTo("department-officer-manage-request-reject-page", request);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
