@@ -64,7 +64,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <ImageView fitHeight="300.0" fitWidth="200.0" layoutX="758.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="MamilkView" fitHeight="300.0" fitWidth="200.0" layoutX="758.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true" />
       <Label layoutX="785.0" layoutY="511.0" text="สรัลรัตน์  สนสุรัตน์">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
