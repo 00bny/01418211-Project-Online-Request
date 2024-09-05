@@ -9,7 +9,7 @@ public class User {
     private String role;
 
 
-    public User(String name, String username, String role) {
+    public User(String name) {
         this.name = name;
         this.username = username;
         this.role = role;
@@ -17,7 +17,7 @@ public class User {
     }
 
     public User(String name, String username, String role, String password) {
-        this(name, username, role);
+        this(name);
         setPassword(password);
     }
 

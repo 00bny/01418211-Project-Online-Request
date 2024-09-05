@@ -121,14 +121,19 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TableView layoutX="342.0" layoutY="252.0" prefHeight="423.0" prefWidth="631.0">
+      <TableView fx:id="requestTableView" layoutX="342.0" layoutY="252.0" prefHeight="423.0" prefWidth="658.0">
          <columns>
-            <TableColumn style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วันที่" />
-            <TableColumn fx:id="nameColumn" prefWidth="101.27084350585938" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
-            <TableColumn fx:id="studentIdColumn" prefWidth="130.5166015625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="หมายเลขคำร้อง" />
-            <TableColumn fx:id="emailColumn" prefWidth="127.2056884765625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
-            <TableColumn prefWidth="189.99993896484375" style="-fx-font-family: sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
+            <TableColumn fx:id="dateColumn" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วันที่" />
+            <TableColumn fx:id="timeColumn" prefWidth="101.27084350585938" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
+            <TableColumn fx:id="idColumn" prefWidth="130.5166015625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="หมายเลขคำร้อง" />
+            <TableColumn fx:id="statusColumn" prefWidth="127.2056884765625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
+            <TableColumn fx:id="typeColumn" prefWidth="217.0" style="-fx-font-family: sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
          </columns>
       </TableView>
+      <Button layoutX="44.0" layoutY="693.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="BACK" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>

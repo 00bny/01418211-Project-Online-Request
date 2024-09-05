@@ -5,6 +5,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.services.FXRouter;
+
+import java.io.IOException;
 
 public class ProtestApproveController {
     @FXML
@@ -19,5 +22,14 @@ public class ProtestApproveController {
         Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         circle.setFill(new ImagePattern(user));
         KULogoView.setImage(logo);
+    }
+
+    @FXML
+    public void onBackToAdvisorPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
