@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Point3D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
@@ -8,74 +7,60 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdvisorController">
     <children>
-        <Rectangle fill="#1e6f69" height="81.0" stroke="#1e6f69" strokeType="INSIDE" width="1024.0">
-            <rotationAxis>
-                <Point3D />
-            </rotationAxis></Rectangle>
-        <ImageView fx:id="settingImageView" fitHeight="10.0" fitWidth="10.0" layoutX="921.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" />
-        <ImageView fx:id="kuImageView" fitHeight="70.0" fitWidth="70.0" layoutX="31.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true" />
-        <Label layoutX="301.0" layoutY="26.0" text="รายละเอียดคำร้อง" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="20.0" />
-            </font>
-        </Label>
-        <Label layoutX="340.0" layoutY="115.0" text="ระบบยื่นคำร้อง - อาจารย์ที่ปรึกษา" textFill="#1e6f69">
-            <font>
-                <Font name="Sarabun Regular" size="24.0" />
-            </font>
-        </Label>
-        <TextField layoutX="344.0" layoutY="156.0" style="-fx-background-radius: 50;">
-            <font>
-                <Font size="24.0" />
-            </font>
-        </TextField>
-        <TableView layoutX="24.0" layoutY="247.0" prefHeight="418.0" prefWidth="981.0">
+        <TableView fx:id="studentsTableView" layoutX="24.0" layoutY="247.0" prefHeight="418.0" prefWidth="981.0">
             <columns>
-                <TableColumn style="-fx-font-family: Sarabun;" text="โปรไฟล์" />
-                <TableColumn prefWidth="150.0" style="-fx-font-family: Sarabun;" text="ชื่อ นามสกุล" />
-                <TableColumn prefWidth="100.0" style="-fx-font-family: Sarabun;" text="รหัสนิสิต" />
-                <TableColumn prefWidth="133.71017456054688" style="-fx-font-family: Sarabun;" text="คณะ" />
-                <TableColumn prefWidth="157.9822998046875" style="-fx-font-family: Sarabun;" text="สาขา" />
-                <TableColumn prefWidth="185.51763916015625" style="-fx-font-family: Sarabun;" text="อีเมล" />
-                <TableColumn prefWidth="173.89892578125" style="-fx-font-family: Sarabun;" text="อาจารย์ที่ปรึกษา" />
+                <TableColumn fx:id="profileColumn" maxWidth="150.0" minWidth="80.0" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="โปรไฟล์" />
+                <TableColumn fx:id="nameColumn" maxWidth="183.611328125" minWidth="80.0" prefWidth="139.74966430664062" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่อ นามสกุล" />
+                <TableColumn fx:id="studentIdColumn" maxWidth="150.0" minWidth="16.388702392578125" prefWidth="131.77520751953125" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสนิสิต" />
+                <TableColumn fx:id="facultyColumn" maxWidth="150.0" minWidth="28.724822998046875" prefWidth="142.99102783203125" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="คณะ" />
+                <TableColumn fx:id="departmentColumn" maxWidth="187.5511474609375" minWidth="2.681915283203125" prefWidth="160.9910888671875" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สาขา" />
+                <TableColumn fx:id="emailColumn" prefWidth="152.96832275390625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อีเมล" />
+                <TableColumn fx:id="advisorColumn" prefWidth="151.0316162109375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อาจารย์ที่ปรึกษา" />
             </columns>
         </TableView>
-        <Label layoutX="413.0" layoutY="164.0" text="ค้นหาบัญชีผู้ใช้" textFill="#1e6f69">
-            <font>
-                <Font name="Sarabun Regular" size="24.0" />
-            </font>
-        </Label>
-        <Label layoutX="832.0" layoutY="11.0" text="nameLabel" textFill="WHITE">
-            <font>
-                <Font size="18.0" />
-            </font>
-        </Label>
-        <Label layoutX="861.0" layoutY="39.0" text="roleLabel" textFill="WHITE">
-            <font>
-                <Font size="14.0" />
-            </font>
-        </Label>
-        <Label layoutX="934.0" layoutY="54.0" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-            <font>
-                <Font size="9.0" />
-            </font>
-        </Label>
-        <ImageView fx:id="profileImageView" fitHeight="40.0" fitWidth="40.0" layoutX="940.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true" />
-        <Label layoutX="73.0" layoutY="140.0" />
-        <Button layoutX="650.0" layoutY="156.0" mnemonicParsing="false" onAction="#studentpersonalprofileButton" text="Search" textFill="#1e6f69">
-            <font>
-                <Font size="24.0" />
-            </font>
-        </Button>
-        <Button layoutX="131.0" layoutY="-4.0" mnemonicParsing="false" prefHeight="84.0" prefWidth="141.0" style="-fx-background-color: #076156;" text="รายชื่อนิสิต" textFill="WHITE">
-            <font>
-                <Font size="20.0" />
-            </font>
-        </Button>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" layoutY="-2.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+      <Button layoutX="98.0" layoutY="-2.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #076156;" text="รายชื่อนิสิต" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
+      <Button layoutX="209.0" layoutY="-2.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #1E6F69;" text="รายละเอียดคำร้อง" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="843.0" layoutY="10.0" text=" nameLabel" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
+      <Label layoutX="857.0" layoutY="31.0" text="roleLabel" textFill="#e9e9e9">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
+      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="27.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Button layoutX="927.0" layoutY="52.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="12.0" />
+         </font>
+      </Button>
+      <TextField layoutX="76.0" layoutY="172.0" prefHeight="40.0" prefWidth="250.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Button layoutX="340.0" layoutY="172.0" mnemonicParsing="false" onAction="#onSeeStudentPersonalButtonClick" prefHeight="38.0" prefWidth="74.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ค้นหา" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>

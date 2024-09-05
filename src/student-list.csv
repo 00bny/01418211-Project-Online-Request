@@ -1,0 +1,3 @@
+profile,name,studentId,faculty,department,email,advisor
+-,First,12345678,Faculty of Science,Computer Science,first@example.com,Dr. Mix
+-,Khaotung,87654321,Faculty of Engineering,Electrical Engineering,khaotung@example.com,Dr. Earth

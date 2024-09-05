@@ -13,11 +13,13 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("department-officer-request-list-page");
+        FXRouter.goTo("student-personal");
     }
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
+
+        FXRouter.when("dashboard", viewPath + "dashboard.fxml");
 
         FXRouter.when("hello", viewPath + "hello-view.fxml");
         FXRouter.when("login", viewPath + "login-page.fxml");
@@ -48,6 +50,18 @@ public class MainApplication extends Application {
         FXRouter.when("department-officer-manage-student-page", viewPath + "department-officer-manage-student-page.fxml");
         FXRouter.when("department-officer-edit-student-page", viewPath + "department-officer-edit-student-page.fxml");
         FXRouter.when("department-officer-add-student-page", viewPath + "department-officer-add-student-page.fxml");
+
+        FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");
+        FXRouter.when("student-personal", viewPath + "student-personal.fxml");
+        FXRouter.when("protest-resign-page", viewPath + "protest-resign-page.fxml");
+        FXRouter.when("protest-study-leave-page", viewPath + "protest-study-leave-page.fxml");
+        FXRouter.when("protest-general-lost-page", viewPath + "protest-general-lost-page.fxml");
+        FXRouter.when("protest-general-damage-page", viewPath + "protest-general-damage-page.fxml");
+        FXRouter.when("protest-general-change-name-page", viewPath + "protest-general-change-name-page.fxml");
+        FXRouter.when("protest-general-change-surname-page", viewPath + "protest-general-change-surname-page.fxml");
+        FXRouter.when("protest-general-others-page", viewPath + "protest-general-others-page.fxml");
+        FXRouter.when("protest-approve-page", viewPath + "protest-approve-page.fxml");
+        FXRouter.when("protest-reject-page", viewPath + "protest-reject-page.fxml");
     }
 
     public static void main(String[] args) {
