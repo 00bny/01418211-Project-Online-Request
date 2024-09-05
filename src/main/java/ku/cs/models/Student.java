@@ -1,6 +1,6 @@
 package ku.cs.models;
 
-public class Student extends User{
+public class Student extends User {
     private String id;
     private String faculty;
     private String department;
@@ -39,6 +39,9 @@ public class Student extends User{
     public String getEmail() {
         return email;
     }
-    public String getAdvisorName() { return advisorName; }
+
+    public String getAdvisorName() {
+        return advisorName;
+    }
 
 }
