@@ -9,16 +9,16 @@ public class User {
     private String role;
 
 
-    public User(String name) {
+    public User(String name, String username, String role) {
         this.name = name;
         this.username = username;
         this.role = role;
-        password = null;
+        this.password = null;
     }
 
-    public User(String name, String username, String role, String password) {
-        this(name);
-        setPassword(password);
+    public User(String name, String username, String password, String role) {
+        this(name, username, role);
+        this.password = password;
     }
 
     public boolean isUsername(String username) {
@@ -41,4 +41,15 @@ public class User {
     public String getPassword() { return password; }
 
     public String getRole() { return role; }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "name='" + name + '\'' +
+                ", username='" + username + '\'' +
+                ", password='" + password + '\'' +
+                ", role='" + role + '\'' +
+                '}';
+    }
+
 }

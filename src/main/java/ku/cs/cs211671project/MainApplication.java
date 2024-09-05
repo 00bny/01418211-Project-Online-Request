@@ -13,13 +13,11 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("student-personal");
+        FXRouter.goTo("login");
     }
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
-
-        FXRouter.when("dashboard", viewPath + "dashboard.fxml");
 
         FXRouter.when("hello", viewPath + "hello-view.fxml");
         FXRouter.when("login", viewPath + "login-page.fxml");
