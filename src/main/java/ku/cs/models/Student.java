@@ -14,8 +14,27 @@ public class Student extends User{
         this.email = email;
     }
 
+    public boolean isId(String id) {
+        return this.id.equals(id);
+    }
 
+    public boolean isUsername(String username) {
+        return getUsername().equals(username);
+    }
 
+    public String getId() {
+        return id;
+    }
 
+    public String getFaculty() {
+        return faculty;
+    }
 
+    public String getDepartment() {
+        return department;
+    }
+
+    public String getEmail() {
+        return email;
+    }
 }
