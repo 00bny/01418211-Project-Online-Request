@@ -3,7 +3,7 @@ package ku.cs.models;
 import java.util.ArrayList;
 
 public class RequestList {
-    private ArrayList<Request> requests;
+    private static ArrayList<Request> requests;
 
     public RequestList() {
         requests = new ArrayList<>();
@@ -38,8 +38,15 @@ public class RequestList {
     }
 
 
-    public ArrayList<Request> getRequests() {
+    public static ArrayList<Request> getRequests() {
         return requests;
     }
+
+//    public void printRequests() {
+//        for (Request request : requests) {
+//            System.out.println(request);
+//        }
+//    }
+
 
 }

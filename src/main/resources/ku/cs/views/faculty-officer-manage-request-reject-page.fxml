@@ -59,22 +59,22 @@
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="470.0" layoutY="210.0" text="requestIdLabel">
+      <Label fx:id="requestIdLabel" layoutX="470.0" layoutY="210.0" text="requestIdLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="470.0" layoutY="310.0" text="senderNameLabel">
+      <Label fx:id="senderNameLabel" layoutX="470.0" layoutY="310.0" text="senderNameLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="470.0" layoutY="360.0" text="senderFacultyLabel">
+      <Label fx:id="senderFacultyLabel" layoutX="470.0" layoutY="360.0" text="senderFacultyLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="700.0" layoutY="360.0" text="senderDepartmentLabel">
+      <Label fx:id="senderDepartmentLabel" layoutX="650.0" layoutY="360.0" text="senderDepartmentLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

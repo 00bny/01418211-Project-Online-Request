@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.ImageView?>
@@ -76,7 +77,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="senderDepartmentLabel" layoutX="700.0" layoutY="360.0" text="senderDepartmentLabel">
+      <Label fx:id="senderDepartmentLabel" layoutX="650.0" layoutY="360.0" text="senderDepartmentLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -86,7 +87,6 @@
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <ChoiceBox fx:id="operationChoiceBox" layoutX="470.0" layoutY="410.0" prefHeight="26.0" prefWidth="155.0" />
       <TableView fx:id="approverTableView" layoutX="112.0" layoutY="470.0" prefHeight="191.0" prefWidth="805.0">
          <columns>
             <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="สถานะของคำร้องที่เลือก" />
@@ -109,6 +109,15 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
+      <MenuButton fx:id="operationMenuButton" layoutX="470.0" layoutY="410.0" maxHeight="-Infinity" minHeight="-Infinity" mnemonicParsing="false" prefHeight="26.0" prefWidth="155.0" text="Select Operation">
+         <items>
+            <MenuItem fx:id="sendToDeanMenuItem" mnemonicParsing="false" text="อนุมัติโดยคณบดี" />
+            <MenuItem fx:id="rejectMenuItem" mnemonicParsing="false" text="ปฏิเสธคำร้อง" />
+         </items>
+         <font>
+            <Font name="Sarabun Regular" size="13.0" />
+         </font>
+      </MenuButton>
     </children>
 
 </AnchorPane>

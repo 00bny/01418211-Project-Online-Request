@@ -1,35 +1,119 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
+import ku.cs.models.Student;
+import ku.cs.models.StudentList;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.StudentListFileDatasource;
+
+import javax.swing.*;
 import java.io.IOException;
 
 public class AdvisorController {
     @FXML
-    private ImageView kuImageView;
+    private Circle circle;
 
     @FXML
-    private ImageView profileImageView;
+    private ImageView KULogoView;
+
+    @FXML private TableView<Student> studentsTableView;
+
+    private StudentList studentList;
+
+    private Datasource<StudentList> datasource;
 
     @FXML
-    private ImageView settingImageView;
+    private TableColumn<Student, String> profileColumn;
 
     @FXML
-    public void initialize() {
-        Image kuImage = new Image(getClass().getResource("/images/ku-symbol.png").toString());
-        kuImageView.setImage(kuImage);
+    private TableColumn<Student, String> nameColumn;
 
-        Image profileImage = new Image(getClass().getResource("/images/user.png").toString());
-        profileImageView.setImage(profileImage);
+    @FXML
+    private TableColumn<Student, String> studentIdColumn;
 
-        Image settingImage = new Image(getClass().getResource("/images/settings.png").toString());
-        settingImageView.setImage(settingImage);
+    @FXML
+    private TableColumn<Student, String> facultyColumn;
+
+    @FXML
+    private TableColumn<Student, String> departmentColumn;
+
+    @FXML
+    private TableColumn<Student, String> emailColumn;
+
+    @FXML
+    private TableColumn<Student, String> advisorColumn;
+
+    @FXML
+    private void initialize() {
+        Image user = new Image(getClass().getResource("/images/user.png").toString());
+        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        circle.setFill(new ImagePattern(user));
+        KULogoView.setImage(logo);
+
+        datasource = new StudentListFileDatasource("data", "student-list.csv");
+        studentList = datasource.readData();
+        showTable(studentList);
+    }
+
+    private void showTable(StudentList studentList) {
+//        TableColumn<Student, String> profileColumn = new TableColumn<>("โปรไฟล์");
+//        profileColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+
+//        TableColumn<Student, String> nameColumn = new TableColumn<>("ชื่อ นามสกุล");
+    nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+//        nameColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+//
+//        TableColumn<Student, String> idColumn = new TableColumn<>("รหัสนิสิต");
+        studentIdColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+//        idColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+//
+//        TableColumn<Student, String> facultyColumn = new TableColumn<>("คณะ");
+        facultyColumn.setCellValueFactory(new PropertyValueFactory<>("faculty"));
+//        facultyColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+//
+//        TableColumn<Student, String> departmentColumn = new TableColumn<>("สาขา");
+        departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+//        departmentColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+//
+//        TableColumn<Student, String> emailColumn = new TableColumn<>("อีเมล");
+        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+//        emailColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+//
+//        TableColumn<Student, String> advisorColumn = new TableColumn<>("อาจารย์ที่ปรึกษา");
+        advisorColumn.setCellValueFactory(new PropertyValueFactory<>("advisorName"));
+//        advisorColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+
+        studentsTableView.getColumns().clear();
+
+        studentsTableView.getColumns().add(profileColumn);
+        studentsTableView.getColumns().add(nameColumn);
+        studentsTableView.getColumns().add(studentIdColumn);
+        studentsTableView.getColumns().add(facultyColumn);
+        studentsTableView.getColumns().add(departmentColumn);
+        studentsTableView.getColumns().add(emailColumn);
+        studentsTableView.getColumns().add(advisorColumn);
+
+        studentsTableView.getItems().clear();
+
+        for (Student student: studentList.getStudents()) {
+            studentsTableView.getItems().add(student);
+        }
     }
 
     @FXML
-    private void studentpersonalprofileButton() throws IOException {
-        FXRouter.goTo("student-personal");
+    public void onSeeStudentPersonalButtonClick() {
+        try {
+            FXRouter.goTo("student-personal");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
