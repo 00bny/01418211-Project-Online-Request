@@ -1,0 +1,17 @@
+@font-face {
+    -fx-font-family: 'Noto Sans Thai Bold';
+    src: url('../NotoSansThai/NotoSansThai-Bold.ttf');
+}
+
+@font-face {
+    -fx-font-family: 'Noto Sans Thai Regular';
+    src: url('../NotoSansThai/NotoSansThai-Regular.ttf');
+}
+
+.NotoSansThai-bolds{
+    -fx-font-family: 'Noto Sans Thai Bold';
+}
+
+.NotoSansThai-regular{
+    -fx-font-family: 'Noto Sans Thai Regular';
+}

@@ -23,15 +23,20 @@ public class AboutUsController {
     private ImageView AomsinView;
 
     @FXML
+    private ImageView MamilkView;
+
+    @FXML
     public void initialize() {
         Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         Image hana = new Image(getClass().getResource("/images/hana.jpg").toString());
         Image ben = new Image(getClass().getResource("/images/ben.jpg").toString());
         Image aomsin = new Image(getClass().getResource("/images/aomsin.jpg").toString());
+        Image mamilk = new Image(getClass().getResource("/images/mamilk.jpg").toString());
         KULogoView.setImage(logo);
         HanaView.setImage(hana);
         BenView.setImage(ben);
         AomsinView.setImage(aomsin);
+        MamilkView.setImage(mamilk);
     }
 
     @FXML
