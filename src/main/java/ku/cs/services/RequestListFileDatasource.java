@@ -1,0 +1,126 @@
+package ku.cs.services;
+
+import ku.cs.models.Request;
+import ku.cs.models.RequestList;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+
+public class RequestListFileDatasource implements Datasource<RequestList> {
+    private String directoryName;
+    private String fileName;
+
+    public RequestListFileDatasource(String directoryName, String fileName) {
+        this.directoryName = directoryName;
+        this.fileName = fileName;
+        checkFileIsExisted();
+    }
+
+    // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
+    private void checkFileIsExisted() {
+        File file = new File(directoryName);
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        String filePath = directoryName + File.separator + fileName;
+        file = new File(filePath);
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    @Override
+    public RequestList readData() {
+        RequestList requests = new RequestList();
+        String filePath = directoryName + File.separator + fileName;
+        File file = new File(filePath);
+
+        // เตรียม object ที่ใช้ในการอ่านไฟล์
+        FileInputStream fileInputStream = null;
+
+        try {
+            fileInputStream = new FileInputStream(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        InputStreamReader inputStreamReader = new InputStreamReader(
+                fileInputStream,
+                StandardCharsets.UTF_8
+        );
+        BufferedReader buffer = new BufferedReader(inputStreamReader);
+
+        String line = "";
+        try {
+            // ใช้ while loop เพื่ออ่านข้อมูลรอบละบรรทัด
+            while ( (line = buffer.readLine()) != null ){
+                // ถ้าเป็นบรรทัดว่าง ให้ข้าม
+                if (line.equals("")) continue;
+
+                // แยกสตริงด้วย ,
+                String[] data = line.split(",");
+
+                String date = data[0].trim();
+                String time = data[1].trim();
+                String id = data[2].trim();
+                String senderName = data[3].trim();
+                String senderFaculty = data[4].trim();
+                String senderDepartment = data[5].trim();
+                String type = data[6].trim();
+                String status = data[7].trim();
+
+                // เพิ่มข้อมูลลงใน list
+                requests.addNewRequest(date, time, id, senderName, senderFaculty, senderDepartment, type, status);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return requests;
+    }
+
+    @Override
+    public void writeData(RequestList data) {
+        String filePath = directoryName + File.separator + fileName;
+        File file = new File(filePath);
+
+        // เตรียม object ที่ใช้ในการเขียนไฟล์
+        FileOutputStream fileOutputStream = null;
+
+        try {
+            fileOutputStream = new FileOutputStream(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+                fileOutputStream,
+                StandardCharsets.UTF_8
+        );
+        BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
+
+        try {
+            // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
+            for (Request request : data.getRequests()) {
+                String line = request.getDate() + "," + request.getTime() + "," + request.getId() + "," + request.getSenderName() + "," + request.getSenderFaculty() + "," + request.getSenderDepartment() + "," + request.getType() + "," + request.getStatus();
+                buffer.append(line);
+                buffer.append("\n");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                buffer.flush();
+                buffer.close();
+            }
+            catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+}

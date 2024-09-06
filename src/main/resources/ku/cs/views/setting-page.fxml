@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.SettingController">
+    <children>
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+        <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+        <Label layoutX="436.0" layoutY="15.0" text="การตั้งค่า" textFill="WHITE">
+            <font>
+                <Font name="Sarabun Bold" size="36.0" />
+            </font>
+        </Label>
+        <Circle fx:id="circle" fill="WHITE" layoutX="286.0" layoutY="208.0" radius="81.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+        <Button layoutX="191.0" layoutY="304.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="เปลี่ยนรูปโปรไฟล์">
+            <font>
+                <Font name="Sarabun Regular" size="22.0" />
+            </font>
+        </Button>
+      <Label layoutX="550.0" layoutY="191.0" text="ชื่อ-นามสกุล" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="550.0" layoutY="260.0" text="ชื่อผู้ใช้งาน" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="550.0" layoutY="326.0" text="รหัสประจำตัว" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="550.0" layoutY="389.0" text="บทบาท" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="550.0" layoutY="448.0" text="คณะ" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="550.0" layoutY="511.0" text="สาขา" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="550.0" layoutY="577.0" text="อีเมล" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="70.0" layoutY="383.0" text="เปลี่ยนรหัสผ่าน" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="30.0" />
+         </font>
+      </Label>
+      <TextField layoutX="220.0" layoutY="444.0" prefHeight="25.0" prefWidth="250.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="70.0" layoutY="448.0" text="รหัสผ่านเดิม" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField layoutX="220.0" layoutY="507.0" prefHeight="25.0" prefWidth="250.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="70.0" layoutY="511.0" text="รหัสผ่านใหม่" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField layoutX="220.0" layoutY="573.0" prefHeight="25.0" prefWidth="250.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="70.0" layoutY="577.0" text="ยืนยันรหัสผ่าน" textFill="#1f6e67">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <Button layoutX="218.0" layoutY="655.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #1E6F69; -fx-background-radius: 50;" text="ยืนยัน" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="24.0" />
+         </font>
+      </Button>
+      <Label layoutX="730.0" layoutY="191.0" text="nameLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="730.0" layoutY="260.0" text="userLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="730.0" layoutY="326.0" text="idLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="730.0" layoutY="389.0" text="roleLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="730.0" layoutY="448.0" text="facultyLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="730.0" layoutY="511.0" text="fieldLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Label layoutX="730.0" layoutY="577.0" text="emailLabel">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Label>
+      <Button layoutX="915.0" layoutY="32.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69; -fx-underline: True;" text="เปลี่ยนธีม" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Button>
+      <Button layoutX="902.0" layoutY="711.0" mnemonicParsing="false" onAction="#onAboutUsButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="เกี่ยวกับเรา">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Button>
+      <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onBackButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Button>
+    </children>
+</AnchorPane>

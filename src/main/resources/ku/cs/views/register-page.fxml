@@ -1,31 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-
 
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.RegisterController">
    <children>
-      <ImageView fx:id="kuLogoView" fitHeight="250.0" fitWidth="250.0" layoutX="159.0" layoutY="213.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="177.0" layoutY="482.0" text="ลงทะเบียน" textFill="#1e6f69">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="436.0" layoutY="14.0" text="ลงทะเบียน" textFill="WHITE">
          <font>
-            <Font name="Sarabun Bold" size="48.0" />
+            <Font name="Sarabun Bold" size="36.0" />
          </font>
       </Label>
-      <Label layoutX="510.0" layoutY="109.0" text="ชื่อผู้ใช้" textFill="#1e6f69">
+      <Circle fx:id="circle" fill="WHITE" layoutX="199.0" layoutY="306.0" radius="110.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Button layoutX="114.0" layoutY="440.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="แทรกรูปโปรไฟล์">
+         <font>
+            <Font name="Sarabun Regular" size="22.0" />
+         </font>
+      </Button>
+      <Label layoutX="390.0" layoutY="159.0" text="ชื่อ" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField fx:id="nameTextField" layoutX="386.0" layoutY="197.0" prefHeight="25.0" prefWidth="250.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
-      </Label>
-      <TextField layoutX="500.0" layoutY="140.0" prefHeight="40.0" prefWidth="400.0" />
-      <Label layoutX="510.0" layoutY="196.0" text="ชื่อผู้ใช้" textFill="#1e6f69">
+      </TextField>
+      <Label layoutX="685.0" layoutY="158.0" text="นามสกุล" textFill="#1e6f69">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Bold" size="22.0" />
          </font>
       </Label>
-      <TextField layoutX="500.0" layoutY="227.0" prefHeight="40.0" prefWidth="400.0" />
+      <TextField fx:id="surnameTextField" layoutX="681.0" layoutY="197.0" prefHeight="25.0" prefWidth="250.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="389.0" layoutY="263.0" text="รหัสนิสิต" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField fx:id="idTextField" layoutX="386.0" layoutY="301.0" prefHeight="25.0" prefWidth="200.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="633.0" layoutY="261.0" text="อีเมล" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField fx:id="emailTextField" layoutX="632.0" layoutY="299.0" prefHeight="25.0" prefWidth="300.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="389.0" layoutY="376.0" text="ชื่อบัญชีผู้ใช้" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField fx:id="usernameTextField" layoutX="386.0" layoutY="414.0" prefHeight="25.0" prefWidth="450.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="386.0" layoutY="483.0" text="รหัสผ่าน" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField fx:id="passwordTextField" layoutX="386.0" layoutY="521.0" prefHeight="25.0" prefWidth="400.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Label layoutX="386.0" layoutY="587.0" text="ยืนยันรหัสผ่าน" textFill="#1e6f69">
+         <font>
+            <Font name="Sarabun Bold" size="22.0" />
+         </font>
+      </Label>
+      <TextField fx:id="confirmPasswordTextField" layoutX="386.0" layoutY="625.0" prefHeight="25.0" prefWidth="400.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
+      <Button layoutX="123.0" layoutY="534.0" mnemonicParsing="false" onAction="#onCreateAccountButtonClick" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #1E6F69; -fx-background-radius: 50;" text="สร้างบัญชี" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="24.0" />
+         </font>
+      </Button>
    </children>
+
 </AnchorPane>
