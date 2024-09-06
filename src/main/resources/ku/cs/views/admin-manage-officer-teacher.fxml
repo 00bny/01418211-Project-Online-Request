@@ -159,16 +159,18 @@
             <Font name="TH Sarabun New" size="16.0" />
          </font>
       </Button>
-      <MenuButton layoutX="310.0" layoutY="147.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="234.0" style="-fx-background-radius: 20;" text="คณะ">
+      <MenuButton fx:id="facultyMenuButton" layoutX="310.0" layoutY="147.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="234.0" style="-fx-background-radius: 10;" text="คณะ">
          <items>
-            <MenuItem mnemonicParsing="false" text="Action 1" />
-            <MenuItem mnemonicParsing="false" text="Action 2" />
+            <MenuItem mnemonicParsing="false" onAction="#handleSciFaculty" text="คณะวิทยาศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleVetFaculty" text="คณะสัตวแพทยศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleEngFaculty" text="คณะวิศวกรรมศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleHumFaculty" text="คณะมนุษยศาสตร์" />
          </items>
          <font>
             <Font name="TH Sarabun New" size="18.0" />
          </font>
       </MenuButton>
-      <MenuButton layoutX="556.0" layoutY="147.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="234.0" style="-fx-background-radius: 20;" text="สาขา">
+      <MenuButton layoutX="556.0" layoutY="147.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="234.0" style="-fx-background-radius: 10;" text="สาขา">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />

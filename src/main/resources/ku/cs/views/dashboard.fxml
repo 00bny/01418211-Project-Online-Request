@@ -11,12 +11,12 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.DashboardController">
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" stylesheets="@../font/styles/fontstyles.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.DashboardController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-      <Label layoutX="60.0" layoutY="205.0" text="บัญชีผู้ใช้งานทั้งหมด">
+      <Label layoutX="60.0" layoutY="205.0" styleClass="NotoSansThai-bolds" text="บัญชีผู้ใช้งานทั้งหมด">
          <font>
-            <Font name="THSarabunPSK" size="30.0" />
+            <Font size="18.0" />
          </font>
       </Label>
       <Label layoutX="60.0" layoutY="413.0" text="นิสิต">
@@ -161,10 +161,12 @@
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <MenuButton layoutX="558.0" layoutY="411.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="154.0" style="-fx-background-radius: 20;" text="คณะ">
+      <MenuButton fx:id="facultyMenuButton2" layoutX="558.0" layoutY="411.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="154.0" style="-fx-background-radius: 20;" text="คณะ">
         <items>
-          <MenuItem mnemonicParsing="false" text="Action 1" />
-          <MenuItem mnemonicParsing="false" text="Action 2" />
+            <MenuItem mnemonicParsing="false" onAction="#handleSciFaculty2" text="คณะวิทยาศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleVetFaculty2" text="คณะสัตวแพทยศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleEngFaculty2" text="คณะวิศวกรรมศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleHumFaculty2" text="คณะมนุษยศาสตร์" />
         </items>
          <font>
             <Font name="TH Sarabun New" size="20.0" />
@@ -179,10 +181,12 @@
             <Font name="TH Sarabun New" size="20.0" />
          </font>
       </MenuButton>
-      <MenuButton layoutX="57.0" layoutY="306.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="154.0" style="-fx-background-radius: 20;" text="คณะ">
+      <MenuButton fx:id="facultyMenuButton" layoutX="57.0" layoutY="306.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="154.0" style="-fx-background-radius: 20;" text="คณะ">
          <items>
-            <MenuItem mnemonicParsing="false" text="Action 1" />
-            <MenuItem mnemonicParsing="false" text="Action 2" />
+            <MenuItem mnemonicParsing="false" onAction="#handleSciFaculty" text="คณะวิทยาศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleVetFaculty" text="คณะสัตวแพทยศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleEngFaculty" text="คณะวิศวกรรมศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleHumFaculty" text="คณะมนุษยศาสตร์" />
          </items>
          <font>
             <Font name="TH Sarabun New" size="20.0" />

@@ -1,6 +1,7 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.MenuButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -10,6 +11,10 @@ import ku.cs.services.FXRouter;
 import java.io.IOException;
 
 public class DashboardController {
+    @FXML
+    private MenuButton facultyMenuButton;
+    @FXML
+    private MenuButton facultyMenuButton2;
     @FXML
     private ImageView KULogoImageView;
     @FXML
@@ -22,6 +27,46 @@ public class DashboardController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         profileCircle.setFill(new ImagePattern(profile));
+    }
+
+    @FXML
+    private void handleSciFaculty() {
+        facultyMenuButton.setText("คณะวิทยาศาสตร์");
+    }
+
+    @FXML
+    private void handleVetFaculty() {
+        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
+    }
+
+    @FXML
+    private void handleEngFaculty() {
+        facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
+    }
+
+    @FXML
+    private void handleHumFaculty() {
+        facultyMenuButton.setText("คณะมนุษยศาสตร์");
+    }
+
+    @FXML
+    private void handleSciFaculty2() {
+        facultyMenuButton2.setText("คณะวิทยาศาสตร์");
+    }
+
+    @FXML
+    private void handleVetFaculty2() {
+        facultyMenuButton2.setText("คณะสัตวแพทยศาสตร์");
+    }
+
+    @FXML
+    private void handleEngFaculty2() {
+        facultyMenuButton2.setText("คณะวิศวกรรมศาสตร์");
+    }
+
+    @FXML
+    private void handleHumFaculty2() {
+        facultyMenuButton2.setText("คณะมนุษยศาสตร์");
     }
 
     @FXML
@@ -77,5 +122,7 @@ public class DashboardController {
             throw new RuntimeException(e);
         }
     }
+
+
 
 }

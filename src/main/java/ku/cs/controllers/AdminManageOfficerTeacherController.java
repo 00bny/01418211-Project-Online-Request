@@ -1,6 +1,7 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.MenuButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -16,6 +17,8 @@ public class AdminManageOfficerTeacherController {
     private Circle profileCircle;
     @FXML
     private Circle profileUserCircle;
+    @FXML
+    private MenuButton facultyMenuButton;
 
     @FXML
     public void initialize() {
@@ -25,6 +28,26 @@ public class AdminManageOfficerTeacherController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
+    }
+
+    @FXML
+    private void handleSciFaculty() {
+        facultyMenuButton.setText("คณะวิทยาศาสตร์");
+    }
+
+    @FXML
+    private void handleVetFaculty() {
+        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
+    }
+
+    @FXML
+    private void handleEngFaculty() {
+        facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
+    }
+
+    @FXML
+    private void handleHumFaculty() {
+        facultyMenuButton.setText("คณะมนุษยศาสตร์");
     }
 
     @FXML

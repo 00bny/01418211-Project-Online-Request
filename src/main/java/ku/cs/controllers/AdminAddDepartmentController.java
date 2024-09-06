@@ -1,10 +1,17 @@
 package ku.cs.controllers;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import ku.cs.models.AdminDepartment;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
@@ -14,7 +21,16 @@ public class AdminAddDepartmentController {
     private ImageView KULogoImageView;
     @FXML
     private Circle profileCircle;
-
+    /*
+    @FXML
+    private TableView<AdminDepartment> departmentTableView;
+    @FXML
+    private TableColumn<AdminDepartment, String> idDepartmentColumn;
+    @FXML
+    private TableColumn<AdminDepartment, String> nameDepartmentColumn;
+    @FXML
+    private TableColumn<AdminDepartment, String> namefacultyColumn;
+*/
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
