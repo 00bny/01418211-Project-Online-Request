@@ -7,6 +7,7 @@ public class Request {
     private LocalDateTime date;
     private String status;
     private String id;
+    private String type;
     private UUID uuid;
     private UUID studentUuid;
     private Student student;
@@ -44,10 +45,11 @@ public class Request {
 //        this.senderDepartment = senderDepartment;
 //    }
 
-    public Request(LocalDateTime date, String status, String id, UUID uuid, UUID studentUuid, UUID approverUuid) {
+    public Request(LocalDateTime date, String status, String id, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
         this.date = date;
         this.status = status;
         this.id = id;
+        this.type = type;
         this.uuid = uuid;
         this.studentUuid = studentUuid;
         this.approverUuid = approverUuid;
@@ -69,8 +71,14 @@ public class Request {
         return id;
     }
 
+    public String getType() {return type;}
+
     public String getStatus() {
         return status;
+    }
+
+    public UUID getUuid() {
+        return uuid;
     }
 
     public UUID getStudentUuid() {

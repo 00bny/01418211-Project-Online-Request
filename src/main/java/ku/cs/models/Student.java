@@ -21,8 +21,8 @@ public class Student extends User {
 //    }
 
 
-    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, UUID uuid, String id, String facultyId, String departmentId, String email, UUID advisorUuid) {
-        super(username, password, name, date, status, profile, uuid);
+    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, String facultyId, String departmentId, String email, UUID advisorUuid) {
+        super(username, password, name, date, status, profile, role, uuid);
         this.id = id;
         this.facultyId = facultyId;
         this.departmentId = departmentId;

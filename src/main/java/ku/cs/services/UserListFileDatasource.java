@@ -81,9 +81,10 @@ public class UserListFileDatasource implements Datasource<UserList>{
                 LocalDateTime date = LocalDateTime.parse(data[3].trim());
                 String status = data[4].trim();
                 String profile = data[5].trim();
-                UUID uuid = UUID.fromString(data[6].trim());
+                String role = data[6].trim();
+                UUID uuid = UUID.fromString(data[7].trim());
 
-                users.addUser(username, password, name, date, status, profile, uuid);
+                users.addUser(username, password, name, date, status, profile, role, uuid);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -116,7 +117,7 @@ public class UserListFileDatasource implements Datasource<UserList>{
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (User user : data.getUsers()) {
 //                String line = user.getName() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getRole();
-                String line = user.getUsername() + "," + user.getPassword() + "," + user.getName() + "," + user.getDate() + "," + user.getStatus() + "," + user.getProfile() + "," + user.getUuid();
+                String line = user.getUsername() + "," + user.getPassword() + "," + user.getName() + "," + user.getDate() + "," + user.getStatus() + "," + user.getProfile() + "," + user.getRole() + "," + user.getUuid();
                 buffer.append(line);
                 buffer.append("\n");
             }

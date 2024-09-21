@@ -12,6 +12,7 @@ public class User {
     private LocalDateTime date;
     private String status;
     private String profile;
+    private String role;
     private UUID uuid;
 
 //    public User(String name, String username, String role) {
@@ -27,13 +28,14 @@ public class User {
 //    }
 
 
-    public User(String username, String password, String name, LocalDateTime date, String status, String profile, UUID uuid) {
+    public User(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid) {
         this.username = username;
         this.password = password;
         this.name = name;
         this.date = date;
         this.status = status;
         this.profile = profile;
+        this.role = role;
         this.uuid = uuid;
     }
 
@@ -85,4 +87,6 @@ public class User {
     public UUID getUuid() {
         return uuid;
     }
+
+    public String getRole() { return role; }
 }

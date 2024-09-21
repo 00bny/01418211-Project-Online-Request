@@ -16,8 +16,8 @@ public class FacultyOfficer extends User {
 //    }
 
 
-    public FacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, UUID uuid, String facultyId, String departmentId, String email) {
-        super(username, password, name, date, status, profile, uuid);
+    public FacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String facultyId, String departmentId, String email) {
+        super(username, password, name, date, status, profile, role, uuid);
         this.facultyId = facultyId;
         this.departmentId = departmentId;
         this.email = email;

@@ -30,13 +30,13 @@ public class RequestList {
 //        }
 //    }
 
-    public void addNewRequest(LocalDateTime date, String status, String id, UUID uuid, UUID studentUuid, UUID approverUuid) {
+    public void addNewRequest(LocalDateTime date, String status, String id, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
         id = id.trim();
         status = status.trim();
         if (!id.isEmpty() && !status.isEmpty()) {
             Request exist = findRequestByUuid(uuid);
             if (exist == null) {
-                requests.add(new Request(date, status, id, uuid, studentUuid, approverUuid));
+                requests.add(new Request(date, status, id, type, uuid, studentUuid, approverUuid));
             }
         }
     }

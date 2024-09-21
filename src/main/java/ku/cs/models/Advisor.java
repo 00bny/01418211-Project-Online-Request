@@ -18,8 +18,8 @@ public class Advisor extends User {
 //    }
 
 
-    public Advisor(String username, String password, String name, LocalDateTime date, String status, String profile, UUID uuid, String facultyId, String departmentId, String email) {
-        super(username, password, name, date, status, profile, uuid);
+    public Advisor(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String facultyId, String departmentId, String email) {
+        super(username, password, name, date, status, profile, role, uuid);
         this.facultyId = facultyId;
         this.departmentId = departmentId;
         this.email = email;

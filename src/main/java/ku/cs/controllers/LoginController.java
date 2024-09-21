@@ -64,6 +64,7 @@ public class LoginController {
 
         User user = userList.login(username, password);
 
+
         if (user != null) {
 //            if(user.getRole().equals("student")) {
                 try {
