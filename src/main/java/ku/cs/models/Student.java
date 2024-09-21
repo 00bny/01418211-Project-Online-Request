@@ -1,19 +1,33 @@
 package ku.cs.models;
 
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 public class Student extends User {
     private String id;
-    private String faculty;
-    private String department;
+    private String facultyId;
+    private String departmentId;
     private String email;
-    private String advisorName;
+    private UUID advisorUuid;
+    private Advisor advisor;
 
-    public Student(String name, String username, String password, String role, String id, String advisorName) {
-        super(name, username, password, role);
+//    public Student(String name, String username, String password, String role, String id, String advisorName) {
+//        super(name, username, password, role);
+//        this.id = id;
+//        this.faculty = faculty;
+//        this.department = department;
+//        this.email = email;
+//        this.advisorName = advisorName;
+//    }
+
+
+    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, UUID uuid, String id, String facultyId, String departmentId, String email, UUID advisorUuid) {
+        super(username, password, name, date, status, profile, uuid);
         this.id = id;
-        this.faculty = faculty;
-        this.department = department;
+        this.facultyId = facultyId;
+        this.departmentId = departmentId;
         this.email = email;
-        this.advisorName = advisorName;
+        this.advisorUuid = advisorUuid;
     }
 
     public boolean isId(String id) {
@@ -28,20 +42,23 @@ public class Student extends User {
         return id;
     }
 
-    public String getFaculty() {
-        return faculty;
+    public String getFacultyId() {
+        return facultyId;
     }
 
-    public String getDepartment() {
-        return department;
+    public String getDepartmentId() {
+        return departmentId;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public String getAdvisorName() {
-        return advisorName;
+    public UUID getAdvisorUuid() {
+        return advisorUuid;
     }
 
+    public Advisor getAdvisor() {
+        return advisor;
+    }
 }

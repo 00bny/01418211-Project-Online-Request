@@ -5,6 +5,8 @@ import ku.cs.models.StudentList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class StudentListFileDatasource implements Datasource<StudentList> {
     private String directoryName;
@@ -64,17 +66,34 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
                 // แยกสตริงด้วย ,
                 String[] data = line.split(",");
 
-                // อ่านข้อมูลตาม index แล้วจัดการประเภทของข้อมูลให้เหมาะสม
-                String name = data[1].trim();
-                String id = data[2].trim();
-                String faculty = data[3].trim();
-                String department = data[4].trim();
-                String email = data[5].trim();
-                String advisorName = data[6].trim();
+//                // อ่านข้อมูลตาม index แล้วจัดการประเภทของข้อมูลให้เหมาะสม
+//                String name = data[1].trim();
+//                String id = data[2].trim();
+//                String faculty = data[3].trim();
+//                LocalDateTime department = data[4].trim();
+//                String email = data[5].trim();
+//                String advisorName = data[6].trim();
+//
+//                // เพิ่มข้อมูลลงใน list
+//                students.addNewStudent(name, id, faculty, department, email, advisorName);
 
-                // เพิ่มข้อมูลลงใน list
-                students.addNewStudent(name, id, faculty, department, email, advisorName);
+                String username = data[0].trim();
+                String password = data[1].trim();
+                String name = data[2].trim();
+                LocalDateTime date = LocalDateTime.parse(data[3].trim());
+                String status = data[4].trim();
+                String profile = data[5].trim();
+                UUID uuid = UUID.fromString(data[6].trim());
+                String id = data[7].trim();
+                String faculty = data[8].trim();
+                String department = data[9].trim();
+                String email = data[10].trim();
+                UUID advisorUuid = UUID.fromString(data[11].trim());
+
+                students.addNewStudent(username, password, name, date, status, profile, uuid, id, faculty, department, email, advisorUuid);
+
             }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -105,7 +124,8 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Student student : data.getStudents()) {
-                String line = student.getId() + "," + student.getFaculty() + "," + student.getDepartment() + "," + student.getEmail() + "," + student.getAdvisorName();
+//                String line = student.getId() + "," + student.getFaculty() + "," + student.getDepartment() + "," + student.getEmail() + "," + student.getAdvisorName();
+                String line = student.getUsername() + "," + student.getPassword() + "," + student.getName() + "," + student.getDate() + "," + student.getStatus() + "," + student.getProfile() + "," + student.getUuid() + "," + student.getId() + "," + student.getFacultyId() + "," + student.getDepartmentId() + "," + student.getEmail() + "," + student.getAdvisorUuid();
                 buffer.append(line);
                 buffer.append("\n");
             }

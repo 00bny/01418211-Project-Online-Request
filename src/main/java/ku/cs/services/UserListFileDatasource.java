@@ -6,6 +6,8 @@ import ku.cs.models.UserList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class UserListFileDatasource implements Datasource<UserList>{
     private String directoryName;
@@ -64,13 +66,24 @@ public class UserListFileDatasource implements Datasource<UserList>{
                 // แยกสตริงด้วย ,
                 String[] data = line.split(",");
 
-                String name = data[0].trim();
-                String username = data[1].trim();
-                String password = data[2].trim();
-                String role = data[3].trim();
+//                String name = data[0].trim();
+//                String username = data[1].trim();
+//                String password = data[2].trim();
+//                LocalDateTime role = data[3].trim();
 
                 // เพิ่มข้อมูลลงใน list
-                users.addUser(name, username, password, role);
+//                users.addUser(name, username, password, role);
+
+
+                String username = data[0].trim();
+                String password = data[1].trim();
+                String name = data[2].trim();
+                LocalDateTime date = LocalDateTime.parse(data[3].trim());
+                String status = data[4].trim();
+                String profile = data[5].trim();
+                UUID uuid = UUID.fromString(data[6].trim());
+
+                users.addUser(username, password, name, date, status, profile, uuid);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -102,7 +115,8 @@ public class UserListFileDatasource implements Datasource<UserList>{
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (User user : data.getUsers()) {
-                String line = user.getName() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getRole();
+//                String line = user.getName() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getRole();
+                String line = user.getUsername() + "," + user.getPassword() + "," + user.getName() + "," + user.getDate() + "," + user.getStatus() + "," + user.getProfile() + "," + user.getUuid();
                 buffer.append(line);
                 buffer.append("\n");
             }

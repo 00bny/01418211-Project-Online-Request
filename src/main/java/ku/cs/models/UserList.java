@@ -1,6 +1,8 @@
 package ku.cs.models;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class UserList {
     private ArrayList<User> users;
@@ -20,10 +22,10 @@ public class UserList {
         return user.getPassword().equals(password);
     }
 
-    public void addUser (String name, String username, String password, String role) {
+    public void addUser (String username, String password, String name, LocalDateTime date, String status, String profile, UUID uuid) {
         User exist = findUserByUsername(username);
         if (exist == null) {
-            users.add(new User(name, username, password, role));
+            users.add(new User(username, password, name, date, status, profile, uuid));
         }
     }
 

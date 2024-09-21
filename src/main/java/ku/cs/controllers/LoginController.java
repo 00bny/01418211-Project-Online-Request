@@ -65,13 +65,13 @@ public class LoginController {
         User user = userList.login(username, password);
 
         if (user != null) {
-            if(user.getRole().equals("student")) {
+//            if(user.getRole().equals("student")) {
                 try {
                     FXRouter.goTo("track-request");
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-            }
+//            }
         } else {
             User checkUsername = userList.findUserByUsername(username);
             if (checkUsername == null) {
