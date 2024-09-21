@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class FacultyOfficer extends User {
-    private String facultyId;
-    private String departmentId;
+    private UUID facultyUuid;
+    private UUID departmentUuid;
     private String email;
 
 //    public FacultyOfficer(String name, String username, String password, LocalDateTime role, String faculty, String department, String email) {
@@ -16,16 +16,16 @@ public class FacultyOfficer extends User {
 //    }
 
 
-    public FacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String facultyId, String departmentId, String email) {
+    public FacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
         super(username, password, name, date, status, profile, role, uuid);
-        this.facultyId = facultyId;
-        this.departmentId = departmentId;
+        this.facultyUuid = facultyUuid;
+        this.departmentUuid = departmentUuid;
         this.email = email;
     }
 
-    public String getFacultyId() { return facultyId; }
+    public UUID getFacultyUuid() { return facultyUuid; }
 
-    public String getDepartmentId() { return departmentId; }
+    public UUID getDepartmentUuid() { return departmentUuid; }
 
     public String getEmail() { return email; }
 

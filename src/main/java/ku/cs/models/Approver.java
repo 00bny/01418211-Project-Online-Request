@@ -1,7 +1,9 @@
 package ku.cs.models;
 
+import java.util.UUID;
+
 public class Approver {
     private String name;
-    private String facultyId;
-    private String departmentId;
+    private UUID facultyUuid;
+    private UUID departmentUuid;
 }

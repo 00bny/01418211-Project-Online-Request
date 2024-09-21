@@ -1,15 +1,19 @@
 package ku.cs.models;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.UUID;
 
 public class Student extends User {
     private String id;
-    private String facultyId;
-    private String departmentId;
+    private UUID facultyUuid;
+    private UUID departmentUuid;
     private String email;
     private UUID advisorUuid;
     private Advisor advisor;
+
+    private ArrayList<Faculty> faculties;
+    private ArrayList<Department> departments;
 
 //    public Student(String name, String username, String password, String role, String id, String advisorName) {
 //        super(name, username, password, role);
@@ -21,11 +25,11 @@ public class Student extends User {
 //    }
 
 
-    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, String facultyId, String departmentId, String email, UUID advisorUuid) {
+    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, UUID facultyUuid, UUID departmentUuid, String email, UUID advisorUuid) {
         super(username, password, name, date, status, profile, role, uuid);
         this.id = id;
-        this.facultyId = facultyId;
-        this.departmentId = departmentId;
+        this.facultyUuid = facultyUuid;
+        this.departmentUuid = departmentUuid;
         this.email = email;
         this.advisorUuid = advisorUuid;
     }
@@ -38,16 +42,34 @@ public class Student extends User {
         return super.getUsername().equals(username);
     }
 
+    public Faculty findFacultyByUuid(UUID uuid) {
+        for(Faculty faculty : faculties) {
+            if(faculty.isUuid(uuid)){
+                return faculty;
+            }
+        }
+        return null;
+    }
+
+    public Department findDepartmentByUuid(UUID uuid) {
+        for(Department department : departments) {
+            if(department.isUuid(uuid)){
+                return department;
+            }
+        }
+        return null;
+    }
+
     public String getId() {
         return id;
     }
 
-    public String getFacultyId() {
-        return facultyId;
+    public UUID getFacultyUuid() {
+        return facultyUuid;
     }
 
-    public String getDepartmentId() {
-        return departmentId;
+    public UUID getDepartmentUuid() {
+        return departmentUuid;
     }
 
     public String getEmail() {

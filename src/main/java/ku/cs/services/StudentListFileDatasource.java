@@ -86,12 +86,12 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
                 String role = data[6].trim();
                 UUID uuid = UUID.fromString(data[7].trim());
                 String id = data[8].trim();
-                String faculty = data[9].trim();
-                String department = data[10].trim();
+                UUID facultyUuid = UUID.fromString(data[9].trim());
+                UUID departmentUuid = UUID.fromString(data[10].trim());
                 String email = data[11].trim();
                 UUID advisorUuid = UUID.fromString(data[12].trim());
 
-                students.addNewStudent(username, password, name, date, status, profile, role, uuid, id, faculty, department, email, advisorUuid);
+                students.addNewStudent(username, password, name, date, status, profile, role, uuid, id, facultyUuid, departmentUuid, email, advisorUuid);
 
             }
 
@@ -126,7 +126,7 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Student student : data.getStudents()) {
 //                String line = student.getId() + "," + student.getFaculty() + "," + student.getDepartment() + "," + student.getEmail() + "," + student.getAdvisorName();
-                String line = student.getUsername() + "," + student.getPassword() + "," + student.getName() + "," + student.getDate() + "," + student.getStatus() + "," + student.getProfile() + "," + student.getRole()  + "," + student.getUuid() + "," + student.getId() + "," + student.getFacultyId() + "," + student.getDepartmentId() + "," + student.getEmail() + "," + student.getAdvisorUuid();
+                String line = student.getUsername() + "," + student.getPassword() + "," + student.getName() + "," + student.getDate() + "," + student.getStatus() + "," + student.getProfile() + "," + student.getRole()  + "," + student.getUuid() + "," + student.getId() + "," + student.getFacultyUuid() + "," + student.getDepartmentUuid() + "," + student.getEmail() + "," + student.getAdvisorUuid();
                 buffer.append(line);
                 buffer.append("\n");
             }

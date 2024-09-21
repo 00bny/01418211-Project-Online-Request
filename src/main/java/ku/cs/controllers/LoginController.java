@@ -5,6 +5,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import ku.cs.models.AdvisorList;
 import ku.cs.models.StudentList;
 import ku.cs.models.User;
 import ku.cs.models.UserList;
@@ -32,7 +33,9 @@ public class LoginController {
 
     private UserList userList;
 
-    private Datasource<UserList> datasource;
+    private Datasource<StudentList> studentDatasource;
+    private Datasource<AdvisorList> advisorDatasource;
+
 
     @FXML
     public void initialize() {
@@ -63,7 +66,6 @@ public class LoginController {
         userList = datasource.readData();
 
         User user = userList.login(username, password);
-
 
         if (user != null) {
 //            if(user.getRole().equals("student")) {

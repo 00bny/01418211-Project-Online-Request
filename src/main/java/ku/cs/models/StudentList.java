@@ -41,7 +41,7 @@ public class StudentList {
 //        }
 //    }
 
-    public void addNewStudent(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, String facultyId, String departmentId, String email, UUID advisorUuid) {
+    public void addNewStudent(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, UUID facultyUuid, UUID departmentUuid, String email, UUID advisorUuid) {
         username = username.trim();
         password = password.trim();
         name = name.trim();
@@ -49,13 +49,11 @@ public class StudentList {
         profile = profile.trim();
         id = id.trim();
         role = role.trim();
-        facultyId = facultyId.trim();
-        departmentId = departmentId.trim();
         email = email.trim();
-        if (!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !id.isEmpty() && !facultyId.isEmpty() && !departmentId.isEmpty() && !email.isEmpty()) {
+        if (!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !id.isEmpty() && !email.isEmpty()) {
             Student exist = findStudentByUuid(uuid);
             if (exist == null) {
-                students.add(new Student(username, password, name, date, status, profile, role, uuid, id, facultyId, departmentId, email, advisorUuid));
+                students.add(new Student(username, password, name, date, status, profile, role, uuid, id, facultyUuid, departmentUuid, email, advisorUuid));
             }
         }
     }
