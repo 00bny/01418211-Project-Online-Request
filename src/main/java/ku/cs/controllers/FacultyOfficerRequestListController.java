@@ -58,16 +58,16 @@ public class FacultyOfficerRequestListController {
 
         String userFaculty = "Science";
 
-        requestDatasource = new RequestListFileDatasource("data", "request-list-w-uuid.csv");
+        requestDatasource = new RequestListFileDatasource("data", "request");
         requestListContainer = requestDatasource.readData();
 
-        studentDatasource = new StudentListFileDatasource("data", "student-list-w-uuid.csv");
+        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
-        facultyDatasource = new FacultyListFileDatasource("data", "faculty-list.csv");
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
-        departmentDatasource = new DepartmentListFileDatasource("data", "department-list.csv");
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
         requestList = requestListContainer.getRequests();

@@ -11,21 +11,23 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class DepartmentListFileDatasource implements Datasource<DepartmentList> {
-    private String directoryName;
+    private String mainDirectoryName;
+    private String subDirectoryName;
     private String fileName;
 
-    public DepartmentListFileDatasource(String directoryName, String fileName) {
-        this.directoryName = directoryName;
+    public DepartmentListFileDatasource(String mainDirectoryName, String subDirectoryName, String fileName) {
+        this.mainDirectoryName = mainDirectoryName;
+        this.subDirectoryName = subDirectoryName;
         this.fileName = fileName;
         checkFileIsExisted();
     }
 
     private void checkFileIsExisted() {
-        File file = new File(directoryName);
+        File file = new File(mainDirectoryName, subDirectoryName);
         if (!file.exists()) {
             file.mkdirs();
         }
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         file = new File(filePath);
         if (!file.exists()) {
             try {
@@ -39,7 +41,7 @@ public class DepartmentListFileDatasource implements Datasource<DepartmentList> 
     @Override
     public DepartmentList readData() {
         DepartmentList departments = new DepartmentList();
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการอ่านไฟล์
@@ -83,7 +85,7 @@ public class DepartmentListFileDatasource implements Datasource<DepartmentList> 
 
     @Override
     public void writeData(DepartmentList data) {
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการเขียนไฟล์
