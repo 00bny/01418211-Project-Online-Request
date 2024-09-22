@@ -10,9 +10,12 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.Student;
 import ku.cs.models.StudentList;
 import ku.cs.models.User;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.StudentListFileDatasource;
 
 import java.io.IOException;
+import java.util.UUID;
 
 public class TrackRequestController {
     @FXML
@@ -24,21 +27,30 @@ public class TrackRequestController {
     private Student student;
     private StudentList studentList;
 
+    private Datasource<StudentList> datasource;
+
     @FXML
     private Label nameLabel;
 
     @FXML
+    private Label roleLabel;
+
+    @FXML
     public void initialize() {
-        Image userPicture = new Image(getClass().getResource("/images/user.png").toString());
         Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(userPicture));
         KULogoView.setImage(logoPicture);
 
+        datasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = datasource.readData();
 
-//        String username = (String) FXRouter.getData();
-//        student = studentList.findStudentByUsername(username);
+        UUID uuid = FXRouter.getCurrentUserUuid();
+        student = studentList.findStudentByUuid(uuid);
 
-        //nameLabel.setText(student.getName());
+        nameLabel.setText(student.getName());
+        roleLabel.setText(student.getRole());
+
+        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        circle.setFill(new ImagePattern(userPicture));
     }
 
     @FXML

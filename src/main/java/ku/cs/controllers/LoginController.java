@@ -33,8 +33,7 @@ public class LoginController {
 
     private UserList userList;
 
-    private Datasource<StudentList> studentDatasource;
-    private Datasource<AdvisorList> advisorDatasource;
+    private Datasource<UserList> datasource;
 
 
     @FXML
@@ -62,19 +61,31 @@ public class LoginController {
         String username = usernameTextField.getText().trim();
         String password = passwordTextField.getText().trim();
 
-        datasource = new UserListFileDatasource("data", "user.csv");
+        datasource = new UserListFileDatasource("data", "role");
         userList = datasource.readData();
 
         User user = userList.login(username, password);
 
         if (user != null) {
-//            if(user.getRole().equals("student")) {
+            if (FXRouter.getCurrentUserUuid() != null) {
+                FXRouter.clearCurrentUserUuid();
+            }
+
+            if(user.getRole().equals("นักศึกษา")) {
                 try {
+                    FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("track-request");
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-//            }
+            }
+            if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
+                try {
+                    FXRouter.goTo("advisor-page");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
         } else {
             User checkUsername = userList.findUserByUsername(username);
             if (checkUsername == null) {
