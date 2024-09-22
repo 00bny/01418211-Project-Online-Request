@@ -99,37 +99,37 @@
             <Font name="Sarabun Regular" size="24.0" />
          </font>
       </Button>
-      <Label layoutX="730.0" layoutY="191.0" text="nameLabel">
+      <Label fx:id="nameLabel" layoutX="730.0" layoutY="191.0" text="nameLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="730.0" layoutY="260.0" text="userLabel">
+      <Label fx:id="userLabel" layoutX="730.0" layoutY="260.0" text="userLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="730.0" layoutY="326.0" text="idLabel">
+      <Label fx:id="idLabel" layoutX="730.0" layoutY="326.0" text="idLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="730.0" layoutY="389.0" text="roleLabel">
+      <Label fx:id="roleLabel" layoutX="730.0" layoutY="389.0" text="roleLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="730.0" layoutY="448.0" text="facultyLabel">
+      <Label fx:id="facultyLabel" layoutX="730.0" layoutY="448.0" text="facultyLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="730.0" layoutY="511.0" text="fieldLabel">
+      <Label fx:id="departmentLabel" layoutX="730.0" layoutY="511.0" text="departmentLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label layoutX="730.0" layoutY="577.0" text="emailLabel">
+      <Label fx:id="emailLabel" layoutX="730.0" layoutY="577.0" text="emailLabel">
          <font>
             <Font name="Sarabun Regular" size="22.0" />
          </font>

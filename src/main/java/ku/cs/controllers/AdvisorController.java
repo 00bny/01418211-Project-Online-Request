@@ -58,7 +58,7 @@ public class AdvisorController {
         circle.setFill(new ImagePattern(user));
         KULogoView.setImage(logo);
 
-        datasource = new StudentListFileDatasource("data", "student-list.csv");
+        datasource = new StudentListFileDatasource("data", "role", "student-list.csv");
         studentList = datasource.readData();
         showTable(studentList);
     }

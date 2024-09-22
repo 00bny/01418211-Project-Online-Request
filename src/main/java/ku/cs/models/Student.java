@@ -1,19 +1,37 @@
 package ku.cs.models;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.UUID;
+
 public class Student extends User {
     private String id;
-    private String faculty;
-    private String department;
+    private UUID facultyUuid;
+    private UUID departmentUuid;
     private String email;
-    private String advisorName;
+    private UUID advisorUuid;
+    private Advisor advisor;
 
-    public Student(String name, String username, String password, String role, String id, String advisorName) {
-        super(name, username, password, role);
+    private ArrayList<Faculty> faculties;
+    private ArrayList<Department> departments;
+
+//    public Student(String name, String username, String password, String role, String id, String advisorName) {
+//        super(name, username, password, role);
+//        this.id = id;
+//        this.faculty = faculty;
+//        this.department = department;
+//        this.email = email;
+//        this.advisorName = advisorName;
+//    }
+
+
+    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, UUID facultyUuid, UUID departmentUuid, String email, UUID advisorUuid) {
+        super(username, password, name, date, status, profile, role, uuid);
         this.id = id;
-        this.faculty = faculty;
-        this.department = department;
+        this.facultyUuid = facultyUuid;
+        this.departmentUuid = departmentUuid;
         this.email = email;
-        this.advisorName = advisorName;
+        this.advisorUuid = advisorUuid;
     }
 
     public boolean isId(String id) {
@@ -24,24 +42,45 @@ public class Student extends User {
         return super.getUsername().equals(username);
     }
 
+    public Faculty findFacultyByUuid(UUID uuid) {
+        for(Faculty faculty : faculties) {
+            if(faculty.isUuid(uuid)){
+                return faculty;
+            }
+        }
+        return null;
+    }
+
+    public Department findDepartmentByUuid(UUID uuid) {
+        for(Department department : departments) {
+            if(department.isUuid(uuid)){
+                return department;
+            }
+        }
+        return null;
+    }
+
     public String getId() {
         return id;
     }
 
-    public String getFaculty() {
-        return faculty;
+    public UUID getFacultyUuid() {
+        return facultyUuid;
     }
 
-    public String getDepartment() {
-        return department;
+    public UUID getDepartmentUuid() {
+        return departmentUuid;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public String getAdvisorName() {
-        return advisorName;
+    public UUID getAdvisorUuid() {
+        return advisorUuid;
     }
 
+    public Advisor getAdvisor() {
+        return advisor;
+    }
 }

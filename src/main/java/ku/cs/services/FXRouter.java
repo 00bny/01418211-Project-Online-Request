@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.AbstractMap;
 import java.util.HashMap;
 import java.util.Stack;
+import java.util.UUID;
 
 public final class FXRouter {
     private static final String WINDOW_TITLE = "";
@@ -28,6 +29,7 @@ public final class FXRouter {
     private static AbstractMap<String, RouteScene> routes = new HashMap();
     private static RouteScene currentRoute;
     private static Stack<RouteScene> history = new Stack<>();
+    private static UUID currentUserUuid;
 
     private FXRouter() {
     }
@@ -212,5 +214,18 @@ public final class FXRouter {
             return FXRouter.windowHeight != null ? FXRouter.windowHeight : FXRouter.WINDOW_HEIGHT;
         }
     }
+
+    public static void setCurrentUserUuid(UUID userUuid) {
+        currentUserUuid = userUuid;
+    }
+
+    public static UUID getCurrentUserUuid() {
+        return currentUserUuid;
+    }
+
+    public static void clearCurrentUserUuid() {
+        currentUserUuid = null; // Clear the current user ID on logout
+    }
+
 }
 

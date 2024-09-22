@@ -5,6 +5,8 @@ import ku.cs.models.RequestList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class RequestListFileDatasource implements Datasource<RequestList> {
     private String directoryName;
@@ -64,17 +66,28 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
                 // แยกสตริงด้วย ,
                 String[] data = line.split(",");
 
-                String date = data[0].trim();
-                String time = data[1].trim();
+//                String date = data[0].trim();
+//                String time = data[1].trim();
+//                String id = data[2].trim();
+//                String senderName = data[3].trim();
+//                String senderFaculty = data[4].trim();
+//                String senderDepartment = data[5].trim();
+//                String type = data[6].trim();
+//                String status = data[7].trim();
+
+                LocalDateTime date = LocalDateTime.parse(data[0].trim());
+                String status = data[1].trim();
                 String id = data[2].trim();
-                String senderName = data[3].trim();
-                String senderFaculty = data[4].trim();
-                String senderDepartment = data[5].trim();
-                String type = data[6].trim();
-                String status = data[7].trim();
+                String type = data[3].trim();
+                UUID uuid = UUID.fromString(data[4].trim());
+                UUID studentUuid = UUID.fromString(data[5].trim());
+                UUID approverUuid = UUID.fromString(data[6].trim());
+
 
                 // เพิ่มข้อมูลลงใน list
-                requests.addNewRequest(date, time, id, senderName, senderFaculty, senderDepartment, type, status);
+//                requests.addNewRequest(date, time, id, senderName, senderFaculty, senderDepartment, type, status);
+                requests.addNewRequest(date, status, id, type, uuid, studentUuid, approverUuid );
+
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -106,7 +119,8 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Request request : data.getRequests()) {
-                String line = request.getDate() + "," + request.getTime() + "," + request.getId() + "," + request.getSenderName() + "," + request.getSenderFaculty() + "," + request.getSenderDepartment() + "," + request.getType() + "," + request.getStatus();
+//                String line = request.getDate() + "," + request.getTime() + "," + request.getId() + "," + request.getSenderName() + "," + request.getSenderFaculty() + "," + request.getSenderDepartment() + "," + request.getType() + "," + request.getStatus();
+                String line = request.getDate() + "," + request.getStatus() + "," + request.getId() + "," + request.getType() + "," + request.getUuid() + "," + request.getStudentUuid() + "," + request.getApproverUuid();
                 buffer.append(line);
                 buffer.append("\n");
             }
