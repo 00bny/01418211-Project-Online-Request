@@ -11,11 +11,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.Stack;
@@ -30,9 +27,16 @@ public class SettingController {
     private ImageView KULogoView;
 
     private Student student;
-    private StudentList studentList;
+    private Faculty faculty;
+    private Department department;
 
-    private Datasource<StudentList> datasource;
+    private StudentList studentList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+
+    private Datasource<StudentList> studentDatasource;
+    private Datasource<FacultyList> facultyDatasource;
+    private Datasource<DepartmentList> departmentDatasource;
 
     @FXML
     private Label nameLabel;
@@ -57,22 +61,33 @@ public class SettingController {
 
     @FXML
     public void initialize() {
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
         Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
         KULogoView.setImage(logo);
 
-        datasource = new StudentListFileDatasource("data","role","student.csv");
-        studentList = datasource.readData();
+        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentDatasource.readData();
 
         UUID uuid = FXRouter.getCurrentUserUuid();
         student = studentList.findStudentByUuid(uuid);
 
-//        nameLabel.setText(student.getName());
-//        userLabel.setText(student.getUsername());
-//        idLabel.setText(student.getId());
-//        roleLabel.setText(student.getRole());
-//        facultyLabel.setText();
+        facultyDatasource = new FacultyListFileDatasource("data","faculty-and-department","faculty.csv");
+        facultyList = facultyDatasource.readData();
+        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+
+        departmentDatasource = new DepartmentListFileDatasource("data","faculty-and-department","department.csv");
+        departmentList = departmentDatasource.readData();
+        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+
+        nameLabel.setText(student.getName());
+        userLabel.setText(student.getUsername());
+        idLabel.setText(student.getId());
+        roleLabel.setText(student.getRole());
+        facultyLabel.setText(faculty.getFacultyName());
+        departmentLabel.setText(department.getDepartmentName());
+        emailLabel.setText(student.getEmail());
+
+        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        circle.setFill(new ImagePattern(userPicture));
 
     }
 
@@ -89,6 +104,16 @@ public class SettingController {
     public void onBackButtonClick() {
         try {
             FXRouter.back();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onLogoutButtonClick() {
+        FXRouter.clearCurrentUserUuid(); // Clear the user data
+        try {
+            FXRouter.goTo("login"); // Navigate back to the login page
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

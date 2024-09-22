@@ -149,5 +149,10 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
+      <Button layoutX="624.0" layoutY="655.0" mnemonicParsing="false" onAction="#onLogoutButtonClick" prefHeight="51.0" prefWidth="211.0" style="-fx-background-color: #EE4549; -fx-background-radius: 50;" text="ออกจากระบบ" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="24.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>
