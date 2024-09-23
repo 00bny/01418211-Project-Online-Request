@@ -30,12 +30,15 @@ public class FacultyOfficerRequestListController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+
     private RequestList requestListContainer;
     private ArrayList<Request> requestList;
-    private ArrayList<Request> filteredRequestList;
+
     StudentList studentList = new StudentList();
     FacultyList facultyList = new FacultyList();
     DepartmentList departmentList = new DepartmentList();
+
+    private ArrayList<Request> filteredRequestList;
 
     @FXML private TableView<Request> requestsTableView;
 
@@ -61,7 +64,7 @@ public class FacultyOfficerRequestListController {
         requestDatasource = new RequestListFileDatasource("data", "request-list-w-uuid.csv");
         requestListContainer = requestDatasource.readData();
 
-        studentDatasource = new StudentListFileDatasource("data", "student-list-w-uuid.csv");
+        studentDatasource = new StudentListFileDatasource("data", "user", "student-list-w-uuid.csv");
         studentList = studentDatasource.readData();
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-list.csv");
@@ -98,10 +101,10 @@ public class FacultyOfficerRequestListController {
 
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
-            public void changed(ObservableValue observable, Request oldValue, Request newValue) {
-                if (newValue != null) {
+            public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
+                if (selectedRequest != null) {
                     try {
-                        FXRouter.goTo("faculty-officer-manage-request-page", newValue.getId());
+                        FXRouter.goTo("faculty-officer-manage-request-page", selectedRequest.getUuid());
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
