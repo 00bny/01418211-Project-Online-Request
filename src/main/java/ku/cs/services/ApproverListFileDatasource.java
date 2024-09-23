@@ -8,22 +8,24 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 public class ApproverListFileDatasource implements Datasource<ApproverList> {
-    private String directoryName;
+    private String mainDirectoryName;
+    private String subDirectoryName;
     private String fileName;
 
-    public ApproverListFileDatasource(String directoryName, String fileName) {
-        this.directoryName = directoryName;
+    public ApproverListFileDatasource(String mainDirectoryName, String subDirectoryName, String fileName) {
+        this.mainDirectoryName = mainDirectoryName;
+        this.subDirectoryName = subDirectoryName;
         this.fileName = fileName;
         checkFileIsExisted();
     }
 
     // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
     private void checkFileIsExisted() {
-        File file = new File(directoryName);
+        File file = new File(mainDirectoryName, subDirectoryName);
         if (!file.exists()) {
             file.mkdirs();
         }
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         file = new File(filePath);
         if (!file.exists()) {
             try {
@@ -37,7 +39,7 @@ public class ApproverListFileDatasource implements Datasource<ApproverList> {
     @Override
     public ApproverList readData() {
         ApproverList approvers = new ApproverList();
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการอ่านไฟล์
@@ -82,7 +84,7 @@ public class ApproverListFileDatasource implements Datasource<ApproverList> {
 
     @Override
     public void writeData(ApproverList data) {
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการเขียนไฟล์
