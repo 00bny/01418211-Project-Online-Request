@@ -20,10 +20,13 @@
         </Label>
         <TableView fx:id="approverTableView" layoutX="112.0" layoutY="196.0" prefHeight="250.0" prefWidth="805.0">
             <columns>
-                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="ชื่อผู้อนุมัติ" />
-                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="ตำแหน่งผู้อนุมัติ" />
-                <TableColumn prefWidth="268.33" style="-fx-font-family: Sarabun;" text="คณะที่ผู้อนุมัติสังกัด" />
+                <TableColumn fx:id="nameColumn" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อผู้อนุมัติ" />
+                <TableColumn fx:id="positionColumn" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ตำแหน่งผู้อนุมัติ" />
+                <TableColumn fx:id="facultyColumn" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะที่ผู้อนุมัติสังกัด" />
             </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
         </TableView>
         <Label alignment="CENTER" contentDisplay="CENTER" layoutX="114.0" layoutY="485.0" text="เพิ่มข้อมูลผู้อนุมัติ" textAlignment="CENTER" textFill="#1e6f69">
             <font>
