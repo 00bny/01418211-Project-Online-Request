@@ -1,5 +1,7 @@
 package ku.cs.controllers;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -8,6 +10,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.models.Request;
 import ku.cs.models.Student;
 import ku.cs.models.StudentList;
 import ku.cs.services.Datasource;
@@ -16,6 +19,8 @@ import ku.cs.services.StudentListFileDatasource;
 
 import javax.swing.*;
 import java.io.IOException;
+import java.util.Map;
+import java.util.HashMap;
 
 public class AdvisorController {
     @FXML
@@ -61,6 +66,20 @@ public class AdvisorController {
         datasource = new StudentListFileDatasource("data", "role", "student-list.csv");
         studentList = datasource.readData();
         showTable(studentList);
+
+        studentsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {
+            @Override
+            public void changed(ObservableValue observable, Student oldValue, Student newValue) {
+                if (newValue != null) {
+                    try {
+                        // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
+                        FXRouter.goTo("student-personal", newValue.getId());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
 
     private void showTable(StudentList studentList) {
@@ -68,7 +87,7 @@ public class AdvisorController {
 //        profileColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
 
 //        TableColumn<Student, String> nameColumn = new TableColumn<>("ชื่อ นามสกุล");
-    nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
 //        nameColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
 //
 //        TableColumn<Student, String> idColumn = new TableColumn<>("รหัสนิสิต");
