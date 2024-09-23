@@ -42,22 +42,22 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <Label layoutX="140.0" layoutY="401.0" text="studentidLabel" textFill="#4c7b6f">
+      <Label fx:id="studentidLabel" layoutX="140.0" layoutY="401.0" text="studentidLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="105.0" layoutY="453.0" text="studentfacultyLabel" textFill="#4c7b6f">
+      <Label fx:id="studentfacultyLabel" layoutX="105.0" layoutY="453.0" text="studentfacultyLabel" textFill="#4c7b6f">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label layoutX="104.0" layoutY="495.0" text="studentbranchLabel" textFill="#4c7b6f">
+      <Label fx:id="studentdepartmentLabel" layoutX="104.0" layoutY="495.0" text="studentdepartmentLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="104.0" layoutY="543.0" text="studentemailLabel" textFill="#4c7b6f">
+      <Label fx:id="studentemailLabel" layoutX="104.0" layoutY="543.0" text="studentemailLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -121,13 +121,13 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TableView layoutX="342.0" layoutY="254.0" prefHeight="423.0" prefWidth="631.0">
+      <TableView fx:id="requestTableView" layoutX="342.0" layoutY="254.0" prefHeight="423.0" prefWidth="631.0">
          <columns>
-            <TableColumn style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วันที่" />
-            <TableColumn fx:id="nameColumn" prefWidth="101.27084350585938" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
-            <TableColumn fx:id="studentIdColumn" prefWidth="130.5166015625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="หมายเลขคำร้อง" />
-            <TableColumn fx:id="emailColumn" prefWidth="127.2056884765625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
-            <TableColumn prefWidth="189.99993896484375" style="-fx-font-family: sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
+            <TableColumn fx:id="dateColumn" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วันที่" />
+            <TableColumn fx:id="timeColumn" prefWidth="101.27084350585938" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
+            <TableColumn fx:id="idColumn" prefWidth="130.5166015625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="หมายเลขคำร้อง" />
+            <TableColumn fx:id="statusColumn" prefWidth="127.2056884765625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
+            <TableColumn fx:id="typeColumn" prefWidth="189.99993896484375" style="-fx-font-family: sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
          </columns>
       </TableView>
    </children>

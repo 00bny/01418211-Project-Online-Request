@@ -40,43 +40,64 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการอ่านไฟล์
-        FileInputStream fileInputStream = null;
+        //FileInputStream fileInputStream = null;
 
-        try {
-            fileInputStream = new FileInputStream(file);
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        try (
+                FileInputStream fileInputStream = new FileInputStream(file);
+                InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream, StandardCharsets.UTF_8);
+                BufferedReader buffer = new BufferedReader(inputStreamReader)
+        ) {
+            String line;
+            while ((line = buffer.readLine()) != null) {
+                if (line.trim().isEmpty()) continue;  // ข้ามบรรทัดว่าง
 
-        InputStreamReader inputStreamReader = new InputStreamReader(
-                fileInputStream,
-                StandardCharsets.UTF_8
-        );
-        BufferedReader buffer = new BufferedReader(inputStreamReader);
-
-        String line = "";
-        try {
-            // ใช้ while loop เพื่ออ่านข้อมูลรอบละบรรทัด
-            while ( (line = buffer.readLine()) != null ){
-                // ถ้าเป็นบรรทัดว่าง ให้ข้าม
-                if (line.equals("")) continue;
-
-                // แยกสตริงด้วย ,
                 String[] data = line.split(",");
 
-                // อ่านข้อมูลตาม index แล้วจัดการประเภทของข้อมูลให้เหมาะสม
-                String name = data[1].trim();
-                String id = data[2].trim();
-                String faculty = data[3].trim();
-                String department = data[4].trim();
-                String email = data[5].trim();
-                String advisorName = data[6].trim();
+                if (data.length >= 7) {  // ตรวจสอบว่ามีข้อมูลครบตามต้องการ
+                    String name = data[1].trim();
+                    String id = data[2].trim();
+                    String faculty = data[3].trim();
+                    String department = data[4].trim();
+                    String email = data[5].trim();
+                    String advisorName = data[6].trim();
 
-                // เพิ่มข้อมูลลงใน list
-                students.addNewStudent(name, id, faculty, department, email, advisorName);
+                    // เพิ่มข้อมูลนักศึกษาลงใน list
+                    students.addNewStudent(name, id, faculty, department, email, advisorName);
+                }
             }
+//        } catch (FileNotFoundException e) {
+//            throw new RuntimeException(e);
+//        }
+
+//        InputStreamReader inputStreamReader = new InputStreamReader(
+//                fileInputStream,
+//                StandardCharsets.UTF_8
+//        );
+//        BufferedReader buffer = new BufferedReader(inputStreamReader);
+//
+//        String line = "";
+//        try {
+//            // ใช้ while loop เพื่ออ่านข้อมูลรอบละบรรทัด
+//            while ( (line = buffer.readLine()) != null ){
+//                // ถ้าเป็นบรรทัดว่าง ให้ข้าม
+//                if (line.equals("")) continue;
+//
+//                // แยกสตริงด้วย ,
+//                String[] data = line.split(",");
+//
+//                // อ่านข้อมูลตาม index แล้วจัดการประเภทของข้อมูลให้เหมาะสม
+//                String name = data[1].trim();
+//                String id = data[2].trim();
+//                String faculty = data[3].trim();
+//                String department = data[4].trim();
+//                String email = data[5].trim();
+//                String advisorName = data[6].trim();
+//
+//                // เพิ่มข้อมูลลงใน list
+//                students.addNewStudent(name, id, faculty, department, email, advisorName);
+//            }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error reading student data from file: " + filePath, e);
         }
 
         return students;

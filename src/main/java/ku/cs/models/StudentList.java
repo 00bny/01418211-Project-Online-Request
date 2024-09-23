@@ -13,10 +13,12 @@ public class StudentList {
         id = id.trim();
         faculty = faculty.trim();
         department = department.trim();
-        if (!id.isEmpty() && !faculty.isEmpty()) {
+        email = email.trim();
+        advisorName = advisorName.trim();
+        if (!id.isEmpty() && !faculty.isEmpty() && !email.isEmpty() && !advisorName.isEmpty()) {
             Student exist = findStudentById(id);
             if (exist == null) {
-                students.add(new Student(name, id, faculty, department, email, advisorName));
+                students.add(new Student(name, "", "", "", id, faculty, department, email, advisorName));
             }
         }
     }

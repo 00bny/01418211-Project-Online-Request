@@ -7,7 +7,7 @@ public class Student extends User {
     private String email;
     private String advisorName;
 
-    public Student(String name, String username, String password, String role, String id, String advisorName) {
+    public Student(String name, String username, String password, String role, String id, String faculty, String department, String email, String advisorName) {
         super(name, username, password, role);
         this.id = id;
         this.faculty = faculty;
@@ -43,5 +43,4 @@ public class Student extends User {
     public String getAdvisorName() {
         return advisorName;
     }
-
 }
