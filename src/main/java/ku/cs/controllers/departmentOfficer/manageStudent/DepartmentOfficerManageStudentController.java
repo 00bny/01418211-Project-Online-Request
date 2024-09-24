@@ -1,4 +1,4 @@
-package ku.cs.controllers.departmentOfficer;
+package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
@@ -9,7 +9,7 @@ import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
-public class DepartmentOfficerEditStudentController {
+public class DepartmentOfficerManageStudentController {
     @FXML
     private ImageView KULogoView;
     @FXML
@@ -52,11 +52,12 @@ public class DepartmentOfficerEditStudentController {
     }
 
     @FXML
-    public void onBackButtonClick() {
+    public void onAddStudentButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-add-student-page");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
+
 }
