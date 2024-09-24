@@ -6,8 +6,8 @@ import java.util.UUID;
 public class OtherRequest extends Request {
     private String request;
 
-    public OtherRequest(LocalDateTime date, String status, String id, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String request) {
-        super(date, status, id, type, uuid, studentUuid, approverUuid);
+    public OtherRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String request) {
+        super(date, status, type, uuid, studentUuid, approverUuid);
         this.request = request;
     }
 }

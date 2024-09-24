@@ -32,13 +32,12 @@
                 <Font name="Sarabun Regular" size="12.0" />
             </font>
         </Button>
-      <TableView layoutX="68.0" layoutY="200.0" prefHeight="507.0" prefWidth="898.0">
+      <TableView fx:id="requestsTableView" layoutX="68.0" layoutY="200.0" prefHeight="507.0" prefWidth="898.0">
         <columns>
-          <TableColumn fx:id="dateColumn" prefWidth="135.73343658447266" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วัน/เดือน/ปี" />
-          <TableColumn fx:id="timeColumn" prefWidth="107.46665954589844" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
-            <TableColumn fx:id="idColumn" prefWidth="167.73330688476562" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="หมายเลขคำร้อง" />
-            <TableColumn fx:id="statusColumn" prefWidth="155.4666748046875" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
-            <TableColumn fx:id="typeColumn" prefWidth="335.4666748046875" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
+          <TableColumn fx:id="dateColumn" prefWidth="150.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วัน/เดือน/ปี" />
+          <TableColumn fx:id="timeColumn" prefWidth="150.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
+            <TableColumn fx:id="statusColumn" prefWidth="300.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
+            <TableColumn fx:id="typeColumn" prefWidth="296.8000244140625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
         </columns>
       </TableView>
       <Button layoutX="755.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #FABC2C; -fx-background-radius: 10;" text="รออนุมัติ" textAlignment="CENTER" textFill="WHITE">
