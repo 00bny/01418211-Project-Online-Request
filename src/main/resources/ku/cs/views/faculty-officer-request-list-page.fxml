@@ -21,12 +21,12 @@
         </Label>
         <TableView fx:id="requestsTableView" layoutX="72.0" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="880.0">
             <columns>
-                <TableColumn fx:id="dateColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่ยื่นคำร้อง" />
-                <TableColumn fx:id="timeColumn" prefWidth="90.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ยื่นคำร้อง" />
+                <TableColumn fx:id="dateColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่ยื่นคำร้อง" />
+                <TableColumn fx:id="timeColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ยื่นคำร้อง" />
                 <TableColumn fx:id="idColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="หมายเลขคำร้อง" />
                 <TableColumn fx:id="senderNameColumn" prefWidth="140.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
-                <TableColumn fx:id="senderFacultyColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
-                <TableColumn fx:id="senderDepartmentColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สาขาของนิสิต" />
+                <TableColumn fx:id="senderFacultyColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
+                <TableColumn fx:id="senderDepartmentColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สาขาของนิสิต" />
             <TableColumn fx:id="typeColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ประเภทคำร้อง" />
                 <TableColumn fx:id="statusColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะคำร้อง" />
             </columns>
