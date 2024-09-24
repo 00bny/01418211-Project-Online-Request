@@ -45,10 +45,10 @@ public class FacultyOfficerManageApproverController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        approverDatasource = new ApproverListFileDatasource("data", "approver-list.csv");
+        approverDatasource = new ApproverListFileDatasource("data", "approver", "approver.csv");
         approverListContainer = approverDatasource.readData();
 
-        facultyDatasource = new FacultyListFileDatasource("data", "faculty-list.csv");
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
         approverList = approverListContainer.getApprovers();

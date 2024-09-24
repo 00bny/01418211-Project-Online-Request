@@ -45,16 +45,16 @@ public class FacultyOfficerManageRequestSendToDeanController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        requestDatasource = new RequestListFileDatasource("data", "request-list-w-uuid.csv");
+        requestDatasource = new RequestListFileDatasource("data", "request");
         requestList = requestDatasource.readData();
 
-        studentDatasource = new StudentListFileDatasource("data", "user", "student-list-w-uuid.csv");
+        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
-        facultyDatasource = new FacultyListFileDatasource("data", "faculty-list.csv");
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
-        departmentDatasource = new DepartmentListFileDatasource("data", "department-list.csv");
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
         UUID requestUuid = (UUID) FXRouter.getData();

@@ -103,7 +103,19 @@ public class FacultyOfficerRequestListController {
             public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
                 if (selectedRequest != null) {
                     try {
-                        FXRouter.goTo("faculty-officer-manage-request-page", selectedRequest.getUuid());
+                        String requestType = selectedRequest.getType();
+                        if (requestType.equals("คำร้องทั่วไป (ใบแทนปริญญาบัตรสูญหาย/ชำรุด)"))
+                            FXRouter.goTo("faculty-officer-replace-certificate-request-page", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อตัว)"))
+                            FXRouter.goTo("faculty-officer-change-name-request-page", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อสกุล)"))
+                            FXRouter.goTo("faculty-officer-change-surname-request-page", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไป (อื่นๆ)"))
+                            FXRouter.goTo("faculty-officer-other-request-page", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
+                            FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องขอลาออก"))
+                            FXRouter.goTo("faculty-officer-resign-request-page", selectedRequest.getUuid());
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
