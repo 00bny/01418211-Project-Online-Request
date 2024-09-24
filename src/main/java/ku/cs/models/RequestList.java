@@ -1,8 +1,7 @@
 package ku.cs.models;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.UUID;
+import java.util.*;
 
 public class RequestList {
     private static ArrayList<Request> requests;
@@ -11,43 +10,43 @@ public class RequestList {
         requests = new ArrayList<>();
     }
 
-
-//    public void addNewRequest(String date, String time, String id, String senderName, String senderFaculty, String senderDepartment, String type, String status) {
-//        date = date.trim();
-//        time = time.trim();
-//        id = id.trim();
-//        senderName = senderName.trim();
-//        senderFaculty = senderFaculty.trim();
-//        senderDepartment = senderDepartment.trim();
-//        type = type.trim();
-//        status = status.trim();
-//
-//        if (!date.equals("") && !time.equals("") && !id.equals("") && !senderName.equals("") && !senderFaculty.equals("") && !senderDepartment.equals("") && !type.equals("") && !status.equals("")) {
-//            Request exist = findRequestById(id);
-//            if (exist == null) {
-//                requests.add(new Request(date, time, id, senderName, senderFaculty, senderDepartment, type, status));
-//            }
-//        }
-//    }
-
-    public void addNewRequest(LocalDateTime date, String status, String id, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
-        id = id.trim();
+    public void addNewRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
         status = status.trim();
-        if (!id.isEmpty() && !status.isEmpty()) {
-            Request exist = findRequestByUuid(uuid);
-            if (exist == null) {
-                requests.add(new Request(date, status, id, type, uuid, studentUuid, approverUuid));
-            }
+        if (!status.isEmpty()) {
+            requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid));
         }
     }
 
-//    public Request findRequestById(String id) {
-//        for (Request request : requests) {
-//            if (request.isId(id)) {
-//                return request;
-//            }
-//        }
-//        return null;
+//    public void filterRequestsByStudentUuid(UUID studentUuid) {
+//        requests.removeIf(request -> !(request.getStudentUuid().equals(studentUuid)));
+//    }
+//
+//    public void filterRequestsByRequestUuid(UUID requestUuid) {
+//        requests.removeIf(request -> !(request.getUuid().equals(requestUuid)));
+//    }
+//
+//    public void filterRequestsByFacultyUuid(UUID facultyUuid, StudentList studentList) {
+//        requests.removeIf(request -> {
+//            Student student = studentList.findStudentByUuid(request.getStudentUuid());
+//            UUID requestFacultyUuid = student.getFacultyUuid();
+//            return !requestFacultyUuid.equals(facultyUuid);
+//        });
+//    }
+//
+//    public void filterRequestsByDepartmentUuid(UUID departmentUuid, StudentList studentList) {
+//        requests.removeIf(request -> {
+//            Student student = studentList.findStudentByUuid(request.getStudentUuid());
+//            UUID requestDepartmentUuid = student.getDepartmentUuid();
+//            return !requestDepartmentUuid.equals(departmentUuid);
+//        });
+//    }
+//
+//    public void filterToLatestDate() {
+//        requests.removeIf(request -> {
+//            LocalDateTime requestDate = request.getDate();
+//            LocalDateTime latestDateForUuid = getRequestLatestDate(request.getUuid()).getDate();
+//            return !requestDate.equals(latestDateForUuid);
+//        });
 //    }
 
     public Request findRequestByUuid(UUID uuid) {
@@ -59,16 +58,25 @@ public class RequestList {
         return null;
     }
 
+    public void sort(Comparator<Request> comparator) {
+        Collections.sort(requests, comparator);
+    }
+
+    public Request getRequestLatestDate(UUID requestUuid) {
+        if(findRequestByUuid(requestUuid) == null){
+            throw new IllegalStateException("No requests found");
+        }
+        Request maxRequest = findRequestByUuid(requestUuid);
+        for(Request request : requests){
+            if(request.compareTo(maxRequest) > 0 && requestUuid.equals(request.getUuid())){
+                maxRequest = request;
+            }
+        }
+        return maxRequest;
+    }
 
     public static ArrayList<Request> getRequests() {
         return requests;
     }
-
-//    public void printRequests() {
-//        for (Request request : requests) {
-//            System.out.println(request);
-//        }
-//    }
-
 
 }
