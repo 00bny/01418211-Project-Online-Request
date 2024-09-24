@@ -77,9 +77,17 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
-            if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
+            else if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
                 try {
                     FXRouter.goTo("advisor-page");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            else if(user.getRole().equals("เจ้าหน้าที่คณะ")) {
+                try {
+                    System.out.println("aa");
+                    FXRouter.goTo("faculty-officer-request-list-page");
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

@@ -59,7 +59,7 @@
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="150.0" layoutY="360.0" text="คณะ-สาขาของนิสิต:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="150.0" layoutY="360.0" text="คณะ-ภาควิชาของนิสิต:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>

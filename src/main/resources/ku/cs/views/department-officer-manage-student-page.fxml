@@ -57,7 +57,7 @@
             <TableColumn maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลของนิสิต" />
             <TableColumn maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="อีเมลล์ของนิสิต" />
             <TableColumn maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
-            <TableColumn maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สาขาของนิสิต" />
+            <TableColumn maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
          </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

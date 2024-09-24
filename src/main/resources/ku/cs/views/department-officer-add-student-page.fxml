@@ -91,7 +91,7 @@
         </TextField>
         <Button layoutX="705.0" layoutY="470.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="68.0" text="SAVE" />
         <Button layoutX="790.0" layoutY="470.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="68.0" text="CANCEL" />
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="150.0" layoutY="360.0" text="คณะ-สาขาของนิสิต:" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="150.0" layoutY="360.0" text="คณะ-ภาควิชาของนิสิต:" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>

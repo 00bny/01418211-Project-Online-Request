@@ -14,7 +14,7 @@
     <children>
         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
         <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="310.0" layoutY="136.0" text="รายการคำร้องที่เกี่ยวข้องกับสาขาที่สังกัด" textAlignment="CENTER" textFill="#1e6f69">
+        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="295.5" layoutY="136.0" text="รายการคำร้องที่เกี่ยวข้องกับภาควิชาที่สังกัด" textAlignment="CENTER" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Bold" size="24.0" />
             </font>
@@ -22,11 +22,11 @@
         <TableView fx:id="requestsTableView" layoutX="72.0" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="880.0">
             <columns>
                 <TableColumn fx:id="dateColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่ยื่นคำร้อง" />
-                <TableColumn fx:id="timeColumn" prefWidth="90.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ยื่นคำร้อง" />
+                <TableColumn fx:id="timeColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ยื่นคำร้อง" />
                 <TableColumn fx:id="idColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="หมายเลขคำร้อง" />
                 <TableColumn fx:id="senderNameColumn" prefWidth="140.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
-                <TableColumn fx:id="senderFacultyColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
-                <TableColumn fx:id="senderDepartmentColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สาขาของนิสิต" />
+                <TableColumn fx:id="senderFacultyColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
+                <TableColumn fx:id="senderDepartmentColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
                 <TableColumn fx:id="typeColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ประเภทคำร้อง" />
                 <TableColumn fx:id="statusColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะคำร้อง" />
             </columns>

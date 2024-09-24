@@ -46,7 +46,7 @@
                                 <Font name="Sarabun Bold" size="18.0" />
                             </font>
                         </Label>
-                        <Label layoutX="130.0" layoutY="200.0" text="คณะ-สาขาของนิสิต" textFill="#1e6f69">
+                        <Label layoutX="130.0" layoutY="200.0" text="คณะ-ภาควิชาของนิสิต" textFill="#1e6f69">
                             <font>
                                 <Font name="Sarabun Bold" size="18.0" />
                             </font>

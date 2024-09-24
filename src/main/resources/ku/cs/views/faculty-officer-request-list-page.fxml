@@ -26,7 +26,7 @@
                 <TableColumn fx:id="idColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="หมายเลขคำร้อง" />
                 <TableColumn fx:id="senderNameColumn" prefWidth="140.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
                 <TableColumn fx:id="senderFacultyColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
-                <TableColumn fx:id="senderDepartmentColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สาขาของนิสิต" />
+                <TableColumn fx:id="senderDepartmentColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
             <TableColumn fx:id="typeColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ประเภทคำร้อง" />
                 <TableColumn fx:id="statusColumn" prefWidth="110.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะคำร้อง" />
             </columns>
