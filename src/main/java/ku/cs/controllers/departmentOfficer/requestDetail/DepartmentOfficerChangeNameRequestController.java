@@ -1,4 +1,4 @@
-package ku.cs.controllers;
+package ku.cs.controllers.departmentOfficer.requestDetail;
 
 public class DepartmentOfficerChangeNameRequestController {
 }

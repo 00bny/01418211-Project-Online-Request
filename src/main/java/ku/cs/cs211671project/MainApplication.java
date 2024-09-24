@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("faculty-officer-request-list-page");
+        FXRouter.goTo("login");
     }
 
     private void configRoutes() {
@@ -33,6 +33,7 @@ public class MainApplication extends Application {
         FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
         FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
 
+//      ADMIN
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");
         FXRouter.when("admin-manage-user", viewPath + "admin-manage-user.fxml");
         FXRouter.when("admin-add-faculty", viewPath + "admin-add-faculty.fxml");
@@ -41,7 +42,7 @@ public class MainApplication extends Application {
         FXRouter.when("admin-add-officer-teacher", viewPath + "admin-add-officer-teacher.fxml");
         FXRouter.when("admin-edit-officer-teacher", viewPath + "admin-edit-officer-teacher.fxml");
 
-
+//      FACULTY OFFICER
         FXRouter.when("faculty-officer-request-list-page", viewPath + "faculty-officer-request-list-page.fxml");
         FXRouter.when("faculty-officer-manage-approver-page", viewPath + "faculty-officer-manage-approver-page.fxml");
 
@@ -52,9 +53,10 @@ public class MainApplication extends Application {
         FXRouter.when("faculty-officer-absence-request-page", viewPath + "faculty-officer-absence-request-page.fxml");
         FXRouter.when("faculty-officer-resign-request-page", viewPath + "faculty-officer-resign-request-page.fxml");
 
-
+//      DEPARTMENT OFFICER
         FXRouter.when("department-officer-request-list-page", viewPath + "department-officer-request-list-page.fxml");
         FXRouter.when("department-officer-manage-approver-page", viewPath + "department-officer-manage-approver-page.fxml");
+
         FXRouter.when("department-officer-manage-student-page", viewPath + "department-officer-manage-student-page.fxml");
         FXRouter.when("department-officer-edit-student-page", viewPath + "department-officer-edit-student-page.fxml");
         FXRouter.when("department-officer-add-student-page", viewPath + "department-officer-add-student-page.fxml");
@@ -66,7 +68,7 @@ public class MainApplication extends Application {
         FXRouter.when("department-officer-absence-request-page", viewPath + "department-officer-absence-request-page.fxml");
         FXRouter.when("department-officer-resign-request-page", viewPath + "department-officer-resign-request-page.fxml");
 
-
+//      ADVISOR
         FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");
         FXRouter.when("student-personal", viewPath + "student-personal.fxml");
         FXRouter.when("protest-resign-page", viewPath + "protest-resign-page.fxml");

@@ -1,4 +1,4 @@
-package ku.cs.controllers;
+package ku.cs.controllers.facultyOfficer.requestDetail;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;

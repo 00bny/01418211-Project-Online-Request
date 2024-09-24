@@ -1,4 +1,4 @@
-package ku.cs.controllers;
+package ku.cs.controllers.facultyOfficer;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;

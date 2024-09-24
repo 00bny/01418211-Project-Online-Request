@@ -1,4 +1,4 @@
-package ku.cs.controllers.departmentOfficer;
+package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
