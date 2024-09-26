@@ -1,5 +1,6 @@
 package ku.cs.controllers.advisor;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -9,128 +10,114 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.models.Request;
-import ku.cs.models.RequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.RequestListFileDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class ProtestApproveController {
-
-    @FXML
-    private Circle circle;
-
     @FXML
     private ImageView KULogoView;
 
     @FXML
-    private TableView<Request> requestTableView;
+    private Circle circle;
 
-    @FXML
-    private TableColumn<Request, String> dateColumn;
-
-    @FXML
-    private TableColumn<Request, String> timeColumn;
-
-    @FXML
-    private TableColumn<Request, String> idColumn;
-
-    @FXML
-    private TableColumn<Request, String> statusColumn;
-
-    @FXML
-    private TableColumn<Request, String> typeColumn;
+    private RequestListFileDatasource requestDatasource;
+    private StudentListFileDatasource studentDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private RequestList requestList;
-    private Datasource<RequestList> datasource;
+    private StudentList studentList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
 
-    private String studentId;
+    private Request request;
+    private Student student;
+    private Faculty faculty;
+    private Department department;
 
-    @FXML
-    private Label studentnameLabel;
+    @FXML private TableView<Request> requestsTableView;
 
-    @FXML
-    private Label studentidLabel;
+    @FXML TableColumn<Request, String> dateColumn;
+    @FXML TableColumn<Request, String> timeColumn;
+    @FXML TableColumn<Request, String> typeColumn;
+    @FXML TableColumn<Request, String> statusColumn;
 
-    @FXML
-    private Label studentfacultyLabel;
-
-    @FXML
-    private Label studentdepartmentLabel;
-
-    @FXML
-    private Label studentemailLabel;
+    @FXML private Label studentnameLabel;
+    @FXML private Label studentidLabel;
+    @FXML private Label studentfacultyLabel;
+    @FXML private Label studentdepartmentLabel;
+    @FXML private Label studentemailLabel;
 
     @FXML
     private void initialize() {
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
-        KULogoView.setImage(logo);
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
 
-        this.studentId = (String) FXRouter.getData();
+        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
+        circle.setFill(new ImagePattern(profile));
 
-        String csvFileName = getCsvFileNameForStudent(studentId);
-        datasource = new RequestListFileDatasource("data", csvFileName);
-        requestList = datasource.readData();
+        requestDatasource = new RequestListFileDatasource("data", "request");
+        requestList = requestDatasource.readData();
+
+        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentDatasource.readData();
+
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
 
         showTable(requestList);
 
-        Datasource<StudentList> studentDatasource = new StudentListFileDatasource("data", "student-list.csv");
-        StudentList studentList = studentDatasource.readData();
-
-        Student student = studentList.findStudentById(studentId);
-        if (student != null) {
-            studentnameLabel.setText(student.getName());
-            studentidLabel.setText(student.getId());
-            studentfacultyLabel.setText(student.getFaculty());
-            studentdepartmentLabel.setText(student.getDepartment());
-            studentemailLabel.setText(student.getEmail());
-        } else {
-            studentnameLabel.setText("Student not found");
-            studentidLabel.setText("");
-            studentfacultyLabel.setText("");
-            studentdepartmentLabel.setText("");
-            studentemailLabel.setText("");
-        }
-    }
-
-    private String getCsvFileNameForStudent(String studentId) {
-        Map<String, String> studentCsvMap = new HashMap<>();
-        studentCsvMap.put("6610412345", "request-list.csv");
-        studentCsvMap.put("6610412346", "request-list1.csv");
-        studentCsvMap.put("6610412347", "request-list2.csv");
-
-        return studentCsvMap.getOrDefault(studentId, "request-list.csv");
+        student = (Student) FXRouter.getData();
+        showStudent(student);
     }
 
     private void showTable(RequestList requestList) {
-        dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
-        timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
-        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        dateColumn.setCellValueFactory(cellData -> {
+            LocalDateTime dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+        });
+
+        timeColumn.setCellValueFactory(cellData -> {
+            LocalDateTime dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+        });
+
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        requestTableView.getColumns().clear();
-        requestTableView.getColumns().addAll(dateColumn, timeColumn, idColumn, statusColumn, typeColumn);
+        requestsTableView.getItems().clear();
 
-        requestTableView.getItems().clear();
-        requestTableView.getItems().addAll(requestList.getRequests());
+        for(Request request: requestList.getRequests()) {
+            requestsTableView.getItems().add(request);
+        }
     }
 
     @FXML
-    public void onBackToAdvisorPageButtonClick() {
+    public void onBackToAdviserPageButtonClick() {
         try {
             FXRouter.goTo("advisor-page");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void showStudent(Student student) {
+        studentnameLabel.setText(student.getName());
+        studentidLabel.setText(student.getId());
+
+        Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        studentfacultyLabel.setText(faculty.getFacultyName());
+
+        Department department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        studentdepartmentLabel.setText(department.getDepartmentName());
+
+        studentemailLabel.setText(student.getEmail());
     }
 }

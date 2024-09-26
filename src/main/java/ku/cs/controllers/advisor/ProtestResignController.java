@@ -1,26 +1,19 @@
 package ku.cs.controllers.advisor;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.models.RequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
-import ku.cs.models.Request;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.RequestListFileDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.models.*;
+import ku.cs.services.*;
+
+import java.time.LocalDateTime;
+import java.util.Locale;
+import java.util.UUID;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class ProtestResignController {
     @FXML
@@ -29,88 +22,69 @@ public class ProtestResignController {
     @FXML
     private ImageView KULogoView;
 
-    @FXML
-    private String studentId;
+    private RequestListFileDatasource requestDatasource;
+    private StudentListFileDatasource studentDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
-    @FXML
-    private Label studentnameLabel;
+    private RequestList requestList;
+    private StudentList studentList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
 
-    @FXML
-    private Label studentidLabel;
+    private Request request;
+    private Student student;
+    private Faculty faculty;
+    private Department department;
 
-    @FXML
-    private Label studentfacultyLabel;
+    @FXML private Label studentnameLabel;
+    @FXML private Label studentidLabel;
+    @FXML private Label studentfacultyLabel;
+    @FXML private Label studentdepartmentLabel;
+    @FXML private Label studentemailLabel;
 
-    @FXML
-    private Label studentdepartmentLabel;
-
-    @FXML
-    private Label studentemailLabel;
-
-    @FXML
-    private Label requestDateLabel;
-
-    @FXML
-    private Label requestTimeLabel;
-
-    @FXML
-    private Label requestIdLabel;
-
-    @FXML
-    private Label requestStatusLabel;
+    @FXML private Label requestDateLabel;
+    @FXML private Label requestTimeLabel;
+    @FXML private Label requestStatusLabel;
 
     @FXML
     private void initialize() {
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
-        KULogoView.setImage(logo);
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
 
-        // ดึงข้อมูลจาก FXRouter
-        Map<String, Object> data = (Map<String, Object>) FXRouter.getData();
-        Student student = (Student) data.get("student");
-        Request request = (Request) data.get("request");
+        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
+        circle.setFill(new ImagePattern(profile));
 
-        if (student != null) {
-            showStudentDetails(student);
-        }
+        requestDatasource = new RequestListFileDatasource("data", "request");
+        requestList = requestDatasource.readData();
 
-        if (request != null) {
-            showRequestDetails(request);
-        }
-    }
+        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentDatasource.readData();
 
-//    private String getCsvFileNameForStudent(String studentId) {
-//        // สร้าง map ของ ID นักเรียนกับชื่อไฟล์ CSV
-//        Map<String, String> studentCsvMap = new HashMap<>();
-//        studentCsvMap.put("6610412345", "request-list.csv");
-//        studentCsvMap.put("6610412346", "request-list1.csv");
-//        studentCsvMap.put("6610412347", "request-list2.csv");
-//
-//        // ถ้าไม่พบ ID ในแผนที่ ให้ใช้ไฟล์เริ่มต้น
-//        return studentCsvMap.getOrDefault(studentId, "request-list.csv");
-//    }
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
 
-    private void showStudentDetails(Student student) {
-        studentnameLabel.setText(student.getName());
-        studentidLabel.setText(student.getId());
-        studentfacultyLabel.setText(student.getFaculty());
-        studentdepartmentLabel.setText(student.getDepartment());
-        studentemailLabel.setText(student.getEmail());
-    }
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
 
-    private void showRequestDetails(Request request) {
-        // ตั้งค่า Label ให้แสดงข้อมูลของ Request
-        requestIdLabel.setText(request.getId());
-        requestStatusLabel.setText(request.getStatus());
-        requestDateLabel.setText(request.getDate());
-        requestTimeLabel.setText(request.getTime());
+        // รับข้อมูลทั้ง Request และ Student ที่ส่งมาผ่าน FXRouter
+        Object[] data = (Object[]) FXRouter.getData();
+        UUID requestUuid = (UUID) data[0];
+        UUID studentUuid = (UUID) data[1];
+
+        // หา Request และ Student ตาม UUID
+        request = requestList.findRequestByUuid(requestUuid);
+        student = studentList.findStudentByUuid(studentUuid);
+
+        // แสดงข้อมูลในหน้าจอ
+        showRequest(request);
+        showStudent(student);
     }
 
     @FXML
     public void onApproveProtestButtonClick() {
         try {
-            FXRouter.goTo("protest-approve-page");
+            FXRouter.goTo("protest-approve-page", student);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -119,7 +93,7 @@ public class ProtestResignController {
     @FXML
     public void onRejectProtestButtonClick() {
         try {
-            FXRouter.goTo("protest-reject-page");
+            FXRouter.goTo("protest-reject-page", student);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -132,5 +106,38 @@ public class ProtestResignController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void showRequest(Request request) {
+        LocalDateTime localDateTime = request.getDate();
+        String date = localDateTime.toLocalDate().toString();
+        requestDateLabel.setText(date);
+
+        String time = localDateTime.toLocalTime().toString();
+        requestTimeLabel.setText(time);
+
+        requestStatusLabel.setText(request.getStatus());
+    }
+
+    public void showStudent(Student student) {
+        studentnameLabel.setText(student.getName());
+        studentidLabel.setText(student.getId());
+
+        Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        studentfacultyLabel.setText(faculty.getFacultyName());
+
+        Department department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        studentdepartmentLabel.setText(department.getDepartmentName());
+
+        studentemailLabel.setText(student.getEmail());
     }
 }
