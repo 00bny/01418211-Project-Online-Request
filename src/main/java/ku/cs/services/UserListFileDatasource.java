@@ -1,5 +1,7 @@
 package ku.cs.services;
 
+import ku.cs.models.Request;
+import ku.cs.models.User;
 import ku.cs.models.UserList;
 
 import java.io.*;
@@ -86,6 +88,46 @@ public class UserListFileDatasource implements Datasource<UserList> {
 
     @Override
     public void writeData(UserList data) {
-        // Implement writeData method as needed
+        File directory = new File(mainDirectory, subDirectory);
+        File[] files = directory.listFiles((dir, name) -> name.endsWith(".csv"));
+
+        if (files == null || files.length == 0) {
+            throw new RuntimeException("No CSV files found in the directory: " + directory.getPath());
+        }
+
+        for (File file : files) {
+            // เตรียม object ที่ใช้ในการเขียนไฟล์
+            FileOutputStream fileOutputStream = null;
+
+            try {
+                fileOutputStream = new FileOutputStream(file);
+            } catch (FileNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+
+            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+                    fileOutputStream,
+                    StandardCharsets.UTF_8
+            );
+            BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
+
+            try {
+                // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
+                for (User user: data.getUsers()) {
+                    String line = user.getUsername() + "," + user.getPassword() + "," + user.getName() + "," + user.getDate() + "," + user.getStatus() + "," + user.getProfile() + "," + user.getRole() + "," + user.getUuid();
+                    buffer.append(line);
+                    buffer.append("\n");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            } finally {
+                try {
+                    buffer.flush();
+                    buffer.close();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
     }
 }

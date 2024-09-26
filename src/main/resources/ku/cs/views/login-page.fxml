@@ -9,7 +9,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.LoginController">
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.general.LoginController">
    <children>
       <ImageView fx:id="kuLogoView" fitHeight="250.0" fitWidth="250.0" layoutX="383.0" layoutY="37.0" pickOnBounds="true" preserveRatio="true" />
       <Label layoutX="233.0" layoutY="363.0" text="ชื่อผู้ใช้" textFill="#1e6f69">

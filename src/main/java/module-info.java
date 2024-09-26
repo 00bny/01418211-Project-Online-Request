@@ -13,4 +13,23 @@ module ku.cs {
     exports ku.cs.models;
     opens ku.cs.models to javafx.base;
 
+    exports ku.cs.controllers.student;
+    opens ku.cs.controllers.student to javafx.fxml;
+    exports ku.cs.controllers.facultyOfficer;
+    opens ku.cs.controllers.facultyOfficer to javafx.fxml;
+    exports ku.cs.controllers.departmentOfficer;
+    opens ku.cs.controllers.departmentOfficer to javafx.fxml;
+    exports ku.cs.controllers.general;
+    opens ku.cs.controllers.general to javafx.fxml;
+    exports ku.cs.controllers.admin;
+    opens ku.cs.controllers.admin to javafx.fxml;
+    exports ku.cs.controllers.advisor;
+    opens ku.cs.controllers.advisor to javafx.fxml;
+    exports ku.cs.controllers.departmentOfficer.requestDetail;
+    opens ku.cs.controllers.departmentOfficer.requestDetail to javafx.fxml;
+    exports ku.cs.controllers.facultyOfficer.requestDetail;
+    opens ku.cs.controllers.facultyOfficer.requestDetail to javafx.fxml;
+    exports ku.cs.controllers.departmentOfficer.manageStudent;
+    opens ku.cs.controllers.departmentOfficer.manageStudent to javafx.fxml;
+
 }
