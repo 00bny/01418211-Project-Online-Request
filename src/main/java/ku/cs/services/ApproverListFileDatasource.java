@@ -71,9 +71,11 @@ public class ApproverListFileDatasource implements Datasource<ApproverList> {
                 String name = data[1].trim();
                 String position = data[2].trim();
                 UUID facultyUuid = UUID.fromString(data[3].trim());
-                UUID departmentUuid = UUID.fromString(data[4].trim());
-
-                approvers.addNewApprover(approverUuid, name, position, facultyUuid, departmentUuid);
+                if (data.length == 4) approvers.addNewApprover(approverUuid, name, position, facultyUuid);
+                else if (data.length == 5) {
+                    UUID departmentUuid = UUID.fromString(data[4].trim());
+                    approvers.addNewApprover(approverUuid, name, position, facultyUuid, departmentUuid);
+                }
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
