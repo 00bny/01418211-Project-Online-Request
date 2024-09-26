@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdvisorController">
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" stylesheets="@../font/styles/fontstyles.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdvisorController">
     <children>
         <TableView fx:id="studentsTableView" layoutX="24.0" layoutY="247.0" prefHeight="418.0" prefWidth="981.0">
             <columns>
@@ -62,5 +62,10 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
+      <Label layoutX="356.0" layoutY="117.0" style="-fx-font-size: 24;" styleClass="NotoSansThai-bolds" text="ระบบยื่นคำร้อง - อาจารย์ที่ปรึกษา" textFill="#4c7b6f">
+         <font>
+            <Font name="Sarabun SemiBold" size="24.0" />
+         </font>
+      </Label>
     </children>
 </AnchorPane>
