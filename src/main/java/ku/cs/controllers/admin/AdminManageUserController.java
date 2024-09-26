@@ -2,13 +2,18 @@ package ku.cs.controllers.admin;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.services.FXRouter;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class AdminManageUserController {
     @FXML
@@ -17,8 +22,31 @@ public class AdminManageUserController {
     private Circle profileCircle;
     @FXML
     private Circle profileUserCircle;
+
     @FXML
     private MenuButton facultyMenuButton;
+
+    @FXML
+    private TableView<User> userTableView;
+    @FXML
+    private TableColumn<User, String> userNameColumn;
+    @FXML
+    private TableColumn<User, String> nameColumn;
+    @FXML
+    private TableColumn<User, String> roleColumn;
+    @FXML
+    private TableColumn<User, LocalDateTime> dateColumn;
+    @FXML
+    private TableColumn<User, String> statusColumn;
+
+    @FXML
+    private TextField searchfield;
+
+    private FacultyOfficerListFileDatasource facultyDatasource;
+    private DepartmentOfficerListFileDatasource departmentDatasource;
+
+    private FacultyOfficerList facultyOfficerList;
+    private DepartmentOfficerList departmentOfficerList;
 
     @FXML
     public void initialize() {
@@ -29,16 +57,17 @@ public class AdminManageUserController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
+        facultyDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
+        facultyOfficerList = facultyDatasource.readData();
+
+        departmentDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
+        departmentOfficerList = departmentDatasource.readData();
+
     }
 
     @FXML
     private void handleSciFaculty() {
         facultyMenuButton.setText("คณะวิทยาศาสตร์");
-    }
-
-    @FXML
-    private void handleVetFaculty() {
-        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
     }
 
     @FXML

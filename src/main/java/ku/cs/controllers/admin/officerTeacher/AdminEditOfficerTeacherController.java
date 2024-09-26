@@ -1,4 +1,4 @@
-package ku.cs.controllers.admin;
+package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
@@ -9,13 +9,13 @@ import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
-public class AdminAddOfficerTeacherController {
+public class AdminEditOfficerTeacherController {
     @FXML
     private ImageView KULogoImageView;
     @FXML
     private Circle profileCircle;
     @FXML
-    private Circle profileNewUserCircle;
+    private Circle profileOldUserCircle;
 
     @FXML
     public void initialize() {
@@ -24,7 +24,7 @@ public class AdminAddOfficerTeacherController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         profileCircle.setFill(new ImagePattern(profile));
-        profileNewUserCircle.setFill(new ImagePattern(profile));
+        profileOldUserCircle.setFill(new ImagePattern(profile));
     }
 
     @FXML

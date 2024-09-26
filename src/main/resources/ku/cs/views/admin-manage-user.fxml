@@ -58,7 +58,7 @@
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <TextField layoutX="66.0" layoutY="139.0" prefHeight="35.0" prefWidth="278.0" style="-fx-background-radius: 20;" text="ค้นหาผู้ใช้งาน">
+      <TextField fx:id="searchfield" layoutX="66.0" layoutY="139.0" prefHeight="35.0" prefWidth="278.0" style="-fx-background-radius: 20;" text="ค้นหาผู้ใช้งาน">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -68,14 +68,13 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TableView fx:id="allUser" layoutX="66.0" layoutY="192.0" prefHeight="496.0" prefWidth="540.0">
+      <TableView fx:id="userTableView" layoutX="66.0" layoutY="192.0" prefHeight="496.0" prefWidth="540.0">
         <columns>
-          <TableColumn prefWidth="90.0" style="-fx-font-family: Sarabun;" text="รหัสประจำตัว" />
-          <TableColumn prefWidth="90.0" style="-fx-font-family: Sarabun;" text="ชื่อ" />
-            <TableColumn prefWidth="90.0" style="-fx-font-family: Sarabun;" text="ชื่อผู้ใช้" />
-            <TableColumn prefWidth="90.0" style="-fx-font-family: Sarabun;" text="บทบาท" />
-            <TableColumn prefWidth="115.199951171875" style="-fx-font-family: Sarabun;" text="วันที่เข้าใช้งานล่าสุด" />
-            <TableColumn prefWidth="65.60003662109375" style="-fx-font-family: Sarabun;" text="สถานะ" />
+          <TableColumn fx:id="userNameColumn" prefWidth="90.0" style="-fx-font-family: Sarabun;" text="ชื่อผู้ใช้" />
+            <TableColumn fx:id="nameColumn" prefWidth="96.800048828125" style="-fx-font-family: Sarabun;" text="ชื่อ" />
+            <TableColumn fx:id="roleColumn" prefWidth="115.19996643066406" style="-fx-font-family: Sarabun;" text="บทบาท" />
+            <TableColumn fx:id="dateColumn" prefWidth="156.800048828125" style="-fx-font-family: Sarabun;" text="วันที่เข้าใช้งานล่าสุด" />
+            <TableColumn fx:id="statusColumn" prefWidth="80.79998779296875" style="-fx-font-family: Sarabun;" text="สถานะ" />
         </columns>
       </TableView>
       <Label layoutX="664.0" layoutY="309.0" text="ชื่อ-สกุล">

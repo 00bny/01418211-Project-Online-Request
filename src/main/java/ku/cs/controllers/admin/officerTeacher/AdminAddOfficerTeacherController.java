@@ -1,7 +1,6 @@
-package ku.cs.controllers.admin;
+package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.MenuButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -10,15 +9,13 @@ import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
-public class AdminManageOfficerTeacherController {
+public class AdminAddOfficerTeacherController {
     @FXML
     private ImageView KULogoImageView;
     @FXML
     private Circle profileCircle;
     @FXML
-    private Circle profileUserCircle;
-    @FXML
-    private MenuButton facultyMenuButton;
+    private Circle profileNewUserCircle;
 
     @FXML
     public void initialize() {
@@ -27,27 +24,7 @@ public class AdminManageOfficerTeacherController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         profileCircle.setFill(new ImagePattern(profile));
-        profileUserCircle.setFill(new ImagePattern(profile));
-    }
-
-    @FXML
-    private void handleSciFaculty() {
-        facultyMenuButton.setText("คณะวิทยาศาสตร์");
-    }
-
-    @FXML
-    private void handleVetFaculty() {
-        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
-    }
-
-    @FXML
-    private void handleEngFaculty() {
-        facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
-    }
-
-    @FXML
-    private void handleHumFaculty() {
-        facultyMenuButton.setText("คณะมนุษยศาสตร์");
+        profileNewUserCircle.setFill(new ImagePattern(profile));
     }
 
     @FXML
@@ -96,18 +73,9 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    public void onButtonGoToAddOfficerTeacherPageClick() {
+    public void onButtonBackClick() {
         try {
-            FXRouter.goTo("admin-add-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonGoToEditOfficerTeacherPageClick() {
-        try {
-            FXRouter.goTo("admin-edit-officer-teacher");
+            FXRouter.goTo("admin-manage-officer-teacher");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
