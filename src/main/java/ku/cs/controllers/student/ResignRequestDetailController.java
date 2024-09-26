@@ -110,7 +110,7 @@ public class ResignRequestDetailController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("track-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
