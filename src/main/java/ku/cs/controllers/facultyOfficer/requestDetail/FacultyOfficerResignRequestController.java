@@ -4,9 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -20,32 +18,39 @@ import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class FacultyOfficerResignRequestController implements Initializable {
-    @FXML
-    private ImageView KULogoView;
+    @FXML private ImageView KULogoView;
     @FXML private Circle circle;
     @FXML private ScrollPane scrollPane;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
-    @FXML private TableView<?> approverTableView;
+    @FXML private TableView<?> requestStatusTableView;
+
+    @FXML private MenuButton selectApproverMenuButton;
 
     @FXML private Label studentNameLabel;
     @FXML private Label studentIdLabel;
     @FXML private Label studentFacultyLabel;
     @FXML private Label studentDepartmentLabel;
-    @FXML private Label requestIdLabel;
     @FXML private Label reasonLabel;
 
     private RequestListFileDatasource requestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private ApproverListFileDatasource approverDatasource;
+    private FacultyOfficerListFileDatasource facultyOfficerDatasource;
 
     private Datasource<RequestList> datasource;
     private RequestList requestList;
     private Request request;
 
-    StudentList studentList = new StudentList();
-    FacultyList facultyList = new FacultyList();
-    DepartmentList departmentList = new DepartmentList();
+    private StudentList studentList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+    private ApproverList approverList;
+    private FacultyOfficer facultyOfficer;
+    private FacultyOfficerList facultyOfficerList;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -71,13 +76,26 @@ public class FacultyOfficerResignRequestController implements Initializable {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        approverDatasource = new ApproverListFileDatasource("data", "approver", "approver.csv");
+        approverList = approverDatasource.readData();
+
+        facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data","role", "faculty-officer.csv");
+        facultyOfficerList = facultyOfficerDatasource.readData();
+
         UUID requestUuid = (UUID) FXRouter.getData();
         request = requestList.findRequestByUuid(requestUuid);
         showRequest(request);
+
+        UUID uuid = FXRouter.getCurrentUserUuid();
+        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
+
+        nameLabel.setText(facultyOfficer.getName());
+        roleLabel.setText(facultyOfficer.getRole());
+
+        showSelectApproverMenuButton(approverList);
     }
 
     private void showRequest(Request request) {
-        requestIdLabel.setText(request.getId());
 //        reasonLabel.setText(reason);
 
         UUID studentUuid = request.getStudentUuid();
@@ -103,6 +121,25 @@ public class FacultyOfficerResignRequestController implements Initializable {
             studentDepartmentLabel.setText("");
         }
     }
+
+    private void showSelectApproverMenuButton(ApproverList approverList) {
+        selectApproverMenuButton.getItems().clear();
+        for (Approver approver : approverList.getApprovers()) {
+            if (approver.getFacultyUuid().equals(facultyOfficer.getFacultyUuid()) && approver.getDepartmentUuid()==null) {
+                String shownApproverName = approver.getName();
+                String position = approver.getPosition();
+                MenuItem menuItem = new MenuItem(shownApproverName + " (" + position + ")");
+                menuItem.setOnAction(e -> selectApproverMenuButton.setText(shownApproverName + " (" + position + ")"));
+                selectApproverMenuButton.getItems().add(menuItem);
+            }
+        }
+    }
+
+    @FXML
+    void onApproveButtonClick(ActionEvent event) {}
+    @FXML
+    void onRejectButtonClick(ActionEvent event) {}
+
 
     @FXML
     public void onRequestListMenuButtonClick() {
@@ -132,9 +169,13 @@ public class FacultyOfficerResignRequestController implements Initializable {
     }
 
     @FXML
-    void onApproveButtonClick(ActionEvent event) {}
-    @FXML
-    void onRejectButtonClick(ActionEvent event) {}
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
 

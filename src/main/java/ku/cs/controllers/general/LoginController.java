@@ -77,9 +77,26 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
-            if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
+            else if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
                 try {
+                    FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("advisor-page");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            else if(user.getRole().equals("เจ้าหน้าที่คณะ")) {
+                try {
+                    FXRouter.setCurrentUserUuid(user.getUuid());
+                    FXRouter.goTo("faculty-officer-request-list-page");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา")) {
+                try {
+                    FXRouter.setCurrentUserUuid(user.getUuid());
+                    FXRouter.goTo("department-officer-request-list-page");
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

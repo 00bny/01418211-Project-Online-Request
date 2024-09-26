@@ -13,9 +13,7 @@ public class FacultyOfficer extends User {
         this.email = email;
     }
 
-    public UUID getFacultyUuid() {
-        return facultyUuid;
-    }
+    public UUID getFacultyUuid() { return facultyUuid; }
 
     public String getEmail() { return email; }
 

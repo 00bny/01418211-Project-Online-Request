@@ -23,6 +23,8 @@ public class FacultyOfficerChangeNameRequestController implements Initializable 
     @FXML private ImageView KULogoView;
     @FXML private Circle circle;
     @FXML private ScrollPane scrollPane;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     @FXML private TableView<?> approverTableView;
 
@@ -30,7 +32,6 @@ public class FacultyOfficerChangeNameRequestController implements Initializable 
     @FXML private Label studentIdLabel;
     @FXML private Label studentFacultyLabel;
     @FXML private Label studentDepartmentLabel;
-    @FXML private Label requestIdLabel;
     @FXML private Label oldNameLabel;
     @FXML private Label newNameLabel;
 
@@ -77,8 +78,6 @@ public class FacultyOfficerChangeNameRequestController implements Initializable 
     }
 
     private void showRequest(Request request) {
-        requestIdLabel.setText(request.getId());
-
         UUID studentUuid = request.getStudentUuid();
         Student student = studentList.findStudentByUuid(studentUuid);
         if (student != null) {

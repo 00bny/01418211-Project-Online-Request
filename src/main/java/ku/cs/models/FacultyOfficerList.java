@@ -1,0 +1,43 @@
+package ku.cs.models;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.UUID;
+
+public class FacultyOfficerList {
+    private ArrayList<FacultyOfficer> facultyOfficers;
+
+    public FacultyOfficerList() {
+        facultyOfficers = new ArrayList<>();
+    }
+
+    public void addFacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, String email) {
+        username = username.trim();
+        password = password.trim();
+        name = name.trim();
+        status = status.trim();
+        profile = profile.trim();
+        role = role.trim();
+        email = email.trim();
+        if(!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !email.isEmpty()) {
+            FacultyOfficer exist = findFacultyOfficerByUuid(uuid);
+            if(exist == null) {
+                facultyOfficers.add(new FacultyOfficer(username, password, name, date, status, profile, role, uuid, facultyUuid, email));
+            }
+        }
+
+    }
+
+    public FacultyOfficer findFacultyOfficerByUuid(UUID uuid) {
+        for (FacultyOfficer facultyOfficer : facultyOfficers) {
+            if (facultyOfficer.isUuid(uuid)) {
+                return facultyOfficer;
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<FacultyOfficer> getFacultyOfficers() {
+        return facultyOfficers;
+    }
+}
