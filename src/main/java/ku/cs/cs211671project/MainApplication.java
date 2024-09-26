@@ -32,6 +32,7 @@ public class MainApplication extends Application {
         FXRouter.when("other-request", viewPath + "other-request-page.fxml");
         FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
         FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
+        FXRouter.when("resign-request-detail", viewPath + "resign-request-detail-page.fxml");
 
 //      ADMIN
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");
