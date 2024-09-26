@@ -169,12 +169,12 @@
       </ScrollPane>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <Label fx:id="nameLabel" layoutX="843.0" layoutY="12.0" text="nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>

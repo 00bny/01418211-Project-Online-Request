@@ -21,7 +21,7 @@ public class DepartmentOfficerList {
         email = email.trim();
         if(!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !email.isEmpty()) {
             DepartmentOfficer exist = findDepartmentOfficerByUuid(uuid);
-            if(exist != null) {
+            if(exist == null) {
                 departmentOfficers.add(new DepartmentOfficer(username, password, name, date, status, profile, role, uuid, facultyUuid, departmentUuid, email));
             }
         }
@@ -35,5 +35,9 @@ public class DepartmentOfficerList {
             }
         }
         return null;
+    }
+
+    public ArrayList<DepartmentOfficer> getDepartmentOfficers() {
+        return departmentOfficers;
     }
 }

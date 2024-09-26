@@ -10,6 +10,20 @@ public class ApproverList {
         approvers = new ArrayList<>();
     }
 
+    // for faculty approver
+    public void addNewApprover(UUID approverUuid, String name, String position, UUID facultyUuid) {
+        name = name.trim();
+        position = position.trim();
+        if (!name.isEmpty() && !position.isEmpty()) {
+            Approver newApprover = new Approver(approverUuid ,name, position, facultyUuid);
+            Approver exist = findApproverByObject(newApprover);
+            if (exist == null) {
+                approvers.add(newApprover);
+            }
+        }
+    }
+
+    // for department approver
     public void addNewApprover(UUID approverUuid, String name, String position, UUID facultyUuid, UUID departmentUuid) {
         name = name.trim();
         position = position.trim();

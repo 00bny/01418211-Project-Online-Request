@@ -1,10 +1,12 @@
 package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.models.StudentList;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
@@ -14,6 +16,8 @@ public class DepartmentOfficerEditStudentController {
     private ImageView KULogoView;
     @FXML
     private Circle circle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     @FXML
     public void initialize() {
@@ -22,6 +26,8 @@ public class DepartmentOfficerEditStudentController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
+
+//        showStudent(studentList);
     }
 
     @FXML

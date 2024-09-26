@@ -76,10 +76,9 @@ public class FacultyOfficerListFileDatasource implements Datasource<FacultyOffic
                 String role = data[6].trim();
                 UUID uuid = UUID.fromString(data[7].trim());
                 UUID facultyUuid = UUID.fromString(data[8].trim());
-                UUID departmentUuid = UUID.fromString(data[9].trim());
-                String email = data[10].trim();
+                String email = data[9].trim();
 
-                facultyOfficers.addFacultyOfficer(username, password, name, date, status, profile, role, uuid, facultyUuid, departmentUuid, email);
+                facultyOfficers.addFacultyOfficer(username, password, name, date, status, profile, role, uuid, facultyUuid, email);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

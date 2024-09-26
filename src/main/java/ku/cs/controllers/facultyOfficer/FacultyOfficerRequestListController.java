@@ -17,37 +17,32 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.UUID;
 
 public class FacultyOfficerRequestListController {
-    @FXML
-    private ImageView KULogoView;
-    @FXML
-    private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle circle;
 
     private RequestListFileDatasource requestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-    private RequestList requestListContainer;
-//    private ArrayList<Request> requestList;
+    private FacultyOfficerListFileDatasource facultyOfficerDatasource;
+
+    private RequestList requestList;
+    private StudentList studentList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
 
     private FacultyOfficer facultyOfficer;
-    private FacultyOfficerList facultyOfficerList = new FacultyOfficerList();
+    private FacultyOfficerList facultyOfficerList;
 
-    private StudentList studentList = new StudentList();
-    private FacultyList facultyList = new FacultyList();
-    private DepartmentList departmentList = new DepartmentList();
-
-//    private ArrayList<Request> filteredRequestList;
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
 
-    @FXML private TableView<Request> requestsTableView;
+    @FXML TableView<Request> requestsTableView;
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
-    @FXML TableColumn<Request, String> idColumn;
     @FXML TableColumn<Request, String> senderNameColumn;
     @FXML TableColumn<Request, String> senderFacultyColumn;
     @FXML TableColumn<Request, String> senderDepartmentColumn;
@@ -62,14 +57,8 @@ public class FacultyOfficerRequestListController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
-
-        nameLabel.setText(facultyOfficer.getName());
-        roleLabel.setText(facultyOfficer.getRole());
-
         requestDatasource = new RequestListFileDatasource("data", "request");
-        requestListContainer = requestDatasource.readData();
+        requestList = requestDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
@@ -80,34 +69,17 @@ public class FacultyOfficerRequestListController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-//        requestList = requestListContainer.getRequests();
-//        requestList.sort(new RequestDateComparator());
+        facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
+        facultyOfficerList = facultyOfficerDatasource.readData();
 
+        UUID uuid = FXRouter.getCurrentUserUuid();
+        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
 
-        showTable(requestListContainer);
+        nameLabel.setText(facultyOfficer.getName());
+        roleLabel.setText(facultyOfficer.getRole());
 
-//        filteredRequestList = requestList.stream()
-//                .filter(request -> {
-//                    UUID studentUuid = request.getStudentUuid();
-//                    Student student = studentList.findStudentByUuid(studentUuid);
-//                    if (student != null) {
-//                        UUID facultyUuid = student.getFacultyUuid();
-//                        Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-//                        String facultyName = faculty.getFacultyName();
-//                        return faculty != null && userFaculty.equals(facultyName);
-//                    }
-//                    return false;
-//                })
-//                .collect(Collectors.toCollection(ArrayList::new));
-//
-//        showTable(filteredRequestList);
-
-//        filteredRequestList = requestList.stream()
-//                .filter(request -> userFaculty.equals(request.getSenderFaculty()))
-//                .collect(Collectors.toCollection(ArrayList::new));
-//
-//        showTable(filteredRequestList);
-
+        requestList.sort(new RequestDateComparator());
+        showTable(requestList);
 
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
@@ -135,24 +107,6 @@ public class FacultyOfficerRequestListController {
         });
     }
 
-    @FXML
-    public void onRequestListMenuButtonClick() {
-        try {
-            FXRouter.goTo("faculty-officer-request-list-page");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onApproverMenuButtonClick() {
-        try {
-            FXRouter.goTo("faculty-officer-manage-approver-page");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
             LocalDateTime dateTime = cellData.getValue().getDate();
@@ -163,8 +117,6 @@ public class FacultyOfficerRequestListController {
             LocalDateTime dateTime = cellData.getValue().getDate();
             return new SimpleStringProperty(dateTime.toLocalTime().toString());
         });
-
-        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
 
         senderNameColumn.setCellValueFactory(cellData -> {
             UUID studentUuid = cellData.getValue().getStudentUuid();
@@ -204,17 +156,40 @@ public class FacultyOfficerRequestListController {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         requestsTableView.getItems().clear();
-
         for(Request request: requestList.getRequests()) {
-            // filter it to only show user request and the latest update of it
             UUID studentUuid = request.getStudentUuid();
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID facultyUuid = student.getFacultyUuid();
-            if(facultyUuid.equals(facultyOfficer.getUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
+            if(facultyUuid.equals(facultyOfficer.getFacultyUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
                 requestsTableView.getItems().add(request);
             }
         }
+    }
 
-        requestsTableView.getItems().addAll(requestList);
+    @FXML
+    public void onRequestListMenuButtonClick() {
+        try {
+            FXRouter.goTo("faculty-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onApproverMenuButtonClick() {
+        try {
+            FXRouter.goTo("faculty-officer-manage-approver-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

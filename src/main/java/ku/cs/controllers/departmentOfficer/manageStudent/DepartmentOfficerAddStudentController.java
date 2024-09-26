@@ -1,6 +1,7 @@
 package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -14,6 +15,8 @@ public class DepartmentOfficerAddStudentController {
     private ImageView KULogoView;
     @FXML
     private Circle circle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     @FXML
     public void initialize() {

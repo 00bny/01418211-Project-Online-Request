@@ -9,6 +9,13 @@ public class Approver {
     private UUID facultyUuid;
     private UUID departmentUuid;
 
+    public Approver(UUID approverUuid, String name, String position, UUID facultyUuid) {
+        this.approverUuid = approverUuid;
+        this.name = name;
+        this.position = position;
+        this.facultyUuid = facultyUuid;
+    }
+
     public Approver(UUID approverUuid, String name, String position, UUID facultyUuid, UUID departmentUuid) {
         this.approverUuid = approverUuid;
         this.name = name;

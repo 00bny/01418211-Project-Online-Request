@@ -5,19 +5,15 @@ import java.util.UUID;
 
 public class FacultyOfficer extends User {
     private UUID facultyUuid;
-    private UUID departmentUuid;
     private String email;
 
-    public FacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
+    public FacultyOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, String email) {
         super(username, password, name, date, status, profile, role, uuid);
         this.facultyUuid = facultyUuid;
-        this.departmentUuid = departmentUuid;
         this.email = email;
     }
 
     public UUID getFacultyUuid() { return facultyUuid; }
-
-    public UUID getDepartmentUuid() { return departmentUuid; }
 
     public String getEmail() { return email; }
 
