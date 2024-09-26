@@ -21,9 +21,9 @@ public class DepartmentList {
         }
     }
 
-    public Department findDepartmentByUuid(UUID facultyUuid) {
+    public Department findDepartmentByUuid(UUID departmentUuid) {
         for (Department department : departments) {
-            if (department.isUuid(facultyUuid)) {
+            if (department.isUuid(departmentUuid)) {
                 return department;
             }
         }
