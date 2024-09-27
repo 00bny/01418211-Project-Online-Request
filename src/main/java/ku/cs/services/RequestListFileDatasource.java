@@ -5,6 +5,8 @@ import ku.cs.models.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
 import java.util.UUID;
 
 public class RequestListFileDatasource implements Datasource<RequestList> {
@@ -58,10 +60,9 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
                     UUID studentUuid = UUID.fromString(data[4].trim());
                     UUID approverUuid = UUID.fromString(data[5].trim());
 
-                    // System.out.println(id);
-
                     // Add the user to the list
-                    requests.addNewRequest(date, status, type, uuid, studentUuid, approverUuid );
+                    Request r = new Request(date, status, type, uuid, studentUuid, approverUuid);
+                    requests.addNewRequest(date, status, type, uuid, studentUuid, approverUuid);
                 }
             } catch (FileNotFoundException e) {
                 throw new RuntimeException("File not found: " + file.getName(), e);
@@ -127,47 +128,46 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
 
     @Override
     public void writeData(RequestList data) {
-        File directory = new File(mainDirectory, subDirectory);
-        File[] files = directory.listFiles((dir, name) -> name.endsWith(".csv"));
-
-        if (files == null || files.length == 0) {
-            throw new RuntimeException("No CSV files found in the directory: " + directory.getPath());
-        }
-
-        for (File file : files) {
-            // เตรียม object ที่ใช้ในการเขียนไฟล์
-            FileOutputStream fileOutputStream = null;
-
-            try {
-                fileOutputStream = new FileOutputStream(file);
-            } catch (FileNotFoundException e) {
-                throw new RuntimeException(e);
-            }
-
-            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
-                    fileOutputStream,
-                    StandardCharsets.UTF_8
-            );
-            BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
-
-            try {
-                // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
-                for (Request request : data.getRequests()) {
-                    String line = request.getDate() + "," + request.getStatus() + "," + request.getType() + "," + request.getStudentUuid() + "," + request.getApproverUuid();
-                    buffer.append(line);
-                    buffer.append("\n");
-                }
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            } finally {
-                try {
-                    buffer.flush();
-                    buffer.close();
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
+//        File directory = new File(mainDirectory, subDirectory);
+//        File[] files = directory.listFiles((dir, name) -> name.endsWith(".csv"));
+//
+//        if (files == null || files.length == 0) {
+//            throw new RuntimeException("No CSV files found in the directory: " + directory.getPath());
+//        }
+//
+//        for (File file : files) {
+//            // เตรียม object ที่ใช้ในการเขียนไฟล์
+//            FileOutputStream fileOutputStream = null;
+//
+//            try {
+//                fileOutputStream = new FileOutputStream(file);
+//            } catch (FileNotFoundException e) {
+//                throw new RuntimeException(e);
+//            }
+//
+//            OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+//                    fileOutputStream,
+//                    StandardCharsets.UTF_8
+//            );
+//            BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
+//
+//            try {
+//                // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
+//                for (Request request : data.getRequests()) {
+//                    String line = request.getDate() + "," + request.getStatus() + "," + request.getType() + "," + request.getUuid() + "," + request.getStudentUuid() + "," + request.getApproverUuid();
+//                    buffer.append(line);
+//                    buffer.append("\n");
+//                }
+//            } catch (IOException e) {
+//                throw new RuntimeException(e);
+//            } finally {
+//                try {
+//                    buffer.flush();
+//                    buffer.close();
+//                } catch (IOException e) {
+//                    throw new RuntimeException(e);
+//                }
+//            }
+//        }
     }
-
 }

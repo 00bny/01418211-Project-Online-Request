@@ -3,6 +3,7 @@ module ku.cs {
     requires javafx.fxml;
     requires bcrypt;
     requires java.desktop;
+    requires jdk.httpserver;
     requires com.dustinredmond.fxalert;
 
     opens ku.cs.cs211671project to javafx.fxml;

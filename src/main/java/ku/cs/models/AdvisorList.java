@@ -11,7 +11,7 @@ public class AdvisorList {
         advisors = new ArrayList<>();
     }
 
-    public void addAdvisor(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
+    public void addNewAdvisor(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
         username = username.trim();
         password = password.trim();
         name = name.trim();
@@ -21,7 +21,7 @@ public class AdvisorList {
         email = email.trim();
         if(!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !email.isEmpty()) {
             Advisor exist = findAdvisorByUuid(uuid);
-            if(exist != null) {
+            if(exist == null) {
                 advisors.add(new Advisor(username, password, name, date, status, profile, role, uuid, facultyUuid, departmentUuid, email));
             }
         }
@@ -35,5 +35,9 @@ public class AdvisorList {
             }
         }
         return null;
+    }
+
+    public ArrayList<Advisor> getAdvisors() {
+        return advisors;
     }
 }
