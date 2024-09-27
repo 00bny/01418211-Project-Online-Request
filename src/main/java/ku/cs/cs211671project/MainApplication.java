@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("advisor-page");
+        FXRouter.goTo("protest-general-others-page");
     }
 
     private void configRoutes() {

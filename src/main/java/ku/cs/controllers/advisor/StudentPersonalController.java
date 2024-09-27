@@ -1,4 +1,4 @@
-package ku.cs.controllers;
+package ku.cs.controllers.advisor;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
@@ -77,6 +77,7 @@ public class StudentPersonalController {
         showTable(requestList);
 
         UUID studentUuid = (UUID) FXRouter.getData();
+        System.out.println(studentUuid);
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(student);
 
