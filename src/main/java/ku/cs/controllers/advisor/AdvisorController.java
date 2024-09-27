@@ -12,10 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.DepartmentListFileDatasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.FacultyListFileDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -31,13 +28,11 @@ public class AdvisorController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-    //private AdvisorListFileDatasource advisorDatasource;
     private StudentList studentListContainer;
     private ArrayList<Student> studentList;
 
     FacultyList facultyList = new FacultyList();
     DepartmentList departmentList = new DepartmentList();
-    AdvisorList advisorList = new AdvisorList();
 
     @FXML
     private TableView<Student> studentsTableView;
@@ -54,8 +49,6 @@ public class AdvisorController {
     TableColumn<Student, String> departmentColumn;
     @FXML
     TableColumn<Student, String> emailColumn;
-    @FXML
-    TableColumn<Student, String> advisorColumn;
 
     @FXML
     private void initialize() {
@@ -73,10 +66,6 @@ public class AdvisorController {
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
-
-//        AdvisorDatasource = new AdvisorListFileDatasource("data", "faculty-and-department", "advisor.csv");
-//        advisorList = advisorDatasource.readData();
-
 
         studentList = studentListContainer.getStudents();
         showTable(studentList);
@@ -114,17 +103,6 @@ public class AdvisorController {
         });
 
         emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
-
-//        advisorColumn.setCellValueFactory(cellData -> {
-//            UUID advisorUuid = cellData.getValue().getAdvisorUuid();
-//            if (advisorUuid != null) {
-//                Advisor advisor = studentListContainer.findAdvisorByUuid(advisorUuid);
-//                if (advisor != null) {
-//                    return new SimpleStringProperty(advisor.getName());
-//                }
-//            }
-//            return new SimpleStringProperty("");
-//        });
 
         studentsTableView.getItems().clear();
         studentsTableView.getItems().addAll(studentList);
