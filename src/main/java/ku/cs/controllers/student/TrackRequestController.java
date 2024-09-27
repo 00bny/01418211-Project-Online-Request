@@ -1,6 +1,8 @@
 package ku.cs.controllers.student;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -18,7 +20,6 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.Comparator;
 import java.util.UUID;
 
 public class TrackRequestController {
@@ -68,13 +69,39 @@ public class TrackRequestController {
         Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
         circle.setFill(new ImagePattern(userPicture));
 
-        requestListDatasource = new RequestListFileDatasource("data","request");
-        requestList = requestListDatasource.readData();
+        requestList = new RequestList();
+        requestList.readRequest();
 
         requestList.sort(new RequestDateComparator());
 
         showTable(requestList);
+
+        requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
+            @Override
+            public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
+                if (selectedRequest != null) {
+                    try {
+                        String requestType = selectedRequest.getType();
+//                        if (requestType.equals("คำร้องทั่วไป (ใบแทนปริญญาบัตรสูญหาย/ชำรุด)"))
+//                            FXRouter.goTo("faculty-officer-replace-certificate-request-page", selectedRequest.getUuid());
+//                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อตัว)"))
+//                            FXRouter.goTo("faculty-officer-change-name-request-page", selectedRequest.getUuid());
+//                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อสกุล)"))
+//                            FXRouter.goTo("faculty-officer-change-surname-request-page", selectedRequest.getUuid());
+//                        else if (requestType.equals("คำร้องทั่วไป (อื่นๆ)"))
+//                            FXRouter.goTo("faculty-officer-other-request-page", selectedRequest.getUuid());
+//                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
+//                            FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
+                        if (requestType.equals("คำร้องขอลาออก"))
+                            FXRouter.goTo("resign-request-detail", selectedRequest.getUuid());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
+
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {

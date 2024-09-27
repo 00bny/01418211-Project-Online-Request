@@ -68,17 +68,6 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
                 // แยกสตริงด้วย ,
                 String[] data = line.split(",");
 
-//                // อ่านข้อมูลตาม index แล้วจัดการประเภทของข้อมูลให้เหมาะสม
-//                String name = data[1].trim();
-//                String id = data[2].trim();
-//                String faculty = data[3].trim();
-//                LocalDateTime department = data[4].trim();
-//                String email = data[5].trim();
-//                String advisorName = data[6].trim();
-//
-//                // เพิ่มข้อมูลลงใน list
-//                students.addNewStudent(name, id, faculty, department, email, advisorName);
-
                 String username = data[0].trim();
                 String password = data[1].trim();
                 String name = data[2].trim();

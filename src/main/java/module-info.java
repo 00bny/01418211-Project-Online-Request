@@ -4,6 +4,7 @@ module ku.cs {
     requires bcrypt;
     requires java.desktop;
     requires jdk.httpserver;
+    requires com.dustinredmond.fxalert;
 
     opens ku.cs.cs211671project to javafx.fxml;
     exports ku.cs.cs211671project;
@@ -31,5 +32,9 @@ module ku.cs {
     opens ku.cs.controllers.facultyOfficer.requestDetail to javafx.fxml;
     exports ku.cs.controllers.departmentOfficer.manageStudent;
     opens ku.cs.controllers.departmentOfficer.manageStudent to javafx.fxml;
+    exports ku.cs.controllers.admin.department;
+    opens ku.cs.controllers.admin.department to javafx.fxml;
+    exports ku.cs.controllers.admin.faculty;
+    opens ku.cs.controllers.admin.faculty to javafx.fxml;
 
 }
