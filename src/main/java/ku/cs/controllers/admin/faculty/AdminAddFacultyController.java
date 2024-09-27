@@ -2,19 +2,25 @@ package ku.cs.controllers.admin.faculty;
 
 import com.dustinredmond.fxalert.AlertBuilder;
 import com.dustinredmond.fxalert.FXAlert;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import javafx.stage.StageStyle;
+import ku.cs.models.Department;
+import ku.cs.models.DepartmentList;
 import ku.cs.models.Faculty;
 import ku.cs.models.FacultyList;
+import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.FacultyListFileDatasource;
 
@@ -28,16 +34,25 @@ public class AdminAddFacultyController {
 
     @FXML
     private TableView<Faculty> facultyTableView;
-
     @FXML
     TableColumn<Faculty, String> idFacultyColumn;
     @FXML
     TableColumn<Faculty, String> nameFacultyColumn;
     @FXML
     TableColumn<Faculty, String> numDepartmentColumn;
+    @FXML
+    TextField idOldFacultytTextField;
+    @FXML
+    TextField nameOldFacultytTextField;
+
+    @FXML
+    TextField searchField;
 
     private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
+
     private FacultyList facultyList;
+    private DepartmentList departmentList;
 
     @FXML
     public void initialize() {
@@ -50,22 +65,96 @@ public class AdminAddFacultyController {
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+
+        System.out.println(departmentList.toString());
+
         showTable(facultyList);
+
+        facultyTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                // แสดงข้อมูลใน TextField เมื่อเลือกแถว
+                idOldFacultytTextField.setText(newValue.getFacultyId());
+                nameOldFacultytTextField.setText(newValue.getFacultyName());
+            }
+        });
     }
 
-    private void showTable(FacultyList facultyList){
+    private void showTable(FacultyList facultyList) {
         idFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyId"));
         nameFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyName"));
+        numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartments"));
 
-        numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartment"));
+        // Create ObservableList
+        ObservableList<Faculty> observableFacultyList = FXCollections.observableArrayList(facultyList.getFaculties());
 
-        facultyTableView.getItems().clear();
+        // Create FilteredList
+        FilteredList<Faculty> filteredList = new FilteredList<>(observableFacultyList, p -> true);
 
-        for(Faculty faculty: facultyList.getFaculties()) {
-            facultyTableView.getItems().add(faculty);
+        // Add a listener for search field
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredList.setPredicate(faculty -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                if (faculty.getFacultyId().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match faculty ID
+                } else if (faculty.getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match faculty name
+                } else {
+                    for (Department department : departmentList.getDepartments()) {
+                        if (faculty.getFacultyUuid().equals(department.getFacultyUuid())
+                                && department.getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
+                            return true; // Match department name
+                        }
+                    }
+                }
+                return false;
+            });
+        });
+
+        // Bind filtered list to TableView
+        facultyTableView.setItems(filteredList);
+
+        // Populate the table and count departments
+        for (Faculty faculty : filteredList) {
+            int count = 0;
+            for (Department department : departmentList.getDepartments()) {
+                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
+                    count++;
+                }
+            }
+            faculty.setNumDepartments(count);
         }
-
     }
+
+
+
+//    private void showTable(FacultyList facultyList) {
+//        idFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyId"));
+//        nameFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyName"));
+//        numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartments"));
+//
+//        facultyTableView.getItems().clear();
+//
+//        int count;
+//        for (Faculty faculty : facultyList.getFaculties()) {
+//            count = 0;
+//
+//            for (Department department : departmentList.getDepartments()) {
+//                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
+//                    count++;
+//                }
+//            }
+//
+//            faculty.setNumDepartments(count);
+//            facultyTableView.getItems().add(faculty);
+//        }
+//    }
 
     @FXML
     public void onButtonDashboardClick() {
@@ -131,5 +220,4 @@ public class AdminAddFacultyController {
             throw new RuntimeException(e);
         }
     }
-
 }

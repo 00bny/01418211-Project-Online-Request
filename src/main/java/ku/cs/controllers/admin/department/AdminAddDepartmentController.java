@@ -3,11 +3,15 @@ package ku.cs.controllers.admin.department;
 import com.dustinredmond.fxalert.AlertBuilder;
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -29,22 +33,27 @@ public class AdminAddDepartmentController {
 
     @FXML
     private TableView<Department> departmentTableView;
-
     @FXML
     TableColumn<Department, String> idDepartmentColumn;
     @FXML
     TableColumn<Department, String> nameDepartmentColumn;
     @FXML
     TableColumn<Department, String> nameFacultyColumn;
+    @FXML
+    TextField nameOldFacultyTextField;
+    @FXML
+    TextField nameOldDepartmentTextField;
+    @FXML
+    TextField idOldDepartmentTextField;
+
+    @FXML
+    TextField searchField;
 
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
     private FacultyList facultyList;
     private DepartmentList departmentList;
-
-    private Faculty faculty;
-    private Department department;
 
     @FXML
     public void initialize() {
@@ -61,6 +70,19 @@ public class AdminAddDepartmentController {
         departmentList = departmentDatasource.readData();
 
         showTable(departmentList);
+
+        // Listener สำหรับเมื่อเลือกแถวใน TableView
+        departmentTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                // นำข้อมูลจากแถวที่เลือกมาแสดงใน TextField
+                idOldDepartmentTextField.setText(newSelection.getDepartmentId());
+                nameOldDepartmentTextField.setText(newSelection.getDepartmentName());
+                Faculty selectedFaculty = facultyList.findFacultyByUuid(newSelection.getFacultyUuid());
+                if (selectedFaculty != null) {
+                    nameOldFacultyTextField.setText(selectedFaculty.getFacultyName());
+                }
+            }
+        });
     }
 
     private void showTable(DepartmentList departmentList) {
@@ -80,6 +102,34 @@ public class AdminAddDepartmentController {
             departmentTableView.getItems().add(d);
         }
 
+        // Create ObservableList
+        ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
+
+        // Create FilteredList
+        FilteredList<Department> filteredList = new FilteredList<>(observableDepartmentList, p -> true);
+
+        // Add a listener for search field
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredList.setPredicate(department -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                if (department.getDepartmentId().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match department ID
+                } else if (department.getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match department name
+                } else if (facultyList.findFacultyByUuid(department.getFacultyUuid()).getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match faculty name
+                }
+                return false;
+            });
+        });
+
+        // Bind filtered list to TableView
+        departmentTableView.setItems(filteredList);
     }
 
     @FXML
@@ -146,6 +196,4 @@ public class AdminAddDepartmentController {
             throw new RuntimeException(e);
         }
     }
-
-
 }

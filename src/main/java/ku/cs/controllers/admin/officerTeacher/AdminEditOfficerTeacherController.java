@@ -1,4 +1,4 @@
-package ku.cs.controllers.admin;
+package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
