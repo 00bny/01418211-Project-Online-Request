@@ -2,13 +2,18 @@ package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.models.User;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class AdminManageOfficerTeacherController {
     @FXML
@@ -19,6 +24,22 @@ public class AdminManageOfficerTeacherController {
     private Circle profileUserCircle;
     @FXML
     private MenuButton facultyMenuButton;
+
+    @FXML
+    private TableView<User> officerTeacherTableView;
+    @FXML
+    TableColumn<User, String> userNameColumn;
+    @FXML
+    TableColumn<User, String> nameColumn;
+    @FXML
+    TableColumn<User, String> roleColumn;
+    @FXML
+    TableColumn<User, String> facultyColumn;
+    @FXML
+    TableColumn<User, String> departmentColumn;
+
+    @FXML
+    private TextField searchfield;
 
     @FXML
     public void initialize() {

@@ -9,6 +9,7 @@ import javafx.scene.shape.Circle;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
+import java.util.UUID;
 
 public class DashboardController {
     @FXML
@@ -35,11 +36,6 @@ public class DashboardController {
     }
 
     @FXML
-    private void handleVetFaculty() {
-        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
-    }
-
-    @FXML
     private void handleEngFaculty() {
         facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
     }
@@ -52,11 +48,6 @@ public class DashboardController {
     @FXML
     private void handleSciFaculty2() {
         facultyMenuButton2.setText("คณะวิทยาศาสตร์");
-    }
-
-    @FXML
-    private void handleVetFaculty2() {
-        facultyMenuButton2.setText("คณะสัตวแพทยศาสตร์");
     }
 
     @FXML
