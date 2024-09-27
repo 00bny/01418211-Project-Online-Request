@@ -1,4 +1,4 @@
-package ku.cs.controllers.admin;
+package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
@@ -9,21 +9,14 @@ import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
-public class AdminAddDepartmentController {
+public class AdminEditOfficerTeacherController {
     @FXML
     private ImageView KULogoImageView;
     @FXML
     private Circle profileCircle;
-    /*
     @FXML
-    private TableView<AdminDepartment> departmentTableView;
-    @FXML
-    private TableColumn<AdminDepartment, String> idDepartmentColumn;
-    @FXML
-    private TableColumn<AdminDepartment, String> nameDepartmentColumn;
-    @FXML
-    private TableColumn<AdminDepartment, String> namefacultyColumn;
-*/
+    private Circle profileOldUserCircle;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -31,8 +24,8 @@ public class AdminAddDepartmentController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         profileCircle.setFill(new ImagePattern(profile));
+        profileOldUserCircle.setFill(new ImagePattern(profile));
     }
-
 
     @FXML
     public void onButtonDashboardClick() {
@@ -72,6 +65,15 @@ public class AdminAddDepartmentController {
 
     @FXML
     public void onButtonManageOfficerTeacherClick() {
+        try {
+            FXRouter.goTo("admin-manage-officer-teacher");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onButtonBackClick() {
         try {
             FXRouter.goTo("admin-manage-officer-teacher");
         } catch (IOException e) {

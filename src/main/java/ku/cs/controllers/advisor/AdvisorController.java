@@ -1,5 +1,8 @@
 package ku.cs.controllers.advisor;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -8,13 +11,15 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
-import ku.cs.services.Datasource;
+import ku.cs.models.*;
+import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.FacultyListFileDatasource;
 import ku.cs.services.StudentListFileDatasource;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.UUID;
 
 public class AdvisorController {
     @FXML
@@ -23,94 +28,121 @@ public class AdvisorController {
     @FXML
     private ImageView KULogoView;
 
-    @FXML private TableView<Student> studentsTableView;
+    private StudentListFileDatasource studentDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
+    //private AdvisorListFileDatasource advisorDatasource;
+    private StudentList studentListContainer;
+    private ArrayList<Student> studentList;
 
-    private StudentList studentList;
-
-    private Datasource<StudentList> datasource;
-
-    @FXML
-    private TableColumn<Student, String> profileColumn;
-
-    @FXML
-    private TableColumn<Student, String> nameColumn;
-
-    @FXML
-    private TableColumn<Student, String> studentIdColumn;
+    FacultyList facultyList = new FacultyList();
+    DepartmentList departmentList = new DepartmentList();
+    AdvisorList advisorList = new AdvisorList();
 
     @FXML
-    private TableColumn<Student, String> facultyColumn;
+    private TableView<Student> studentsTableView;
 
     @FXML
-    private TableColumn<Student, String> departmentColumn;
-
+    TableColumn<Student, String> profileColumn;
     @FXML
-    private TableColumn<Student, String> emailColumn;
-
+    TableColumn<Student, String> nameColumn;
     @FXML
-    private TableColumn<Student, String> advisorColumn;
+    TableColumn<Student, String> studentIdColumn;
+    @FXML
+    TableColumn<Student, String> facultyColumn;
+    @FXML
+    TableColumn<Student, String> departmentColumn;
+    @FXML
+    TableColumn<Student, String> emailColumn;
+    @FXML
+    TableColumn<Student, String> advisorColumn;
 
     @FXML
     private void initialize() {
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
-        KULogoView.setImage(logo);
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
 
-        datasource = new StudentListFileDatasource("data", "role", "student-list.csv");
-        studentList = datasource.readData();
+        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
+        circle.setFill(new ImagePattern(profile));
+
+        studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
+        studentListContainer = studentDatasource.readData();
+
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+
+//        AdvisorDatasource = new AdvisorListFileDatasource("data", "faculty-and-department", "advisor.csv");
+//        advisorList = advisorDatasource.readData();
+
+
+        studentList = studentListContainer.getStudents();
         showTable(studentList);
+
+        studentsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {
+            @Override
+            public void changed(ObservableValue<? extends Student> observable, Student oldValue, Student newValue) {
+                if (newValue != null) {
+                    try {
+                        FXRouter.goTo("student-personal", newValue.getUuid());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
 
-    private void showTable(StudentList studentList) {
-//        TableColumn<Student, String> profileColumn = new TableColumn<>("โปรไฟล์");
-//        profileColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+    private void showTable(ArrayList<Student> studentList) {
+        nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        studentIdColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getId()));
 
-//        TableColumn<Student, String> nameColumn = new TableColumn<>("ชื่อ นามสกุล");
-    nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-//        nameColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
-//
-//        TableColumn<Student, String> idColumn = new TableColumn<>("รหัสนิสิต");
-        studentIdColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-//        idColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
-//
-//        TableColumn<Student, String> facultyColumn = new TableColumn<>("คณะ");
-        facultyColumn.setCellValueFactory(new PropertyValueFactory<>("faculty"));
-//        facultyColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
-//
-//        TableColumn<Student, String> departmentColumn = new TableColumn<>("สาขา");
-        departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
-//        departmentColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
-//
-//        TableColumn<Student, String> emailColumn = new TableColumn<>("อีเมล");
-        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
-//        emailColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
-//
-//        TableColumn<Student, String> advisorColumn = new TableColumn<>("อาจารย์ที่ปรึกษา");
-        advisorColumn.setCellValueFactory(new PropertyValueFactory<>("advisorName"));
-//        advisorColumn.setStyle("-fx-font-family: 'Sarabun'; -fx-font-size: 16px;");
+        facultyColumn.setCellValueFactory(cellData -> {
+            UUID facultyUuid = cellData.getValue().getFacultyUuid();
+            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
+            String facultyName = faculty.getFacultyName();
+            return new SimpleStringProperty(facultyName);
+        });
 
-        studentsTableView.getColumns().clear();
+        departmentColumn.setCellValueFactory(cellData -> {
+            UUID departmentUuid = cellData.getValue().getDepartmentUuid();
+            Department department = departmentList.findDepartmentByUuid(departmentUuid);
+            String departmentName = department.getDepartmentName();
+            return new SimpleStringProperty(departmentName);
+        });
 
-        studentsTableView.getColumns().add(profileColumn);
-        studentsTableView.getColumns().add(nameColumn);
-        studentsTableView.getColumns().add(studentIdColumn);
-        studentsTableView.getColumns().add(facultyColumn);
-        studentsTableView.getColumns().add(departmentColumn);
-        studentsTableView.getColumns().add(emailColumn);
-        studentsTableView.getColumns().add(advisorColumn);
+        emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
+
+//        advisorColumn.setCellValueFactory(cellData -> {
+//            UUID advisorUuid = cellData.getValue().getAdvisorUuid();
+//            if (advisorUuid != null) {
+//                Advisor advisor = studentListContainer.findAdvisorByUuid(advisorUuid);
+//                if (advisor != null) {
+//                    return new SimpleStringProperty(advisor.getName());
+//                }
+//            }
+//            return new SimpleStringProperty("");
+//        });
 
         studentsTableView.getItems().clear();
-
-        for (Student student: studentList.getStudents()) {
-            studentsTableView.getItems().add(student);
-        }
+        studentsTableView.getItems().addAll(studentList);
     }
 
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
             FXRouter.goTo("student-personal");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

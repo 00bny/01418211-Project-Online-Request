@@ -1,57 +1,56 @@
 package ku.cs.models;
 
+import ku.cs.services.ApproverListFileDatasource;
+import ku.cs.services.ResignRequestListDatasource;
+import ku.cs.services.StudentListFileDatasource;
+
 import java.time.LocalDateTime;
 import java.util.*;
 
 public class RequestList {
-    private static ArrayList<Request> requests;
+    private ArrayList<Request> requests;
+
+    private ResignRequestList resignRequestList;
+    private ResignRequestListDatasource resignRequestListDatasource;
 
     public RequestList() {
         requests = new ArrayList<>();
     }
 
+    public ArrayList<Request> readRequest() {
+        resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
+        resignRequestList = resignRequestListDatasource.readData();
+        for (ResignRequest resignRequest : resignRequestList.getResignRequests()) {
+            requests.add(resignRequest);
+        }
+        return requests;
+    }
+
+
     public void addNewRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
         status = status.trim();
-        if (!status.isEmpty()) {
-            requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid));
+        type = type.trim();
+        if (!status.isEmpty() && !type.isEmpty()) {
+            Request exist = findRequestByUuid(uuid);
+            if(exist == null){
+                requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid));
+            }
         }
     }
 
-//    public void filterRequestsByStudentUuid(UUID studentUuid) {
-//        requests.removeIf(request -> !(request.getStudentUuid().equals(studentUuid)));
-//    }
-//
-//    public void filterRequestsByRequestUuid(UUID requestUuid) {
-//        requests.removeIf(request -> !(request.getUuid().equals(requestUuid)));
-//    }
-//
-//    public void filterRequestsByFacultyUuid(UUID facultyUuid, StudentList studentList) {
-//        requests.removeIf(request -> {
-//            Student student = studentList.findStudentByUuid(request.getStudentUuid());
-//            UUID requestFacultyUuid = student.getFacultyUuid();
-//            return !requestFacultyUuid.equals(facultyUuid);
-//        });
-//    }
-//
-//    public void filterRequestsByDepartmentUuid(UUID departmentUuid, StudentList studentList) {
-//        requests.removeIf(request -> {
-//            Student student = studentList.findStudentByUuid(request.getStudentUuid());
-//            UUID requestDepartmentUuid = student.getDepartmentUuid();
-//            return !requestDepartmentUuid.equals(departmentUuid);
-//        });
-//    }
-//
-//    public void filterToLatestDate() {
-//        requests.removeIf(request -> {
-//            LocalDateTime requestDate = request.getDate();
-//            LocalDateTime latestDateForUuid = getRequestLatestDate(request.getUuid()).getDate();
-//            return !requestDate.equals(latestDateForUuid);
-//        });
-//    }
 
     public Request findRequestByUuid(UUID uuid) {
         for (Request request : requests) {
             if (request.isUuid(uuid)) {
+                return request;
+            }
+        }
+        return null;
+    }
+
+    public Request findLatestRequestByUuid(UUID uuid) {
+        for (Request request : requests) {
+            if (request.isUuid(uuid) && request.getUuid().equals(uuid) && request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
                 return request;
             }
         }
@@ -75,8 +74,14 @@ public class RequestList {
         return maxRequest;
     }
 
-    public static ArrayList<Request> getRequests() {
+    public ArrayList<Request> getRequests() {
         return requests;
     }
 
+    @Override
+    public String toString() {
+        return "RequestList{" +
+                "requests=" + requests +
+                '}';
+    }
 }

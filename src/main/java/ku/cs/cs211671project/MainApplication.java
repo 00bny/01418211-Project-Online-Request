@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("login");
+        FXRouter.goTo("advisor-page");
     }
 
     private void configRoutes() {
@@ -32,6 +32,7 @@ public class MainApplication extends Application {
         FXRouter.when("other-request", viewPath + "other-request-page.fxml");
         FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
         FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
+        FXRouter.when("resign-request-detail", viewPath + "resign-request-detail-page.fxml");
 
 //      ADMIN
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");

@@ -9,9 +9,7 @@ public class Request implements Comparable<Request>{
     private String type;
     private UUID uuid;
     private UUID studentUuid;
-    private Student student;
     private UUID approverUuid;
-    private Approver approver;
 
     public Request(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
         this.date = date;
@@ -40,14 +38,8 @@ public class Request implements Comparable<Request>{
     public UUID getStudentUuid() {
         return studentUuid;
     }
-    public Student getStudent() {
-        return student;
-    }
     public UUID getApproverUuid() {
         return approverUuid;
-    }
-    public Approver getApprover() {
-        return approver;
     }
 
     @Override
