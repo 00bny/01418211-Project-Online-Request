@@ -1,52 +1,87 @@
 package ku.cs.models;
 
-import java.util.ArrayList;
+import ku.cs.services.ApproverListFileDatasource;
+import ku.cs.services.ResignRequestListDatasource;
+import ku.cs.services.StudentListFileDatasource;
+
+import java.time.LocalDateTime;
+import java.util.*;
 
 public class RequestList {
-    private static ArrayList<Request> requests;
+    private ArrayList<Request> requests;
+
+    private ResignRequestList resignRequestList;
+    private ResignRequestListDatasource resignRequestListDatasource;
 
     public RequestList() {
         requests = new ArrayList<>();
     }
 
+    public ArrayList<Request> readRequest() {
+        resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
+        resignRequestList = resignRequestListDatasource.readData();
+        for (ResignRequest resignRequest : resignRequestList.getResignRequests()) {
+            requests.add(resignRequest);
+        }
+        return requests;
+    }
 
-    public void addNewRequest(String date, String time, String id, String senderName, String senderFaculty, String senderDepartment, String type, String status) {
-        date = date.trim();
-        time = time.trim();
-        id = id.trim();
-        senderName = senderName.trim();
-        senderFaculty = senderFaculty.trim();
-        senderDepartment = senderDepartment.trim();
-        type = type.trim();
+
+    public void addNewRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
         status = status.trim();
-
-        if (!date.equals("") && !time.equals("") && !id.equals("") && !senderName.equals("") && !senderFaculty.equals("") && !senderDepartment.equals("") && !type.equals("") && !status.equals("")) {
-            Request exist = findRequestById(id);
-            if (exist == null) {
-                requests.add(new Request(date, time, id, senderName, senderFaculty, senderDepartment, type, status));
+        type = type.trim();
+        if (!status.isEmpty() && !type.isEmpty()) {
+            Request exist = findRequestByUuid(uuid);
+            if(exist == null){
+                requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid));
             }
         }
     }
 
-    public Request findRequestById(String id) {
+
+    public Request findRequestByUuid(UUID uuid) {
         for (Request request : requests) {
-            if (request.isId(id)) {
+            if (request.isUuid(uuid)) {
                 return request;
             }
         }
         return null;
     }
 
+    public Request findLatestRequestByUuid(UUID uuid) {
+        for (Request request : requests) {
+            if (request.isUuid(uuid) && request.getUuid().equals(uuid) && request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
+                return request;
+            }
+        }
+        return null;
+    }
 
-    public static ArrayList<Request> getRequests() {
+    public void sort(Comparator<Request> comparator) {
+        Collections.sort(requests, comparator);
+    }
+
+    public Request getRequestLatestDate(UUID requestUuid) {
+        if(findRequestByUuid(requestUuid) == null){
+            throw new IllegalStateException("No requests found");
+        }
+        Request maxRequest = findRequestByUuid(requestUuid);
+        for(Request request : requests){
+            if(request.compareTo(maxRequest) > 0 && requestUuid.equals(request.getUuid())){
+                maxRequest = request;
+            }
+        }
+        return maxRequest;
+    }
+
+    public ArrayList<Request> getRequests() {
         return requests;
     }
 
-//    public void printRequests() {
-//        for (Request request : requests) {
-//            System.out.println(request);
-//        }
-//    }
-
-
+    @Override
+    public String toString() {
+        return "RequestList{" +
+                "requests=" + requests +
+                '}';
+    }
 }

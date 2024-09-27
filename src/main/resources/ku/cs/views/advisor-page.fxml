@@ -11,17 +11,16 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdvisorController">
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.advisor.AdvisorController">
     <children>
         <TableView fx:id="studentsTableView" layoutX="24.0" layoutY="247.0" prefHeight="418.0" prefWidth="981.0">
             <columns>
                 <TableColumn fx:id="profileColumn" maxWidth="150.0" minWidth="80.0" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="โปรไฟล์" />
-                <TableColumn fx:id="nameColumn" maxWidth="183.611328125" minWidth="80.0" prefWidth="139.74966430664062" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่อ นามสกุล" />
-                <TableColumn fx:id="studentIdColumn" maxWidth="150.0" minWidth="16.388702392578125" prefWidth="131.77520751953125" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสนิสิต" />
-                <TableColumn fx:id="facultyColumn" maxWidth="150.0" minWidth="28.724822998046875" prefWidth="142.99102783203125" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="คณะ" />
-                <TableColumn fx:id="departmentColumn" maxWidth="187.5511474609375" minWidth="2.681915283203125" prefWidth="160.9910888671875" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สาขา" />
-                <TableColumn fx:id="emailColumn" prefWidth="152.96832275390625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อีเมล" />
-                <TableColumn fx:id="advisorColumn" prefWidth="151.0316162109375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อาจารย์ที่ปรึกษา" />
+                <TableColumn fx:id="nameColumn" maxWidth="183.611328125" minWidth="80.0" prefWidth="167.3459014892578" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่อ นามสกุล" />
+                <TableColumn fx:id="studentIdColumn" maxWidth="179.095703125" minWidth="16.388702392578125" prefWidth="169.24981689453125" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสนิสิต" />
+                <TableColumn fx:id="facultyColumn" maxWidth="249.34518432617188" minWidth="28.724822998046875" prefWidth="170.88427734375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="คณะ" />
+                <TableColumn fx:id="departmentColumn" maxWidth="259.74908447265625" minWidth="2.681915283203125" prefWidth="186.21136474609375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สาขา" />
+                <TableColumn fx:id="emailColumn" prefWidth="188.78863525390625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อีเมล" />
             </columns>
         </TableView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" layoutY="-2.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
@@ -62,5 +61,10 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
+      <Label layoutX="356.0" layoutY="117.0" style="-fx-font-size: 24;" styleClass="NotoSansThai-bolds" text="ระบบยื่นคำร้อง - อาจารย์ที่ปรึกษา" textFill="#4c7b6f">
+         <font>
+            <Font name="Sarabun SemiBold" size="24.0" />
+         </font>
+      </Label>
     </children>
 </AnchorPane>

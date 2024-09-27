@@ -5,24 +5,28 @@ import ku.cs.models.StudentList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class StudentListFileDatasource implements Datasource<StudentList> {
-    private String directoryName;
+    private String mainDirectoryName;
+    private String subDirectoryName;
     private String fileName;
 
-    public StudentListFileDatasource(String directoryName, String fileName) {
-        this.directoryName = directoryName;
+    public StudentListFileDatasource(String mainDirectoryName, String subDirectoryName, String fileName) {
+        this.mainDirectoryName = mainDirectoryName;
+        this.subDirectoryName = subDirectoryName;
         this.fileName = fileName;
         checkFileIsExisted();
     }
 
     // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
     private void checkFileIsExisted() {
-        File file = new File(directoryName);
+        File file = new File(mainDirectoryName, subDirectoryName);
         if (!file.exists()) {
             file.mkdirs();
         }
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         file = new File(filePath);
         if (!file.exists()) {
             try {
@@ -36,7 +40,7 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
     @Override
     public StudentList readData() {
         StudentList students = new StudentList();
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการอ่านไฟล์
@@ -64,17 +68,24 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
                 // แยกสตริงด้วย ,
                 String[] data = line.split(",");
 
-                // อ่านข้อมูลตาม index แล้วจัดการประเภทของข้อมูลให้เหมาะสม
-                String name = data[1].trim();
-                String id = data[2].trim();
-                String faculty = data[3].trim();
-                String department = data[4].trim();
-                String email = data[5].trim();
-                String advisorName = data[6].trim();
+                String username = data[0].trim();
+                String password = data[1].trim();
+                String name = data[2].trim();
+                LocalDateTime date = LocalDateTime.parse(data[3].trim());
+                String status = data[4].trim();
+                String profile = data[5].trim();
+                String role = data[6].trim();
+                UUID uuid = UUID.fromString(data[7].trim());
+                String id = data[8].trim();
+                UUID facultyUuid = UUID.fromString(data[9].trim());
+                UUID departmentUuid = UUID.fromString(data[10].trim());
+                String email = data[11].trim();
+                UUID advisorUuid = UUID.fromString(data[12].trim());
 
-                // เพิ่มข้อมูลลงใน list
-                students.addNewStudent(name, id, faculty, department, email, advisorName);
+                students.addNewStudent(username, password, name, date, status, profile, role, uuid, id, facultyUuid, departmentUuid, email, advisorUuid);
+
             }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -84,7 +95,7 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
 
     @Override
     public void writeData(StudentList data) {
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
         // เตรียม object ที่ใช้ในการเขียนไฟล์
@@ -105,7 +116,8 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Student student : data.getStudents()) {
-                String line = student.getId() + "," + student.getFaculty() + "," + student.getDepartment() + "," + student.getEmail() + "," + student.getAdvisorName();
+//                String line = student.getId() + "," + student.getFaculty() + "," + student.getDepartment() + "," + student.getEmail() + "," + student.getAdvisorName();
+                String line = student.getUsername() + "," + student.getPassword() + "," + student.getName() + "," + student.getDate() + "," + student.getStatus() + "," + student.getProfile() + "," + student.getRole()  + "," + student.getUuid() + "," + student.getId() + "," + student.getFacultyUuid() + "," + student.getDepartmentUuid() + "," + student.getEmail() + "," + student.getAdvisorUuid();
                 buffer.append(line);
                 buffer.append("\n");
             }

@@ -13,32 +13,32 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdminManageUserController">
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admin.AdminManageUserController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
       <Button layoutX="98.0" mnemonicParsing="false" onAction="#onButtonDashboardClick" prefHeight="80.0" prefWidth="109.0" style="-fx-background-color: #1e6f69;" text="Dashboard" textAlignment="CENTER" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="21.0" />
+            <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <Button layoutX="440.0" mnemonicParsing="false" onAction="#onButtonAddDepartmentClick" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="21.0" />
+            <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <Button layoutX="593.0" mnemonicParsing="false" onAction="#onButtonManageOfficerTeacherClick" prefHeight="80.0" prefWidth="233.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลเจ้าหน้าที่และอาจารย์" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="21.0" />
+            <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <Button layoutX="307.0" mnemonicParsing="false" onAction="#onButtonAddFacultyClick" prefHeight="80.0" prefWidth="133.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลคณะ" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="21.0" />
+            <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <Button layoutX="207.0" mnemonicParsing="false" onAction="#onButtonManageUserClick" prefHeight="80.0" prefWidth="100.0" style="-fx-background-color: #076156;" text="จัดการผู้ใช้" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="21.0" />
+            <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <ImageView fx:id="KULogoImageView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
@@ -58,136 +58,139 @@
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <TextField layoutX="66.0" layoutY="147.0" prefHeight="35.0" prefWidth="278.0" style="-fx-background-radius: 20;" text="ค้นหาผู้ใช้งาน">
+      <TextField fx:id="searchfield" layoutX="66.0" layoutY="139.0" prefHeight="35.0" prefWidth="278.0" style="-fx-background-radius: 20;" text="ค้นหาผู้ใช้งาน">
          <font>
-            <Font name="TH Sarabun New" size="18.0" />
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <Button layoutX="890.0" layoutY="145.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="61.0" style="-fx-background-radius: 20; -fx-background-color: #1e6f69;" text="ค้นหา" textFill="WHITE">
+      <Button layoutX="890.0" layoutY="137.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="74.0" style="-fx-background-radius: 20; -fx-background-color: #1e6f69;" text="ค้นหา" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New" size="16.0" />
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TableView layoutX="66.0" layoutY="207.0" prefHeight="500.0" prefWidth="540.0">
+      <TableView fx:id="userTableView" layoutX="66.0" layoutY="192.0" prefHeight="496.0" prefWidth="540.0">
         <columns>
-          <TableColumn prefWidth="90.0" text="รหัสประจำตัว" />
-          <TableColumn prefWidth="90.0" text="ชื่อ" />
-            <TableColumn prefWidth="90.0" text="ชื่อผู้ใช้" />
-            <TableColumn prefWidth="90.0" text="บทบาท" />
-            <TableColumn prefWidth="90.0" text="วันที่เข้าใช้งานล่าสุด" />
-            <TableColumn prefWidth="90.0" text="สถานะ" />
+          <TableColumn fx:id="userNameColumn" prefWidth="90.0" style="-fx-font-family: Sarabun;" text="ชื่อผู้ใช้" />
+            <TableColumn fx:id="nameColumn" prefWidth="96.800048828125" style="-fx-font-family: Sarabun;" text="ชื่อ-สกุล" />
+            <TableColumn fx:id="roleColumn" prefWidth="115.19996643066406" style="-fx-font-family: Sarabun;" text="บทบาท" />
+            <TableColumn fx:id="dateColumn" prefWidth="156.800048828125" style="-fx-font-family: Sarabun;" text="วันที่เข้าใช้งานล่าสุด" />
+            <TableColumn fx:id="statusColumn" prefWidth="80.79998779296875" style="-fx-font-family: Sarabun;" text="สถานะ" />
         </columns>
       </TableView>
-      <Label layoutX="665.0" layoutY="323.0" text="ชื่อ-สกุล">
+      <Label layoutX="664.0" layoutY="309.0" text="ชื่อ-สกุล">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="624.0" text="สถานะ">
+      <Label layoutX="664.0" layoutY="610.0" text="สถานะ">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="366.0" text="รหัสประจำตัว">
+      <Label layoutX="664.0" layoutY="352.0" text="รหัสประจำตัว">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="409.0" text="ชื่อบัญชีผู้ใช้">
+      <Label layoutX="664.0" layoutY="395.0" text="ชื่อบัญชีผู้ใช้">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="452.0" text="อีเมลล์">
+      <Label layoutX="664.0" layoutY="438.0" text="อีเมลล์">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="581.0" text="บทบาท">
+      <Label layoutX="664.0" layoutY="567.0" text="บทบาท">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="495.0" text="คณะ">
+      <Label layoutX="664.0" layoutY="481.0" text="คณะ">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="665.0" layoutY="538.0" text="สาขา">
+      <Label layoutX="664.0" layoutY="524.0" text="ภาควิชา">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="325.0" text="nameLabel">
+      <Label layoutX="826.0" layoutY="311.0" text="nameLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="626.0" text="statusLabel">
+      <Label layoutX="826.0" layoutY="612.0" text="statusLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="368.0" text="idLabel">
+      <Label layoutX="826.0" layoutY="354.0" text="idLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="411.0" text="userNameLabel">
+      <Label layoutX="826.0" layoutY="397.0" text="userNameLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="454.0" text="emailLabel">
+      <Label layoutX="826.0" layoutY="440.0" text="emailLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="583.0" text="roleLabel">
+      <Label layoutX="826.0" layoutY="569.0" text="roleLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="497.0" text="facultyLabel">
+      <Label layoutX="826.0" layoutY="483.0" text="facultyLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="827.0" layoutY="540.0" text="departmentLabel">
+      <Label layoutX="826.0" layoutY="526.0" text="departmentLabel">
          <font>
-            <Font name="TH Sarabun New" size="26.0" />
+            <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Button layoutX="665.0" layoutY="670.0" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: #EE4549;" text="ระงับสิทธิ์การใช้งาน" textFill="WHITE">
+      <Button layoutX="653.0" layoutY="657.0" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: #EE4549;" text="ระงับสิทธิ์การใช้งาน" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="20.0" />
+            <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <Circle fx:id="profileUserCircle" fill="WHITE" layoutX="810.0" layoutY="257.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" />
-      <MenuButton fx:id="facultyMenuButton" layoutX="359.0" layoutY="146.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="250.0" style="-fx-background-radius: 10;" text="คณะ">
+      <Circle fx:id="profileUserCircle" fill="WHITE" layoutX="803.0" layoutY="249.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" />
+      <MenuButton fx:id="facultyMenuButton" layoutX="359.0" layoutY="138.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="250.0" style="-fx-background-radius: 20;" text="คณะ">
         <items>
-            <MenuItem mnemonicParsing="false" onAction="#handleSciFaculty" text="คณะวิทยาศาสตร์" />
-            <MenuItem mnemonicParsing="false" onAction="#handleVetFaculty" text="คณะสัตวแพทยศาสตร์" />
-            <MenuItem mnemonicParsing="false" onAction="#handleEngFaculty" text="คณะวิศวกรรมศาสตร์" />
-            <MenuItem mnemonicParsing="false" onAction="#handleHumFaculty" text="คณะมนุษยศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleSciFaculty" style="-fx-font-family: Sarabun;" text="คณะวิทยาศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleEngFaculty" style="-fx-font-family: Sarabun;" text="คณะวิศวกรรมศาสตร์" />
+            <MenuItem mnemonicParsing="false" onAction="#handleHumFaculty" style="-fx-font-family: Sarabun;" text="คณะมนุษยศาสตร์" />
         </items>
          <font>
-            <Font name="TH Sarabun New" size="18.0" />
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
       </MenuButton>
-      <MenuButton layoutX="625.0" layoutY="146.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="250.0" style="-fx-background-radius: 10;" text="สาขา">
+      <MenuButton layoutX="625.0" layoutY="138.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="250.0" style="-fx-background-radius: 20;" text="ภาควิชา">
         <items>
           <MenuItem mnemonicParsing="false" text="Action 1" />
           <MenuItem mnemonicParsing="false" text="Action 2" />
         </items>
          <font>
-            <Font name="TH Sarabun New" size="18.0" />
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
       </MenuButton>
-      <Button layoutX="829.0" layoutY="669.0" mnemonicParsing="false" prefHeight="41.0" prefWidth="131.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="คืนสิทธิ์การใช้งาน" textFill="WHITE">
+      <Button layoutX="817.0" layoutY="656.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="150.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="คืนสิทธิ์การใช้งาน" textFill="WHITE">
          <font>
-            <Font name="TH Sarabun New Bold" size="20.0" />
+            <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
+      <Label layoutX="68.0" layoutY="695.0" text="*โปรดเลือกข้อมูลในตารางเพื่อแก้ไข" textFill="#818181">
+         <font>
+            <Font name="Sarabun Regular" size="16.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

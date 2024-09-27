@@ -1,0 +1,43 @@
+package ku.cs.models;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.UUID;
+
+public class AdvisorList {
+    private ArrayList<Advisor> advisors;
+
+    public AdvisorList() {
+        advisors = new ArrayList<>();
+    }
+
+    public void addNewAdvisor(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
+        username = username.trim();
+        password = password.trim();
+        name = name.trim();
+        status = status.trim();
+        profile = profile.trim();
+        role = role.trim();
+        email = email.trim();
+        if(!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !email.isEmpty()) {
+            Advisor exist = findAdvisorByUuid(uuid);
+            if(exist == null) {
+                advisors.add(new Advisor(username, password, name, date, status, profile, role, uuid, facultyUuid, departmentUuid, email));
+            }
+        }
+
+    }
+
+    public Advisor findAdvisorByUuid(UUID uuid) {
+        for (Advisor advisor : advisors) {
+            if (advisor.isUuid(uuid)) {
+                return advisor;
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<Advisor> getAdvisors() {
+        return advisors;
+    }
+}
