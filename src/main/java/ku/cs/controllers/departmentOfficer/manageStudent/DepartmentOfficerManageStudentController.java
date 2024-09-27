@@ -1,6 +1,8 @@
 package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -46,7 +48,6 @@ public class DepartmentOfficerManageStudentController {
     private DepartmentListFileDatasource departmentDatasource;
     private DepartmentOfficerListFileDatasource departmentOfficerDatasource;
 
-
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -74,6 +75,19 @@ public class DepartmentOfficerManageStudentController {
         roleLabel.setText(departmentOfficer.getRole());
 
         showTable(studentList);
+
+        studentTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {
+            @Override
+            public void changed(ObservableValue observable, Student oldValue, Student selectedStudent) {
+                if (selectedStudent != null) {
+                    try {
+                        FXRouter.goTo("department-officer-edit-student-page", selectedStudent.getUuid());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
 
     private void showTable(StudentList studentList) {
@@ -99,11 +113,19 @@ public class DepartmentOfficerManageStudentController {
             return new SimpleStringProperty("");
         });
 
+        studentTableView.getItems().clear();
+
         // Create a new mutable ObservableList
-        ObservableList<Student> observableStudentList = FXCollections.observableArrayList(studentList.getStudents());
+        // Filter the students by the department of the department officer
+        ObservableList<Student> filteredStudents = FXCollections.observableArrayList();
+        for (Student student : studentList.getStudents()) {
+            if (student.getDepartmentUuid().equals(departmentOfficer.getDepartmentUuid())) {
+                filteredStudents.add(student);
+            }
+        }
 
         // Wrap the ObservableList in a FilteredList
-        FilteredList<Student> filteredList = new FilteredList<>(observableStudentList, p -> true);
+        FilteredList<Student> filteredList = new FilteredList<>(filteredStudents, p -> true);
 
         // Add a listener to the searchField to filter the list as the user types
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
