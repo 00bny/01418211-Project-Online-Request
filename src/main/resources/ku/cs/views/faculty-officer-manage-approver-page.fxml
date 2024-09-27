@@ -121,7 +121,7 @@
             <Font name="Sarabun Regular" size="14.0" />
          </font>
       </MenuButton>
-      <TextField layoutX="544.0" layoutY="567.0" prefHeight="29.0" prefWidth="347.0" promptText="แก้ไขชื่อและนามสกุลของผู้อนุมัติ">
+      <TextField fx:id="nameApproverTextField" layoutX="544.0" layoutY="567.0" prefHeight="29.0" prefWidth="347.0" promptText="แก้ไขชื่อและนามสกุลของผู้อนุมัติ">
          <font>
             <Font name="Sarabun Regular" size="14.0" />
          </font>
