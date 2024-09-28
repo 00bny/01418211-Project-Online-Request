@@ -101,6 +101,14 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
+            else if(user.getRole().equals("แอดมิน")) {
+                try {
+                    FXRouter.setCurrentUserUuid(user.getUuid());
+                    FXRouter.goTo("dashboard");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
         } else {
             User checkUsername = userList.findUserByUsername(username);
             if (checkUsername == null) {

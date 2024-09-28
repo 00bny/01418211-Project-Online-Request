@@ -1,4 +1,4 @@
-package ku.cs.controllers;
+package ku.cs.controllers.advisor;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
@@ -30,16 +30,19 @@ public class StudentPersonalController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private AdvisorListFileDatasource advisorDatasource;
 
     private RequestList requestList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private AdvisorList advisorList;
 
     private Request request;
     private Student student;
     private Faculty faculty;
     private Department department;
+    private Advisor advisor;
 
     @FXML private TableView<Request> requestsTableView;
 
@@ -73,6 +76,9 @@ public class StudentPersonalController {
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
+
+        advisorDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
+        advisorList = advisorDatasource.readData();
 
         showTable(requestList);
 

@@ -65,50 +65,45 @@
                   <TableColumn fx:id="numDepartmentColumn" prefWidth="156.0" style="-fx-font-family: Sarabun;" text="จำนวนภาควิชา" />
                </columns>
             </TableView>
-            <TextField layoutX="95.0" layoutY="182.0" prefHeight="42.0" prefWidth="273.0" style="-fx-background-radius: 20;" text="ค้นหาคณะ">
+            <TextField fx:id="searchField" layoutX="95.0" layoutY="182.0" prefHeight="42.0" prefWidth="298.0" style="-fx-background-radius: 20;" text="ค้นหาคณะ">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font>
             </TextField>
-            <Label layoutX="622.0" layoutY="273.0" prefHeight="51.0" prefWidth="297.0" style="-fx-alignment: center;" text="แก้ไขข้อมูลคณะ" textAlignment="CENTER" textFill="#1e6f69">
+            <Label layoutX="630.0" layoutY="273.0" prefHeight="51.0" prefWidth="297.0" style="-fx-alignment: center;" text="แก้ไขข้อมูลคณะ" textAlignment="CENTER" textFill="#1e6f69">
                <font>
                   <Font name="Sarabun Regular" size="28.0" />
                </font>
             </Label>
-            <Label layoutX="623.0" layoutY="366.0" text="รหัสคณะ">
+            <Label layoutX="631.0" layoutY="366.0" text="รหัสคณะ">
                <font>
                   <Font name="Sarabun Regular" size="20.0" />
                </font>
             </Label>
-            <TextField layoutX="741.0" layoutY="360.0" prefHeight="38.0" prefWidth="179.0" style="-fx-background-radius: 20;" text="idOldFacultytTextField">
+            <TextField fx:id="idOldFacultytTextField" layoutX="749.0" layoutY="360.0" prefHeight="38.0" prefWidth="179.0" style="-fx-background-radius: 20;" text="idOldFacultytTextField">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font></TextField>
-            <Label layoutX="623.0" layoutY="462.0" text="ชื่อคณะ">
+            <Label layoutX="631.0" layoutY="462.0" text="ชื่อคณะ">
                <font>
                   <Font name="Sarabun Regular" size="20.0" />
                </font>
             </Label>
-            <TextField layoutX="741.0" layoutY="456.0" prefHeight="38.0" prefWidth="179.0" style="-fx-background-radius: 20;" text="nameOldFacultyTextField">
+            <TextField fx:id="nameOldFacultytTextField" layoutX="749.0" layoutY="456.0" prefHeight="38.0" prefWidth="179.0" style="-fx-background-radius: 20;" text="nameOldFacultyTextField">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font></TextField>
-            <Button layoutX="622.0" layoutY="548.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="302.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
+            <Button layoutX="630.0" layoutY="548.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="302.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font>
             </Button>
-            <Button layoutX="382.0" layoutY="182.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="73.0" style="-fx-background-radius: 20; -fx-background-color: #1e6f69;" text="ค้นหา" textFill="WHITE">
+            <Button layoutX="406.0" layoutY="182.0" mnemonicParsing="false" onAction="#onAddNewFacultyClick" prefHeight="42.0" prefWidth="161.0" style="-fx-background-radius: 20; -fx-background-color: #9747ff;" text="+เพิ่มคณะ" textFill="WHITE">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font>
             </Button>
-            <Button layoutX="469.0" layoutY="182.0" mnemonicParsing="false" onAction="#onAddNewFacultyClick" prefHeight="42.0" prefWidth="100.0" style="-fx-background-radius: 20; -fx-background-color: #9747ff;" text="+เพิ่มคณะ" textFill="WHITE">
-               <font>
-                  <Font name="Sarabun Regular" size="18.0" />
-               </font>
-            </Button>
-            <Label layoutX="98.0" layoutY="673.0" text="*โปรดเลือกข้อมูลในตารางเพื่อแก้ไข" textFill="#818181">
+            <Label layoutX="96.0" layoutY="669.0" text="*โปรดเลือกข้อมูลในตารางเพื่อแก้ไข" textFill="#818181">
                <font>
                   <Font name="Sarabun Regular" size="16.0" />
                </font>

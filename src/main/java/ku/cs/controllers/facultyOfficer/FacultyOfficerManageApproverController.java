@@ -1,6 +1,8 @@
 package ku.cs.controllers.facultyOfficer;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -22,6 +24,7 @@ public class FacultyOfficerManageApproverController {
     @FXML private MenuButton changePositionMenuButton;
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
+    @FXML private TextField nameApproverTextField;
 
     private ApproverList approverList;
     private FacultyList facultyList;
@@ -63,6 +66,20 @@ public class FacultyOfficerManageApproverController {
         showSelectPositionMenuButton(facultyOfficer);
         showChangePositionMenuButton(facultyOfficer);
         showTable(approverList);
+
+        approverTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Approver>() {
+            @Override
+            public void changed(ObservableValue observable, Approver oldValue, Approver selectedApprover) {
+                if (selectedApprover != null) {
+                    try {
+                        nameApproverTextField.setText(selectedApprover.getName());
+                        changePositionMenuButton.setText(selectedApprover.getPosition());
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
 
     private void showSelectPositionMenuButton(FacultyOfficer facultyOfficer) {

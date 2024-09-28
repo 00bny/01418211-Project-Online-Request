@@ -6,6 +6,7 @@ public class Faculty {
     private UUID facultyUuid;
     private String facultyId;
     private String facultyName;
+    private int numDepartments;
 
     public Faculty(UUID facultyUuid, String facultyId, String facultyName) {
         this.facultyUuid = facultyUuid;
@@ -28,5 +29,9 @@ public class Faculty {
 
     public String getFacultyName() {
         return facultyName;
+    }
+
+    public void setNumDepartments(int numDepartments) {
+        this.numDepartments = numDepartments;
     }
 }
