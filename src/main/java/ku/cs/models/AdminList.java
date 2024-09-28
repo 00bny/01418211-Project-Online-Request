@@ -11,7 +11,7 @@ public class AdminList {
         admins = new ArrayList<>();
     }
 
-    public void addNewStudent(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid) {
+    public void addNewAdmin(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid) {
         username = username.trim();
         password = password.trim();
         name = name.trim();
@@ -33,5 +33,9 @@ public class AdminList {
             }
         }
         return null;
+    }
+
+    public ArrayList<Admin> getAdmins() {
+        return admins;
     }
 }

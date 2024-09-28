@@ -31,7 +31,7 @@ public class LoginController {
 
     private UserList userList;
 
-    private Datasource<UserList> datasource;
+    private Datasource<UserList> UserListDatasource;
 
 
     @FXML
@@ -59,8 +59,8 @@ public class LoginController {
         String username = usernameTextField.getText().trim();
         String password = passwordTextField.getText().trim();
 
-        datasource = new UserListFileDatasource("data", "role");
-        userList = datasource.readData();
+        userList = new UserList();
+        userList.readUser();
 
         User user = userList.login(username, password);
 
