@@ -82,17 +82,17 @@ public class TrackRequestController {
                 if (selectedRequest != null) {
                     try {
                         String requestType = selectedRequest.getType();
-//                        if (requestType.equals("คำร้องทั่วไป (ใบแทนปริญญาบัตรสูญหาย/ชำรุด)"))
-//                            FXRouter.goTo("faculty-officer-replace-certificate-request-page", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อตัว)"))
-//                            FXRouter.goTo("faculty-officer-change-name-request-page", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อสกุล)"))
-//                            FXRouter.goTo("faculty-officer-change-surname-request-page", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องทั่วไป (อื่นๆ)"))
-//                            FXRouter.goTo("faculty-officer-other-request-page", selectedRequest.getUuid());
+                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
+                            FXRouter.goTo("replace-certificate-request-detail", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
+                            FXRouter.goTo("change-name-request-detail", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
+                            FXRouter.goTo("change-surname-request-detail", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
+                            FXRouter.goTo("other-request-detail", selectedRequest.getUuid());
 //                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
 //                            FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
-                        if (requestType.equals("คำร้องขอลาออก"))
+                        else if (requestType.equals("คำร้องขอลาออก"))
                             FXRouter.goTo("resign-request-detail", selectedRequest.getUuid());
                     } catch (IOException e) {
                         throw new RuntimeException(e);

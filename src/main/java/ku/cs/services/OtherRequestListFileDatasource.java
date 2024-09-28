@@ -2,8 +2,6 @@ package ku.cs.services;
 
 import ku.cs.models.OtherRequest;
 import ku.cs.models.OtherRequestList;
-import ku.cs.models.ResignRequest;
-import ku.cs.models.ResignRequestList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -22,7 +20,6 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
         checkFileIsExisted();
     }
 
-    // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
     private void checkFileIsExisted() {
         File file = new File(mainDirectoryName, subDirectoryName);
         if (!file.exists()) {
@@ -45,7 +42,6 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
         String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
-        // เตรียม object ที่ใช้ในการอ่านไฟล์
         FileInputStream fileInputStream = null;
 
         try {
@@ -91,7 +87,6 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
         String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
-        // เตรียม object ที่ใช้ในการเขียนไฟล์
         FileOutputStream fileOutputStream = null;
 
         try {
@@ -107,7 +102,6 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
         BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
 
         try {
-            // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (OtherRequest otherRequest : data.getOtherRequests()) {
                 String line = otherRequest.getDate() + "," + otherRequest.getStatus() + "," + otherRequest.getType() + "," + otherRequest.getUuid() + "," + otherRequest.getStudentUuid() + "," + otherRequest.getApproverUuid() + "," + otherRequest.getReason();
                 buffer.append(line);

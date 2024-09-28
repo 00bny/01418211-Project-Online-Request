@@ -2,21 +2,18 @@ package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.ResignRequestListDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.UUID;
 
-public class FormatDetail {
-
+public class ChangeNameRequestDetailController {
     @FXML
     private Circle circle;
 
@@ -29,17 +26,41 @@ public class FormatDetail {
     @FXML
     private Label roleLabel;
 
+    @FXML
+    private Label dateLabel;
+
+    @FXML
+    private Label timeLabel;
+
+    @FXML
+    private Label statusLabel;
+
+    @FXML
+    private Label subTypeLabel;
+
+    @FXML
+    private Label oldNameThaiLabel;
+
+    @FXML
+    private Label newNameThaiLabel;
+
+    @FXML
+    private Label oldNameEngLabel;
+
+    @FXML
+    private Label newNameEngLabel;
+
     private Student student;
     private Request request;
-    private ResignRequest resignRequest;
+    private ChangeNameRequest changeNameRequest;
 
     private StudentList studentList;
     private RequestList requestList;
-    private ResignRequestList resignRequestList;
+    private ChangeNameRequestList changeNameRequestList;
 
     private Datasource<StudentList> studentListDatasource;
     private Datasource<RequestList> requestListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
+    private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -62,11 +83,22 @@ public class FormatDetail {
         requestList.readRequest();
 
         UUID requestUuid = (UUID) FXRouter.getData();
-        request = requestList.findRequestByUuid(requestUuid);
-        resignRequest = (ResignRequest) request;
+        request = requestList.findLatestRequestByUuid(requestUuid);
+        changeNameRequest = (ChangeNameRequest) request;
 
-        resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
-        resignRequestList = resignRequestListDatasource.readData();
+        changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
+        changeNameRequestList = changeNameRequestListDatasource.readData();
+
+        String[] parts = changeNameRequest.getDate().toString().split("T");
+        dateLabel.setText(parts[0]);
+        timeLabel.setText(parts[1]);
+        statusLabel.setText(changeNameRequest.getStatus());
+        String[] type = changeNameRequest.getType().split("T");
+        subTypeLabel.setText(type[1]);
+        oldNameThaiLabel.setText(changeNameRequest.getOldNameThai());
+        newNameThaiLabel.setText(changeNameRequest.getNewNameThai());
+        oldNameEngLabel.setText(changeNameRequest.getOldNameEng());
+        newNameEngLabel.setText(changeNameRequest.getNewNameEng());
     }
 
     @FXML
@@ -90,11 +122,9 @@ public class FormatDetail {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("track-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
-
 }

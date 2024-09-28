@@ -1,16 +1,20 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.services.FXRouter;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class ChangeSurnameRequestController {
-
     @FXML
     private Circle circle;
 
@@ -18,12 +22,61 @@ public class ChangeSurnameRequestController {
     private ImageView KULogoView;
 
     @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    @FXML
+    private TextField oldSurnameThaiTextField;
+
+    @FXML
+    private TextField newSurnameThaiTextField;
+
+    @FXML
+    private TextField oldSurnameEngTextField;
+
+    @FXML
+    private TextField newSurnameEngTextField;
+
+    private Student student;
+    private Request request;
+    private ChangeSurnameRequest changeSurnameRequest;
+
+    private StudentList studentList;
+    private RequestList requestList;
+    private ChangeSurnameRequestList changeSurnameRequestList;
+
+    private Datasource<StudentList> studentListDatasource;
+    private Datasource<RequestList> requestListDatasource;
+    private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
+
+    @FXML
     public void initialize() {
-        // Setting up images
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
-        KULogoView.setImage(logo);
+        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(logoPicture);
+
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID uuid = FXRouter.getCurrentUserUuid();
+        student = studentList.findStudentByUuid(uuid);
+
+        nameLabel.setText(student.getName());
+        roleLabel.setText(student.getRole());
+
+        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        circle.setFill(new ImagePattern(userPicture));
+
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        UUID requestUuid = (UUID) FXRouter.getData();
+        request = requestList.findRequestByUuid(requestUuid);
+        changeSurnameRequest = (ChangeSurnameRequest) request;
+
+        changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
+        changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
     }
 
     @FXML
@@ -48,6 +101,21 @@ public class ChangeSurnameRequestController {
     public void onBackButtonClick() {
         try {
             FXRouter.goTo("create-request");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSubmitButtonClick() {
+        String oldSurnameThai = oldSurnameThaiTextField.getText();
+        String newSurnameThai = newSurnameThaiTextField.getText();
+        String oldSurnameEng = oldSurnameEngTextField.getText();
+        String newSurnameEng = newSurnameEngTextField.getText();
+        changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
+        try {
+            FXRouter.goTo("track-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -1,9 +1,6 @@
 package ku.cs.models;
 
-import ku.cs.services.ApproverListFileDatasource;
-import ku.cs.services.OtherRequestListFileDatasource;
-import ku.cs.services.ResignRequestListDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.services.*;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -13,9 +10,15 @@ public class RequestList {
 
     private ResignRequestList resignRequestList;
     private OtherRequestList otherRequestList;
+    private ReplaceCertificateRequestList replaceCertificateRequestList;
+    private ChangeNameRequestList changeNameRequestList;
+    private ChangeSurnameRequestList changeSurnameRequestList;
 
     private ResignRequestListDatasource resignRequestListDatasource;
     private OtherRequestListFileDatasource otherRequestListFileDatasource;
+    private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestListFileDatasource;
+    private ChangeNameRequestListFileDatasource changeNameRequestListFileDatasource;
+    private ChangeSurnameRequestListFileDatasource changeSurnameRequestListFileDatasource;
 
     public RequestList() {
         requests = new ArrayList<>();
@@ -23,12 +26,22 @@ public class RequestList {
 
     public ArrayList<Request> readRequest() {
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
-        resignRequestList = resignRequestListDatasource.readData();
-        requests.addAll(resignRequestList.getResignRequests());
-
         otherRequestListFileDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
+        replaceCertificateRequestListFileDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","replace-certificate-request.csv");
+        changeNameRequestListFileDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
+        changeSurnameRequestListFileDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
+
+        resignRequestList = resignRequestListDatasource.readData();
         otherRequestList = otherRequestListFileDatasource.readData();
+        replaceCertificateRequestList = replaceCertificateRequestListFileDatasource.readData();
+        changeNameRequestList = changeNameRequestListFileDatasource.readData();
+        changeSurnameRequestList = changeSurnameRequestListFileDatasource.readData();
+
+        requests.addAll(resignRequestList.getResignRequests());
         requests.addAll(otherRequestList.getOtherRequests());
+        requests.addAll(replaceCertificateRequestList.getReplaceCertificateRequests());
+        requests.addAll(changeNameRequestList.getChangeNameRequests());
+        requests.addAll(changeSurnameRequestList.getChangeSurnameRequests());
 
         return requests;
     }

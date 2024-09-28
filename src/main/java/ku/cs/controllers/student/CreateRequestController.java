@@ -28,15 +28,19 @@ public class CreateRequestController {
 
     private Student student;
 ;
-
     private StudentList studentList;
-    private RequestList requestList;
     private ResignRequestList resignRequestList;
     private OtherRequestList otherRequestList;
+    private ReplaceCertificateRequestList replaceCertificateRequestList;
+    private ChangeNameRequestList changeNameRequestList;
+    private ChangeSurnameRequestList changeSurnameRequestList;
 
     private Datasource<StudentList> studentListDatasource;
     private Datasource<ResignRequestList> resignRequestListDatasource;
     private Datasource<OtherRequestList> otherRequestListDatasource;
+    private Datasource<ReplaceCertificateRequestList> replaceCertificateRequestListDatasource;
+    private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
+    private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -55,11 +59,25 @@ public class CreateRequestController {
         Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
         circle.setFill(new ImagePattern(userPicture));
 
-        requestList = new RequestList();
-        requestList.readRequest();
-
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
+
+        otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
+        otherRequestList = otherRequestListDatasource.readData();
+
+        otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
+        otherRequestList = otherRequestListDatasource.readData();
+
+        replaceCertificateRequestListDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","replace-certificate-request.csv");
+        replaceCertificateRequestList = replaceCertificateRequestListDatasource.readData();
+
+        changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
+        changeNameRequestList = changeNameRequestListDatasource.readData();
+
+        changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
+        changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
+
+
     }
 
     @FXML
@@ -83,27 +101,57 @@ public class CreateRequestController {
     @FXML
     public void onAddReplaceCertificateRequestButtonClick() {
         try {
-            FXRouter.goTo("replace-certificate-request");
+            if (student == null) {
+                throw new IllegalStateException("Student cannot be null");
+            }
+
+            UUID newRequestUuid = UUID.randomUUID();
+            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
+
+            FXRouter.goTo("replace-certificate-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to load the resign request screen", e);
+        } catch (IllegalStateException e) {
+            System.err.println("Error occurred: " + e.getMessage());
         }
     }
 
     @FXML
     public void onAddChangeNameRequestButtonClick() {
         try {
-            FXRouter.goTo("change-name-request");
+            if (student == null) {
+                throw new IllegalStateException("Student cannot be null");
+            }
+
+            UUID newRequestUuid = UUID.randomUUID();
+            changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-","-","-","-");
+            changeNameRequestListDatasource.writeData(changeNameRequestList);
+
+            FXRouter.goTo("change-name-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to load the resign request screen", e);
+        } catch (IllegalStateException e) {
+            System.err.println("Error occurred: " + e.getMessage());
         }
     }
 
     @FXML
     public void onAddChangeSurnameRequestButtonClick() {
         try {
-            FXRouter.goTo("change-surname-request");
+            if (student == null) {
+                throw new IllegalStateException("Student cannot be null");
+            }
+
+            UUID newRequestUuid = UUID.randomUUID();
+            changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-","-","-","-");
+            changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
+
+            FXRouter.goTo("change-surname-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to load the resign request screen", e);
+        } catch (IllegalStateException e) {
+            System.err.println("Error occurred: " + e.getMessage());
         }
     }
 
@@ -114,20 +162,11 @@ public class CreateRequestController {
                 throw new IllegalStateException("Student cannot be null");
             }
 
-            if (requestList == null) {
-                throw new IllegalStateException("Request list cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
-            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            otherRequestListDatasource.writeData(otherRequestList);
 
-            for(Request request: requestList.getRequests()) {
-                if(request.getType().equals("คำร้องขอลาออก")) {
-
-                    resignRequestListDatasource.writeData(resignRequestList);
-                }
-            }
-            FXRouter.goTo("resign-request", newRequestUuid);
+            FXRouter.goTo("other-request", newRequestUuid);
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the resign request screen", e);
         } catch (IllegalStateException e) {
@@ -151,19 +190,10 @@ public class CreateRequestController {
                 throw new IllegalStateException("Student cannot be null");
             }
 
-            if (requestList == null) {
-                throw new IllegalStateException("Request list cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
             resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            resignRequestListDatasource.writeData(resignRequestList);
 
-            for(Request request: requestList.getRequests()) {
-                if(request.getType().equals("คำร้องขอลาออก")) {
-
-                    resignRequestListDatasource.writeData(resignRequestList);
-                }
-            }
             FXRouter.goTo("resign-request", newRequestUuid);
         } catch (IOException e) {
             throw new RuntimeException("Failed to load the resign request screen", e);
