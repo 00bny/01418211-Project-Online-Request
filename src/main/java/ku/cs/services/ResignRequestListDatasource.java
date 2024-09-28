@@ -109,7 +109,7 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (ResignRequest resignRequest : data.getResignRequests()) {
-                String line = resignRequest.getDate() + "," + resignRequest.getStatus() + "," + resignRequest.getType() + "," + resignRequest.getUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getReason();
+                String line = resignRequest.getDate() + "," + resignRequest.getStatus() + "," + resignRequest.getType() + "," + resignRequest.getUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getApproverUuid() + "," + resignRequest.getReason();
                 buffer.append(line);
                 buffer.append("\n");
             }

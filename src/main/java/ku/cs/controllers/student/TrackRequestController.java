@@ -114,7 +114,12 @@ public class TrackRequestController {
             return new SimpleStringProperty(dateTime.toLocalTime().toString());
         });
 
-        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        typeColumn.setCellValueFactory(cellData -> {
+            String type = cellData.getValue().getType();
+            String[] parts = type.split("T");
+            return new SimpleStringProperty(parts[0]);
+        });
+
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         requestsTableView.getItems().clear();

@@ -1,5 +1,8 @@
 package ku.cs.models;
 
+import ku.cs.services.OtherRequestListFileDatasource;
+import ku.cs.services.ResignRequestListDatasource;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -7,7 +10,18 @@ import java.util.UUID;
 public class UserList {
     private ArrayList<User> users;
 
+    private StudentList studentList;
+    private AdvisorList advisorList;
+    private DepartmentList departmentList;
+    private FacultyList facultyList;
+
     public UserList() { users = new ArrayList<>(); }
+
+    public ArrayList<User> readUser() {
+
+
+        return requests;
+    }
 
     public User findUserByUsername(String username) {
         for (User user : users) {

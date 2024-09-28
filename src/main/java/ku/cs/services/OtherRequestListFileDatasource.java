@@ -1,0 +1,129 @@
+package ku.cs.services;
+
+import ku.cs.models.OtherRequest;
+import ku.cs.models.OtherRequestList;
+import ku.cs.models.ResignRequest;
+import ku.cs.models.ResignRequestList;
+
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public class OtherRequestListFileDatasource implements Datasource<OtherRequestList> {
+    private String mainDirectoryName;
+    private String subDirectoryName;
+    private String fileName;
+
+    public OtherRequestListFileDatasource(String mainDirectoryName, String subDirectoryName, String fileName) {
+        this.mainDirectoryName = mainDirectoryName;
+        this.subDirectoryName = subDirectoryName;
+        this.fileName = fileName;
+        checkFileIsExisted();
+    }
+
+    // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
+    private void checkFileIsExisted() {
+        File file = new File(mainDirectoryName, subDirectoryName);
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
+        file = new File(filePath);
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    @Override
+    public OtherRequestList readData() {
+        OtherRequestList otherRequestList = new OtherRequestList();
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
+        File file = new File(filePath);
+
+        // เตรียม object ที่ใช้ในการอ่านไฟล์
+        FileInputStream fileInputStream = null;
+
+        try {
+            fileInputStream = new FileInputStream(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        InputStreamReader inputStreamReader = new InputStreamReader(
+                fileInputStream,
+                StandardCharsets.UTF_8
+        );
+        BufferedReader buffer = new BufferedReader(inputStreamReader);
+
+        String line = "";
+        try {
+            while ( (line = buffer.readLine()) != null ){
+                if (line.equals("")) continue;
+
+                String[] data = line.split(",");
+
+                LocalDateTime date= LocalDateTime.parse(data[0].trim());
+                String status = data[1].trim();
+                String type = data[2].trim();
+                UUID uuid = UUID.fromString(data[3].trim());
+                UUID studentUuid = UUID.fromString(data[4].trim());
+                UUID approverUuid = UUID.fromString(data[5].trim());
+                String reason = data[6].trim();
+
+                otherRequestList.addNewOtherRequestList(date, status, type, uuid, studentUuid, approverUuid, reason);
+
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return otherRequestList;
+    }
+
+    @Override
+    public void writeData(OtherRequestList data) {
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
+        File file = new File(filePath);
+
+        // เตรียม object ที่ใช้ในการเขียนไฟล์
+        FileOutputStream fileOutputStream = null;
+
+        try {
+            fileOutputStream = new FileOutputStream(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+                fileOutputStream,
+                StandardCharsets.UTF_8
+        );
+        BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
+
+        try {
+            // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
+            for (OtherRequest otherRequest : data.getOtherRequests()) {
+                String line = otherRequest.getDate() + "," + otherRequest.getStatus() + "," + otherRequest.getType() + "," + otherRequest.getUuid() + "," + otherRequest.getStudentUuid() + "," + otherRequest.getApproverUuid() + "," + otherRequest.getReason();
+                buffer.append(line);
+                buffer.append("\n");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                buffer.flush();
+                buffer.close();
+            }
+            catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }
+
+    }
+}

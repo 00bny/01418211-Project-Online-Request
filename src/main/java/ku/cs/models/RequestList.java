@@ -1,6 +1,7 @@
 package ku.cs.models;
 
 import ku.cs.services.ApproverListFileDatasource;
+import ku.cs.services.OtherRequestListFileDatasource;
 import ku.cs.services.ResignRequestListDatasource;
 import ku.cs.services.StudentListFileDatasource;
 
@@ -11,7 +12,10 @@ public class RequestList {
     private ArrayList<Request> requests;
 
     private ResignRequestList resignRequestList;
+    private OtherRequestList otherRequestList;
+
     private ResignRequestListDatasource resignRequestListDatasource;
+    private OtherRequestListFileDatasource otherRequestListFileDatasource;
 
     public RequestList() {
         requests = new ArrayList<>();
@@ -20,9 +24,12 @@ public class RequestList {
     public ArrayList<Request> readRequest() {
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
-        for (ResignRequest resignRequest : resignRequestList.getResignRequests()) {
-            requests.add(resignRequest);
-        }
+        requests.addAll(resignRequestList.getResignRequests());
+
+        otherRequestListFileDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
+        otherRequestList = otherRequestListFileDatasource.readData();
+        requests.addAll(otherRequestList.getOtherRequests());
+
         return requests;
     }
 
