@@ -28,6 +28,12 @@ public class StudentList {
         }
     }
 
+    public void addNewStudentObject(Student student) {
+        if (!students.contains(student) && student != null) {
+            students.add(student);
+        }
+    }
+
     public Student findStudentByUuid(UUID uuid) {
         for (Student student : students) {
             if (student.isUuid(uuid)) {
