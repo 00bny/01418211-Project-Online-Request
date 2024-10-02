@@ -12,12 +12,11 @@ public class ResignRequestList {
     }
 
     public void addNewResignRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
-        status = status.trim();
-        type = type.trim();
-        reason = reason.trim();
-        if(!status.isEmpty() && !type.isEmpty() && !reason.isEmpty()) {
-            resignRequests.add(new ResignRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
-        }
+        resignRequests.add(new ResignRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
+    }
+
+    public void removeResignRequestListByUuid(UUID uuid) {
+        resignRequests.removeIf(resignRequest -> resignRequest.getUuid().equals(uuid));
     }
 
     public ArrayList<ResignRequest> getResignRequests() {

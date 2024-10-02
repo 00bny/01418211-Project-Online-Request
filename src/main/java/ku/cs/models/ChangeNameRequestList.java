@@ -12,15 +12,11 @@ public class ChangeNameRequestList {
     }
 
     public void addNewChangeNameRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldNameThai, String newNameThai, String oldNameEng, String newNameEng) {
-        status = status.trim();
-        type = type.trim();
-        oldNameThai = oldNameThai.trim();
-        newNameThai = newNameThai.trim();
-        oldNameEng = oldNameEng.trim();
-        newNameEng = newNameEng.trim();
-        if(!status.isEmpty() && !type.isEmpty() && !oldNameThai.isEmpty() && !newNameThai.isEmpty() && !oldNameEng.isEmpty() && !newNameEng.isEmpty()) {
-            changeNameRequests.add(new ChangeNameRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, oldNameThai, newNameThai, oldNameEng, newNameEng));
-        }
+        changeNameRequests.add(new ChangeNameRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, oldNameThai, newNameThai, oldNameEng, newNameEng));
+    }
+
+    public void removeChangeNameRequestListByUuid(UUID uuid) {
+        changeNameRequests.removeIf(changeNameRequest -> changeNameRequest.getUuid().equals(uuid));
     }
 
     public ArrayList<ChangeNameRequest> getChangeNameRequests() {

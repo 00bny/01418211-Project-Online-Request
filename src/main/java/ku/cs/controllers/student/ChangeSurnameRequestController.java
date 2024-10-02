@@ -1,6 +1,8 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -12,6 +14,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 public class ChangeSurnameRequestController {
@@ -39,6 +42,8 @@ public class ChangeSurnameRequestController {
     @FXML
     private TextField newSurnameEngTextField;
 
+    private UUID requestUuid;
+
     private Student student;
     private Request request;
     private ChangeSurnameRequest changeSurnameRequest;
@@ -50,6 +55,9 @@ public class ChangeSurnameRequestController {
     private Datasource<StudentList> studentListDatasource;
     private Datasource<RequestList> requestListDatasource;
     private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
+
+    private CustomAlert errorAlert;
+    private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
@@ -71,12 +79,15 @@ public class ChangeSurnameRequestController {
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
+        requestUuid = (UUID) FXRouter.getData();
         request = requestList.findRequestByUuid(requestUuid);
         changeSurnameRequest = (ChangeSurnameRequest) request;
 
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
     }
 
     @FXML
@@ -99,10 +110,15 @@ public class ChangeSurnameRequestController {
 
     @FXML
     public void onBackButtonClick() {
-        try {
-            FXRouter.goTo("create-request");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
+        if (result.get() == ButtonType.OK){
+            changeSurnameRequestList.removeChangeSurnameRequestListByUuid(requestUuid);
+            changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
+            try {
+                FXRouter.goTo("create-request");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
@@ -112,6 +128,12 @@ public class ChangeSurnameRequestController {
         String newSurnameThai = newSurnameThaiTextField.getText();
         String oldSurnameEng = oldSurnameEngTextField.getText();
         String newSurnameEng = newSurnameEngTextField.getText();
+
+        if (oldSurnameThai.isEmpty() || newSurnameThai.isEmpty() || oldSurnameEng.isEmpty() || newSurnameEng.isEmpty()) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
         changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {

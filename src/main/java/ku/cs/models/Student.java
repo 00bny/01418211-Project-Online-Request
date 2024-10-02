@@ -67,4 +67,15 @@ public class Student extends User {
     public void setAdvisorUuid(UUID advisorUuid) {
         this.advisorUuid = advisorUuid;
     }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id='" + id + '\'' +
+                ", facultyUuid=" + facultyUuid +
+                ", departmentUuid=" + departmentUuid +
+                ", email='" + email + '\'' +
+                ", advisorUuid=" + advisorUuid +
+                '}';
+    }
 }

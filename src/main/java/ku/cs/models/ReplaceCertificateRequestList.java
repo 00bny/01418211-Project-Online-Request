@@ -12,12 +12,11 @@ public class ReplaceCertificateRequestList {
     }
 
     public void addNewReplaceCertificateRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
-        status = status.trim();
-        type = type.trim();
-        reason = reason.trim();
-        if(!status.isEmpty() && !type.isEmpty() && !reason.isEmpty()) {
-            replaceCertificateRequests.add(new ReplaceCertificateRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
-        }
+        replaceCertificateRequests.add(new ReplaceCertificateRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
+    }
+
+    public void removeReplaceCertificateRequestListByUuid(UUID uuid) {
+        replaceCertificateRequests.removeIf(replaceCertificateRequest -> replaceCertificateRequest.getUuid().equals(uuid));
     }
 
     public ArrayList<ReplaceCertificateRequest> getReplaceCertificateRequests() {

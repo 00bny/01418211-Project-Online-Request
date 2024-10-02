@@ -1,6 +1,7 @@
 package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -63,6 +64,7 @@ public class SettingController {
     @FXML
     private TextField confirmNewPasswordTextField;
 
+    private CustomAlert alert;
 
     @FXML
     public void initialize() {
@@ -94,6 +96,7 @@ public class SettingController {
         Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
         circle.setFill(new ImagePattern(userPicture));
 
+        alert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -130,10 +133,24 @@ public class SettingController {
         String newPassword = newPasswordTextField.getText();
         String confirmNewPassword = confirmNewPasswordTextField.getText();
 
-        if(student.validatePassword(oldPassword) && newPassword.equals(confirmNewPassword)) {
-            student.setPassword(newPassword);
+        if (oldPassword.isEmpty() || newPassword.isEmpty() || confirmNewPassword.isEmpty()) {
+            alert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
         }
+
+        if (!student.validatePassword(oldPassword)) {
+            alert.showAlert("Error","รหัสผ่านเก่าไม่ถูกต้อง กรุณาตรวจสอบและกรอกใหม่อีกครั้ง");
+            return;
+        }
+
+        if (!newPassword.equals(confirmNewPassword)) {
+            alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
+            return;
+        }
+
+        student.setPassword(newPassword);
         studentDatasource.writeData(studentList);
+
         try {
             FXRouter.goTo("login");
         } catch (IOException e) {
