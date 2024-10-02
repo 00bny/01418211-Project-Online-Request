@@ -115,7 +115,7 @@ public class ReplaceCertificateRequestController {
 
         if (selectedRadioButton != null) {
             String selectedText = selectedRadioButton.getText();
-            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), replaceCertificateRequest.getApproverUuid(), selectedText);
+            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), replaceCertificateRequest.getApproverUuid(), null, selectedText);
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
             try {
                 FXRouter.goTo("track-request");

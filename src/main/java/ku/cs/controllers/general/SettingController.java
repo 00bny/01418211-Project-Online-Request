@@ -2,6 +2,7 @@ package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -52,6 +53,16 @@ public class SettingController {
 
     @FXML
     private Label emailLabel;
+
+    @FXML
+    private TextField oldPasswordTextField;
+
+    @FXML
+    private TextField newPasswordTextField;
+
+    @FXML
+    private TextField confirmNewPasswordTextField;
+
 
     @FXML
     public void initialize() {
@@ -105,9 +116,26 @@ public class SettingController {
 
     @FXML
     public void onLogoutButtonClick() {
-        FXRouter.clearCurrentUserUuid(); // Clear the user data
+        FXRouter.clearCurrentUserUuid();
         try {
-            FXRouter.goTo("login"); // Navigate back to the login page
+            FXRouter.goTo("login");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onChangePasswordButtonClick() {
+        String oldPassword = oldPasswordTextField.getText();
+        String newPassword = newPasswordTextField.getText();
+        String confirmNewPassword = confirmNewPasswordTextField.getText();
+
+        if(student.validatePassword(oldPassword) && newPassword.equals(confirmNewPassword)) {
+            student.setPassword(newPassword);
+        }
+        studentDatasource.writeData(studentList);
+        try {
+            FXRouter.goTo("login");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

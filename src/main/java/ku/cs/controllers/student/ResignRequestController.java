@@ -103,7 +103,7 @@ public class ResignRequestController {
     @FXML
     public void onSubmitButtonClick() {
         String reason = reasonTextArea.getText();
-        resignRequestList.addNewResignRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), reason);
+        resignRequestList.addNewResignRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, reason);
         resignRequestListDatasource.writeData(resignRequestList);
         try {
             FXRouter.goTo("track-request");

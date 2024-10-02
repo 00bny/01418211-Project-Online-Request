@@ -1,6 +1,9 @@
 package ku.cs.controllers.general;
 
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -57,6 +60,8 @@ public class RegisterController {
         studentList = studentListFileDatasource.readData();
     }
 
+
+
     @FXML
     public void onCreateAccountButtonClick() throws Exception {
         String name = nameTextField.getText();
@@ -67,27 +72,42 @@ public class RegisterController {
         String password = passwordTextField.getText();
         String confirmPassword = confirmPasswordTextField.getText();
 
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("เกิดข้อผิดพลาด");
+        alert.setHeaderText(null);
+
         if (name.isEmpty() || surname.isEmpty() || id.isEmpty() || email.isEmpty() ||
                 username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-            throw new IllegalArgumentException("All fields must be filled!");
+            alert.setContentText("กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            alert.showAndWait();
+            return;
         }
 
         if (!password.equals(confirmPassword)) {
-            throw new IllegalArgumentException("Passwords do not match!");
+            throw new IllegalArgumentException("รหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
         }
 
         boolean studentFound = false;
         for (Student student : studentList.getStudents()) {
             String parts[] = student.getName().split(" ");
             if (parts[0].equals(name) && parts[1].equals(surname) && student.getId().equals(id) && student.getEmail().equals(email)) {
-                studentList.getStudents().remove(student);
-
+//                studentList.getStudents().remove(student);
+//
+//                UUID uuid = UUID.randomUUID();
+//                String fullName = String.join(" ", name, surname);
+//                Student newStudent = new Student(username, password, fullName, LocalDateTime.now(), "active", "/images/profile.png", "นักศึกษา", uuid, id, student.getFacultyUuid(), student.getDepartmentUuid(), email, student.getAdvisorUuid());
+//
+//                newStudent.setPassword(password);
+//                studentList.addNewStudentObject(newStudent);
+//                studentFound = true;
+//                break;
                 UUID uuid = UUID.randomUUID();
-                String fullName = String.join(" ", name, surname);
-                Student newStudent = new Student(username, password, fullName, LocalDateTime.now(), "active", "/images/profile.png", "นักศึกษา", uuid, id, student.getFacultyUuid(), student.getDepartmentUuid(), email, student.getAdvisorUuid());
-
-                newStudent.setPassword(password);
-                studentList.addNewStudentObject(newStudent);
+                student.setUsername(username);
+                student.setPassword(password);
+                student.setUuid(uuid);
+                student.setDate(LocalDateTime.now());
+                student.setStatus("active");
+                student.setProfile("/images/profile.png");
                 studentFound = true;
                 break;
             }

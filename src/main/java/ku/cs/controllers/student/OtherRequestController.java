@@ -101,7 +101,7 @@ public class OtherRequestController {
     @FXML
     public void onSubmitButtonClick() {
         String reason = reasonTextArea.getText();
-        otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), otherRequest.getApproverUuid(), reason);
+        otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), otherRequest.getApproverUuid(), null, reason);
         otherRequestListDatasource.writeData(otherRequestList);
         try {
             FXRouter.goTo("track-request");

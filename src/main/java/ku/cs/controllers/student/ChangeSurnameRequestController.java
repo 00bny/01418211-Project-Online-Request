@@ -112,7 +112,7 @@ public class ChangeSurnameRequestController {
         String newSurnameThai = newSurnameThaiTextField.getText();
         String oldSurnameEng = oldSurnameEngTextField.getText();
         String newSurnameEng = newSurnameEngTextField.getText();
-        changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
             FXRouter.goTo("track-request");

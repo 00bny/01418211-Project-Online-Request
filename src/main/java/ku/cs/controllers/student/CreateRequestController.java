@@ -106,7 +106,7 @@ public class CreateRequestController {
             }
 
             UUID newRequestUuid = UUID.randomUUID();
-            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
 
             FXRouter.goTo("replace-certificate-request", newRequestUuid);
@@ -125,7 +125,7 @@ public class CreateRequestController {
             }
 
             UUID newRequestUuid = UUID.randomUUID();
-            changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-","-","-","-");
+            changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
             changeNameRequestListDatasource.writeData(changeNameRequestList);
 
             FXRouter.goTo("change-name-request", newRequestUuid);
@@ -144,7 +144,7 @@ public class CreateRequestController {
             }
 
             UUID newRequestUuid = UUID.randomUUID();
-            changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-","-","-","-");
+            changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
             changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
 
             FXRouter.goTo("change-surname-request", newRequestUuid);
@@ -163,7 +163,7 @@ public class CreateRequestController {
             }
 
             UUID newRequestUuid = UUID.randomUUID();
-            otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             otherRequestListDatasource.writeData(otherRequestList);
 
             FXRouter.goTo("other-request", newRequestUuid);
@@ -191,7 +191,7 @@ public class CreateRequestController {
             }
 
             UUID newRequestUuid = UUID.randomUUID();
-            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             resignRequestListDatasource.writeData(resignRequestList);
 
             FXRouter.goTo("resign-request", newRequestUuid);
