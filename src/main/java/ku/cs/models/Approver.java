@@ -43,4 +43,12 @@ public class Approver {
     public UUID getDepartmentUuid() {
         return departmentUuid;
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPosition(String position) {
+        this.position = position;
+    }
 }
