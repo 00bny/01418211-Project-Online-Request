@@ -69,9 +69,10 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
                 UUID uuid = UUID.fromString(data[3].trim());
                 UUID studentUuid = UUID.fromString(data[4].trim());
                 UUID approverUuid = UUID.fromString(data[5].trim());
-                String reason = data[6].trim();
+                String rejectionReason = data[6].trim();
+                String reason = data[7].trim();
 
-                otherRequestList.addNewOtherRequestList(date, status, type, uuid, studentUuid, approverUuid, reason);
+                otherRequestList.addNewOtherRequestList(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 
@@ -103,7 +104,7 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
 
         try {
             for (OtherRequest otherRequest : data.getOtherRequests()) {
-                String line = otherRequest.getDate() + "," + otherRequest.getStatus() + "," + otherRequest.getType() + "," + otherRequest.getUuid() + "," + otherRequest.getStudentUuid() + "," + otherRequest.getApproverUuid() + "," + otherRequest.getReason();
+                String line = otherRequest.getDate() + "," + otherRequest.getStatus() + "," + otherRequest.getType() + "," + otherRequest.getUuid() + "," + otherRequest.getStudentUuid() + "," + otherRequest.getApproverUuid() + "," + otherRequest.getRejectionReason() + "," + otherRequest.getReason();
                 buffer.append(line);
                 buffer.append("\n");
             }

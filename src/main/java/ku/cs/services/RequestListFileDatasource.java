@@ -59,10 +59,10 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
                     UUID uuid = UUID.fromString(data[3].trim());
                     UUID studentUuid = UUID.fromString(data[4].trim());
                     UUID approverUuid = UUID.fromString(data[5].trim());
+                    String rejectionReason = data[6].trim();
 
                     // Add the user to the list
-                    Request r = new Request(date, status, type, uuid, studentUuid, approverUuid);
-                    requests.addNewRequest(date, status, type, uuid, studentUuid, approverUuid);
+                    requests.addNewRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason);
                 }
             } catch (FileNotFoundException e) {
                 throw new RuntimeException("File not found: " + file.getName(), e);
@@ -83,48 +83,6 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
 
         return requests;
     }
-
-
-//    @Override
-//    public void writeData(RequestList data) {
-//        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
-//        File file = new File(filePath);
-//
-//        // เตรียม object ที่ใช้ในการเขียนไฟล์
-//        FileOutputStream fileOutputStream = null;
-//
-//        try {
-//            fileOutputStream = new FileOutputStream(file);
-//        } catch (FileNotFoundException e) {
-//            throw new RuntimeException(e);
-//        }
-//
-//        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
-//                fileOutputStream,
-//                StandardCharsets.UTF_8
-//        );
-//        BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
-//
-//        try {
-//            // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
-//            for (Request request : data.getRequests()) {
-////                String line = request.getDate() + "," + request.getTime() + "," + request.getId() + "," + request.getSenderName() + "," + request.getSenderFaculty() + "," + request.getSenderDepartment() + "," + request.getType() + "," + request.getStatus();
-//                String line = request.getDate() + "," + request.getStatus() + "," + request.getId() + "," + request.getType() + "," + request.getUuid() + "," + request.getStudentUuid() + "," + request.getApproverUuid();
-//                buffer.append(line);
-//                buffer.append("\n");
-//            }
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        } finally {
-//            try {
-//                buffer.flush();
-//                buffer.close();
-//            }
-//            catch (IOException e){
-//                throw new RuntimeException(e);
-//            }
-//        }
-//    }
 
     @Override
     public void writeData(RequestList data) {

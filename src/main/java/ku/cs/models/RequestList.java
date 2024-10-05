@@ -46,18 +46,12 @@ public class RequestList {
         return requests;
     }
 
-
-    public void addNewRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
-        status = status.trim();
-        type = type.trim();
-        if (!status.isEmpty() && !type.isEmpty()) {
-            Request exist = findRequestByUuid(uuid);
-            if(exist == null){
-                requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid));
-            }
+    public void addNewRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
+        Request exist = findRequestByUuid(uuid);
+        if(exist == null){
+            requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid, rejectionReason));
         }
     }
-
 
     public Request findRequestByUuid(UUID uuid) {
         for (Request request : requests) {

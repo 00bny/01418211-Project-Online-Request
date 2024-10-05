@@ -71,12 +71,13 @@ public class ChangeNameRequestListFileDatasource implements Datasource<ChangeNam
                 UUID uuid = UUID.fromString(data[3].trim());
                 UUID studentUuid = UUID.fromString(data[4].trim());
                 UUID approverUuid = UUID.fromString(data[5].trim());
-                String oldNameThai = data[6].trim();
-                String newNameThai = data[7].trim();
-                String oldNameEng = data[8].trim();
-                String newNameEng = data[9].trim();
+                String rejectionReason = data[6].trim();
+                String oldNameThai = data[7].trim();
+                String newNameThai = data[8].trim();
+                String oldNameEng = data[9].trim();
+                String newNameEng = data[10].trim();
 
-                changeNameRequestList.addNewChangeNameRequestList(date, status, type, uuid, studentUuid, approverUuid, oldNameThai, newNameThai, oldNameEng, newNameEng);
+                changeNameRequestList.addNewChangeNameRequestList(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, oldNameThai, newNameThai, oldNameEng, newNameEng);
 
             }
 

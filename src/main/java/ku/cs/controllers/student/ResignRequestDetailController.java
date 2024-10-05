@@ -13,6 +13,7 @@ import ku.cs.services.FXRouter;
 import ku.cs.services.ResignRequestListDatasource;
 import ku.cs.services.StudentListFileDatasource;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -69,7 +70,9 @@ public class ResignRequestDetailController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
         requestList = new RequestList();

@@ -11,13 +11,13 @@ public class OtherRequestList {
         otherRequests = new ArrayList<>();
     }
 
-    public void addNewOtherRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String reason) {
-        status = status.trim();
-        type = type.trim();
-        reason = reason.trim();
-        if(!status.isEmpty() && !type.isEmpty() && !reason.isEmpty()) {
-            otherRequests.add(new OtherRequest(date, status, type, uuid, studentUuid, approverUuid, reason));
-        }
+    public void addNewOtherRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
+        otherRequests.add(new OtherRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
+
+    }
+
+    public void removeOtherRequestListByUuid(UUID uuid) {
+        otherRequests.removeIf(otherRequest -> otherRequest.getUuid().equals(uuid));
     }
 
     public ArrayList<OtherRequest> getOtherRequests() {

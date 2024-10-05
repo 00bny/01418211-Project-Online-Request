@@ -69,9 +69,10 @@ public class ReplaceCertificateRequestListFileDatasource implements Datasource<R
                 UUID uuid = UUID.fromString(data[3].trim());
                 UUID studentUuid = UUID.fromString(data[4].trim());
                 UUID approverUuid = UUID.fromString(data[5].trim());
-                String reason = data[6].trim();
+                String rejectionReason = data[6].trim();
+                String reason = data[7].trim();
 
-                replaceCertificateRequestList.addNewReplaceCertificateRequestList(date, status, type, uuid, studentUuid, approverUuid, reason);
+                replaceCertificateRequestList.addNewReplaceCertificateRequestList(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 
@@ -103,7 +104,7 @@ public class ReplaceCertificateRequestListFileDatasource implements Datasource<R
 
         try {
             for (ReplaceCertificateRequest replaceCertificateRequest : data.getReplaceCertificateRequests()) {
-                String line = replaceCertificateRequest.getDate() + "," + replaceCertificateRequest.getStatus() + "," + replaceCertificateRequest.getType() + "," + replaceCertificateRequest.getUuid() + "," + replaceCertificateRequest.getStudentUuid() + "," + replaceCertificateRequest.getApproverUuid() + "," + replaceCertificateRequest.getReason();
+                String line = replaceCertificateRequest.getDate() + "," + replaceCertificateRequest.getStatus() + "," + replaceCertificateRequest.getType() + "," + replaceCertificateRequest.getUuid() + "," + replaceCertificateRequest.getStudentUuid() + "," + replaceCertificateRequest.getApproverUuid() + "," +  replaceCertificateRequest.getRejectionReason() + "," + replaceCertificateRequest.getReason();
                 buffer.append(line);
                 buffer.append("\n");
             }

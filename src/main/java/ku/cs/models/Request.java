@@ -10,14 +10,16 @@ public class Request implements Comparable<Request>{
     private UUID uuid;
     private UUID studentUuid;
     private UUID approverUuid;
+    private String rejectionReason;
 
-    public Request(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid) {
+    public Request(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
         this.date = date;
         this.status = status;
         this.type = type;
         this.uuid = uuid;
         this.studentUuid = studentUuid;
         this.approverUuid = approverUuid;
+        this.rejectionReason = rejectionReason;
     }
 
     public boolean isUuid(UUID uuid) {
@@ -41,6 +43,7 @@ public class Request implements Comparable<Request>{
     public UUID getApproverUuid() {
         return approverUuid;
     }
+    public String getRejectionReason() {return rejectionReason;}
 
     @Override
     public int compareTo(Request o) {

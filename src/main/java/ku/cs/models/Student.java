@@ -52,11 +52,30 @@ public class Student extends User {
         this.id = id;
     }
 
+    public void setFacultyUuid(UUID facultyUuid) {
+        this.facultyUuid = facultyUuid;
+    }
+
+    public void setDepartmentUuid(UUID departmentUuid) {
+        this.departmentUuid = departmentUuid;
+    }
+
     public void setEmail(String email) {
         this.email = email;
     }
 
     public void setAdvisorUuid(UUID advisorUuid) {
         this.advisorUuid = advisorUuid;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id='" + id + '\'' +
+                ", facultyUuid=" + facultyUuid +
+                ", departmentUuid=" + departmentUuid +
+                ", email='" + email + '\'' +
+                ", advisorUuid=" + advisorUuid +
+                '}';
     }
 }

@@ -1,10 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -12,8 +9,10 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 public class ResignRequestController {
@@ -33,6 +32,8 @@ public class ResignRequestController {
     @FXML
     private TextArea reasonTextArea;
 
+    private UUID requestUuid;
+
     private Student student;
     private Request request;
     private ResignRequest resignRequest;
@@ -44,6 +45,9 @@ public class ResignRequestController {
     private Datasource<StudentList> studentListDatasource;
     private Datasource<RequestList> requestListDatasource;
     private Datasource<ResignRequestList> resignRequestListDatasource;
+
+    private CustomAlert errorAlert;
+    private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
@@ -59,18 +63,23 @@ public class ResignRequestController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
+        requestUuid = (UUID) FXRouter.getData();
         request = requestList.findRequestByUuid(requestUuid);
         resignRequest = (ResignRequest) request;
 
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
     }
 
     @FXML
@@ -93,17 +102,28 @@ public class ResignRequestController {
 
     @FXML
     public void onBackButtonClick() {
-        try {
-            FXRouter.goTo("create-request");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
+        if (result.get() == ButtonType.OK){
+            resignRequestList.removeResignRequestListByUuid(requestUuid);
+            resignRequestListDatasource.writeData(resignRequestList);
+            try {
+                FXRouter.goTo("create-request");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
     @FXML
     public void onSubmitButtonClick() {
         String reason = reasonTextArea.getText();
-        resignRequestList.addNewResignRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), reason);
+
+        if (reason.isEmpty()) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        resignRequestList.addNewResignRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, reason);
         resignRequestListDatasource.writeData(resignRequestList);
         try {
             FXRouter.goTo("track-request");

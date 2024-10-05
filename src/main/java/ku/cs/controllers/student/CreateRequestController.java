@@ -9,6 +9,7 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -56,7 +57,9 @@ public class CreateRequestController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
@@ -101,76 +104,52 @@ public class CreateRequestController {
     @FXML
     public void onAddReplaceCertificateRequestButtonClick() {
         try {
-            if (student == null) {
-                throw new IllegalStateException("Student cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
-            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
 
             FXRouter.goTo("replace-certificate-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load the resign request screen", e);
-        } catch (IllegalStateException e) {
-            System.err.println("Error occurred: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
     @FXML
     public void onAddChangeNameRequestButtonClick() {
         try {
-            if (student == null) {
-                throw new IllegalStateException("Student cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
-            changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-","-","-","-");
+            changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
             changeNameRequestListDatasource.writeData(changeNameRequestList);
 
             FXRouter.goTo("change-name-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load the resign request screen", e);
-        } catch (IllegalStateException e) {
-            System.err.println("Error occurred: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
     @FXML
     public void onAddChangeSurnameRequestButtonClick() {
         try {
-            if (student == null) {
-                throw new IllegalStateException("Student cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
-            changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-","-","-","-");
+            changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
             changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
 
             FXRouter.goTo("change-surname-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load the resign request screen", e);
-        } catch (IllegalStateException e) {
-            System.err.println("Error occurred: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
     @FXML
     public void onAddOtherRequestButtonClick() {
         try {
-            if (student == null) {
-                throw new IllegalStateException("Student cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
-            otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             otherRequestListDatasource.writeData(otherRequestList);
 
             FXRouter.goTo("other-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load the resign request screen", e);
-        } catch (IllegalStateException e) {
-            System.err.println("Error occurred: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
@@ -186,22 +165,15 @@ public class CreateRequestController {
     @FXML
     public void onAddResignButtonClick() {
         try {
-            if (student == null) {
-                throw new IllegalStateException("Student cannot be null");
-            }
-
             UUID newRequestUuid = UUID.randomUUID();
-            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
+            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             resignRequestListDatasource.writeData(resignRequestList);
 
             FXRouter.goTo("resign-request", newRequestUuid);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load the resign request screen", e);
-        } catch (IllegalStateException e) {
-            System.err.println("Error occurred: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
-
 
 
 }

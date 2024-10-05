@@ -1,6 +1,7 @@
 package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -8,6 +9,7 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.Student;
 import ku.cs.models.StudentList;
+import ku.cs.services.CustomAlert;
 import ku.cs.services.FXRouter;
 import ku.cs.services.StudentListFileDatasource;
 
@@ -43,8 +45,10 @@ public class RegisterController {
     @FXML
     private TextField confirmPasswordTextField;
 
+    private Student student;
     private StudentList studentList;
     private StudentListFileDatasource studentListFileDatasource;
+    private CustomAlert alert;
 
     @FXML
     public void initialize() {
@@ -55,6 +59,8 @@ public class RegisterController {
 
         studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListFileDatasource.readData();
+
+        alert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -69,43 +75,38 @@ public class RegisterController {
 
         if (name.isEmpty() || surname.isEmpty() || id.isEmpty() || email.isEmpty() ||
                 username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-            throw new IllegalArgumentException("All fields must be filled!");
+            alert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
         }
 
         if (!password.equals(confirmPassword)) {
-            throw new IllegalArgumentException("Passwords do not match!");
+            alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
+            return;
         }
 
-        boolean studentFound = false;
-        for (Student student : studentList.getStudents()) {
-            String parts[] = student.getName().split(" ");
-            if (parts[0].equals(name) && parts[1].equals(surname) && student.getId().equals(id) && student.getEmail().equals(email)) {
-                studentList.getStudents().remove(student);
+        student = studentList.findStudentById(id);
 
-                UUID uuid = UUID.randomUUID();
-                String fullName = String.join(" ", name, surname);
-                Student newStudent = new Student(username, password, fullName, LocalDateTime.now(), "active", "/images/profile.png", "นักศึกษา", uuid, id, student.getFacultyUuid(), student.getDepartmentUuid(), email, student.getAdvisorUuid());
-
-                newStudent.setPassword(password);
-                studentList.addNewStudentObject(newStudent);
-                studentFound = true;
-                break;
-            }
+        if (student == null || !student.getName().equals(name + " " + surname)  || !student.getId().equals(id) || !student.getEmail().equals(email)) {
+            alert.showAlert("Error","ไม่พบข้อมูลในระบบ กรุณาตรวจสอบข้อมูลอีกครั้ง");
+            return;
         }
 
-        if (!studentFound) {
-            throw new IllegalArgumentException("Student not found with the provided details!");
-        }
+        UUID uuid = UUID.randomUUID();
+        student.setUsername(username);
+        student.setPassword(password);
+        student.setUuid(uuid);
+        student.setDate(LocalDateTime.now());
+        student.setStatus("active");
+        student.setProfile("/images/profile.png");
 
         studentListFileDatasource.writeData(studentList);
 
         try {
             FXRouter.goTo("login");
         } catch (IOException e) {
-            throw new RuntimeException("Failed to navigate to the login page", e);
+            throw new RuntimeException(e);
         }
+
     }
-
-
 
 }
