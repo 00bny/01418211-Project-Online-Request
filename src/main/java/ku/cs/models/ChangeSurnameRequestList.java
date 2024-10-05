@@ -11,7 +11,7 @@ public class ChangeSurnameRequestList {
         changeSurnameRequests = new ArrayList<>();
     }
 
-    public void addNewChangeSurnameRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
+    public void addNewChangeSurnameRequestList(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
         changeSurnameRequests.add(new ChangeSurnameRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng));
     }
 

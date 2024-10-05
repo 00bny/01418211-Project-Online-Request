@@ -92,7 +92,7 @@ public class ChangeNameRequestDetailController {
         changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeNameRequestList = changeNameRequestListDatasource.readData();
 
-        String[] parts = changeNameRequest.getDate().toString().split("T");
+        String[] parts = changeNameRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
         statusLabel.setText(changeNameRequest.getStatus());

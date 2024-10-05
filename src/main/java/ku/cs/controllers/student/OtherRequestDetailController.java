@@ -82,7 +82,7 @@ public class OtherRequestDetailController {
         otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","resignation-request.csv");
         otherRequestList = otherRequestListDatasource.readData();
 
-        String[] parts = otherRequest.getDate().toString().split("T");
+        String[] parts = otherRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
         statusLabel.setText(otherRequest.getStatus());

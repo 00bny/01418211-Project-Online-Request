@@ -12,6 +12,7 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class CreateRequestController {
@@ -105,7 +106,12 @@ public class CreateRequestController {
     public void onAddReplaceCertificateRequestButtonClick() {
         try {
             UUID newRequestUuid = UUID.randomUUID();
-            replaceCertificateRequestList.addNewReplaceCertificateRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
+
+            LocalDateTime currentDateTime = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+            String formattedDateTime = currentDateTime.format(formatter);
+
+            replaceCertificateRequestList.addNewReplaceCertificateRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
 
             FXRouter.goTo("replace-certificate-request", newRequestUuid);
@@ -118,7 +124,12 @@ public class CreateRequestController {
     public void onAddChangeNameRequestButtonClick() {
         try {
             UUID newRequestUuid = UUID.randomUUID();
-            changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
+
+            LocalDateTime currentDateTime = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+            String formattedDateTime = currentDateTime.format(formatter);
+
+            changeNameRequestList.addNewChangeNameRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
             changeNameRequestListDatasource.writeData(changeNameRequestList);
 
             FXRouter.goTo("change-name-request", newRequestUuid);
@@ -131,7 +142,12 @@ public class CreateRequestController {
     public void onAddChangeSurnameRequestButtonClick() {
         try {
             UUID newRequestUuid = UUID.randomUUID();
-            changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
+
+            LocalDateTime currentDateTime = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+            String formattedDateTime = currentDateTime.format(formatter);
+
+            changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
             changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
 
             FXRouter.goTo("change-surname-request", newRequestUuid);
@@ -144,7 +160,12 @@ public class CreateRequestController {
     public void onAddOtherRequestButtonClick() {
         try {
             UUID newRequestUuid = UUID.randomUUID();
-            otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
+
+            LocalDateTime currentDateTime = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+            String formattedDateTime = currentDateTime.format(formatter);
+
+            otherRequestList.addNewOtherRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             otherRequestListDatasource.writeData(otherRequestList);
 
             FXRouter.goTo("other-request", newRequestUuid);
@@ -166,7 +187,12 @@ public class CreateRequestController {
     public void onAddResignButtonClick() {
         try {
             UUID newRequestUuid = UUID.randomUUID();
-            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
+
+            LocalDateTime currentDateTime = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+            String formattedDateTime = currentDateTime.format(formatter);
+
+            resignRequestList.addNewResignRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
             resignRequestListDatasource.writeData(resignRequestList);
 
             FXRouter.goTo("resign-request", newRequestUuid);

@@ -1,6 +1,5 @@
 package ku.cs.services;
 
-import ku.cs.models.Request;
 import ku.cs.models.User;
 import ku.cs.models.UserList;
 

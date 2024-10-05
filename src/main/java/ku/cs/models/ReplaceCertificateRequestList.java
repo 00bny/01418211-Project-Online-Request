@@ -11,7 +11,7 @@ public class ReplaceCertificateRequestList {
         replaceCertificateRequests = new ArrayList<>();
     }
 
-    public void addNewReplaceCertificateRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
+    public void addNewReplaceCertificateRequestList(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
         replaceCertificateRequests.add(new ReplaceCertificateRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
     }
 

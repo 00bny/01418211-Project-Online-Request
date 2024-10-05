@@ -85,7 +85,7 @@ public class ResignRequestDetailController {
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
 
-        String[] parts = resignRequest.getDate().toString().split("T");
+        String[] parts = resignRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
         statusLabel.setText(resignRequest.getStatus());

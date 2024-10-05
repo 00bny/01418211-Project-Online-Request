@@ -15,6 +15,7 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -139,7 +140,11 @@ public class ChangeNameRequestController {
             return;
         }
 
-        changeNameRequestList.addNewChangeNameRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeNameRequest.getType(), changeNameRequest.getUuid(), changeNameRequest.getStudentUuid(), changeNameRequest.getApproverUuid(), null, oldNameThai, newNameThai, oldNameEng, newNameEng);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        changeNameRequestList.addNewChangeNameRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeNameRequest.getType(), changeNameRequest.getUuid(), changeNameRequest.getStudentUuid(), changeNameRequest.getApproverUuid(), null, oldNameThai, newNameThai, oldNameEng, newNameEng);
         changeNameRequestListDatasource.writeData(changeNameRequestList);
 
         try {

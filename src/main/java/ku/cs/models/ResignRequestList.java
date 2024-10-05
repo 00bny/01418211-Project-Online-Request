@@ -11,7 +11,7 @@ public class ResignRequestList {
         resignRequests = new ArrayList<>();
     }
 
-    public void addNewResignRequestList(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
+    public void addNewResignRequestList(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
         resignRequests.add(new ResignRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason));
     }
 
