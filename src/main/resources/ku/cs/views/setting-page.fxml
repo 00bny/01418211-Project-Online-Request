@@ -19,7 +19,7 @@
             </font>
         </Label>
         <Circle fx:id="circle" fill="WHITE" layoutX="286.0" layoutY="208.0" radius="81.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-        <Button layoutX="191.0" layoutY="304.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="เปลี่ยนรูปโปรไฟล์">
+        <Button layoutX="191.0" layoutY="304.0" mnemonicParsing="false" onAction="#onUploadPictureButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="เปลี่ยนรูปโปรไฟล์">
             <font>
                 <Font name="Sarabun Regular" size="22.0" />
             </font>

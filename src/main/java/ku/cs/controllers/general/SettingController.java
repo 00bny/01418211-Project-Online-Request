@@ -8,10 +8,14 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
 
@@ -93,7 +97,9 @@ public class SettingController {
         departmentLabel.setText(department.getDepartmentName());
         emailLabel.setText(student.getEmail());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
         alert = new CustomAlert(Alert.AlertType.ERROR);
@@ -157,6 +163,39 @@ public class SettingController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    private void onUploadPictureButtonClick() {
+        FileChooser fileChooser = new FileChooser();
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif", "*.bmp");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        File file = fileChooser.showOpenDialog(circle.getScene().getWindow());
+
+        try {
+            String newFileName = student.getUuid() + getFileExtension(file.getName());
+            File newFile = new File("data/image/" + newFileName);
+
+            newFile.getParentFile().mkdirs();
+
+            Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            Image image = new Image(newFile.toURI().toString());
+            circle.setFill(new ImagePattern(image));
+
+            student.setProfile(newFile.getPath());
+            studentDatasource.writeData(studentList);
+        } catch (IOException e) {
+            alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
+        }
+
+    }
+
+    private String getFileExtension(String fileName) {
+        int dotIndex = fileName.lastIndexOf('.');
+        return (dotIndex > 0) ? fileName.substring(dotIndex) : "";
+    }
+
 
 }
 
