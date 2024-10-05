@@ -114,13 +114,13 @@ public class TrackRequestController {
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
-            String dateTime = cellData.getValue().getType();
+            String dateTime = cellData.getValue().getDate();
             String[] parts = dateTime.split("T");
             return new SimpleStringProperty(parts[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            String dateTime = cellData.getValue().getType();
+            String dateTime = cellData.getValue().getDate();
             String[] parts = dateTime.split("T");
             return new SimpleStringProperty(parts[1]);
         });
@@ -133,35 +133,41 @@ public class TrackRequestController {
 
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        ObservableList<Request> observableRequests = FXCollections.observableArrayList(requestList.getRequests());
+        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
+        for (Request req : requestList.getRequests()) {
+            if (req.getStudentUuid().equals(student.getUuid()) &&
+                    req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
+                observableRequests.add(req);
+            }
+        }
 
-        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, request ->
-                request.getStudentUuid().equals(student.getUuid()) &&
-                        request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
-        );
+        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
 
         searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredRequests.setPredicate(request -> {
-                boolean matchesInitialFilter = request.getStudentUuid().equals(student.getUuid()) &&
-                        request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate());
 
                 if (newValue == null || newValue.isEmpty()) {
-                    return matchesInitialFilter;
+                    return true;
                 }
 
                 String[] dateTime = request.getDate().toString().split("T");
                 String[] type = request.getType().toString().split("T");
 
-                return matchesInitialFilter && (
-                        dateTime[0].contains(newValue) ||
-                                dateTime[1].contains(newValue) ||
-                                type[0].contains(newValue) ||
-                                request.getStatus().contains(newValue)
-                );
+                if(dateTime[0].contains(newValue)){
+                    return true;
+                }else if(dateTime[1].contains(newValue)){
+                    return true;
+                }else if(type[0].contains(newValue)){
+                    return true;
+                }else if(request.getStatus().contains(newValue)){
+                    return true;
+                }
+                return false;
             });
         });
 
         requestsTableView.setItems(filteredRequests);
+
     }
 
 
