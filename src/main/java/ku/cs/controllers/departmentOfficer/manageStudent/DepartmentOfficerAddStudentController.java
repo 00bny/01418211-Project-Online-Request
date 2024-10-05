@@ -1,5 +1,6 @@
 package ku.cs.controllers.departmentOfficer.manageStudent;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
@@ -109,7 +110,7 @@ public class DepartmentOfficerAddStudentController {
 
         UUID advisorUuid = null;
         if (selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
-            advisorUuid = null;
+            advisorUuid = UUID.fromString("00000000-0000-0000-0000-000000000000");
         } else {
             String advisorName = selectAdvisorMenuButton.getText();
             for (Advisor advisor : advisorList.getAdvisors()) {
@@ -119,8 +120,8 @@ public class DepartmentOfficerAddStudentController {
             }
         }
 
-        // password, localDateTime, and profile must be modified later
-        studentList.addNewStudent("b"+id, "ku1234", name, LocalDateTime.now(), "inactive", "null", "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
+        // localDateTime and profile must be modified later
+        studentList.addNewStudent(null, null, name, LocalDateTime.now(), "inactive", null, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
         studentDatasource.writeData(studentList);
 
         try {
