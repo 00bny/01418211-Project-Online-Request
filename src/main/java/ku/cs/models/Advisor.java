@@ -8,7 +8,7 @@ public class Advisor extends User {
     private UUID departmentUuid;
     private String email;
 
-    public Advisor(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuId, UUID departmentUuid, String email) {
+    public Advisor(String username, String password, String name, String date, String status, String profile, String role, UUID uuid, UUID facultyUuId, UUID departmentUuid, String email) {
         super(username, password, name, date, status, profile, role, uuid);
         this.facultyUuid = facultyUuId;
         this.departmentUuid = departmentUuid;

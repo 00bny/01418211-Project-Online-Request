@@ -58,7 +58,7 @@ public class UserList {
         return user.getPassword().equals(password);
     }
 
-    public void addUser (String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid) {
+    public void addUser (String username, String password, String name, String date, String status, String profile, String role, UUID uuid) {
         User exist = findUserByUsername(username);
         if (exist == null) {
             users.add(new User(username, password, name, date, status, profile, role, uuid));
