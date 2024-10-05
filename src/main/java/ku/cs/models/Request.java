@@ -1,10 +1,9 @@
 package ku.cs.models;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class Request implements Comparable<Request>{
-    private LocalDateTime date;
+    private String date;
     private String status;
     private String type;
     private UUID uuid;
@@ -12,7 +11,7 @@ public class Request implements Comparable<Request>{
     private UUID approverUuid;
     private String rejectionReason;
 
-    public Request(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
+    public Request(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
         this.date = date;
         this.status = status;
         this.type = type;
@@ -29,7 +28,7 @@ public class Request implements Comparable<Request>{
         return this.studentUuid.equals(studentUuid);
     }
 
-    public LocalDateTime getDate() {
+    public String getDate() {
         return date;
     }
     public String getType() {return type;}

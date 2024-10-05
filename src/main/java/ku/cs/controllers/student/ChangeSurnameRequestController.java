@@ -15,6 +15,7 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -137,7 +138,11 @@ public class ChangeSurnameRequestController {
             return;
         }
 
-        changeSurnameRequestList.addNewChangeSurnameRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
             FXRouter.goTo("track-request");

@@ -15,6 +15,7 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -126,7 +127,11 @@ public class OtherRequestController {
             return;
         }
 
-        otherRequestList.addNewOtherRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), otherRequest.getApproverUuid(), null, reason);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        otherRequestList.addNewOtherRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), otherRequest.getApproverUuid(), null, reason);
         otherRequestListDatasource.writeData(otherRequestList);
         try {
             FXRouter.goTo("track-request");

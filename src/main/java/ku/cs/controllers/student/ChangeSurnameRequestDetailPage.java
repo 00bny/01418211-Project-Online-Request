@@ -91,7 +91,7 @@ public class ChangeSurnameRequestDetailPage {
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
 
-        String[] parts = changeSurnameRequest.getDate().toString().split("T");
+        String[] parts = changeSurnameRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
         statusLabel.setText(changeSurnameRequest.getStatus());

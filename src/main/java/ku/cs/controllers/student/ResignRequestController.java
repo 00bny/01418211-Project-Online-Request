@@ -12,6 +12,7 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -123,7 +124,11 @@ public class ResignRequestController {
             return;
         }
 
-        resignRequestList.addNewResignRequestList(LocalDateTime.now(), "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, reason);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        resignRequestList.addNewResignRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, reason);
         resignRequestListDatasource.writeData(resignRequestList);
         try {
             FXRouter.goTo("track-request");

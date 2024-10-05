@@ -3,10 +3,14 @@ package ku.cs.controllers.student;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -52,6 +56,8 @@ public class TrackRequestController {
     @FXML TableColumn<Request, String> typeColumn;
 
     @FXML private TableView<Request> requestsTableView;
+
+    @FXML private TextField searchTextField;
 
     @FXML
     public void initialize() {
@@ -108,13 +114,15 @@ public class TrackRequestController {
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+            String dateTime = cellData.getValue().getType();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+            String dateTime = cellData.getValue().getType();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[1]);
         });
 
         typeColumn.setCellValueFactory(cellData -> {
@@ -125,15 +133,37 @@ public class TrackRequestController {
 
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        requestsTableView.getItems().clear();
+        ObservableList<Request> observableRequests = FXCollections.observableArrayList(requestList.getRequests());
 
-        for(Request request: requestList.getRequests()) {
-            // filter it to only show user request and the latest update of it
-            if(request.getStudentUuid().equals(student.getUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
-                requestsTableView.getItems().add(request);
-            }
-        }
+        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, request ->
+                request.getStudentUuid().equals(student.getUuid()) &&
+                        request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+        );
+
+        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredRequests.setPredicate(request -> {
+                boolean matchesInitialFilter = request.getStudentUuid().equals(student.getUuid()) &&
+                        request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate());
+
+                if (newValue == null || newValue.isEmpty()) {
+                    return matchesInitialFilter;
+                }
+
+                String[] dateTime = request.getDate().toString().split("T");
+                String[] type = request.getType().toString().split("T");
+
+                return matchesInitialFilter && (
+                        dateTime[0].contains(newValue) ||
+                                dateTime[1].contains(newValue) ||
+                                type[0].contains(newValue) ||
+                                request.getStatus().contains(newValue)
+                );
+            });
+        });
+
+        requestsTableView.setItems(filteredRequests);
     }
+
 
     @FXML
     public void onSettingButtonClick() {

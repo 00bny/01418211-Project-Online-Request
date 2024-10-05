@@ -53,7 +53,7 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
                     // Split the line by commas
                     String[] data = line.split(",");
 
-                    LocalDateTime date = LocalDateTime.parse(data[0].trim());
+                    String date = data[0].trim();
                     String status = data[1].trim();
                     String type = data[2].trim();
                     UUID uuid = UUID.fromString(data[3].trim());

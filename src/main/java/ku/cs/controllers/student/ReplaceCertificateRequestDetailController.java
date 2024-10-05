@@ -79,7 +79,7 @@ public class ReplaceCertificateRequestDetailController {
         request = requestList.findLatestRequestByUuid(requestUuid);
         replaceCertificateRequest = (ReplaceCertificateRequest) request;
 
-        String[] parts = replaceCertificateRequest.getDate().toString().split("T");
+        String[] parts = replaceCertificateRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
         statusLabel.setText(replaceCertificateRequest.getStatus());

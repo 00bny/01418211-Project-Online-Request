@@ -9,7 +9,7 @@ public class ChangeSurnameRequest extends Request {
     private String oldSurnameEng;
     private String newSurnameEng;
 
-    public ChangeSurnameRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
+    public ChangeSurnameRequest(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
         super(date, status, type, uuid, studentUuid, approverUuid, rejectionReason);
         this.oldSurnameThai = oldSurnameThai;
         this.newSurnameThai = newSurnameThai;
