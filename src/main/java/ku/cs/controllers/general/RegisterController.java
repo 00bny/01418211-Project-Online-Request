@@ -15,6 +15,7 @@ import ku.cs.services.StudentListFileDatasource;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class RegisterController {
@@ -92,10 +93,15 @@ public class RegisterController {
         }
 
         UUID uuid = UUID.randomUUID();
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
         student.setUsername(username);
         student.setPassword(password);
         student.setUuid(uuid);
-        student.setDate(LocalDateTime.now());
+        student.setDate(formattedDateTime);
         student.setStatus("active");
         student.setProfile("/images/profile.png");
 

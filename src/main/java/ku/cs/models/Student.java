@@ -11,7 +11,7 @@ public class Student extends User {
     private String email;
     private UUID advisorUuid;
 
-    public Student(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, String id, UUID facultyUuid, UUID departmentUuid, String email, UUID advisorUuid) {
+    public Student(String username, String password, String name, String date, String status, String profile, String role, UUID uuid, String id, UUID facultyUuid, UUID departmentUuid, String email, UUID advisorUuid) {
         super(username, password, name, date, status, profile, role, uuid);
         this.id = id;
         this.facultyUuid = facultyUuid;

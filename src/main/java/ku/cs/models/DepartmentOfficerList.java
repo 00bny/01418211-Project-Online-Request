@@ -11,7 +11,7 @@ public class DepartmentOfficerList {
         departmentOfficers = new ArrayList<>();
     }
 
-    public void addDepartmentOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
+    public void addDepartmentOfficer(String username, String password, String name, String date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
         username = username.trim();
         password = password.trim();
         name = name.trim();

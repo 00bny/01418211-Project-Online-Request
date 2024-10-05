@@ -69,7 +69,7 @@ public class DepartmentOfficerListFileDatasource implements Datasource<Departmen
                 String username = data[0].trim();
                 String password = data[1].trim();
                 String name = data[2].trim();
-                LocalDateTime date = LocalDateTime.parse(data[3].trim());
+                String date = data[3].trim();
                 String status = data[4].trim();
                 String profile = data[5].trim();
                 String role = data[6].trim();
