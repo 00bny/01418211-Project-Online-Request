@@ -3,6 +3,7 @@ package ku.cs.controllers.departmentOfficer.manageStudent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -38,7 +39,7 @@ public class DepartmentOfficerEditStudentController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-//    private AdvisorListFileDatasource advisorDatasource;
+    private AdvisorListFileDatasource advisorDatasource;
     private DepartmentOfficerListFileDatasource departmentOfficerDatasource;
 
     @FXML
@@ -58,8 +59,8 @@ public class DepartmentOfficerEditStudentController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-//        advisorDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
-//        advisorList = advisorDatasource.readData();
+        advisorDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorDatasource.readData();
 
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
@@ -74,7 +75,7 @@ public class DepartmentOfficerEditStudentController {
         nameLabel.setText(departmentOfficer.getName());
         roleLabel.setText(departmentOfficer.getRole());
 
-//        showSelectAdvisorMenuButton(advisorlist);
+        showSelectAdvisorMenuButton(advisorList);
     }
 
     private void showStudent(Student student) {
@@ -91,28 +92,72 @@ public class DepartmentOfficerEditStudentController {
         Faculty facultyFromUuid = facultyList.findFacultyByUuid(facultyUuid);
         String faculty = facultyFromUuid.getFacultyName();
 
-//        still don't have advisor list file datasource
-//        UUID approverUuid = student.getAdvisorUuid();
-//        Advisor advisorFromUuid = advisorList.findAdvisorByUuid(approverUuid);
-//        String advisor = advisorFromUuid.getName();
-
         studentIdTextField.setText(id);
         studentNameTextField.setText(name);
         studentSurnameTextField.setText(surname);
         studentEmailTextField.setText(email);
-        studentFacultyLabel.setText(faculty);
-        studentDepartmentLabel.setText(department);
-//        selectAdvisorMenuButton.setText(advisor);
+        studentFacultyLabel.setText("  " + faculty);
+        studentDepartmentLabel.setText("  " + department);
+
+        UUID advisorUuid = student.getAdvisorUuid();
+        if (advisorList.findAdvisorByUuid(advisorUuid) == null)  {
+            selectAdvisorMenuButton.setText("เลือกอาจารย์ที่ปรึกษา");
+        }
+        else if (advisorList.findAdvisorByUuid(advisorUuid) != null) {
+            Advisor advisorFromUuid = advisorList.findAdvisorByUuid(advisorUuid);
+            String advisor = advisorFromUuid.getName();
+            selectAdvisorMenuButton.setText(advisor);
+        }
     }
 
     private void showSelectAdvisorMenuButton(AdvisorList advisorlist) {
-
+        selectAdvisorMenuButton.getItems().clear();
+        for (Advisor advisor : advisorlist.getAdvisors()) {
+            if (advisor.getFacultyUuid().equals(departmentOfficer.getFacultyUuid()) && advisor.getDepartmentUuid().equals(departmentOfficer.getDepartmentUuid())) {
+                String shownAdvisorName = advisor.getName();
+                MenuItem menuItem = new MenuItem(shownAdvisorName);
+                menuItem.setOnAction(e -> selectAdvisorMenuButton.setText(shownAdvisorName));
+                selectAdvisorMenuButton.getItems().add(menuItem);
+            }
+        }
     }
 
     @FXML
-    public void onSaveButtonClick() {}
+    public void onSaveButtonClick() {
+        String id = studentIdTextField.getText();
+        student.setId(id);
+
+        String name = studentNameTextField.getText() + " " + studentSurnameTextField.getText();
+        student.setName(name);
+
+        String email = studentEmailTextField.getText();
+        student.setEmail(email);
+
+        if (selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
+            student.setAdvisorUuid(null);
+        } else {
+            String advisorName = selectAdvisorMenuButton.getText();
+            for (Advisor advisor : advisorList.getAdvisors()) {
+                if (advisorName.equals(advisor.getName())) {
+                    UUID advisorUuid = advisor.getUuid();
+                    student.setAdvisorUuid(advisorUuid);
+                }
+            }
+        }
+
+        studentDatasource.writeData(studentList);
+
+        try {
+            FXRouter.goTo("department-officer-manage-student-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     @FXML
-    public void onCancelButtonClick() {}
+    public void onCancelButtonClick() {
+        showStudent(student);
+    }
 
     @FXML
     public void onRequestListMenuButtonClick() {
