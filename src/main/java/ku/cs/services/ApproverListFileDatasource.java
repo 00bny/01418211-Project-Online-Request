@@ -71,7 +71,8 @@ public class ApproverListFileDatasource implements Datasource<ApproverList> {
                 String name = data[1].trim();
                 String position = data[2].trim();
                 UUID facultyUuid = UUID.fromString(data[3].trim());
-                if (data.length == 4) approvers.addNewApprover(approverUuid, name, position, facultyUuid);
+                if (data.length == 4)
+                    approvers.addNewApprover(approverUuid, name, position, facultyUuid);
                 else if (data.length == 5) {
                     UUID departmentUuid = UUID.fromString(data[4].trim());
                     approvers.addNewApprover(approverUuid, name, position, facultyUuid, departmentUuid);
@@ -107,8 +108,13 @@ public class ApproverListFileDatasource implements Datasource<ApproverList> {
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Approver approver : data.getApprovers()) {
-                String line = approver.getApproverUuid() + "," + approver.getName() + "," + approver.getPosition() + "," + approver.getFacultyUuid() + "," + approver.getDepartmentUuid();
-                buffer.append(line);
+                if (approver.getDepartmentUuid() == null) {
+                    String line = approver.getApproverUuid() + "," + approver.getName() + "," + approver.getPosition() + "," + approver.getFacultyUuid();
+                    buffer.append(line);
+                } else if (approver.getDepartmentUuid() != null) {
+                    String line = approver.getApproverUuid() + "," + approver.getName() + "," + approver.getPosition() + "," + approver.getFacultyUuid() + "," + approver.getDepartmentUuid();
+                    buffer.append(line);
+                }
                 buffer.append("\n");
             }
         } catch (IOException e) {

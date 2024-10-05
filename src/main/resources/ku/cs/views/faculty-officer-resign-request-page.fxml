@@ -108,10 +108,13 @@
                         </Button>
                         <TableView fx:id="requestStatusTableView" layoutX="130.0" layoutY="432.0" prefHeight="230.0" prefWidth="764.0">
                             <columns>
-                                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun;" text="สถานะของคำร้อง" />
-                                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun;" text="วันที่สถานะมีการเปลี่ยนแปลง" />
-                                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun;" text="เวลาที่สถานะมีการเปลี่ยนแปลง" />
+                                <TableColumn fx:id="statusColumn" maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะของคำร้อง" />
+                                <TableColumn fx:id="dateColumn" maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่สถานะมีการเปลี่ยนแปลง" />
+                                <TableColumn fx:id="timeColumn" maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่สถานะมีการเปลี่ยนแปลง" />
                             </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
                         </TableView>
                         <Label fx:id="reasonLabel" layoutX="130.0" layoutY="388.0" text="reasonLabel">
                             <font>

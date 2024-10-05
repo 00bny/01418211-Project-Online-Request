@@ -78,27 +78,27 @@
       </Label>
       <TextField fx:id="studentIdTextField" layoutX="370.0" layoutY="210.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="28.0" prefWidth="500.0" text="studentIdTextField">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="14.0" />
          </font>
       </TextField>
       <TextField fx:id="studentNameTextField" layoutX="370.0" layoutY="260.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="28.0" prefWidth="245.0" text="studentNameTextField">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="14.0" />
          </font>
       </TextField>
       <TextField fx:id="studentEmailTextField" layoutX="370.0" layoutY="310.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="28.0" prefWidth="500.0" text="studentEmailTextField">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="14.0" />
          </font>
       </TextField>
       <Label fx:id="studentFacultyLabel" layoutX="370.0" layoutY="360.0" prefHeight="28.0" prefWidth="245.0" style="-fx-border-color: #D9D9D9;" text="studentFacultyLabel">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="14.0" />
          </font>
       </Label>
       <Label fx:id="studentDepartmentLabel" layoutX="625.0" layoutY="360.0" prefHeight="28.0" prefWidth="245.0" style="-fx-border-color: #D9D9D9;" text="studentDepartmentLabel">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="14.0" />
          </font>
       </Label>
       <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onBackButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
@@ -106,19 +106,19 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="715.0" layoutY="465.0" mnemonicParsing="false" onAction="#onSaveButtonClick" prefHeight="25.0" prefWidth="68.0" style="-fx-background-color: #1e6f69;" text="SAVE" textFill="WHITE">
+      <Button layoutX="720.0" layoutY="465.0" mnemonicParsing="false" onAction="#onCancelButtonClick" prefHeight="25.0" prefWidth="68.0" style="-fx-background-color: #EE4549; -fx-background-radius: 10;" text="ยกเลิก" textFill="WHITE">
          <font>
-            <Font name="Sarabun Bold" size="12.0" />
+            <Font name="Sarabun Bold" size="14.0" />
          </font>
       </Button>
-      <Button layoutX="800.0" layoutY="465.0" mnemonicParsing="false" onAction="#onCancelButtonClick" prefHeight="25.0" prefWidth="68.0" style="-fx-background-color: #1e6f69;" text="CANCEL" textFill="WHITE">
+      <Button layoutX="802.0" layoutY="465.0" mnemonicParsing="false" onAction="#onSaveButtonClick" prefHeight="25.0" prefWidth="68.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="ตกลง" textFill="WHITE">
          <font>
-            <Font name="Sarabun Bold" size="12.0" />
+            <Font name="Sarabun Bold" size="14.0" />
          </font>
       </Button>
       <TextField fx:id="studentSurnameTextField" layoutX="625.0" layoutY="261.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="28.0" prefWidth="245.0" text="studentSurnameTextField">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="14.0" />
          </font>
       </TextField>
       <MenuButton fx:id="selectAdvisorMenuButton" layoutX="370.0" layoutY="410.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="500.0" text="เลือกอาจารย์ที่ปรึกษา">

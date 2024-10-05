@@ -47,4 +47,16 @@ public class Student extends User {
     public UUID getAdvisorUuid() {
         return advisorUuid;
     }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setAdvisorUuid(UUID advisorUuid) {
+        this.advisorUuid = advisorUuid;
+    }
 }

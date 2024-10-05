@@ -1,10 +1,12 @@
 package ku.cs.controllers.facultyOfficer.requestDetail;
 
 import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -14,6 +16,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
@@ -24,7 +27,10 @@ public class FacultyOfficerResignRequestController implements Initializable {
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
 
-    @FXML private TableView<?> requestStatusTableView;
+    @FXML private TableView<Request> requestStatusTableView;
+    @FXML TableColumn<Request, String> statusColumn;
+    @FXML TableColumn<Request, String> dateColumn;
+    @FXML TableColumn<Request, String> timeColumn;
 
     @FXML private MenuButton selectApproverMenuButton;
 
@@ -34,16 +40,18 @@ public class FacultyOfficerResignRequestController implements Initializable {
     @FXML private Label studentDepartmentLabel;
     @FXML private Label reasonLabel;
 
-    private RequestListFileDatasource requestDatasource;
+    private ResignRequestListDatasource resignRequestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
     private ApproverListFileDatasource approverDatasource;
     private FacultyOfficerListFileDatasource facultyOfficerDatasource;
 
-    private Datasource<RequestList> datasource;
-    private RequestList requestList;
+    private UUID requestUuid;
     private Request request;
+    private RequestList requestList;
+    private ResignRequestList resignRequestList;
+    private ResignRequest resignRequest;
 
     private StudentList studentList;
     private FacultyList facultyList;
@@ -64,8 +72,11 @@ public class FacultyOfficerResignRequestController implements Initializable {
             scrollPane.setVvalue(0.0);
         });
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        resignRequestDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
+        resignRequestList = resignRequestDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
@@ -82,9 +93,10 @@ public class FacultyOfficerResignRequestController implements Initializable {
         facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data","role", "faculty-officer.csv");
         facultyOfficerList = facultyOfficerDatasource.readData();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
+        requestUuid = (UUID) FXRouter.getData();
+        requestList.sort(new RequestDateComparator());
         request = requestList.findRequestByUuid(requestUuid);
-        showRequest(request);
+        showRequestDetail(request);
 
         UUID uuid = FXRouter.getCurrentUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
@@ -92,11 +104,14 @@ public class FacultyOfficerResignRequestController implements Initializable {
         nameLabel.setText(facultyOfficer.getName());
         roleLabel.setText(facultyOfficer.getRole());
 
+        showTable(requestList);
+
         showSelectApproverMenuButton(approverList);
     }
 
-    private void showRequest(Request request) {
-//        reasonLabel.setText(reason);
+    private void showRequestDetail(Request request) {
+        resignRequest = (ResignRequest) request;
+        reasonLabel.setText(resignRequest.getReason());
 
         UUID studentUuid = request.getStudentUuid();
         Student student = studentList.findStudentByUuid(studentUuid);
@@ -117,12 +132,34 @@ public class FacultyOfficerResignRequestController implements Initializable {
 
         } else {
             studentNameLabel.setText("");
+            studentIdLabel.setText("");
             studentFacultyLabel.setText("");
             studentDepartmentLabel.setText("");
         }
     }
 
-    private void showSelectApproverMenuButton(ApproverList approverList) {
+    private void showTable(RequestList requestList) {
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        dateColumn.setCellValueFactory(cellData -> {
+            LocalDateTime dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+        });
+
+        timeColumn.setCellValueFactory(cellData -> {
+            LocalDateTime dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+        });
+
+        requestStatusTableView.getItems().clear();
+        for(Request request: requestList.getRequests()) {
+            if(request.getUuid().equals(requestUuid)){
+                requestStatusTableView.getItems().add(request);
+            }
+        }
+    }
+
+        private void showSelectApproverMenuButton(ApproverList approverList) {
         selectApproverMenuButton.getItems().clear();
         for (Approver approver : approverList.getApprovers()) {
             if (approver.getFacultyUuid().equals(facultyOfficer.getFacultyUuid()) && approver.getDepartmentUuid()==null) {

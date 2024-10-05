@@ -23,8 +23,12 @@ public class DepartmentOfficerManageApproverController {
     @FXML private MenuButton changePositionMenuButton;
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
-    @FXML private TextField nameApproverTextField;
+    @FXML private TextField addNameTextField;
+    @FXML private TextField addSurnameTextField;
+    @FXML private TextField editNameTextField;
+    @FXML private TextField editSurnameTextField;
 
+    private Approver selectedApprover;
     private ApproverList approverList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
@@ -74,10 +78,15 @@ public class DepartmentOfficerManageApproverController {
 
         approverTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Approver>() {
             @Override
-            public void changed(ObservableValue observable, Approver oldValue, Approver selectedApprover) {
-                if (selectedApprover != null) {
+            public void changed(ObservableValue observable, Approver oldValue, Approver newSelectedApprover) {
+                if (newSelectedApprover != null) {
                     try {
-                        nameApproverTextField.setText(selectedApprover.getName());
+                        selectedApprover = newSelectedApprover;
+
+                        String approverName = selectedApprover.getName();
+                        editNameTextField.setText(approverName.split(" ")[0]);
+                        editSurnameTextField.setText(approverName.split(" ")[1]);
+
                         changePositionMenuButton.setText(selectedApprover.getPosition());
                     } catch (Exception e) {
                         throw new RuntimeException(e);
@@ -163,9 +172,35 @@ public class DepartmentOfficerManageApproverController {
     }
 
     @FXML
-    public void onAddButtonClick() {}
+    public void onAddButtonClick() {
+        String name = addNameTextField.getText() + " " + addSurnameTextField.getText();
+        String position = selectPositionMenuButton.getText();
+
+        approverList.addNewApprover(UUID.randomUUID(),name, position, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid());
+        approverDatasource.writeData(approverList);
+        showTable(approverList);
+
+        addNameTextField.clear();
+        addSurnameTextField.clear();
+        selectPositionMenuButton.setText("เลือกตำแหน่งของผู้อนุมัติ");
+    }
+
     @FXML
-    public void onEditButtonClick() {}
+    public void onEditButtonClick() {
+        String name = editNameTextField.getText() + " " + editSurnameTextField.getText();
+        String position = changePositionMenuButton.getText();
+
+        selectedApprover.setName(name);
+        selectedApprover.setPosition(position);
+
+        approverDatasource.writeData(approverList);
+        showTable(approverList);
+
+        selectedApprover = null;
+        editNameTextField.clear();
+        editSurnameTextField.clear();
+        changePositionMenuButton.setText("แก้ไขตำแหน่งของผู้อนุมัติ");
+    }
 
     @FXML
     public void onRequestListMenuButtonClick() {

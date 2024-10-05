@@ -89,4 +89,8 @@ public class User {
     }
 
     public String getRole() { return role; }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
