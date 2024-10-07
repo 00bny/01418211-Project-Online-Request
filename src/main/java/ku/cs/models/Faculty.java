@@ -31,6 +31,10 @@ public class Faculty {
         return facultyName;
     }
 
+    public int getNumDepartments() {
+        return numDepartments;
+    }
+
     public void setNumDepartments(int numDepartments) {
         this.numDepartments = numDepartments;
     }

@@ -86,6 +86,18 @@ public class AdminAddFacultyController {
         nameFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyName"));
         numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartments"));
 
+        for (Faculty faculty : facultyList.getFaculties()) {
+            int count = 0;
+            for (Department department : departmentList.getDepartments()) {
+                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
+                    count++;
+                }
+            }
+
+            faculty.setNumDepartments(count);
+            facultyTableView.getItems().add(faculty);
+        }
+
         // Create ObservableList
         ObservableList<Faculty> observableFacultyList = FXCollections.observableArrayList(facultyList.getFaculties());
 
@@ -120,41 +132,8 @@ public class AdminAddFacultyController {
         // Bind filtered list to TableView
         facultyTableView.setItems(filteredList);
 
-        // Populate the table and count departments
-        for (Faculty faculty : filteredList) {
-            int count = 0;
-            for (Department department : departmentList.getDepartments()) {
-                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
-                    count++;
-                }
-            }
-            faculty.setNumDepartments(count);
-        }
     }
 
-
-
-//    private void showTable(FacultyList facultyList) {
-//        idFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyId"));
-//        nameFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyName"));
-//        numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartments"));
-//
-//        facultyTableView.getItems().clear();
-//
-//        int count;
-//        for (Faculty faculty : facultyList.getFaculties()) {
-//            count = 0;
-//
-//            for (Department department : departmentList.getDepartments()) {
-//                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
-//                    count++;
-//                }
-//            }
-//
-//            faculty.setNumDepartments(count);
-//            facultyTableView.getItems().add(faculty);
-//        }
-//    }
 
     @FXML
     public void onButtonDashboardClick() {
