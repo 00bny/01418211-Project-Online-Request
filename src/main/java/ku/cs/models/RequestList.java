@@ -46,10 +46,10 @@ public class RequestList {
         return requests;
     }
 
-    public void addNewRequest(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
+    public void addNewRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
         Request exist = findRequestByUuid(uuid);
         if(exist == null){
-            requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid, rejectionReason));
+            requests.add(new Request(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason));
         }
     }
 

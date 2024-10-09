@@ -67,17 +67,18 @@ public class ChangeSurnameRequestListFileDatasource implements Datasource<Change
 
                 String date = data[0].trim();
                 String status = data[1].trim();
-                String type = data[2].trim();
-                UUID uuid = UUID.fromString(data[3].trim());
-                UUID studentUuid = UUID.fromString(data[4].trim());
-                UUID approverUuid = UUID.fromString(data[5].trim());
-                String rejectionReason = data[6].trim();
-                String oldSurnameThai = data[7].trim();
-                String newSurnameThai = data[8].trim();
-                String oldSurnameEng = data[9].trim();
-                String newSurnameEng = data[10].trim();
+                String secondStatus = data[2].trim();
+                String type = data[3].trim();
+                UUID uuid = UUID.fromString(data[4].trim());
+                UUID studentUuid = UUID.fromString(data[5].trim());
+                UUID approverUuid = UUID.fromString(data[6].trim());
+                String rejectionReason = data[7].trim();
+                String oldSurnameThai = data[8].trim();
+                String newSurnameThai = data[9].trim();
+                String oldSurnameEng = data[10].trim();
+                String newSurnameEng = data[11].trim();
 
-                changeSurnameRequestList.addNewChangeSurnameRequestList(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+                changeSurnameRequestList.addNewChangeSurnameRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
 
             }
 

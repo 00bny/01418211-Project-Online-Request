@@ -69,14 +69,15 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
 
                 String date = data[0].trim();
                 String status = data[1].trim();
-                String type = data[2].trim();
-                UUID uuid = UUID.fromString(data[3].trim());
-                UUID studentUuid = UUID.fromString(data[4].trim());
-                UUID approverUuid = UUID.fromString(data[5].trim());
-                String rejectionReason = data[6].trim();
-                String reason = data[7].trim();
+                String secondStatus = data[2].trim();
+                String type = data[3].trim();
+                UUID uuid = UUID.fromString(data[4].trim());
+                UUID studentUuid = UUID.fromString(data[5].trim());
+                UUID approverUuid = UUID.fromString(data[6].trim());
+                String rejectionReason = data[7].trim();
+                String reason = data[8].trim();
 
-                resignRequests.addNewResignRequestList(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
+                resignRequests.addNewResignRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 
@@ -110,7 +111,7 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (ResignRequest resignRequest : data.getResignRequests()) {
-                String line = resignRequest.getDate() + "," + resignRequest.getStatus() + "," + resignRequest.getType() + "," + resignRequest.getUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getApproverUuid() + "," + resignRequest.getRejectionReason() + "," + resignRequest.getReason();
+                String line = resignRequest.getDate() + "," + resignRequest.getStatus() + "," + resignRequest.getSecondStatus() + "," + resignRequest.getType() + "," + resignRequest.getUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getApproverUuid() + "," + resignRequest.getRejectionReason() + "," + resignRequest.getReason();
                 buffer.append(line);
                 buffer.append("\n");
             }
