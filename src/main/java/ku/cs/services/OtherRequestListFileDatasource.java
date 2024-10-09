@@ -65,14 +65,15 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
 
                 String date = data[0].trim();
                 String status = data[1].trim();
-                String type = data[2].trim();
-                UUID uuid = UUID.fromString(data[3].trim());
-                UUID studentUuid = UUID.fromString(data[4].trim());
-                UUID approverUuid = UUID.fromString(data[5].trim());
-                String rejectionReason = data[6].trim();
-                String reason = data[7].trim();
+                String secondStatus = data[2].trim();
+                String type = data[3].trim();
+                UUID uuid = UUID.fromString(data[4].trim());
+                UUID studentUuid = UUID.fromString(data[5].trim());
+                UUID approverUuid = UUID.fromString(data[6].trim());
+                String rejectionReason = data[7].trim();
+                String reason = data[8].trim();
 
-                otherRequestList.addNewOtherRequestList(date, status, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
+                otherRequestList.addNewOtherRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 
@@ -104,7 +105,7 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
 
         try {
             for (OtherRequest otherRequest : data.getOtherRequests()) {
-                String line = otherRequest.getDate() + "," + otherRequest.getStatus() + "," + otherRequest.getType() + "," + otherRequest.getUuid() + "," + otherRequest.getStudentUuid() + "," + otherRequest.getApproverUuid() + "," + otherRequest.getRejectionReason() + "," + otherRequest.getReason();
+                String line = otherRequest.getDate() + "," + otherRequest.getStatus() + "," + otherRequest.getSecondStatus() + "," + otherRequest.getType() + "," + otherRequest.getUuid() + "," + otherRequest.getStudentUuid() + "," + otherRequest.getApproverUuid() + "," + otherRequest.getRejectionReason() + "," + otherRequest.getReason();
                 buffer.append(line);
                 buffer.append("\n");
             }

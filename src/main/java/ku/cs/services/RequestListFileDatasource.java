@@ -55,14 +55,15 @@ public class RequestListFileDatasource implements Datasource<RequestList> {
 
                     String date = data[0].trim();
                     String status = data[1].trim();
-                    String type = data[2].trim();
-                    UUID uuid = UUID.fromString(data[3].trim());
-                    UUID studentUuid = UUID.fromString(data[4].trim());
-                    UUID approverUuid = UUID.fromString(data[5].trim());
-                    String rejectionReason = data[6].trim();
+                    String secondStatus = data[2].trim();
+                    String type = data[3].trim();
+                    UUID uuid = UUID.fromString(data[4].trim());
+                    UUID studentUuid = UUID.fromString(data[5].trim());
+                    UUID approverUuid = UUID.fromString(data[6].trim());
+                    String rejectionReason = data[7].trim();
 
                     // Add the user to the list
-                    requests.addNewRequest(date, status, type, uuid, studentUuid, approverUuid, rejectionReason);
+                    requests.addNewRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason);
                 }
             } catch (FileNotFoundException e) {
                 throw new RuntimeException("File not found: " + file.getName(), e);

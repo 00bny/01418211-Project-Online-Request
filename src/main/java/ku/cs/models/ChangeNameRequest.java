@@ -9,8 +9,8 @@ public class ChangeNameRequest extends Request{
     private String oldNameEng;
     private String newNameEng;
 
-    public ChangeNameRequest(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldNameThai, String newNameThai, String oldNameEng, String newNameEng) {
-        super(date, status, type, uuid, studentUuid, approverUuid, rejectionReason);
+    public ChangeNameRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String oldNameThai, String newNameThai, String oldNameEng, String newNameEng) {
+        super(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason);
         this.oldNameThai = oldNameThai;
         this.newNameThai = newNameThai;
         this.oldNameEng = oldNameEng;
@@ -35,6 +35,6 @@ public class ChangeNameRequest extends Request{
 
     @Override
     public String toString() {
-        return getDate() + "," + getStatus() + "," + getType() + "," + getUuid() + "," + getStudentUuid() + "," + getApproverUuid() + "," + getRejectionReason() + "," + oldNameThai + "," + newNameThai + "," + oldNameEng + "," + newNameEng;
+        return getDate() + "," + getStatus() + "," + getSecondStatus() + "," + getType() + "," + getUuid() + "," + getStudentUuid() + "," + getApproverUuid() + "," + getRejectionReason() + "," + oldNameThai + "," + newNameThai + "," + oldNameEng + "," + newNameEng;
     }
 }
