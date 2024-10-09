@@ -2,6 +2,8 @@ package ku.cs.controllers.facultyOfficer.requestDetail;
 
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -9,14 +11,19 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
@@ -32,7 +39,11 @@ public class FacultyOfficerResignRequestController implements Initializable {
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
 
+    @FXML private Button approveButton;
     @FXML private MenuButton selectApproverMenuButton;
+    @FXML private Button addFileButton;
+    @FXML private Button rejectButton;
+    @FXML private TextArea rejectTextArea;
 
     @FXML private Label studentNameLabel;
     @FXML private Label studentIdLabel;
@@ -59,6 +70,9 @@ public class FacultyOfficerResignRequestController implements Initializable {
     private ApproverList approverList;
     private FacultyOfficer facultyOfficer;
     private FacultyOfficerList facultyOfficerList;
+
+    private CustomAlert errorAlert;
+    private CustomAlert confirmAlert;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -104,9 +118,12 @@ public class FacultyOfficerResignRequestController implements Initializable {
         nameLabel.setText(facultyOfficer.getName());
         roleLabel.setText(facultyOfficer.getRole());
 
-        showTable(requestList);
+        showTable(resignRequestList);
 
         showSelectApproverMenuButton(approverList);
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
     }
 
     private void showRequestDetail(Request request) {
@@ -136,30 +153,43 @@ public class FacultyOfficerResignRequestController implements Initializable {
             studentFacultyLabel.setText("");
             studentDepartmentLabel.setText("");
         }
+
+        if (!request.getStatus().equals("คำร้องส่งต่อให้คณบดี")) {
+            setDisable();
+        }
     }
 
-    private void showTable(RequestList requestList) {
+    void setDisable() {
+        approveButton.setDisable(true);
+        selectApproverMenuButton.setDisable(true);
+        addFileButton.setDisable(true);
+
+        rejectButton.setDisable(true);
+        rejectTextArea.setDisable(true);
+    }
+
+    private void showTable(ResignRequestList resignRequestList) {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[1]);
         });
 
         requestStatusTableView.getItems().clear();
-        for(Request request: requestList.getRequests()) {
+        for(Request request: resignRequestList.getResignRequests()) {
             if(request.getUuid().equals(requestUuid)){
                 requestStatusTableView.getItems().add(request);
             }
         }
     }
 
-        private void showSelectApproverMenuButton(ApproverList approverList) {
+    private void showSelectApproverMenuButton(ApproverList approverList) {
         selectApproverMenuButton.getItems().clear();
         for (Approver approver : approverList.getApprovers()) {
             if (approver.getFacultyUuid().equals(facultyOfficer.getFacultyUuid()) && approver.getDepartmentUuid()==null) {
@@ -173,10 +203,63 @@ public class FacultyOfficerResignRequestController implements Initializable {
     }
 
     @FXML
-    void onApproveButtonClick(ActionEvent event) {}
-    @FXML
-    void onRejectButtonClick(ActionEvent event) {}
+    void onApproveButtonClick(ActionEvent event) {
+//        String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
+//        UUID approverUuid = approverList.findApproverUuidByName(approverName);
 
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (request.getStatus().equals("คำร้องส่งต่อให้คณบดี")) {
+            if (!selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ") && !addFileButton.getText().equals("เลือกไฟล์")) {
+                resignRequestList.addNewResignRequestList(formattedDateTime, "อนุมัติโดยคณบดี", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, resignRequest.getReason());
+                resignRequestList.addNewResignRequestList(formattedDateTime, "คำร้องดำเนินการครบถ้วน", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, resignRequest.getReason());
+                resignRequestDatasource.writeData(resignRequestList);
+                showTable(resignRequestList);
+                confirmAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
+                setDisable();
+            } else {
+                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            }
+        }
+    }
+
+    @FXML
+    void onAddFileButtonClick(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        File selectedFile = fileChooser.showOpenDialog(((Button) event.getSource()).getScene().getWindow());
+
+        if (selectedFile != null) {
+            String fileName = selectedFile.getName();
+            addFileButton.setText(fileName);
+        } else {
+            addFileButton.setText("เลือกไฟล์");
+        }
+    }
+
+    @FXML
+    void onRejectButtonClick(ActionEvent event) {
+        String rejectReason = rejectTextArea.getText();
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (request.getStatus().equals("คำร้องส่งต่อให้คณบดี")) {
+            if (!rejectReason.isEmpty()) {
+                resignRequestList.addNewResignRequestList(formattedDateTime, "ปฏิเสธโดยคณบดี", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), rejectReason, resignRequest.getReason());
+                resignRequestList.addNewResignRequestList(formattedDateTime, "คำร้องถูกปฏิเสธ", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), rejectReason, resignRequest.getReason());
+                resignRequestDatasource.writeData(resignRequestList);
+                showTable(resignRequestList);
+                confirmAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
+                setDisable();
+            } else {
+                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            }
+
+        }
+    }
 
     @FXML
     public void onRequestListMenuButtonClick() {

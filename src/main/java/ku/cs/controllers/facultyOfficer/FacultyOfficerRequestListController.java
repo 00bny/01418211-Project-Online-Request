@@ -16,7 +16,6 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class FacultyOfficerRequestListController {
@@ -156,13 +155,13 @@ public class FacultyOfficerRequestListController {
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[1]);
         });
 
         senderNameColumn.setCellValueFactory(cellData -> {
@@ -204,7 +203,7 @@ public class FacultyOfficerRequestListController {
             String mainType = type.split("T")[0];
             return new SimpleStringProperty(mainType);
         });
-//        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         requestsTableView.getItems().clear();
@@ -213,6 +212,8 @@ public class FacultyOfficerRequestListController {
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID facultyUuid = student.getFacultyUuid();
             if(facultyUuid.equals(facultyOfficer.getFacultyUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
+                if (request.getStatus().equals("อนุมัติโดยคณบดี") || request.getStatus().equals("ปฏิเสธโดยคณบดี"))
+                    continue;
                 requestsTableView.getItems().add(request);
             }
         }

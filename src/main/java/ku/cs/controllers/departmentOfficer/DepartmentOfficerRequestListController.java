@@ -89,13 +89,13 @@ public class DepartmentOfficerRequestListController {
                 if (selectedRequest != null) {
                     try {
                         String requestType = selectedRequest.getType();
-                        if (requestType.equals("คำร้องทั่วไป (ใบแทนปริญญาบัตรสูญหาย/ชำรุด)"))
+                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตรสูญหาย/ชำรุด"))
                             FXRouter.goTo("department-officer-replace-certificate-request-page", selectedRequest.getUuid());
-                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อตัว)"))
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
                             FXRouter.goTo("department-officer-change-name-request-page", selectedRequest.getUuid());
-                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อสกุล)"))
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
                             FXRouter.goTo("department-officer-change-surname-request-page", selectedRequest.getUuid());
-                        else if (requestType.equals("คำร้องทั่วไป (อื่นๆ)"))
+                        else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
                             FXRouter.goTo("department-officer-other-request-page", selectedRequest.getUuid());
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
                             FXRouter.goTo("department-officer-absence-request-page", selectedRequest.getUuid());
@@ -111,13 +111,13 @@ public class DepartmentOfficerRequestListController {
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[1]);
         });
 
         senderNameColumn.setCellValueFactory(cellData -> {
@@ -154,7 +154,12 @@ public class DepartmentOfficerRequestListController {
             return new SimpleStringProperty(""); // Return empty string if student is not found
         });
 
-        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        typeColumn.setCellValueFactory(cellData -> {
+            String type = cellData.getValue().getType();
+            String mainType = type.split("T")[0];
+            return new SimpleStringProperty(mainType);
+        });
+
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
         requestsTableView.getItems().clear();

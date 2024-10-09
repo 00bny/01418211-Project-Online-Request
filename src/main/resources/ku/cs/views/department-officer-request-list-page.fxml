@@ -57,8 +57,8 @@
       </Button>
       <TableView fx:id="requestsTableView" layoutX="74.5" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="875.0">
          <columns>
-            <TableColumn fx:id="dateColumn" prefWidth="115.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่ยื่นคำร้อง" />
-            <TableColumn fx:id="timeColumn" prefWidth="115.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ยื่นคำร้อง" />
+            <TableColumn fx:id="dateColumn" prefWidth="115.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่ดำเนินการ" />
+            <TableColumn fx:id="timeColumn" prefWidth="115.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ดำเนินการ" />
             <TableColumn fx:id="senderNameColumn" prefWidth="145.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
             <TableColumn fx:id="senderFacultyColumn" prefWidth="125.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
             <TableColumn fx:id="senderDepartmentColumn" prefWidth="125.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
