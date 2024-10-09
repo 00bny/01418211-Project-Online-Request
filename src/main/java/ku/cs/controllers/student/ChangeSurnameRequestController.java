@@ -128,8 +128,8 @@ public class ChangeSurnameRequestController {
         String formattedDateTime = currentDateTime.format(formatter);
 
         UUID newRequestUuid = UUID.randomUUID();
-        UUID nullUuid = UUID.fromString("00000000-0000-0000-0000-000000000000");
-        changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), nullUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        UUID defaultUuid = new UUID(0L, 0L);
+        changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
             FXRouter.goTo("track-request");

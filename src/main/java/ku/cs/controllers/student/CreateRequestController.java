@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -34,6 +35,8 @@ public class CreateRequestController {
 
     private Datasource<StudentList> studentListDatasource;
 
+    private CustomAlert errorAlert;
+
     @FXML
     public void initialize() {
         Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -52,6 +55,8 @@ public class CreateRequestController {
         File profilePictureFile = new File(profilePicturePath);
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -74,6 +79,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddReplaceCertificateRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("replace-certificate-request");
         } catch (IOException e) {
@@ -83,6 +93,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddChangeNameRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("change-name-request");
         } catch (IOException e) {
@@ -92,6 +107,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddChangeSurnameRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("change-surname-request");
         } catch (IOException e) {
@@ -101,6 +121,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddOtherRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("other-request");
         } catch (IOException e) {
@@ -110,6 +135,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddLeaveOfAbsenceButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("leave-of-absence-request");
         } catch (IOException e) {
@@ -119,6 +149,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddResignButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("resign-request");
         } catch (IOException e) {
