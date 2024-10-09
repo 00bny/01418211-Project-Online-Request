@@ -36,18 +36,12 @@ public class OtherRequestController {
     @FXML
     private TextArea reasonTextArea;
 
-    private UUID requestUuid;
-
     private Student student;
-    private Request request;
-    private OtherRequest otherRequest;
 
     private StudentList studentList;
-    private RequestList requestList;
     private OtherRequestList otherRequestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
     private Datasource<OtherRequestList> otherRequestListDatasource;
 
     private CustomAlert errorAlert;
@@ -71,13 +65,6 @@ public class OtherRequestController {
         File profilePictureFile = new File(profilePicturePath);
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
-
-        requestList = new RequestList();
-        requestList.readRequest();
-
-        requestUuid = (UUID) FXRouter.getData();
-        request = requestList.findRequestByUuid(requestUuid);
-        otherRequest = (OtherRequest) request;
 
         otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
         otherRequestList = otherRequestListDatasource.readData();
@@ -108,8 +95,6 @@ public class OtherRequestController {
     public void onBackButtonClick() {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
-            otherRequestList.removeOtherRequestListByUuid(requestUuid);
-            otherRequestListDatasource.writeData(otherRequestList);
             try {
                 FXRouter.goTo("create-request");
             } catch (IOException e) {
@@ -131,7 +116,9 @@ public class OtherRequestController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        otherRequestList.addNewOtherRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), otherRequest.getApproverUuid(), null, reason);
+        UUID newRequestUuid = UUID.randomUUID();
+        UUID nullUuid = UUID.fromString("00000000-0000-0000-0000-000000000000");
+        otherRequestList.addNewOtherRequestList(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), nullUuid, null, reason);
         otherRequestListDatasource.writeData(otherRequestList);
         try {
             FXRouter.goTo("track-request");

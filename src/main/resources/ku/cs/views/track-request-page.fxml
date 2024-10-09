@@ -34,10 +34,11 @@
         </Button>
       <TableView fx:id="requestsTableView" layoutX="68.0" layoutY="200.0" prefHeight="507.0" prefWidth="898.0">
         <columns>
-          <TableColumn fx:id="dateColumn" prefWidth="150.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วัน/เดือน/ปี" />
-          <TableColumn fx:id="timeColumn" prefWidth="150.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
-            <TableColumn fx:id="statusColumn" prefWidth="300.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
-            <TableColumn fx:id="typeColumn" prefWidth="296.8000244140625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
+          <TableColumn fx:id="dateColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="วัน/เดือน/ปี" />
+          <TableColumn fx:id="timeColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="เวลา" />
+            <TableColumn fx:id="statusColumn" prefWidth="215.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะคำร้อง" />
+            <TableColumn fx:id="secondStatusColumn" prefWidth="275.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สถานะการดำเนินการ" />
+            <TableColumn fx:id="typeColumn" prefWidth="205.5999755859375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
         </columns>
       </TableView>
       <Button layoutX="755.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #FABC2C; -fx-background-radius: 10;" text="รออนุมัติ" textAlignment="CENTER" textFill="WHITE">
@@ -83,9 +84,9 @@
               </Label>
          </children>
       </StackPane>
-      <Label layoutX="68.0" layoutY="146.0" text="ค้นหา">
+      <Label layoutX="68.0" layoutY="146.0" text="ค้นหา" textFill="#1e6f69">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
     </children>

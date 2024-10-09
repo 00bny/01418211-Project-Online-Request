@@ -44,6 +44,9 @@ public class ResignRequestDetailController {
     @FXML
     private Label reasonLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
     private Student student;
     private Request request;
     private ResignRequest resignRequest;
@@ -90,6 +93,7 @@ public class ResignRequestDetailController {
         timeLabel.setText(parts[1]);
         statusLabel.setText(resignRequest.getStatus());
         reasonLabel.setText(resignRequest.getReason());
+        secondStatusLabel.setText(resignRequest.getSecondStatus());
     }
 
     @FXML

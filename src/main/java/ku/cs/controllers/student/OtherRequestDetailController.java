@@ -41,6 +41,9 @@ public class OtherRequestDetailController {
     @FXML
     private Label reasonLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
     private Student student;
     private Request request;
     private OtherRequest otherRequest;
@@ -89,6 +92,7 @@ public class OtherRequestDetailController {
         String[] type = otherRequest.getType().split("T");
         subTypeLabel.setText(type[1]);
         reasonLabel.setText(otherRequest.getReason());
+        secondStatusLabel.setText(otherRequest.getSecondStatus());
     }
 
     @FXML

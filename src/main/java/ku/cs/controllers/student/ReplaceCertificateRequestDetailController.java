@@ -41,6 +41,9 @@ public class ReplaceCertificateRequestDetailController {
     @FXML
     private Label reasonLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
     private Student student;
     private Request request;
     private ReplaceCertificateRequest replaceCertificateRequest;
@@ -86,6 +89,7 @@ public class ReplaceCertificateRequestDetailController {
         String[] type = replaceCertificateRequest.getType().split("T");
         subTypeLabel.setText(type[1]);
         reasonLabel.setText(replaceCertificateRequest.getReason());
+        secondStatusLabel.setText(replaceCertificateRequest.getSecondStatus());
     }
 
     @FXML

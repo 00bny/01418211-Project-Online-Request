@@ -51,8 +51,8 @@ public class TrackRequestController {
 
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
-    @FXML TableColumn<Request, String> idColumn;
     @FXML TableColumn<Request, String> statusColumn;
+    @FXML TableColumn<Request, String> secondStatusColumn;
     @FXML TableColumn<Request, String> typeColumn;
 
     @FXML private TableView<Request> requestsTableView;
@@ -132,6 +132,7 @@ public class TrackRequestController {
         });
 
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
         ObservableList<Request> observableRequests = FXCollections.observableArrayList();
         for (Request req : requestList.getRequests()) {
@@ -158,6 +159,8 @@ public class TrackRequestController {
                 }else if(dateTime[1].contains(newValue)){
                     return true;
                 }else if(type[0].contains(newValue)){
+                    return true;
+                }else if(request.getSecondStatus().contains(newValue)){
                     return true;
                 }else if(request.getStatus().contains(newValue)){
                     return true;
