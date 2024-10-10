@@ -13,6 +13,15 @@ public class LeaveOfAbsenceRequestCourseList {
         leaveOfAbsenceRequestCourses.add(new LeaveOfAbsenceRequestCourse(courseCode, lecturer));
     }
 
+    public LeaveOfAbsenceRequestCourse findCourseByCourseCode(String courseCode) {
+        for(LeaveOfAbsenceRequestCourse course: leaveOfAbsenceRequestCourses) {
+            if(course.isCourseCode(courseCode)) {
+                return course;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<LeaveOfAbsenceRequestCourse> getLeaveOfAbsenceRequestCourses() {
         return leaveOfAbsenceRequestCourses;
     }
