@@ -142,10 +142,10 @@
             <Font size="18.0" />
          </font>
       </TextField>
-      <TableView layoutX="121.0" layoutY="485.0" prefHeight="182.0" prefWidth="783.0">
+      <TableView fx:id="courseTableView" layoutX="121.0" layoutY="485.0" prefHeight="182.0" prefWidth="783.0">
         <columns>
-          <TableColumn prefWidth="391.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสวิชา" />
-          <TableColumn prefWidth="391.20000000000005" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
+          <TableColumn fx:id="idColumn" prefWidth="391.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสวิชา" />
+          <TableColumn fx:id="advisorColumn" prefWidth="391.20000000000005" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
         </columns>
       </TableView>
       <Button layoutX="830.0" layoutY="434.0" mnemonicParsing="false" onAction="#onAddCourseButtonClick" prefHeight="38.0" prefWidth="74.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">

@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -20,9 +21,7 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class LeaveOfAbsenceRequestController {
 
@@ -62,6 +61,15 @@ public class LeaveOfAbsenceRequestController {
     @FXML
     private TextField presentYearTextField;
 
+    @FXML
+    private TableView<HashMap<String, String>> courseTableView;
+
+    @FXML
+    private TableColumn<HashMap<String, String>, String> idColumn;
+
+    @FXML
+    private TableColumn<HashMap<String, String>, String> advisorColumn;
+
     private Student student;
 
     private StudentList studentList;
@@ -74,7 +82,7 @@ public class LeaveOfAbsenceRequestController {
     private CustomAlert confirmAlert;
     private CustomDialog dialog;
 
-    private HashMap<String, String> course;
+    private Map<String, String> course;
 
     @FXML
     public void initialize() {
@@ -101,6 +109,13 @@ public class LeaveOfAbsenceRequestController {
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
         confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
         dialog = new CustomDialog("course","รหัสวิชา","ชื่ออาจารย์ประจำวิชา");
+
+        course = new HashMap<>();
+        course.put("111", "ajan");
+        course.put("222", "ajan");
+
+        showTable();
+
     }
 
     @FXML
@@ -156,7 +171,7 @@ public class LeaveOfAbsenceRequestController {
         UUID newRequestUuid = UUID.randomUUID();
         UUID defaultUuid = new UUID(0L, 0L);
 
-        HashMap<String, String> course = new HashMap<String, String>();
+        LinkedHashMap<String, String> course = new LinkedHashMap<>();
         course.put("111", "ajan");
         course.put("222", "ajan");
 
@@ -172,7 +187,27 @@ public class LeaveOfAbsenceRequestController {
     @FXML
     public void onAddCourseButtonClick() {
         Optional<Pair<String, String>> result = dialog.showDialog();
-        result.ifPresent(c -> course.put(c.getKey(), c.getValue()));
+        result.ifPresent(c -> addSubject(c.getKey(), c.getValue()));
     }
+
+    private void addSubject(String key, String value) {
+        course.put(key, value);
+        showTable();
+    }
+
+    private void showTable() {
+        courseTableView.getItems().clear(); // Clear existing items
+
+        for (String key : course.keySet()) {
+            HashMap<String, String> entry = new HashMap<>();
+            entry.put("id", key);
+            entry.put("advisor", course.get(key));
+            courseTableView.getItems().add(entry); // Add the entry to the table
+        }
+    }
+
+
+
+
 
 }

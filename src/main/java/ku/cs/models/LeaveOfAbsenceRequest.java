@@ -1,8 +1,6 @@
 package ku.cs.models;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
+import java.util.*;
 
 public class LeaveOfAbsenceRequest extends Request{
     private String reason;
@@ -13,9 +11,9 @@ public class LeaveOfAbsenceRequest extends Request{
     private String toYear;
     private String presentSemester;
     private String presentYear;
-    private HashMap<String, String> course;
+    private LeaveOfAbsenceRequestCourseList courses;
 
-    public LeaveOfAbsenceRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason, String numSemester, String fromSemester, String fromYear, String toSemester, String toYear, String presentSemester, String presentYear, HashMap<String, String> course) {
+    public LeaveOfAbsenceRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason, String numSemester, String fromSemester, String fromYear, String toSemester, String toYear, String presentSemester, String presentYear, LinkedHashMap<String, String> courseMap) {
         super(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason);
         this.reason = reason;
         this.numSemester = numSemester;
@@ -25,7 +23,15 @@ public class LeaveOfAbsenceRequest extends Request{
         this.toYear = toYear;
         this.presentSemester = presentSemester;
         this.presentYear = presentYear;
-        this.course = course;
+
+        courses = new LeaveOfAbsenceRequestCourseList();
+        for (String key : courseMap.keySet()) {
+            String value = courseMap.get(key);
+            if (value != null) {
+                courses.addNewLeaveOfAbsenceRequestCourse(key, value);
+            }
+        }
+
     }
 
     public String getReason() {
@@ -60,7 +66,7 @@ public class LeaveOfAbsenceRequest extends Request{
         return presentYear;
     }
 
-    public HashMap<String, String> getCourse() {
-        return course;
+    public LeaveOfAbsenceRequestCourseList getCourses() {
+        return courses;
     }
 }
