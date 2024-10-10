@@ -2,12 +2,9 @@ package ku.cs.services;
 
 import ku.cs.models.ResignRequest;
 import ku.cs.models.ResignRequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class ResignRequestListDatasource implements Datasource<ResignRequestList>{
@@ -22,7 +19,6 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         checkFileIsExisted();
     }
 
-    // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
     private void checkFileIsExisted() {
         File file = new File(mainDirectoryName, subDirectoryName);
         if (!file.exists()) {
@@ -45,7 +41,6 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
-        // เตรียม object ที่ใช้ในการอ่านไฟล์
         FileInputStream fileInputStream = null;
 
         try {
@@ -77,7 +72,7 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
                 String rejectionReason = data[7].trim();
                 String reason = data[8].trim();
 
-                resignRequests.addNewResignRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
+                resignRequests.addNewResignRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 

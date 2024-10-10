@@ -13,12 +13,14 @@ public class RequestList {
     private ReplaceCertificateRequestList replaceCertificateRequestList;
     private ChangeNameRequestList changeNameRequestList;
     private ChangeSurnameRequestList changeSurnameRequestList;
+    private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
 
     private ResignRequestListDatasource resignRequestListDatasource;
     private OtherRequestListFileDatasource otherRequestListFileDatasource;
     private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestListFileDatasource;
     private ChangeNameRequestListFileDatasource changeNameRequestListFileDatasource;
     private ChangeSurnameRequestListFileDatasource changeSurnameRequestListFileDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestListFileDatasource;
 
     public RequestList() {
         requests = new ArrayList<>();
@@ -30,18 +32,21 @@ public class RequestList {
         replaceCertificateRequestListFileDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","replace-certificate-request.csv");
         changeNameRequestListFileDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeSurnameRequestListFileDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
+        leaveOfAbsenceRequestListFileDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
 
         resignRequestList = resignRequestListDatasource.readData();
         otherRequestList = otherRequestListFileDatasource.readData();
         replaceCertificateRequestList = replaceCertificateRequestListFileDatasource.readData();
         changeNameRequestList = changeNameRequestListFileDatasource.readData();
         changeSurnameRequestList = changeSurnameRequestListFileDatasource.readData();
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListFileDatasource.readData();
 
         requests.addAll(resignRequestList.getResignRequests());
         requests.addAll(otherRequestList.getOtherRequests());
         requests.addAll(replaceCertificateRequestList.getReplaceCertificateRequests());
         requests.addAll(changeNameRequestList.getChangeNameRequests());
         requests.addAll(changeSurnameRequestList.getChangeSurnameRequests());
+        requests.addAll(leaveOfAbsenceRequestList.getLeaveOfAbsenceRequests());
 
         return requests;
     }

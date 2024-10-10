@@ -131,7 +131,7 @@ public class ChangeNameRequestController {
 
         UUID newRequestUuid = UUID.randomUUID();
         UUID defaultUuid = new UUID(0L, 0L);
-        changeNameRequestList.addNewChangeNameRequestList(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), defaultUuid, null, oldNameThai, newNameThai, oldNameEng, newNameEng);
+        changeNameRequestList.addNewChangeNameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), defaultUuid, null, oldNameThai, newNameThai, oldNameEng, newNameEng);
         changeNameRequestListDatasource.writeData(changeNameRequestList);
 
         try {

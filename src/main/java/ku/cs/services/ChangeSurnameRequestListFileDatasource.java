@@ -1,13 +1,10 @@
 package ku.cs.services;
 
-import ku.cs.models.ChangeNameRequest;
-import ku.cs.models.ChangeNameRequestList;
 import ku.cs.models.ChangeSurnameRequest;
 import ku.cs.models.ChangeSurnameRequestList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class ChangeSurnameRequestListFileDatasource implements Datasource<ChangeSurnameRequestList>{
@@ -78,7 +75,7 @@ public class ChangeSurnameRequestListFileDatasource implements Datasource<Change
                 String oldSurnameEng = data[10].trim();
                 String newSurnameEng = data[11].trim();
 
-                changeSurnameRequestList.addNewChangeSurnameRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+                changeSurnameRequestList.addNewChangeSurnameRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
 
             }
 

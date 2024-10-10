@@ -9,7 +9,6 @@ import ku.cs.models.User;
 import ku.cs.models.UserList;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.UserListFileDatasource;
 
 import java.io.IOException;
 
@@ -30,9 +29,6 @@ public class LoginController {
     private Label errorPasswordLabel;
 
     private UserList userList;
-
-    private Datasource<UserList> UserListDatasource;
-
 
     @FXML
     public void initialize() {

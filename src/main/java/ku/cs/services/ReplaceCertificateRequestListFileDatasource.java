@@ -5,7 +5,6 @@ import ku.cs.models.ReplaceCertificateRequestList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class ReplaceCertificateRequestListFileDatasource implements Datasource<ReplaceCertificateRequestList> {
@@ -73,7 +72,7 @@ public class ReplaceCertificateRequestListFileDatasource implements Datasource<R
                 String rejectionReason = data[7].trim();
                 String reason = data[8].trim();
 
-                replaceCertificateRequestList.addNewReplaceCertificateRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
+                replaceCertificateRequestList.addNewReplaceCertificateRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 

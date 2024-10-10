@@ -129,7 +129,7 @@ public class ChangeSurnameRequestController {
 
         UUID newRequestUuid = UUID.randomUUID();
         UUID defaultUuid = new UUID(0L, 0L);
-        changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
             FXRouter.goTo("track-request");

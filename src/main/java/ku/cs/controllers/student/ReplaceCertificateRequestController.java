@@ -122,7 +122,7 @@ public class ReplaceCertificateRequestController {
 
             UUID newRequestUuid = UUID.randomUUID();
             UUID defaultUuid = new UUID(0L, 0L);
-            replaceCertificateRequestList.addNewReplaceCertificateRequestList(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), defaultUuid,null, selectedText);
+            replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), defaultUuid,null, selectedText);
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
 
             try {
