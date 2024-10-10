@@ -1,22 +1,14 @@
 package ku.cs.controllers.student;
 
-import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.GridPane;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import javafx.util.Pair;
-import ku.cs.models.LeaveOfAbsenceRequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
+import ku.cs.models.*;
 import ku.cs.services.*;
 
-import javax.security.auth.callback.Callback;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -62,13 +54,13 @@ public class LeaveOfAbsenceRequestController {
     private TextField presentYearTextField;
 
     @FXML
-    private TableView<HashMap<String, String>> courseTableView;
+    private TableView<LeaveOfAbsenceRequestCourseList> courseTableView;
 
     @FXML
-    private TableColumn<HashMap<String, String>, String> idColumn;
+    private TableColumn<LeaveOfAbsenceRequestCourseList, String> idColumn;
 
     @FXML
-    private TableColumn<HashMap<String, String>, String> advisorColumn;
+    private TableColumn<LeaveOfAbsenceRequestCourseList, String> advisorColumn;
 
     private Student student;
 
@@ -82,7 +74,7 @@ public class LeaveOfAbsenceRequestController {
     private CustomAlert confirmAlert;
     private CustomDialog dialog;
 
-    private Map<String, String> course;
+    private LeaveOfAbsenceRequestCourseList courses;
 
     @FXML
     public void initialize() {
@@ -110,11 +102,9 @@ public class LeaveOfAbsenceRequestController {
         confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
         dialog = new CustomDialog("course","รหัสวิชา","ชื่ออาจารย์ประจำวิชา");
 
-        course = new HashMap<>();
-        course.put("111", "ajan");
-        course.put("222", "ajan");
+        courses = new LeaveOfAbsenceRequestCourseList();
 
-        showTable();
+//        showTable();
 
     }
 
@@ -171,11 +161,10 @@ public class LeaveOfAbsenceRequestController {
         UUID newRequestUuid = UUID.randomUUID();
         UUID defaultUuid = new UUID(0L, 0L);
 
-        LinkedHashMap<String, String> course = new LinkedHashMap<>();
-        course.put("111", "ajan");
-        course.put("222", "ajan");
+        courses.addNewLeaveOfAbsenceRequestCourse("1111", "ajan");
+        courses.addNewLeaveOfAbsenceRequestCourse("2222", "ajan");
 
-        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาพักการศึกษา", newRequestUuid, student.getUuid(), defaultUuid, null, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear, course);
+        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาพักการศึกษา", newRequestUuid, student.getUuid(), defaultUuid, null, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear, courses);
         leaveOfAbsenceRequestListDatasource.writeData(leaveOfAbsenceRequestList);
         try {
             FXRouter.goTo("track-request");
@@ -184,27 +173,27 @@ public class LeaveOfAbsenceRequestController {
         }
     }
 
-    @FXML
-    public void onAddCourseButtonClick() {
-        Optional<Pair<String, String>> result = dialog.showDialog();
-        result.ifPresent(c -> addSubject(c.getKey(), c.getValue()));
-    }
-
-    private void addSubject(String key, String value) {
-        course.put(key, value);
-        showTable();
-    }
-
-    private void showTable() {
-        courseTableView.getItems().clear(); // Clear existing items
-
-        for (String key : course.keySet()) {
-            HashMap<String, String> entry = new HashMap<>();
-            entry.put("id", key);
-            entry.put("advisor", course.get(key));
-            courseTableView.getItems().add(entry); // Add the entry to the table
-        }
-    }
+//    @FXML
+//    public void onAddCourseButtonClick() {
+//        Optional<Pair<String, String>> result = dialog.showDialog();
+//        result.ifPresent(c -> addSubject(c.getKey(), c.getValue()));
+//    }
+//
+//    private void addSubject(String key, String value) {
+//        course.put(key, value);
+//        showTable();
+//    }
+//
+//    private void showTable() {
+//        courseTableView.getItems().clear(); // Clear existing items
+//
+//        for (String key : course.keySet()) {
+//            HashMap<String, String> entry = new HashMap<>();
+//            entry.put("id", key);
+//            entry.put("advisor", course.get(key));
+//            courseTableView.getItems().add(entry); // Add the entry to the table
+//        }
+//    }
 
 
 

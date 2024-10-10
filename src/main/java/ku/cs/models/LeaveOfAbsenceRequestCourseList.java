@@ -1,7 +1,6 @@
 package ku.cs.models;
 
 import java.util.ArrayList;
-import java.util.UUID;
 
 public class LeaveOfAbsenceRequestCourseList {
     private ArrayList<LeaveOfAbsenceRequestCourse> leaveOfAbsenceRequestCourses;

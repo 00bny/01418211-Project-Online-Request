@@ -78,14 +78,14 @@ public class LeaveOfAbsenceRequestListFileDatasource implements Datasource<Leave
                 String presentSemester = data[14].trim();
                 String presentYear = data[15].trim();
 
-                LinkedHashMap<String, String> courses = new LinkedHashMap<>();
+                LeaveOfAbsenceRequestCourseList courses = new LeaveOfAbsenceRequestCourseList();
                 int i = 16;
 
                 while (i < data.length) {
                     if (i + 1 < data.length) {
                         String courseCode = data[i].trim();
                         String lecturer = data[i + 1].trim();
-                        courses.put(courseCode, lecturer);
+                        courses.addNewLeaveOfAbsenceRequestCourse(courseCode, lecturer);
                     }
                     i += 2;
                 }

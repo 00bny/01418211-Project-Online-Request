@@ -13,7 +13,7 @@ public class LeaveOfAbsenceRequest extends Request{
     private String presentYear;
     private LeaveOfAbsenceRequestCourseList courses;
 
-    public LeaveOfAbsenceRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason, String numSemester, String fromSemester, String fromYear, String toSemester, String toYear, String presentSemester, String presentYear, LinkedHashMap<String, String> courseMap) {
+    public LeaveOfAbsenceRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason, String numSemester, String fromSemester, String fromYear, String toSemester, String toYear, String presentSemester, String presentYear, LeaveOfAbsenceRequestCourseList courses) {
         super(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason);
         this.reason = reason;
         this.numSemester = numSemester;
@@ -23,15 +23,7 @@ public class LeaveOfAbsenceRequest extends Request{
         this.toYear = toYear;
         this.presentSemester = presentSemester;
         this.presentYear = presentYear;
-
-        courses = new LeaveOfAbsenceRequestCourseList();
-        for (String key : courseMap.keySet()) {
-            String value = courseMap.get(key);
-            if (value != null) {
-                courses.addNewLeaveOfAbsenceRequestCourse(key, value);
-            }
-        }
-
+        this.courses = courses;
     }
 
     public String getReason() {
