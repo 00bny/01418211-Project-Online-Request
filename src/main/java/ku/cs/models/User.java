@@ -9,7 +9,7 @@ public class User {
     private String username;
     private String password;
     private String name;
-    private LocalDateTime date;
+    private String date;
     private String status;
     private String profile;
     private String role;
@@ -28,7 +28,7 @@ public class User {
 //    }
 
 
-    public User(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid) {
+    public User(String username, String password, String name, String date, String status, String profile, String role, UUID uuid) {
         this.username = username;
         this.password = password;
         this.name = name;
@@ -72,7 +72,7 @@ public class User {
         return name;
     }
 
-    public LocalDateTime getDate() {
+    public String getDate() {
         return date;
     }
 
@@ -89,4 +89,32 @@ public class User {
     }
 
     public String getRole() { return role; }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setProfile(String profile) {
+        this.profile = profile;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public void setUuid(UUID uuid) {
+        this.uuid = uuid;
+    }
 }

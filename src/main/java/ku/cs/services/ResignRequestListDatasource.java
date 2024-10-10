@@ -2,12 +2,9 @@ package ku.cs.services;
 
 import ku.cs.models.ResignRequest;
 import ku.cs.models.ResignRequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class ResignRequestListDatasource implements Datasource<ResignRequestList>{
@@ -22,7 +19,6 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         checkFileIsExisted();
     }
 
-    // ตรวจสอบว่ามีไฟล์ให้อ่านหรือไม่ ถ้าไม่มีให้สร้างไฟล์เปล่า
     private void checkFileIsExisted() {
         File file = new File(mainDirectoryName, subDirectoryName);
         if (!file.exists()) {
@@ -45,7 +41,6 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
         File file = new File(filePath);
 
-        // เตรียม object ที่ใช้ในการอ่านไฟล์
         FileInputStream fileInputStream = null;
 
         try {
@@ -67,15 +62,17 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
 
                 String[] data = line.split(",");
 
-                LocalDateTime date= LocalDateTime.parse(data[0].trim());
+                String date = data[0].trim();
                 String status = data[1].trim();
-                String type = data[2].trim();
-                UUID uuid = UUID.fromString(data[3].trim());
-                UUID studentUuid = UUID.fromString(data[4].trim());
-                UUID approverUuid = UUID.fromString(data[5].trim());
-                String reason = data[6].trim();
+                String secondStatus = data[2].trim();
+                String type = data[3].trim();
+                UUID uuid = UUID.fromString(data[4].trim());
+                UUID studentUuid = UUID.fromString(data[5].trim());
+                UUID approverUuid = UUID.fromString(data[6].trim());
+                String rejectionReason = data[7].trim();
+                String reason = data[8].trim();
 
-                resignRequests.addNewResignRequestList(date, status, type, uuid, studentUuid, approverUuid, reason);
+                resignRequests.addNewResignRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 
@@ -109,7 +106,7 @@ public class ResignRequestListDatasource implements Datasource<ResignRequestList
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (ResignRequest resignRequest : data.getResignRequests()) {
-                String line = resignRequest.getDate() + "," + resignRequest.getStatus() + "," + resignRequest.getType() + "," + resignRequest.getUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getReason();
+                String line = resignRequest.getDate() + "," + resignRequest.getStatus() + "," + resignRequest.getSecondStatus() + "," + resignRequest.getType() + "," + resignRequest.getUuid() + "," + resignRequest.getStudentUuid() + "," + resignRequest.getApproverUuid() + "," + resignRequest.getRejectionReason() + "," + resignRequest.getReason();
                 buffer.append(line);
                 buffer.append("\n");
             }

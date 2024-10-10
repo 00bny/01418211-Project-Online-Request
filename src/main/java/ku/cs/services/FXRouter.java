@@ -104,7 +104,7 @@ public final class FXRouter {
 
     private static void loadNewRoute(RouteScene route) throws IOException {
         if (currentRoute != null) {
-            history.push(currentRoute); // Save current route to history before navigating
+            history.push(currentRoute);
         }
 
         currentRoute = route;
@@ -224,7 +224,7 @@ public final class FXRouter {
     }
 
     public static void clearCurrentUserUuid() {
-        currentUserUuid = null; // Clear the current user ID on logout
+        currentUserUuid = null;
     }
 
 }

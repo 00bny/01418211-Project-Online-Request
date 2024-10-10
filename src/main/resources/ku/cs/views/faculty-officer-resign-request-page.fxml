@@ -69,7 +69,7 @@
                         </Label>
                         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8ecec" height="136.0" layoutX="66.0" layoutY="893.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="893.0" />
                         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e2f8e5" height="136.0" layoutX="66.0" layoutY="724.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="893.0" />
-                        <Button layoutX="745.0" layoutY="761.0" mnemonicParsing="false" onAction="#onApproveButtonClick" prefHeight="62.0" prefWidth="140.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="อนุมัติ" textAlignment="CENTER" textFill="WHITE">
+                        <Button fx:id="approveButton" layoutX="745.0" layoutY="761.0" mnemonicParsing="false" onAction="#onApproveButtonClick" prefHeight="62.0" prefWidth="140.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="อนุมัติ" textAlignment="CENTER" textFill="WHITE">
                             <font>
                                 <Font name="Sarabun Bold" size="22.0" />
                             </font>
@@ -84,19 +84,25 @@
                                 <Font name="Sarabun Bold" size="18.0" />
                             </font>
                         </Label>
-                        <Button layoutX="469.0" layoutY="804.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="129.0" text="Select File" />
+                        <Button fx:id="addFileButton" layoutX="565.0" layoutY="804.0" mnemonicParsing="false" onAction="#onAddFileButtonClick" prefHeight="26.0" prefWidth="129.0" text="เลือกไฟล์">
+                     <font>
+                        <Font name="Sarabun Regular" size="12.0" />
+                     </font></Button>
                         <Label alignment="CENTER" contentDisplay="CENTER" layoutX="130.0" layoutY="918.0" text="บันทึกเหตุผลที่ปฏิเสธ" textAlignment="CENTER" textFill="#1e6f69">
                             <font>
                                 <Font name="Sarabun Bold" size="18.0" />
                             </font>
                         </Label>
-                        <TextArea layoutX="130.0" layoutY="953.0" prefHeight="44.0" prefWidth="468.0" />
+                        <TextArea fx:id="rejectTextArea" layoutX="130.0" layoutY="953.0" prefHeight="44.0" prefWidth="570.0">
+                     <font>
+                        <Font name="Sarabun Regular" size="12.0" />
+                     </font></TextArea>
                         <Label layoutX="130.0" layoutY="301.0" text="รายละเอียดคำร้องของนิสิต (คำร้องขอลาออก)" textFill="#1e6f69">
                             <font>
                                 <Font name="Sarabun Bold" size="24.0" />
                             </font>
                         </Label>
-                        <Button layoutX="745.0" layoutY="930.0" mnemonicParsing="false" onAction="#onRejectButtonClick" prefHeight="62.0" prefWidth="140.0" style="-fx-background-color: #EE4549; -fx-background-radius: 10;" text="ปฏิเสธ" textAlignment="CENTER" textFill="WHITE">
+                        <Button fx:id="rejectButton" layoutX="745.0" layoutY="930.0" mnemonicParsing="false" onAction="#onRejectButtonClick" prefHeight="62.0" prefWidth="140.0" style="-fx-background-color: #EE4549; -fx-background-radius: 10;" text="ปฏิเสธ" textAlignment="CENTER" textFill="WHITE">
                             <font>
                                 <Font name="Sarabun Bold" size="22.0" />
                             </font>
@@ -108,21 +114,28 @@
                         </Button>
                         <TableView fx:id="requestStatusTableView" layoutX="130.0" layoutY="432.0" prefHeight="230.0" prefWidth="764.0">
                             <columns>
-                                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun;" text="สถานะของคำร้อง" />
-                                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun;" text="วันที่สถานะมีการเปลี่ยนแปลง" />
-                                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="254.67" style="-fx-font-family: Sarabun;" text="เวลาที่สถานะมีการเปลี่ยนแปลง" />
+                                <TableColumn fx:id="statusColumn" maxWidth="1.7976931348623157E308" prefWidth="191.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะของคำร้อง" />
+                        <TableColumn fx:id="secondStatusColumn" maxWidth="1.7976931348623157E308" prefWidth="191.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะการดำเนินการ" />
+                                <TableColumn fx:id="dateColumn" maxWidth="1.7976931348623157E308" prefWidth="191.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่สถานะมีการเปลี่ยนแปลง" />
+                                <TableColumn fx:id="timeColumn" maxWidth="1.7976931348623157E308" prefWidth="191.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่สถานะมีการเปลี่ยนแปลง" />
                             </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
                         </TableView>
                         <Label fx:id="reasonLabel" layoutX="130.0" layoutY="388.0" text="reasonLabel">
                             <font>
                                 <Font name="Sarabun Regular" size="18.0" />
                             </font>
                         </Label>
-                  <MenuButton fx:id="selectApproverMenuButton" layoutX="258.0" layoutY="756.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="340.0" text="เลือกผู้อนุมัติระดับคณะ">
+                  <MenuButton fx:id="selectApproverMenuButton" layoutX="354.0" layoutY="756.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="340.0" text="เลือกผู้อนุมัติระดับคณะ">
                     <items>
                       <MenuItem mnemonicParsing="false" text="Action 1" />
                       <MenuItem mnemonicParsing="false" text="Action 2" />
                     </items>
+                     <font>
+                        <Font name="Sarabun Regular" size="12.0" />
+                     </font>
                   </MenuButton>
                     </children>
                 </AnchorPane>

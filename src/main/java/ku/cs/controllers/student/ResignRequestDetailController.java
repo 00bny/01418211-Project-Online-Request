@@ -13,6 +13,7 @@ import ku.cs.services.FXRouter;
 import ku.cs.services.ResignRequestListDatasource;
 import ku.cs.services.StudentListFileDatasource;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -43,6 +44,9 @@ public class ResignRequestDetailController {
     @FXML
     private Label reasonLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
     private Student student;
     private Request request;
     private ResignRequest resignRequest;
@@ -69,7 +73,9 @@ public class ResignRequestDetailController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
         requestList = new RequestList();
@@ -82,11 +88,12 @@ public class ResignRequestDetailController {
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
 
-        String[] parts = resignRequest.getDate().toString().split("T");
+        String[] parts = resignRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
         statusLabel.setText(resignRequest.getStatus());
         reasonLabel.setText(resignRequest.getReason());
+        secondStatusLabel.setText(resignRequest.getSecondStatus());
     }
 
     @FXML

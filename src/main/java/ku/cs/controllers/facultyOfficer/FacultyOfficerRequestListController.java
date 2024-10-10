@@ -1,22 +1,21 @@
 package ku.cs.controllers.facultyOfficer;
 
+import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class FacultyOfficerRequestListController {
@@ -48,6 +47,7 @@ public class FacultyOfficerRequestListController {
     @FXML TableColumn<Request, String> senderDepartmentColumn;
     @FXML TableColumn<Request, String> typeColumn;
     @FXML TableColumn<Request, String> statusColumn;
+    @FXML TableColumn<Request, String> secondStatusColumn;
 
     @FXML
     public void initialize() {
@@ -57,8 +57,55 @@ public class FacultyOfficerRequestListController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
+        // Create the context menu and add actions
+        ContextMenu contextMenu = new ContextMenu();
+
+        MenuItem settings = new MenuItem("Settings");
+        MenuItem theme = new MenuItem("Change Theme");
+        MenuItem information = new MenuItem("Information");
+        MenuItem about = new MenuItem("About Us");
+        MenuItem signOut = new MenuItem("Sign Out");
+
+        contextMenu.getItems().addAll(settings, theme, information, about, signOut);
+
+        // Define actions for each menu item
+        settings.setOnAction(event -> {
+            System.out.println("Settings clicked!");
+        });
+
+        signOut.setOnAction(event -> {
+            System.out.println("Sign Out clicked!");
+            // Add sign out logic here
+        });
+
+        information.setOnAction(event -> {
+            System.out.println("Information clicked!");
+            // Add information logic here
+        });
+
+        circle.setOnMouseEntered(event -> {
+                circle.setStyle("-fx-stroke: white; -fx-stroke-width: 3;"); // Example styling on hover
+        });
+
+        // Show context menu when the circle is pressed
+        circle.setOnMousePressed(event -> {
+            System.out.println("Mouse is pressing the circle!");
+            circle.setStyle("-fx-stroke: white; -fx-stroke-width: 3;"); // Example styling on hover
+            contextMenu.show(circle, event.getScreenX(), event.getScreenY()); // Show the menu at the mouse location
+        });
+
+        // Set action when the mouse exits the circle area
+        circle.setOnMouseExited(event -> {
+            System.out.println("Mouse left the circle!");
+            circle.setStyle(""); // Reset styling when the mouse leaves
+            contextMenu.hide();
+        });
+
+        requestList = new RequestList();
+        requestList.readRequest();
+
+//        requestDatasource = new RequestListFileDatasource("data", "request");
+//        requestList = requestDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
@@ -87,13 +134,13 @@ public class FacultyOfficerRequestListController {
                 if (selectedRequest != null) {
                     try {
                         String requestType = selectedRequest.getType();
-                        if (requestType.equals("คำร้องทั่วไป (ใบแทนปริญญาบัตรสูญหาย/ชำรุด)"))
+                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตรสูญหาย/ชำรุด"))
                             FXRouter.goTo("faculty-officer-replace-certificate-request-page", selectedRequest.getUuid());
-                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อตัว)"))
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
                             FXRouter.goTo("faculty-officer-change-name-request-page", selectedRequest.getUuid());
-                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อสกุล)"))
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
                             FXRouter.goTo("faculty-officer-change-surname-request-page", selectedRequest.getUuid());
-                        else if (requestType.equals("คำร้องทั่วไป (อื่นๆ)"))
+                        else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
                             FXRouter.goTo("faculty-officer-other-request-page", selectedRequest.getUuid());
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
                             FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
@@ -109,13 +156,13 @@ public class FacultyOfficerRequestListController {
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+            String dateTime = cellData.getValue().getDate();
+            return new SimpleStringProperty(dateTime.split("T")[1]);
         });
 
         senderNameColumn.setCellValueFactory(cellData -> {
@@ -152,8 +199,14 @@ public class FacultyOfficerRequestListController {
             return new SimpleStringProperty(""); // Return empty string if student is not found
         });
 
-        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        typeColumn.setCellValueFactory(cellData -> {
+            String type = cellData.getValue().getType();
+            String mainType = type.split("T")[0];
+            return new SimpleStringProperty(mainType);
+        });
+
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
         requestsTableView.getItems().clear();
         for(Request request: requestList.getRequests()) {

@@ -87,7 +87,7 @@
             <Font name="Sarabun Regular" size="14.0" />
          </font>
       </MenuButton>
-      <TextField layoutX="140.0" layoutY="567.0" prefHeight="29.0" prefWidth="347.0" promptText="กรุณาระบุชื่อและนามสกุลของผู้อนุมัติ">
+      <TextField fx:id="addNameTextField" layoutX="140.0" layoutY="567.0" prefHeight="29.0" prefWidth="170.0" promptText="กรุณาระบุชื่อ">
          <font>
             <Font name="Sarabun Regular" size="14.0" />
          </font>
@@ -121,7 +121,7 @@
             <Font name="Sarabun Regular" size="14.0" />
          </font>
       </MenuButton>
-      <TextField fx:id="nameApproverTextField" layoutX="544.0" layoutY="567.0" prefHeight="29.0" prefWidth="347.0" promptText="แก้ไขชื่อและนามสกุลของผู้อนุมัติ">
+      <TextField fx:id="editNameTextField" layoutX="544.0" layoutY="567.0" prefHeight="29.0" prefWidth="170.0" promptText="แก้ไขชื่อ">
          <font>
             <Font name="Sarabun Regular" size="14.0" />
          </font>
@@ -132,5 +132,15 @@
          </font>
       </Label>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="239.0" layoutX="514.0" layoutY="480.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="2.0" />
+      <TextField fx:id="addSurnameTextField" layoutX="317.0" layoutY="567.0" prefHeight="29.0" prefWidth="170.0" promptText="กรุณาระบุนามสกุล">
+         <font>
+            <Font name="Sarabun Regular" size="14.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="editSurnameTextField" layoutX="721.0" layoutY="567.0" prefHeight="29.0" prefWidth="170.0" promptText="แก้ไขนามสกุล">
+         <font>
+            <Font name="Sarabun Regular" size="14.0" />
+         </font>
+      </TextField>
     </children>
 </AnchorPane>

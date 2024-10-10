@@ -1,13 +1,28 @@
 package ku.cs.controllers.student;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.services.FXRouter;
+import javafx.util.Pair;
+import ku.cs.models.LeaveOfAbsenceRequestList;
+import ku.cs.models.Student;
+import ku.cs.models.StudentList;
+import ku.cs.services.*;
 
+import javax.security.auth.callback.Callback;
+import java.io.File;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Optional;
+import java.util.UUID;
 
 public class LeaveOfAbsenceRequestController {
 
@@ -18,12 +33,74 @@ public class LeaveOfAbsenceRequestController {
     private ImageView KULogoView;
 
     @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    @FXML
+    private TextField reasonTextField;
+
+    @FXML
+    private TextField numSemesterTextField;
+
+    @FXML
+    private TextField fromSemesterTextField;
+
+    @FXML
+    private TextField fromYearTextField;
+
+    @FXML
+    private TextField toSemesterTextField;
+
+    @FXML
+    private TextField toYearTextField;
+
+    @FXML
+    private TextField presentSemesterTextField;
+
+    @FXML
+    private TextField presentYearTextField;
+
+    private Student student;
+
+    private StudentList studentList;
+    private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
+
+    private Datasource<StudentList> studentListDatasource;
+    private Datasource<LeaveOfAbsenceRequestList> leaveOfAbsenceRequestListDatasource;
+
+    private CustomAlert errorAlert;
+    private CustomAlert confirmAlert;
+    private CustomDialog dialog;
+
+    private HashMap<String, String> course;
+
+    @FXML
     public void initialize() {
-        // Setting up images
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
-        KULogoView.setImage(logo);
+        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(logoPicture);
+
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID uuid = FXRouter.getCurrentUserUuid();
+        student = studentList.findStudentByUuid(uuid);
+
+        nameLabel.setText(student.getName());
+        roleLabel.setText(student.getRole());
+
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        circle.setFill(new ImagePattern(userPicture));
+
+        leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
+        dialog = new CustomDialog("course","รหัสวิชา","ชื่ออาจารย์ประจำวิชา");
     }
 
     @FXML
@@ -46,11 +123,56 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void onBackButtonClick() {
+        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
+        if (result.get() == ButtonType.OK){
+            try {
+                FXRouter.goTo("create-request");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    @FXML
+    public void onSubmitButtonClick() {
+        String reason = reasonTextField.getText();
+        String numSemester = numSemesterTextField.getText();
+        String fromSemester = fromSemesterTextField.getText();
+        String fromYear = fromYearTextField.getText();
+        String toSemester = toSemesterTextField.getText();
+        String toYear = toYearTextField.getText();
+        String presentSemester = presentSemesterTextField.getText();
+        String presentYear = presentYearTextField.getText();
+
+        if (reason.isEmpty() || numSemester.isEmpty() || fromSemester.isEmpty() || fromYear.isEmpty() || toSemester.isEmpty() || toYear.isEmpty() || presentSemester.isEmpty() || presentYear.isEmpty()) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        UUID newRequestUuid = UUID.randomUUID();
+        UUID defaultUuid = new UUID(0L, 0L);
+
+        HashMap<String, String> course = new HashMap<String, String>();
+        course.put("111", "ajan");
+        course.put("222", "ajan");
+
+        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาพักการศึกษา", newRequestUuid, student.getUuid(), defaultUuid, null, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear, course);
+        leaveOfAbsenceRequestListDatasource.writeData(leaveOfAbsenceRequestList);
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("track-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onAddCourseButtonClick() {
+        Optional<Pair<String, String>> result = dialog.showDialog();
+        result.ifPresent(c -> course.put(c.getKey(), c.getValue()));
     }
 
 }
