@@ -13,6 +13,10 @@ public class User {
     private String status;
     private String profile;
     private String role;
+//    private String email;
+//    private String id;
+//    private String faculty;
+//    private String department;
     private UUID uuid;
 
 //    public User(String name, String username, String role) {
@@ -117,4 +121,21 @@ public class User {
     public void setUuid(UUID uuid) {
         this.uuid = uuid;
     }
+
+//
+//    public String getEmail() { return email; }
+//
+//    public void setEmail(String email) { this.email = email; }
+//
+//    public String getId() { return id; }
+//
+//    public void setId(String id) { this.id = id; }
+//
+//    public String getFaculty() { return faculty; }
+//
+//    public void setFaculty(String faculty) { this.faculty = faculty; }
+//
+//    public String getDepartment() { return department; }
+//
+//    public void setDepartment(String department) { this.department = department; }
 }

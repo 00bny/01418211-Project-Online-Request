@@ -40,6 +40,7 @@ public class AdminAddFacultyController {
     TableColumn<Faculty, String> nameFacultyColumn;
     @FXML
     TableColumn<Faculty, String> numDepartmentColumn;
+
     @FXML
     TextField idOldFacultytTextField;
     @FXML
@@ -67,8 +68,6 @@ public class AdminAddFacultyController {
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
-
-        System.out.println(departmentList.toString());
 
         showTable(facultyList);
 
@@ -131,30 +130,7 @@ public class AdminAddFacultyController {
             faculty.setNumDepartments(count);
         }
     }
-
-
-
-//    private void showTable(FacultyList facultyList) {
-//        idFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyId"));
-//        nameFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyName"));
-//        numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartments"));
-//
-//        facultyTableView.getItems().clear();
-//
-//        int count;
-//        for (Faculty faculty : facultyList.getFaculties()) {
-//            count = 0;
-//
-//            for (Department department : departmentList.getDepartments()) {
-//                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
-//                    count++;
-//                }
-//            }
-//
-//            faculty.setNumDepartments(count);
-//            facultyTableView.getItems().add(faculty);
-//        }
-//    }
+    
 
     @FXML
     public void onButtonDashboardClick() {
