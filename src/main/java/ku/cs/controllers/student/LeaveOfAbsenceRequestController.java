@@ -1,5 +1,6 @@
 package ku.cs.controllers.student;
 
+import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -111,18 +112,30 @@ public class LeaveOfAbsenceRequestController {
         changeDialog = new CustomDialog("course","รหัสวิชา","ชื่ออาจารย์ประจำวิชา");
 
         courses = new LeaveOfAbsenceRequestCourseList();
-
         courseTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<LeaveOfAbsenceRequestCourse>() {
             @Override
             public void changed(ObservableValue observable, LeaveOfAbsenceRequestCourse oldValue, LeaveOfAbsenceRequestCourse newValue) {
                 if (newValue != null) {
-                    LeaveOfAbsenceRequestCourse courseChange = courses.findCourseByCourseCode(newValue.getCourseCode());
-                    Optional<Pair<String, String>> result = changeDialog.showDialog();
-                    result.ifPresent(c -> changeSubject(courseChange, c.getKey(), c.getValue()));
+                    LeaveOfAbsenceRequestCourse selectedCourse = courses.findCourseByCourseCode(newValue.getCourseCode());
+                    Optional<Pair<String, String>> result = changeDialog.showDialog(true);
+                    result.ifPresent(c -> {
+                        if(c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
+                            deleteSubject(selectedCourse);
+                        }
+                        else {
+                            changeSubject(selectedCourse, c.getKey(), c.getValue());
+                        }
+                    });
+                    Platform.runLater(() -> {
+                        courseTableView.getSelectionModel().clearSelection(); // Clear the current selection
+                        courseTableView.requestFocus(); // Request focus back to the TableView
+                    });
                 }
             }
         });
+
     }
+
 
     @FXML
     public void onSettingButtonClick() {
@@ -188,7 +201,7 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void onAddCourseButtonClick() {
-        Optional<Pair<String, String>> result = addDialog.showDialog();
+        Optional<Pair<String, String>> result = addDialog.showDialog(false);
         result.ifPresent(c -> addSubject(c.getKey(), c.getValue()));
     }
 
@@ -203,18 +216,20 @@ public class LeaveOfAbsenceRequestController {
         showTable();
     }
 
-    private void showTable() {
-        courseTableView.getItems().clear();
+    private void deleteSubject(LeaveOfAbsenceRequestCourse course) {
+        courses.getLeaveOfAbsenceRequestCourses().remove(course);
+        showTable();
+    }
 
+    private void showTable() {
         courseCodeColumn.setCellValueFactory(new PropertyValueFactory<>("courseCode"));
         lecturerColumn.setCellValueFactory(new PropertyValueFactory<>("lecturer"));
 
-        courseTableView.getColumns().clear();
-        courseTableView.getColumns().add(courseCodeColumn);
-        courseTableView.getColumns().add(lecturerColumn);
-
+        courseTableView.getItems().clear();
         courseTableView.getItems().addAll(courses.getLeaveOfAbsenceRequestCourses());
+
     }
+
 
 
 }

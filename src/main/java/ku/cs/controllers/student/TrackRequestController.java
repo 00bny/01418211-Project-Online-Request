@@ -99,8 +99,8 @@ public class TrackRequestController {
                             FXRouter.goTo("change-surname-request-detail", selectedRequest.getUuid());
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
                             FXRouter.goTo("other-request-detail", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-//                            FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
+                            FXRouter.goTo("leave-of-absence-request-detail", selectedRequest.getUuid());
                         else if (requestType.equals("คำร้องขอลาออก"))
                             FXRouter.goTo("resign-request-detail", selectedRequest.getUuid());
                     } catch (IOException e) {
