@@ -1,8 +1,9 @@
 package ku.cs.controllers.admin;
 
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -15,9 +16,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.UUID;
 
 public class AdminManageUserController {
     @FXML
@@ -28,7 +27,26 @@ public class AdminManageUserController {
     private Circle profileUserCircle;
 
     @FXML
+    private TextField searchField;
+    @FXML
     private MenuButton facultyMenuButton;
+
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label usernameLabel;
+    @FXML
+    private Label emailLabel;
+    @FXML
+    private Label facultyLabel;
+    @FXML
+    private Label departmentLabel;
+    @FXML
+    private Label roleLabel;
+    @FXML
+    private Label statusLabel;
 
     @FXML
     private TableView<User> userTableView;
@@ -43,9 +61,6 @@ public class AdminManageUserController {
     @FXML
     private TableColumn<User, String> statusColumn;
 
-    @FXML
-    private TextField searchField;
-
     private UserList userList;
 
     @FXML
@@ -57,20 +72,21 @@ public class AdminManageUserController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
-//        advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
-//        advisorList = advisorListFileDatasource.readData();
-//
-//        departmentOfficerListFileDatasource = new DepartmentOfficerListFileDatasource("data","role","department-officer.csv");
-//        departmentOfficerList = departmentOfficerListFileDatasource.readData();
-//
-//        facultyOfficerListFileDatasource = new FacultyOfficerListFileDatasource("data","role","faculty-officer.csv");
-//        facultyOfficerList = facultyOfficerListFileDatasource.readData();
-//
-//        studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
-//        studentList = studentListFileDatasource.readData();
-
         userList = new UserList();
         showTable(userList);
+
+//        userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+//            if (newValue != null) {
+//                nameLabel.setText(newValue.getName());
+//                idLabel.setText(newValue.getId());
+//                usernameLabel.setText(newValue.getUsername());
+//                emailLabel.setText(newValue.getEmail());
+//                facultyLabel.setText(newValue.getFaculty());
+//                departmentLabel.setText(newValue.getDepartment());
+//                roleLabel.setText(newValue.getRole());
+//                statusLabel.setText(newValue.getStatus());
+//            }
+//        });
     }
 
     private void showTable(UserList userList) {
@@ -80,18 +96,38 @@ public class AdminManageUserController {
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        // Clear existing items
-        userTableView.getItems().clear();
-
-        // Read all users from different lists
         ArrayList<User> allUsers = userList.readUser();
 
-        // Create an ObservableList from the ArrayList
         ObservableList<User> observableUsers = FXCollections.observableArrayList(allUsers);
 
-        // Set items to the table
-        userTableView.setItems(observableUsers);
+        FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredData.setPredicate(user -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                if (user.getUsername().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (user.getName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (user.getRole().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (user.getStatus().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                }
+                return false;
+            });
+        });
+
+        SortedList<User> sortedData = new SortedList<>(filteredData);
+
+        sortedData.comparatorProperty().bind(userTableView.comparatorProperty());
+
+        userTableView.setItems(sortedData);
     }
 
     @FXML
