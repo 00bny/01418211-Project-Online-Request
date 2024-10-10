@@ -3,6 +3,8 @@ package ku.cs.controllers.admin;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -57,18 +59,6 @@ public class AdminManageUserController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
-//        advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
-//        advisorList = advisorListFileDatasource.readData();
-//
-//        departmentOfficerListFileDatasource = new DepartmentOfficerListFileDatasource("data","role","department-officer.csv");
-//        departmentOfficerList = departmentOfficerListFileDatasource.readData();
-//
-//        facultyOfficerListFileDatasource = new FacultyOfficerListFileDatasource("data","role","faculty-officer.csv");
-//        facultyOfficerList = facultyOfficerListFileDatasource.readData();
-//
-//        studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
-//        studentList = studentListFileDatasource.readData();
-
         userList = new UserList();
         showTable(userList);
     }
@@ -80,18 +70,48 @@ public class AdminManageUserController {
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        // Clear existing items
-        userTableView.getItems().clear();
-
         // Read all users from different lists
         ArrayList<User> allUsers = userList.readUser();
 
         // Create an ObservableList from the ArrayList
         ObservableList<User> observableUsers = FXCollections.observableArrayList(allUsers);
 
-        // Set items to the table
-        userTableView.setItems(observableUsers);
+        // Create a FilteredList that wraps the original user list
+        FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
+        // Add a listener to the search field to filter the data based on user input
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredData.setPredicate(user -> {
+                // If the search field is empty, display all users
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                // Convert the search text to lowercase to make it case-insensitive
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                // Filter by username, name, role, or status
+                if (user.getUsername().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Filter matches username
+                } else if (user.getName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Filter matches name
+                } else if (user.getRole().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Filter matches role
+                } else if (user.getStatus().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Filter matches status
+                }
+                return false; // No match
+            });
+        });
+
+        // Wrap the FilteredList in a SortedList
+        SortedList<User> sortedData = new SortedList<>(filteredData);
+
+        // Bind the SortedList comparator to the TableView comparator
+        sortedData.comparatorProperty().bind(userTableView.comparatorProperty());
+
+        // Set the filtered and sorted data to the TableView
+        userTableView.setItems(sortedData);
     }
 
     @FXML

@@ -13,11 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-<<<<<<< HEAD
         FXRouter.goTo("admin-manage-user");
-=======
-        FXRouter.goTo("login");
->>>>>>> 4bc9226d9e7bc2cea487c64e24f66b5c7322e490
     }
 
     private void configRoutes() {
