@@ -31,7 +31,24 @@ public class Faculty {
         return facultyName;
     }
 
+    public void setFacultyUuid(UUID facultyUuid) {
+        this.facultyUuid = facultyUuid;
+    }
+
+    public void setFacultyId(String facultyId) {
+        this.facultyId = facultyId;
+    }
+
+    public void setFacultyName(String facultyName) {
+        this.facultyName = facultyName;
+    }
+
+    public int getNumDepartments() {
+        return numDepartments;
+    }
+
     public void setNumDepartments(int numDepartments) {
         this.numDepartments = numDepartments;
     }
+
 }

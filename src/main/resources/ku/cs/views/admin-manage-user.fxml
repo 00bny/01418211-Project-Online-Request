@@ -117,42 +117,42 @@
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="311.0" text="nameLabel">
+      <Label fx:id="nameLabel" layoutX="826.0" layoutY="311.0" text="nameLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="612.0" text="statusLabel">
+      <Label fx:id="statusLabel" layoutX="826.0" layoutY="612.0" text="statusLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="354.0" text="idLabel">
+      <Label fx:id="idLabel" layoutX="826.0" layoutY="354.0" text="idLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="397.0" text="userNameLabel">
+      <Label fx:id="userNameLabel" layoutX="826.0" layoutY="397.0" text="userNameLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="440.0" text="emailLabel">
+      <Label fx:id="emailLabel" layoutX="826.0" layoutY="440.0" text="emailLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="569.0" text="roleLabel">
+      <Label fx:id="roleLabel" layoutX="826.0" layoutY="569.0" text="roleLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="483.0" text="facultyLabel">
+      <Label fx:id="facultyLabel" layoutX="826.0" layoutY="483.0" text="facultyLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>
       </Label>
-      <Label layoutX="826.0" layoutY="526.0" text="departmentLabel">
+      <Label fx:id="departmentLabel" layoutX="826.0" layoutY="526.0" text="departmentLabel">
          <font>
             <Font name="Sarabun Regular" size="19.0" />
          </font>

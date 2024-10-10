@@ -1,6 +1,5 @@
 package ku.cs.controllers.admin;
 
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -17,9 +16,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.UUID;
 
 public class AdminManageUserController {
     @FXML
@@ -30,7 +27,26 @@ public class AdminManageUserController {
     private Circle profileUserCircle;
 
     @FXML
+    private TextField searchField;
+    @FXML
     private MenuButton facultyMenuButton;
+
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label idLabel;
+    @FXML
+    private Label usernameLabel;
+    @FXML
+    private Label emailLabel;
+    @FXML
+    private Label facultyLabel;
+    @FXML
+    private Label departmentLabel;
+    @FXML
+    private Label roleLabel;
+    @FXML
+    private Label statusLabel;
 
     @FXML
     private TableView<User> userTableView;
@@ -45,9 +61,6 @@ public class AdminManageUserController {
     @FXML
     private TableColumn<User, String> statusColumn;
 
-    @FXML
-    private TextField searchField;
-
     private UserList userList;
 
     @FXML
@@ -61,6 +74,19 @@ public class AdminManageUserController {
 
         userList = new UserList();
         showTable(userList);
+
+//        userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+//            if (newValue != null) {
+//                nameLabel.setText(newValue.getName());
+//                idLabel.setText(newValue.getId());
+//                usernameLabel.setText(newValue.getUsername());
+//                emailLabel.setText(newValue.getEmail());
+//                facultyLabel.setText(newValue.getFaculty());
+//                departmentLabel.setText(newValue.getDepartment());
+//                roleLabel.setText(newValue.getRole());
+//                statusLabel.setText(newValue.getStatus());
+//            }
+//        });
     }
 
     private void showTable(UserList userList) {
@@ -70,47 +96,37 @@ public class AdminManageUserController {
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        // Read all users from different lists
         ArrayList<User> allUsers = userList.readUser();
 
-        // Create an ObservableList from the ArrayList
         ObservableList<User> observableUsers = FXCollections.observableArrayList(allUsers);
 
-        // Create a FilteredList that wraps the original user list
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
-        // Add a listener to the search field to filter the data based on user input
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredData.setPredicate(user -> {
-                // If the search field is empty, display all users
                 if (newValue == null || newValue.isEmpty()) {
                     return true;
                 }
 
-                // Convert the search text to lowercase to make it case-insensitive
                 String lowerCaseFilter = newValue.toLowerCase();
 
-                // Filter by username, name, role, or status
                 if (user.getUsername().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Filter matches username
+                    return true;
                 } else if (user.getName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Filter matches name
+                    return true;
                 } else if (user.getRole().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Filter matches role
+                    return true;
                 } else if (user.getStatus().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Filter matches status
+                    return true;
                 }
-                return false; // No match
+                return false;
             });
         });
 
-        // Wrap the FilteredList in a SortedList
         SortedList<User> sortedData = new SortedList<>(filteredData);
 
-        // Bind the SortedList comparator to the TableView comparator
         sortedData.comparatorProperty().bind(userTableView.comparatorProperty());
 
-        // Set the filtered and sorted data to the TableView
         userTableView.setItems(sortedData);
     }
 
