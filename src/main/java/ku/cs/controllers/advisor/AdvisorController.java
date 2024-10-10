@@ -31,8 +31,8 @@ public class AdvisorController {
     private StudentList studentListContainer;
     private ArrayList<Student> studentList;
 
-    FacultyList facultyList = new FacultyList();
-    DepartmentList departmentList = new DepartmentList();
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
 
     @FXML
     private TableView<Student> studentsTableView;
