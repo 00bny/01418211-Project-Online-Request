@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("advisor-page");
+        FXRouter.goTo("admin-manage-user");
     }
 
     private void configRoutes() {
@@ -33,6 +33,10 @@ public class MainApplication extends Application {
         FXRouter.when("leave-of-absence-request", viewPath + "leave-of-absence-request-page.fxml");
         FXRouter.when("resign-request", viewPath + "resign-request-page.fxml");
         FXRouter.when("resign-request-detail", viewPath + "resign-request-detail-page.fxml");
+        FXRouter.when("other-request-detail", viewPath + "other-request-detail-page.fxml");
+        FXRouter.when("replace-certificate-request-detail",viewPath + "replace-certificate-request-detail-page.fxml");
+        FXRouter.when("change-name-request-detail",viewPath + "change-name-request-detail-page.fxml");
+        FXRouter.when("change-surname-request-detail",viewPath + "change-surname-request-detail-page.fxml");
 
 //      ADMIN
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");
@@ -68,6 +72,7 @@ public class MainApplication extends Application {
         FXRouter.when("department-officer-other-request-page", viewPath + "department-officer-other-request-page.fxml");
         FXRouter.when("department-officer-absence-request-page", viewPath + "department-officer-absence-request-page.fxml");
         FXRouter.when("department-officer-resign-request-page", viewPath + "department-officer-resign-request-page.fxml");
+        FXRouter.when("test","test.fxml");
 
 //      ADVISOR
         FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");

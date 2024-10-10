@@ -1,10 +1,11 @@
 package ku.cs.controllers.admin;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -14,6 +15,9 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.UUID;
 
 public class AdminManageUserController {
     @FXML
@@ -40,13 +44,9 @@ public class AdminManageUserController {
     private TableColumn<User, String> statusColumn;
 
     @FXML
-    private TextField searchfield;
+    private TextField searchField;
 
-    private FacultyOfficerListFileDatasource facultyDatasource;
-    private DepartmentOfficerListFileDatasource departmentDatasource;
-
-    private FacultyOfficerList facultyOfficerList;
-    private DepartmentOfficerList departmentOfficerList;
+    private UserList userList;
 
     @FXML
     public void initialize() {
@@ -57,11 +57,40 @@ public class AdminManageUserController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
-        facultyDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
-        facultyOfficerList = facultyDatasource.readData();
+//        advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+//        advisorList = advisorListFileDatasource.readData();
+//
+//        departmentOfficerListFileDatasource = new DepartmentOfficerListFileDatasource("data","role","department-officer.csv");
+//        departmentOfficerList = departmentOfficerListFileDatasource.readData();
+//
+//        facultyOfficerListFileDatasource = new FacultyOfficerListFileDatasource("data","role","faculty-officer.csv");
+//        facultyOfficerList = facultyOfficerListFileDatasource.readData();
+//
+//        studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
+//        studentList = studentListFileDatasource.readData();
 
-        departmentDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
-        departmentOfficerList = departmentDatasource.readData();
+        userList = new UserList();
+        showTable(userList);
+    }
+
+    private void showTable(UserList userList) {
+        userNameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
+        dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        // Clear existing items
+        userTableView.getItems().clear();
+
+        // Read all users from different lists
+        ArrayList<User> allUsers = userList.readUser();
+
+        // Create an ObservableList from the ArrayList
+        ObservableList<User> observableUsers = FXCollections.observableArrayList(allUsers);
+
+        // Set items to the table
+        userTableView.setItems(observableUsers);
 
     }
 

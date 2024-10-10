@@ -40,6 +40,7 @@ public class AdminAddFacultyController {
     TableColumn<Faculty, String> nameFacultyColumn;
     @FXML
     TableColumn<Faculty, String> numDepartmentColumn;
+
     @FXML
     TextField idOldFacultytTextField;
     @FXML
