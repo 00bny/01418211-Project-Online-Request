@@ -51,6 +51,9 @@ public class ChangeNameRequestDetailController {
     @FXML
     private Label newNameEngLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
     private Student student;
     private Request request;
     private ChangeNameRequest changeNameRequest;
@@ -102,6 +105,7 @@ public class ChangeNameRequestDetailController {
         newNameThaiLabel.setText(changeNameRequest.getNewNameThai());
         oldNameEngLabel.setText(changeNameRequest.getOldNameEng());
         newNameEngLabel.setText(changeNameRequest.getNewNameEng());
+        secondStatusLabel.setText(changeNameRequest.getSecondStatus());
     }
 
     @FXML

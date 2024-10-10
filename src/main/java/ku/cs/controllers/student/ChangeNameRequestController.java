@@ -45,18 +45,12 @@ public class ChangeNameRequestController {
     @FXML
     private TextField newNameEngTextField;
 
-    private UUID requestUuid;
-
     private Student student;
-    private Request request;
-    private ChangeNameRequest changeNameRequest;
 
     private StudentList studentList;
-    private RequestList requestList;
     private ChangeNameRequestList changeNameRequestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
     private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
 
     private CustomAlert errorAlert;
@@ -80,13 +74,6 @@ public class ChangeNameRequestController {
         File profilePictureFile = new File(profilePicturePath);
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
-
-        requestList = new RequestList();
-        requestList.readRequest();
-
-        requestUuid = (UUID) FXRouter.getData();
-        request = requestList.findRequestByUuid(requestUuid);
-        changeNameRequest = (ChangeNameRequest) request;
 
         changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeNameRequestList = changeNameRequestListDatasource.readData();
@@ -118,8 +105,6 @@ public class ChangeNameRequestController {
     public void onBackButtonClick() {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
-            changeNameRequestList.removeChangeNameRequestListByUuid(requestUuid);
-            changeNameRequestListDatasource.writeData(changeNameRequestList);
             try {
                 FXRouter.goTo("create-request");
             } catch (IOException e) {
@@ -144,7 +129,9 @@ public class ChangeNameRequestController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        changeNameRequestList.addNewChangeNameRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeNameRequest.getType(), changeNameRequest.getUuid(), changeNameRequest.getStudentUuid(), changeNameRequest.getApproverUuid(), null, oldNameThai, newNameThai, oldNameEng, newNameEng);
+        UUID newRequestUuid = UUID.randomUUID();
+        UUID defaultUuid = new UUID(0L, 0L);
+        changeNameRequestList.addNewChangeNameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), defaultUuid, null, oldNameThai, newNameThai, oldNameEng, newNameEng);
         changeNameRequestListDatasource.writeData(changeNameRequestList);
 
         try {

@@ -33,18 +33,12 @@ public class ResignRequestController {
     @FXML
     private TextArea reasonTextArea;
 
-    private UUID requestUuid;
-
     private Student student;
-    private Request request;
-    private ResignRequest resignRequest;
 
     private StudentList studentList;
-    private RequestList requestList;
     private ResignRequestList resignRequestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
     private Datasource<ResignRequestList> resignRequestListDatasource;
 
     private CustomAlert errorAlert;
@@ -68,13 +62,6 @@ public class ResignRequestController {
         File profilePictureFile = new File(profilePicturePath);
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
-
-        requestList = new RequestList();
-        requestList.readRequest();
-
-        requestUuid = (UUID) FXRouter.getData();
-        request = requestList.findRequestByUuid(requestUuid);
-        resignRequest = (ResignRequest) request;
 
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
@@ -105,8 +92,6 @@ public class ResignRequestController {
     public void onBackButtonClick() {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
-            resignRequestList.removeResignRequestListByUuid(requestUuid);
-            resignRequestListDatasource.writeData(resignRequestList);
             try {
                 FXRouter.goTo("create-request");
             } catch (IOException e) {
@@ -128,7 +113,9 @@ public class ResignRequestController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        resignRequestList.addNewResignRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), resignRequest.getApproverUuid(), null, reason);
+        UUID newRequestUuid = UUID.randomUUID();
+        UUID defaultUuid = new UUID(0L, 0L);
+        resignRequestList.addNewResignRequest(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), defaultUuid,  null, reason);
         resignRequestListDatasource.writeData(resignRequestList);
         try {
             FXRouter.goTo("track-request");

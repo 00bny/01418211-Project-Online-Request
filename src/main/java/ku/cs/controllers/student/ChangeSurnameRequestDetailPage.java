@@ -50,6 +50,9 @@ public class ChangeSurnameRequestDetailPage {
     @FXML
     private Label newSurnameEngLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
     private Student student;
     private Request request;
     private ChangeSurnameRequest changeSurnameRequest;
@@ -101,6 +104,7 @@ public class ChangeSurnameRequestDetailPage {
         newSurnameThaiLabel.setText(changeSurnameRequest.getNewSurnameThai());
         oldSurnameEngLabel.setText(changeSurnameRequest.getOldSurnameEng());
         newSurnameEngLabel.setText(changeSurnameRequest.getNewSurnameEng());
+        secondStatusLabel.setText(changeSurnameRequest.getSecondStatus());
     }
 
     @FXML

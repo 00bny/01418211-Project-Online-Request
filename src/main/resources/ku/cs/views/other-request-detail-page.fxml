@@ -110,5 +110,15 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
+        <Label layoutX="512.0" layoutY="268.0" text="สถานะดำเนินการ">
+            <font>
+                <Font name="Sarabun Regular" size="18.0" />
+            </font>
+        </Label>
+        <Label fx:id="secondStatusLabel" layoutX="661.0" layoutY="268.0" text="secondStatusLabel" textFill="#1e6f69">
+            <font>
+                <Font name="Sarabun Regular" size="18.0" />
+            </font>
+        </Label>
     </children>
 </AnchorPane>

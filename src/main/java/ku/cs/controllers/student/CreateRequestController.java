@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -29,20 +30,12 @@ public class CreateRequestController {
     private Label roleLabel;
 
     private Student student;
-;
+
     private StudentList studentList;
-    private ResignRequestList resignRequestList;
-    private OtherRequestList otherRequestList;
-    private ReplaceCertificateRequestList replaceCertificateRequestList;
-    private ChangeNameRequestList changeNameRequestList;
-    private ChangeSurnameRequestList changeSurnameRequestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
-    private Datasource<OtherRequestList> otherRequestListDatasource;
-    private Datasource<ReplaceCertificateRequestList> replaceCertificateRequestListDatasource;
-    private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
-    private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
+
+    private CustomAlert errorAlert;
 
     @FXML
     public void initialize() {
@@ -63,25 +56,7 @@ public class CreateRequestController {
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
-        resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
-        resignRequestList = resignRequestListDatasource.readData();
-
-        otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
-        otherRequestList = otherRequestListDatasource.readData();
-
-        otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
-        otherRequestList = otherRequestListDatasource.readData();
-
-        replaceCertificateRequestListDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","replace-certificate-request.csv");
-        replaceCertificateRequestList = replaceCertificateRequestListDatasource.readData();
-
-        changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
-        changeNameRequestList = changeNameRequestListDatasource.readData();
-
-        changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
-        changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
-
-
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -104,17 +79,13 @@ public class CreateRequestController {
 
     @FXML
     public void onAddReplaceCertificateRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
-            UUID newRequestUuid = UUID.randomUUID();
-
-            LocalDateTime currentDateTime = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
-            String formattedDateTime = currentDateTime.format(formatter);
-
-            replaceCertificateRequestList.addNewReplaceCertificateRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
-            replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
-
-            FXRouter.goTo("replace-certificate-request", newRequestUuid);
+            FXRouter.goTo("replace-certificate-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -122,17 +93,13 @@ public class CreateRequestController {
 
     @FXML
     public void onAddChangeNameRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
-            UUID newRequestUuid = UUID.randomUUID();
-
-            LocalDateTime currentDateTime = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
-            String formattedDateTime = currentDateTime.format(formatter);
-
-            changeNameRequestList.addNewChangeNameRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อตัว", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
-            changeNameRequestListDatasource.writeData(changeNameRequestList);
-
-            FXRouter.goTo("change-name-request", newRequestUuid);
+            FXRouter.goTo("change-name-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -140,17 +107,13 @@ public class CreateRequestController {
 
     @FXML
     public void onAddChangeSurnameRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
-            UUID newRequestUuid = UUID.randomUUID();
-
-            LocalDateTime currentDateTime = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
-            String formattedDateTime = currentDateTime.format(formatter);
-
-            changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null,null,null,null, null);
-            changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
-
-            FXRouter.goTo("change-surname-request", newRequestUuid);
+            FXRouter.goTo("change-surname-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -158,17 +121,13 @@ public class CreateRequestController {
 
     @FXML
     public void onAddOtherRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
-            UUID newRequestUuid = UUID.randomUUID();
-
-            LocalDateTime currentDateTime = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
-            String formattedDateTime = currentDateTime.format(formatter);
-
-            otherRequestList.addNewOtherRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
-            otherRequestListDatasource.writeData(otherRequestList);
-
-            FXRouter.goTo("other-request", newRequestUuid);
+            FXRouter.goTo("other-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -176,6 +135,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddLeaveOfAbsenceButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("leave-of-absence-request");
         } catch (IOException e) {
@@ -185,17 +149,13 @@ public class CreateRequestController {
 
     @FXML
     public void onAddResignButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
-            UUID newRequestUuid = UUID.randomUUID();
-
-            LocalDateTime currentDateTime = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
-            String formattedDateTime = currentDateTime.format(formatter);
-
-            resignRequestList.addNewResignRequestList(formattedDateTime, "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), null, null);
-            resignRequestListDatasource.writeData(resignRequestList);
-
-            FXRouter.goTo("resign-request", newRequestUuid);
+            FXRouter.goTo("resign-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -44,18 +44,12 @@ public class ChangeSurnameRequestController {
     @FXML
     private TextField newSurnameEngTextField;
 
-    private UUID requestUuid;
-
     private Student student;
-    private Request request;
-    private ChangeSurnameRequest changeSurnameRequest;
 
     private StudentList studentList;
-    private RequestList requestList;
     private ChangeSurnameRequestList changeSurnameRequestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
     private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
 
     private CustomAlert errorAlert;
@@ -79,13 +73,6 @@ public class ChangeSurnameRequestController {
         File profilePictureFile = new File(profilePicturePath);
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
-
-        requestList = new RequestList();
-        requestList.readRequest();
-
-        requestUuid = (UUID) FXRouter.getData();
-        request = requestList.findRequestByUuid(requestUuid);
-        changeSurnameRequest = (ChangeSurnameRequest) request;
 
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
@@ -116,8 +103,6 @@ public class ChangeSurnameRequestController {
     public void onBackButtonClick() {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
-            changeSurnameRequestList.removeChangeSurnameRequestListByUuid(requestUuid);
-            changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
             try {
                 FXRouter.goTo("create-request");
             } catch (IOException e) {
@@ -142,7 +127,9 @@ public class ChangeSurnameRequestController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        changeSurnameRequestList.addNewChangeSurnameRequestList(formattedDateTime, "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), changeSurnameRequest.getApproverUuid(), null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        UUID newRequestUuid = UUID.randomUUID();
+        UUID defaultUuid = new UUID(0L, 0L);
+        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
             FXRouter.goTo("track-request");

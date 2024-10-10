@@ -5,7 +5,6 @@ import ku.cs.models.OtherRequestList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class OtherRequestListFileDatasource implements Datasource<OtherRequestList> {
@@ -73,7 +72,7 @@ public class OtherRequestListFileDatasource implements Datasource<OtherRequestLi
                 String rejectionReason = data[7].trim();
                 String reason = data[8].trim();
 
-                otherRequestList.addNewOtherRequestList(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
+                otherRequestList.addNewOtherRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason);
 
             }
 
