@@ -47,6 +47,7 @@ public class FacultyOfficerRequestListController {
     @FXML TableColumn<Request, String> senderDepartmentColumn;
     @FXML TableColumn<Request, String> typeColumn;
     @FXML TableColumn<Request, String> statusColumn;
+    @FXML TableColumn<Request, String> secondStatusColumn;
 
     @FXML
     public void initialize() {
@@ -205,6 +206,7 @@ public class FacultyOfficerRequestListController {
         });
 
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
         requestsTableView.getItems().clear();
         for(Request request: requestList.getRequests()) {
@@ -212,8 +214,6 @@ public class FacultyOfficerRequestListController {
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID facultyUuid = student.getFacultyUuid();
             if(facultyUuid.equals(facultyOfficer.getFacultyUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
-                if (request.getStatus().equals("อนุมัติโดยคณบดี") || request.getStatus().equals("ปฏิเสธโดยคณบดี"))
-                    continue;
                 requestsTableView.getItems().add(request);
             }
         }

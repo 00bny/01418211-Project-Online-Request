@@ -50,6 +50,7 @@ public class DepartmentOfficerRequestListController {
     @FXML TableColumn<Request, String> senderDepartmentColumn;
     @FXML TableColumn<Request, String> typeColumn;
     @FXML TableColumn<Request, String> statusColumn;
+    @FXML TableColumn<Request, String> secondStatusColumn;
 
     @FXML
     public void initialize() {
@@ -161,6 +162,7 @@ public class DepartmentOfficerRequestListController {
         });
 
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
         requestsTableView.getItems().clear();
         for(Request request: requestList.getRequests()) {
