@@ -8,7 +8,7 @@ public class DepartmentOfficer extends User {
     private UUID departmentUuid;
     private String email;
 
-    public DepartmentOfficer(String username, String password, String name, LocalDateTime date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
+    public DepartmentOfficer(String username, String password, String name, String date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
         super(username, password, name, date, status, profile, role, uuid);
         this.facultyUuid = facultyUuid;
         this.departmentUuid = departmentUuid;

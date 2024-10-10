@@ -71,7 +71,7 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
                 String username = data[0].trim();
                 String password = data[1].trim();
                 String name = data[2].trim();
-                LocalDateTime date = LocalDateTime.parse(data[3].trim());
+                String date = data[3].trim();
                 String status = data[4].trim();
                 String profile = data[5].trim();
                 String role = data[6].trim();
@@ -116,7 +116,6 @@ public class StudentListFileDatasource implements Datasource<StudentList> {
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Student student : data.getStudents()) {
-//                String line = student.getId() + "," + student.getFaculty() + "," + student.getDepartment() + "," + student.getEmail() + "," + student.getAdvisorName();
                 String line = student.getUsername() + "," + student.getPassword() + "," + student.getName() + "," + student.getDate() + "," + student.getStatus() + "," + student.getProfile() + "," + student.getRole()  + "," + student.getUuid() + "," + student.getId() + "," + student.getFacultyUuid() + "," + student.getDepartmentUuid() + "," + student.getEmail() + "," + student.getAdvisorUuid();
                 buffer.append(line);
                 buffer.append("\n");

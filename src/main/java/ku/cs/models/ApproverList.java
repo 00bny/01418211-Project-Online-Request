@@ -45,6 +45,15 @@ public class ApproverList {
         return null;
     }
 
+    public UUID findApproverUuidByName(String name) {
+        for (Approver existingApprover : approvers) {
+            if (existingApprover.getName().equals(name)) {
+                return existingApprover.getApproverUuid();
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Approver> getApprovers() {
         return approvers;
     }

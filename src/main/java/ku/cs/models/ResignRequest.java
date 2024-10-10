@@ -6,19 +6,12 @@ import java.util.UUID;
 public class ResignRequest extends Request {
     private String reason;
 
-    public ResignRequest(LocalDateTime date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String reason) {
-        super(date, status, type, uuid, studentUuid, approverUuid);
+    public ResignRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason, String reason) {
+        super(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason);
         this.reason = reason;
     }
 
     public String getReason() {
         return reason;
-    }
-
-    @Override
-    public String toString() {
-        return "ResignRequest{" +
-                "reason='" + reason + '\'' +
-                '}';
     }
 }

@@ -3,10 +3,14 @@ package ku.cs.controllers.student;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -18,6 +22,7 @@ import ku.cs.models.Student;
 import ku.cs.models.StudentList;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -46,11 +51,13 @@ public class TrackRequestController {
 
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
-    @FXML TableColumn<Request, String> idColumn;
     @FXML TableColumn<Request, String> statusColumn;
+    @FXML TableColumn<Request, String> secondStatusColumn;
     @FXML TableColumn<Request, String> typeColumn;
 
     @FXML private TableView<Request> requestsTableView;
+
+    @FXML private TextField searchTextField;
 
     @FXML
     public void initialize() {
@@ -66,7 +73,9 @@ public class TrackRequestController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
         requestList = new RequestList();
@@ -82,17 +91,17 @@ public class TrackRequestController {
                 if (selectedRequest != null) {
                     try {
                         String requestType = selectedRequest.getType();
-//                        if (requestType.equals("คำร้องทั่วไป (ใบแทนปริญญาบัตรสูญหาย/ชำรุด)"))
-//                            FXRouter.goTo("faculty-officer-replace-certificate-request-page", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อตัว)"))
-//                            FXRouter.goTo("faculty-officer-change-name-request-page", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องทั่วไป (เปลี่ยนชื่อสกุล)"))
-//                            FXRouter.goTo("faculty-officer-change-surname-request-page", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องทั่วไป (อื่นๆ)"))
-//                            FXRouter.goTo("faculty-officer-other-request-page", selectedRequest.getUuid());
+                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
+                            FXRouter.goTo("replace-certificate-request-detail", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
+                            FXRouter.goTo("change-name-request-detail", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
+                            FXRouter.goTo("change-surname-request-detail", selectedRequest.getUuid());
+                        else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
+                            FXRouter.goTo("other-request-detail", selectedRequest.getUuid());
 //                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
 //                            FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
-                        if (requestType.equals("คำร้องขอลาออก"))
+                        else if (requestType.equals("คำร้องขอลาออก"))
                             FXRouter.goTo("resign-request-detail", selectedRequest.getUuid());
                     } catch (IOException e) {
                         throw new RuntimeException(e);
@@ -105,27 +114,65 @@ public class TrackRequestController {
 
     private void showTable(RequestList requestList) {
         dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
+            String dateTime = cellData.getValue().getDate();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[0]);
         });
 
         timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
+            String dateTime = cellData.getValue().getDate();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[1]);
         });
 
-        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        typeColumn.setCellValueFactory(cellData -> {
+            String type = cellData.getValue().getType();
+            String[] parts = type.split("T");
+            return new SimpleStringProperty(parts[0]);
+        });
+
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
-        requestsTableView.getItems().clear();
-
-        for(Request request: requestList.getRequests()) {
-            // filter it to only show user request and the latest update of it
-            if(request.getStudentUuid().equals(student.getUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
-                requestsTableView.getItems().add(request);
+        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
+        for (Request req : requestList.getRequests()) {
+            if (req.getStudentUuid().equals(student.getUuid()) &&
+                    req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
+                observableRequests.add(req);
             }
         }
+
+        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
+
+        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredRequests.setPredicate(request -> {
+
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String[] dateTime = request.getDate().toString().split("T");
+                String[] type = request.getType().toString().split("T");
+
+                if(dateTime[0].contains(newValue)){
+                    return true;
+                }else if(dateTime[1].contains(newValue)){
+                    return true;
+                }else if(type[0].contains(newValue)){
+                    return true;
+                }else if(request.getSecondStatus().contains(newValue)){
+                    return true;
+                }else if(request.getStatus().contains(newValue)){
+                    return true;
+                }
+                return false;
+            });
+        });
+
+        requestsTableView.setItems(filteredRequests);
+
     }
+
 
     @FXML
     public void onSettingButtonClick() {

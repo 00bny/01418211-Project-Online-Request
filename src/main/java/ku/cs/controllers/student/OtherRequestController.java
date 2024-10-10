@@ -1,13 +1,23 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.services.FXRouter;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Optional;
+import java.util.UUID;
 
 public class OtherRequestController {
 
@@ -18,12 +28,49 @@ public class OtherRequestController {
     private ImageView KULogoView;
 
     @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    @FXML
+    private TextArea reasonTextArea;
+
+    private Student student;
+
+    private StudentList studentList;
+    private OtherRequestList otherRequestList;
+
+    private Datasource<StudentList> studentListDatasource;
+    private Datasource<OtherRequestList> otherRequestListDatasource;
+
+    private CustomAlert errorAlert;
+    private CustomAlert confirmAlert;
+
+    @FXML
     public void initialize() {
-        // Setting up images
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
-        KULogoView.setImage(logo);
+        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(logoPicture);
+
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID uuid = FXRouter.getCurrentUserUuid();
+        student = studentList.findStudentByUuid(uuid);
+
+        nameLabel.setText(student.getName());
+        roleLabel.setText(student.getRole());
+
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        circle.setFill(new ImagePattern(userPicture));
+
+        otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
+        otherRequestList = otherRequestListDatasource.readData();
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
     }
 
     @FXML
@@ -46,8 +93,35 @@ public class OtherRequestController {
 
     @FXML
     public void onBackButtonClick() {
+        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
+        if (result.get() == ButtonType.OK){
+            try {
+                FXRouter.goTo("create-request");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    @FXML
+    public void onSubmitButtonClick() {
+        String reason = reasonTextArea.getText();
+
+        if (reason.isEmpty()) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        UUID newRequestUuid = UUID.randomUUID();
+        UUID defaultUuid = new UUID(0L, 0L);
+        otherRequestList.addNewOtherRequest(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), defaultUuid, null, reason);
+        otherRequestListDatasource.writeData(otherRequestList);
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("track-request");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

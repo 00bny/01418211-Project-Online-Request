@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -9,8 +10,10 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class CreateRequestController {
@@ -27,17 +30,12 @@ public class CreateRequestController {
     private Label roleLabel;
 
     private Student student;
-    private Request request;
-    private ResignRequest resignRequest;
 
     private StudentList studentList;
-    private RequestList requestList;
-    private ResignRequestList resignRequestList;
-
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
+
+    private CustomAlert errorAlert;
 
     @FXML
     public void initialize() {
@@ -53,14 +51,12 @@ public class CreateRequestController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
-        requestList = new RequestList();
-        requestList.readRequest();
-
-        resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
-        resignRequestList = resignRequestListDatasource.readData();
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -83,6 +79,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddReplaceCertificateRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("replace-certificate-request");
         } catch (IOException e) {
@@ -92,6 +93,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddChangeNameRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("change-name-request");
         } catch (IOException e) {
@@ -101,6 +107,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddChangeSurnameRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("change-surname-request");
         } catch (IOException e) {
@@ -110,6 +121,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddOtherRequestButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("other-request");
         } catch (IOException e) {
@@ -119,6 +135,11 @@ public class CreateRequestController {
 
     @FXML
     public void onAddLeaveOfAbsenceButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
             FXRouter.goTo("leave-of-absence-request");
         } catch (IOException e) {
@@ -128,44 +149,17 @@ public class CreateRequestController {
 
     @FXML
     public void onAddResignButtonClick() {
+        UUID defaultUuid = new UUID(0L, 0L);
+        if(student.getAdvisorUuid().equals(defaultUuid)){
+            errorAlert.showAlert("Error","คุณไม่สามารถยื่นคำร้องได้ เนื่องจากไม่มีอาจารย์ที่ปรึกษา");
+            return;
+        }
         try {
-            if (student == null) {
-                throw new IllegalStateException("Student cannot be null");
-            }
-
-            if (requestList == null) {
-                throw new IllegalStateException("Request list cannot be null");
-            }
-
-            UUID newRequestUuid = UUID.randomUUID();
-//            requestList.addNewRequest(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid());
-            resignRequestList.addNewResignRequestList(LocalDateTime.now(), "ใบคำร้องใหม่", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), student.getAdvisorUuid(), "-");
-
-            for(Request request: requestList.getRequests()) {
-                if(request.getType().equals("คำร้องขอลาออก")) {
-//                    System.out.println(((ResignRequest)o).toString());
-//                    reqs.addResignRequestObject((ResignRequest) o);
-                    resignRequestListDatasource.writeData(resignRequestList);
-                }
-            }
-//            System.out.println("reqs");
-//            for(ResignRequest r: reqs.getResignRequests()) {
-//                System.out.println(r);
-//            }
-//            System.out.println("requestList");
-//            for(Request r: requestList.getRequests()) {
-//                System.out.println(r);
-//            }
-//            resignRequestListDatasource.writeData(reqs);
-
-            FXRouter.goTo("resign-request", newRequestUuid);
+            FXRouter.goTo("resign-request");
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load the resign request screen", e);
-        } catch (IllegalStateException e) {
-            System.err.println("Error occurred: " + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
-
 
 
 }

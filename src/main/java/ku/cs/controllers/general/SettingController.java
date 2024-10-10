@@ -1,15 +1,21 @@
 package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
 
@@ -54,6 +60,17 @@ public class SettingController {
     private Label emailLabel;
 
     @FXML
+    private TextField oldPasswordTextField;
+
+    @FXML
+    private TextField newPasswordTextField;
+
+    @FXML
+    private TextField confirmNewPasswordTextField;
+
+    private CustomAlert alert;
+
+    @FXML
     public void initialize() {
         Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(logo);
@@ -80,9 +97,12 @@ public class SettingController {
         departmentLabel.setText(department.getDepartmentName());
         emailLabel.setText(student.getEmail());
 
-        Image userPicture = new Image(getClass().getResource(student.getProfile()).toString());
+        String profilePicturePath = student.getProfile();
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
         circle.setFill(new ImagePattern(userPicture));
 
+        alert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -105,13 +125,77 @@ public class SettingController {
 
     @FXML
     public void onLogoutButtonClick() {
-        FXRouter.clearCurrentUserUuid(); // Clear the user data
+        FXRouter.clearCurrentUserUuid();
         try {
-            FXRouter.goTo("login"); // Navigate back to the login page
+            FXRouter.goTo("login");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onChangePasswordButtonClick() {
+        String oldPassword = oldPasswordTextField.getText();
+        String newPassword = newPasswordTextField.getText();
+        String confirmNewPassword = confirmNewPasswordTextField.getText();
+
+        if (oldPassword.isEmpty() || newPassword.isEmpty() || confirmNewPassword.isEmpty()) {
+            alert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        if (!student.validatePassword(oldPassword)) {
+            alert.showAlert("Error","รหัสผ่านเก่าไม่ถูกต้อง กรุณาตรวจสอบและกรอกใหม่อีกครั้ง");
+            return;
+        }
+
+        if (!newPassword.equals(confirmNewPassword)) {
+            alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
+            return;
+        }
+
+        student.setPassword(newPassword);
+        studentDatasource.writeData(studentList);
+
+        try {
+            FXRouter.goTo("login");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    private void onUploadPictureButtonClick() {
+        FileChooser fileChooser = new FileChooser();
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif", "*.bmp");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        File file = fileChooser.showOpenDialog(circle.getScene().getWindow());
+
+        try {
+            String newFileName = student.getUuid() + getFileExtension(file.getName());
+            File newFile = new File("data/image/" + newFileName);
+
+            newFile.getParentFile().mkdirs();
+
+            Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            Image image = new Image(newFile.toURI().toString());
+            circle.setFill(new ImagePattern(image));
+
+            student.setProfile(newFile.getPath());
+            studentDatasource.writeData(studentList);
+        } catch (IOException e) {
+            alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
+        }
+
+    }
+
+    private String getFileExtension(String fileName) {
+        int dotIndex = fileName.lastIndexOf('.');
+        return (dotIndex > 0) ? fileName.substring(dotIndex) : "";
+    }
+
 
 }
 
