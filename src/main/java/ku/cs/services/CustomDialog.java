@@ -21,13 +21,18 @@ public class CustomDialog {
         this.secondText = secondText;
     }
 
-    public Optional<Pair<String, String>> showDialog() {
+    public Optional<Pair<String, String>> showDialog(boolean showDeleteButton) {
         Dialog<Pair<String, String>> dialog = new Dialog<>();
         dialog.setTitle(title);
         dialog.setHeaderText(null);
 
         ButtonType submitButtonType = new ButtonType("OK", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(submitButtonType, ButtonType.CANCEL);
+
+        if (showDeleteButton) {
+            ButtonType deleteButtonType = new ButtonType("Delete", ButtonBar.ButtonData.LEFT);
+            dialog.getDialogPane().getButtonTypes().add(deleteButtonType);
+        }
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -65,6 +70,8 @@ public class CustomDialog {
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == submitButtonType) {
                 return new Pair<>(firstTextField.getText(), secondTextField.getText());
+            } else if (dialogButton.getButtonData() == ButtonBar.ButtonData.LEFT) {
+                return new Pair<>("DELETE", "DELETE");
             }
             return null;
         });
