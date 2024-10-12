@@ -25,7 +25,6 @@ public class DepartmentOfficerRequestListController {
     @FXML private ImageView KULogoView;
     @FXML private Circle circle;
 
-    private RequestListFileDatasource requestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
@@ -60,8 +59,8 @@ public class DepartmentOfficerRequestListController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
+        requestList = new RequestList();
+        requestList.readRequest();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();

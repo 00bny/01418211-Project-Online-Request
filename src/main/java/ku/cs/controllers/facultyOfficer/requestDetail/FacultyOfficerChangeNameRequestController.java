@@ -35,7 +35,6 @@ public class FacultyOfficerChangeNameRequestController implements Initializable 
     @FXML private Label oldNameLabel;
     @FXML private Label newNameLabel;
 
-    private RequestListFileDatasource requestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
@@ -60,8 +59,8 @@ public class FacultyOfficerChangeNameRequestController implements Initializable 
             scrollPane.setVvalue(0.0);
         });
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
+        requestList = new RequestList();
+        requestList.readRequest();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();

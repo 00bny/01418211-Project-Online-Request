@@ -36,17 +36,12 @@ public class DepartmentOfficerResignRequestController implements Initializable {
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
 
-    //approve
-    @FXML private Button approveButton;
     @FXML private MenuButton selectApproverMenuButton;
     @FXML private Button addFileButton;
-    //send
-    @FXML private Button sendButton;
-    @FXML private MenuButton selectApproverAndSendMenuButton;
-    @FXML private Button addFileAndSendButton;
-    //reject
-    @FXML private Button rejectButton;
     @FXML private TextArea rejectTextArea;
+    @FXML private Button approveButton;
+    @FXML private Button sendButton;
+    @FXML private Button rejectButton;
 
     @FXML private Label studentNameLabel;
     @FXML private Label studentIdLabel;
@@ -149,30 +144,28 @@ public class DepartmentOfficerResignRequestController implements Initializable {
             Department department = departmentList.findDepartmentByUuid(departmentUuid);
             String departmentName = department.getDepartmentName();
             studentDepartmentLabel.setText(departmentName);
-
         } else {
             studentNameLabel.setText("");
             studentIdLabel.setText("");
             studentFacultyLabel.setText("");
             studentDepartmentLabel.setText("");
         }
-
-        if (!request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา")) {
-            setDisable();
+        if (request.getRejectionReason() != null) {
+            rejectTextArea.setText(request.getRejectionReason());
         }
+
+//        if (!request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
+//            setDisable();
+//        }
     }
 
     void setDisable() {
-        approveButton.setDisable(true);
         selectApproverMenuButton.setDisable(true);
         addFileButton.setDisable(true);
 
+        approveButton.setDisable(true);
         sendButton.setDisable(true);
-        selectApproverAndSendMenuButton.setDisable(true);
-        addFileAndSendButton.setDisable(true);
-
         rejectButton.setDisable(true);
-        rejectTextArea.setDisable(true);
     }
 
     private void showTable(ResignRequestList resignRequestList) {
@@ -199,47 +192,17 @@ public class DepartmentOfficerResignRequestController implements Initializable {
 
     private void showSelectApproverMenuButton(ApproverList approverList) {
         selectApproverMenuButton.getItems().clear();
-        selectApproverAndSendMenuButton.getItems().clear();
-
         for (Approver approver : approverList.getApprovers()) {
             if (approver.getDepartmentUuid() != null && approver.getDepartmentUuid().equals(departmentOfficer.getDepartmentUuid())) {
                 String shownApproverName = approver.getName();
                 String position = approver.getPosition();
-
-                MenuItem menuItemForApprove = new MenuItem(shownApproverName + " (" + position + ")");
-                MenuItem menuItemForSend = new MenuItem(shownApproverName + " (" + position + ")");
-
-                menuItemForApprove.setOnAction(e -> selectApproverMenuButton.setText(shownApproverName + " (" + position + ")"));
-                menuItemForSend.setOnAction(e -> selectApproverAndSendMenuButton.setText(shownApproverName + " (" + position + ")"));
-
-                selectApproverMenuButton.getItems().add(menuItemForApprove);
-                selectApproverAndSendMenuButton.getItems().add(menuItemForSend);
+                MenuItem menuItem = new MenuItem(shownApproverName + " (" + position + ")");
+                menuItem.setOnAction(e -> selectApproverMenuButton.setText(shownApproverName + " (" + position + ")"));
+                selectApproverMenuButton.getItems().add(menuItem);
             }
         }
     }
 
-    @FXML
-    void onApproveButtonClick(ActionEvent event) {
-        String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
-        UUID approverUuid = approverList.findApproverUuidByName(approverName);
-
-        LocalDateTime currentDateTime = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
-        String formattedDateTime = currentDateTime.format(formatter);
-
-        if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            if (!selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา") && !addFileButton.getText().equals("เลือกไฟล์")) {
-                resignRequestList.addNewResignRequestList(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องดำเนินการครบถ้วน", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, null, resignRequest.getReason());
-                resignRequestDatasource.writeData(resignRequestList);
-                showTable(resignRequestList);
-                confirmAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
-                setDisable();
-            } else {
-                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
-            }
-        }
-        else setDisable();
-    }
     @FXML
     void onAddFileButtonClick(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -254,8 +217,8 @@ public class DepartmentOfficerResignRequestController implements Initializable {
     }
 
     @FXML
-    void onSendButtonClick(ActionEvent event) {
-        String approverName = selectApproverAndSendMenuButton.getText().split(" \\(")[0];
+    void onApproveButtonClick(ActionEvent event) {
+        String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
         UUID approverUuid = approverList.findApproverUuidByName(approverName);
 
         LocalDateTime currentDateTime = LocalDateTime.now();
@@ -263,8 +226,34 @@ public class DepartmentOfficerResignRequestController implements Initializable {
         String formattedDateTime = currentDateTime.format(formatter);
 
         if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            if (!selectApproverAndSendMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา") && !addFileAndSendButton.getText().equals("เลือกไฟล์")) {
-                resignRequestList.addNewResignRequestList(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องส่งต่อให้คณบดี", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, null, resignRequest.getReason());
+            if (!selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา") && !addFileButton.getText().equals("เลือกไฟล์")) {
+                resignRequestList.addNewResignRequest(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องดำเนินการครบถ้วน", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, null, resignRequest.getReason());
+                resignRequestDatasource.writeData(resignRequestList);
+                showTable(resignRequestList);
+                confirmAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
+                setDisable();
+            } else {
+                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนอนุมัติคำร้อง");
+            }
+        }
+        else if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้ว");
+        }
+        else errorAlert.showAlert("Error","ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยอาจารย์ที่ปรึกษา");
+    }
+
+    @FXML
+    void onSendButtonClick(ActionEvent event) {
+        String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
+        UUID approverUuid = approverList.findApproverUuidByName(approverName);
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
+            if (!selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา") && !addFileButton.getText().equals("เลือกไฟล์")) {
+                resignRequestList.addNewResignRequest(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องส่งต่อให้คณบดี", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, null, resignRequest.getReason());
                 resignRequestDatasource.writeData(resignRequestList);
                 showTable(resignRequestList);
                 confirmAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
@@ -273,47 +262,26 @@ public class DepartmentOfficerResignRequestController implements Initializable {
                 errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
             }
         }
-        else setDisable();
-    }
-    @FXML
-    void onAddFileAndSendButtonClick(ActionEvent event) {
-        FileChooser fileChooser = new FileChooser();
-        File selectedFile = fileChooser.showOpenDialog(((Button) event.getSource()).getScene().getWindow());
-
-        if (selectedFile != null) {
-            String fileName = selectedFile.getName();
-            addFileAndSendButton.setText(fileName);
-        } else {
-            addFileAndSendButton.setText("เลือกไฟล์");
+        else if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้ว");
         }
+        else errorAlert.showAlert("Error","ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยอาจารย์ที่ปรึกษา");
     }
 
     @FXML
     void onRejectButtonClick(ActionEvent event) {
-        String rejectReason = rejectTextArea.getText();
+        String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
+        UUID approverUuid = approverList.findApproverUuidByName(approverName);
 
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        // find the approver from position and the approver must be in the same faculty as officer
-        // approver may not be collected as we can see the position in request status ex.อนุมัติโดยคณบดี
-        String departmentName = null;
-        UUID departmentUuid = departmentOfficer.getDepartmentUuid();
-        for (Department department : departmentList.getDepartments()) {
-            if (departmentUuid.equals(department.getDepartmentUuid()))
-                departmentName = department.getDepartmentName();
-        }
-        UUID approverUuid = null;
-        for (Approver approver : approverList.getApprovers()) {
-            if (approver.getPosition().equals("หัวหน้าภาควิชา"+departmentName) && approver.getDepartmentUuid().equals(departmentOfficer.getDepartmentUuid())) {
-                approverUuid = approver.getApproverUuid();
-            }
-        }
+        String rejectReason = rejectTextArea.getText();
 
         if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
             if (!rejectReason.isEmpty()) {
-                resignRequestList.addNewResignRequestList(formattedDateTime, "ปฏิเสธโดยหัวหน้าภาควิชา", "คำร้องถูกปฏิเสธ", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, rejectReason, resignRequest.getReason());
+                resignRequestList.addNewResignRequest(formattedDateTime, "ปฏิเสธโดยหัวหน้าภาควิชา", "คำร้องถูกปฏิเสธ", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, rejectReason, resignRequest.getReason());
                 resignRequestDatasource.writeData(resignRequestList);
                 showTable(resignRequestList);
                 confirmAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
@@ -322,7 +290,10 @@ public class DepartmentOfficerResignRequestController implements Initializable {
                 errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
             }
         }
-        else setDisable();
+        else if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้ว");
+        }
+        else errorAlert.showAlert("Error","ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยอาจารย์ที่ปรึกษา");
     }
 
     @FXML
