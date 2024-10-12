@@ -86,54 +86,57 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
+        {
+            Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+            KULogoView.setImage(logoPicture);
 
-        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
-        studentList = studentListDatasource.readData();
+            studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
+            studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+            UUID uuid = FXRouter.getCurrentUserUuid();
+            student = studentList.findStudentByUuid(uuid);
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
+            nameLabel.setText(student.getName());
+            roleLabel.setText(student.getRole());
 
-        String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+            String profilePicturePath = student.getProfile();
+            File profilePictureFile = new File(profilePicturePath);
+            Image userPicture = new Image(profilePictureFile.toURI().toString());
+            circle.setFill(new ImagePattern(userPicture));
 
-        leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
-        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
+            leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "leave-of-absence-request.csv");
+            leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
-        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-        addDialog = new CustomDialog("course","รหัสวิชา","ชื่ออาจารย์ประจำวิชา");
-        changeDialog = new CustomDialog("course","รหัสวิชา","ชื่ออาจารย์ประจำวิชา");
+            errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+            confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
+            addDialog = new CustomDialog("course", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
+            changeDialog = new CustomDialog("course", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
 
-        courses = new LeaveOfAbsenceRequestCourseList();
-        courseTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<LeaveOfAbsenceRequestCourse>() {
-            @Override
-            public void changed(ObservableValue observable, LeaveOfAbsenceRequestCourse oldValue, LeaveOfAbsenceRequestCourse newValue) {
-                if (newValue != null) {
-                    LeaveOfAbsenceRequestCourse selectedCourse = courses.findCourseByCourseCode(newValue.getCourseCode());
-                    Optional<Pair<String, String>> result = changeDialog.showDialog(true);
-                    result.ifPresent(c -> {
-                        if(c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
-                            deleteSubject(selectedCourse);
-                        }
-                        else {
-                            changeSubject(selectedCourse, c.getKey(), c.getValue());
-                        }
-                    });
-                    Platform.runLater(() -> {
-                        courseTableView.getSelectionModel().clearSelection(); // Clear the current selection
-                        courseTableView.requestFocus(); // Request focus back to the TableView
-                    });
-                }
-            }
-        });
+            courses = new LeaveOfAbsenceRequestCourseList();
 
+            courseTableView.setRowFactory(tv -> {
+                TableRow<LeaveOfAbsenceRequestCourse> row = new TableRow<>();
+                row.setOnMouseClicked(event -> {
+                    if (!row.isEmpty() && event.getClickCount() == 1) { // Single click
+                        LeaveOfAbsenceRequestCourse selectedCourse = row.getItem();
+                        Optional<Pair<String, String>> result = changeDialog.showDialog(true);
+                        result.ifPresent(c -> {
+                            if (c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
+                                deleteSubject(selectedCourse);
+                            } else {
+                                changeSubject(selectedCourse, c.getKey(), c.getValue());
+                            }
+                        });
+                        Platform.runLater(() -> {
+                            courseTableView.getSelectionModel().clearSelection(); // Clear selection
+                            courseTableView.requestFocus(); // Refocus on the TableView
+                        });
+                    }
+                });
+                return row;
+            });
+
+        }
     }
 
 
@@ -222,10 +225,10 @@ public class LeaveOfAbsenceRequestController {
     }
 
     private void showTable() {
+        courseTableView.getItems().clear();
         courseCodeColumn.setCellValueFactory(new PropertyValueFactory<>("courseCode"));
         lecturerColumn.setCellValueFactory(new PropertyValueFactory<>("lecturer"));
 
-        courseTableView.getItems().clear();
         courseTableView.getItems().addAll(courses.getLeaveOfAbsenceRequestCourses());
 
     }
