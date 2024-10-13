@@ -219,7 +219,7 @@
       </Pane>
       <Pane fx:id="facultyOfficerPane" layoutX="523.0" layoutY="295.0" prefHeight="311.0" prefWidth="458.0">
          <children>
-            <Label fx:id="facultyOffcerEmailLabel" layoutX="208.0" layoutY="146.0" text="facultyOffcerEmailLabel">
+            <Label fx:id="facultyOfficerEmailLabel" layoutX="208.0" layoutY="146.0" text="facultyOfficerEmailLabel">
                <font>
                   <Font name="Sarabun Regular" size="22.0" />
                </font>

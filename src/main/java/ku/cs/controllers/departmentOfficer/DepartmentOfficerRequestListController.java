@@ -200,4 +200,13 @@ public class DepartmentOfficerRequestListController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

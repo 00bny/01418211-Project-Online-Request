@@ -1,6 +1,8 @@
 package ku.cs.services;
 
+import ku.cs.models.DepartmentOfficer;
 import ku.cs.models.DepartmentOfficerList;
+import ku.cs.models.FacultyOfficer;
 import ku.cs.models.FacultyOfficerList;
 
 import java.io.*;
@@ -88,6 +90,44 @@ public class FacultyOfficerListFileDatasource implements Datasource<FacultyOffic
     }
 
     @Override
-    public void writeData(FacultyOfficerList data) { }
+    public void writeData(FacultyOfficerList data) {
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
+        File file = new File(filePath);
 
+        // เตรียม object ที่ใช้ในการเขียนไฟล์
+        FileOutputStream fileOutputStream = null;
+
+        try {
+            fileOutputStream = new FileOutputStream(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+                fileOutputStream,
+                StandardCharsets.UTF_8
+        );
+        BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
+
+        try {
+                for (FacultyOfficer facultyOfficer : data.getFacultyOfficers()) {
+                String line = facultyOfficer.getUsername() + "," + facultyOfficer.getPassword() + "," + facultyOfficer.getName() + "," + facultyOfficer.getDate() + "," + facultyOfficer.getStatus() + "," + facultyOfficer.getProfile() + "," + facultyOfficer.getRole()  + "," + facultyOfficer.getUuid() + "," + facultyOfficer.getFacultyUuid()  + "," + facultyOfficer.getEmail();
+                buffer.append(line);
+                buffer.append("\n");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                buffer.flush();
+                buffer.close();
+            }
+            catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }
+
+    }
 }
+
+

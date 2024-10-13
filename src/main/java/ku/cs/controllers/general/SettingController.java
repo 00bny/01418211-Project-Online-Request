@@ -84,7 +84,7 @@ public class SettingController {
     private Label facultyOfficerFacultyLabel;
 
     @FXML
-    private Label facultyOffcerEmailLabel;
+    private Label facultyOfficerEmailLabel;
 
     @FXML
     private Label adminRoleLabel;
@@ -283,10 +283,9 @@ public class SettingController {
 
             faculty = facultyList.findFacultyByUuid(facultyOfficer.getFacultyUuid());
 
-            roleLabel.setText(facultyOfficer.getRole());
-            facultyLabel.setText(faculty.getFacultyName());
-            departmentLabel.setText(department.getDepartmentName());
-            emailLabel.setText(facultyOfficer.getEmail());
+            facultyOfficerRoleLabel.setText(facultyOfficer.getRole());
+            facultyOfficerFacultyLabel.setText(faculty.getFacultyName());
+            facultyOfficerEmailLabel.setText(facultyOfficer.getEmail());
 
             studentPane.setVisible(false);
             advisorDepartmentOfficerPane.setVisible(false);
