@@ -109,8 +109,8 @@ public class LeaveOfAbsenceRequestController {
 
             errorAlert = new CustomAlert(Alert.AlertType.ERROR);
             confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-            addDialog = new CustomDialog("course", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
-            changeDialog = new CustomDialog("course", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
+            addDialog = new CustomDialog("เพิ่มวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
+            changeDialog = new CustomDialog("แก้ไขวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
 
             courses = new LeaveOfAbsenceRequestCourseList();
 

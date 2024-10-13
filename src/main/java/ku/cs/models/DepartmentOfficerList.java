@@ -28,6 +28,12 @@ public class DepartmentOfficerList {
 
     }
 
+    public void addNewDepartmentOfficerObject(DepartmentOfficer departmentOfficer) {
+        if(!departmentOfficers.contains(departmentOfficer) && departmentOfficer != null) {
+            departmentOfficers.add(departmentOfficer);
+        }
+    }
+
     public DepartmentOfficer findDepartmentOfficerByUuid(UUID uuid) {
         for (DepartmentOfficer departmentOfficer : departmentOfficers) {
             if (departmentOfficer.isUuid(uuid)) {

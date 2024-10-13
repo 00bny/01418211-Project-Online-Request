@@ -28,6 +28,12 @@ public class FacultyOfficerList {
 
     }
 
+    public void addNewFacultyOfficerObject(FacultyOfficer facultyOfficer) {
+        if(!facultyOfficers.contains(facultyOfficer) && facultyOfficer != null) {
+            facultyOfficers.add(facultyOfficer);
+        }
+    }
+
     public FacultyOfficer findFacultyOfficerByUuid(UUID uuid) {
         for (FacultyOfficer facultyOfficer : facultyOfficers) {
             if (facultyOfficer.isUuid(uuid)) {
