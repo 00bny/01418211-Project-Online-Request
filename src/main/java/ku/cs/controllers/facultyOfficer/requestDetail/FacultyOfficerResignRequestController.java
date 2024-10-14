@@ -22,6 +22,10 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
@@ -43,6 +47,7 @@ public class FacultyOfficerResignRequestController implements Initializable {
     @FXML private Button approveButton;
     @FXML private MenuButton selectApproverMenuButton;
     @FXML private Button addFileButton;
+    private File selectedFile;
     @FXML private Button rejectButton;
     @FXML private TextArea rejectTextArea;
 
@@ -209,7 +214,7 @@ public class FacultyOfficerResignRequestController implements Initializable {
     @FXML
     void onAddFileButtonClick(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
-        File selectedFile = fileChooser.showOpenDialog(((Button) event.getSource()).getScene().getWindow());
+        selectedFile = fileChooser.showOpenDialog(((Button) event.getSource()).getScene().getWindow());
 
         if (selectedFile != null) {
             String fileName = selectedFile.getName();
@@ -228,21 +233,40 @@ public class FacultyOfficerResignRequestController implements Initializable {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
+        // save selected file to data/documents directory
+        if (selectedFile != null) {
+            File documentsDirectory = new File("data/documents");
+            if (!documentsDirectory.exists()) {
+                documentsDirectory.mkdirs();
+            }
+            Path destinationPath = Paths.get(documentsDirectory.getAbsolutePath(), selectedFile.getName());
+            try {
+                Files.copy(selectedFile.toPath(), destinationPath, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+                return;
+            }
+        } else {
+            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
+            return;
+        }
+
         if (request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            if (!selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ") && !addFileButton.getText().equals("เลือกไฟล์")) {
+            if (!selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ")) {
                 resignRequestList.addNewResignRequest(formattedDateTime, "อนุมัติโดยคณบดี", "คำร้องดำเนินการครบถ้วน", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), approverUuid, null, resignRequest.getReason());
                 resignRequestDatasource.writeData(resignRequestList);
                 showTable(resignRequestList);
                 confirmAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
                 setDisable();
             } else {
-                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนอนุมัติคำร้อง");
+                errorAlert.showAlert("Error", "กรุณาเลือกผู้อนุมัติก่อนอนุมัติคำร้อง");
             }
-        }
-        else if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+        } else if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
             errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้ว");
+        } else {
+            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
         }
-        else errorAlert.showAlert("Error","ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
     }
 
     @FXML
@@ -308,7 +332,4 @@ public class FacultyOfficerResignRequestController implements Initializable {
             throw new RuntimeException(e);
         }
     }
-
-
-
 }
