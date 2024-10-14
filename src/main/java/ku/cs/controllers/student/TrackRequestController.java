@@ -7,10 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -41,13 +38,11 @@ public class TrackRequestController {
     private Label roleLabel;
 
     private Student student;
-    private Request request;
 
     private StudentList studentList;
     private RequestList requestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
 
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
@@ -58,6 +53,11 @@ public class TrackRequestController {
     @FXML private TableView<Request> requestsTableView;
 
     @FXML private TextField searchTextField;
+
+    @FXML private Button allButton;
+    @FXML private Button approvedButton;
+    @FXML private Button pendingButton;
+    @FXML private Button rejectedButton;
 
     @FXML
     public void initialize() {
@@ -143,7 +143,36 @@ public class TrackRequestController {
         }
 
         FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
+        searchRequestWithNoFilter(filteredRequests);
 
+        allButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> true);
+            searchRequestWithNoFilter(filteredRequests);
+        });
+
+        approvedButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน"));
+            searchRequestAfterFilter(filteredRequests,"คำร้องดำเนินการครบถ้วน",null,false);
+        });
+
+        pendingButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> !request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+            searchRequestAfterFilter(filteredRequests,"คำร้องดำเนินการครบถ้วน","คำร้องถูกปฏิเสธ",true);
+        });
+
+        rejectedButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+            searchRequestAfterFilter(filteredRequests,"คำร้องถูกปฏิเสธ",null,false);
+        });
+
+        requestsTableView.setItems(filteredRequests);
+    }
+
+    public void searchRequestWithNoFilter(FilteredList<Request> filteredRequests) {
         searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredRequests.setPredicate(request -> {
 
@@ -168,11 +197,36 @@ public class TrackRequestController {
                 return false;
             });
         });
-
-        requestsTableView.setItems(filteredRequests);
-
     }
 
+    public void searchRequestAfterFilter(FilteredList<Request> filteredRequests, String filterText, String secondFilterText, boolean except) {
+        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredRequests.setPredicate(request -> {
+                boolean filter;
+                if(!except) {
+                    filter = request.getSecondStatus().equals(filterText) || request.getSecondStatus().equals(secondFilterText);
+                }else{
+                    filter = !request.getSecondStatus().equals(filterText) && !request.getSecondStatus().equals(secondFilterText);
+                }
+
+                if (newValue == null || newValue.isEmpty()) {
+                    return filter;
+                }
+
+                String[] dateTime = request.getDate().toString().split("T");
+                String[] type = request.getType().toString().split("T");
+
+                boolean matchesSearch = dateTime[0].contains(newValue) ||
+                        dateTime[1].contains(newValue) ||
+                        type[0].contains(newValue) ||
+                        request.getSecondStatus().contains(newValue) ||
+                        request.getStatus().contains(newValue);
+
+                return matchesSearch && filter;
+            });
+        });
+
+    }
 
     @FXML
     public void onSettingButtonClick() {

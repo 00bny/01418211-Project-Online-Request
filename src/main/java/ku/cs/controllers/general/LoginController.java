@@ -97,7 +97,7 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
-            else if(user.getRole().equals("แอดมิน")) {
+            else if(user.getRole().equals("ผู้ดูแลระบบ")) {
                 try {
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("dashboard");

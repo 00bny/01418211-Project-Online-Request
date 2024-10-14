@@ -28,6 +28,12 @@ public class AdvisorList {
 
     }
 
+    public void addNewAdvisorObject(Advisor advisor) {
+        if(!advisors.contains(advisor) && advisor != null) {
+            advisors.add(advisor);
+        }
+    }
+
     public Advisor findAdvisorByUuid(UUID uuid) {
         for (Advisor advisor : advisors) {
             if (advisor.isUuid(uuid)) {
