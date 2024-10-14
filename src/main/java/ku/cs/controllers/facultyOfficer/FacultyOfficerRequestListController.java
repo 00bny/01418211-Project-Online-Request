@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
@@ -50,56 +51,7 @@ public class FacultyOfficerRequestListController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
-        // Create the context menu and add actions
-        ContextMenu contextMenu = new ContextMenu();
-
-        MenuItem settings = new MenuItem("Settings");
-        MenuItem theme = new MenuItem("Change Theme");
-        MenuItem information = new MenuItem("Information");
-        MenuItem about = new MenuItem("About Us");
-        MenuItem signOut = new MenuItem("Sign Out");
-
-        contextMenu.getItems().addAll(settings, theme, information, about, signOut);
-
-        // Define actions for each menu item
-        settings.setOnAction(event -> {
-            System.out.println("Settings clicked!");
-        });
-
-        signOut.setOnAction(event -> {
-            System.out.println("Sign Out clicked!");
-            // Add sign out logic here
-        });
-
-        information.setOnAction(event -> {
-            System.out.println("Information clicked!");
-            // Add information logic here
-        });
-
-        circle.setOnMouseEntered(event -> {
-                circle.setStyle("-fx-stroke: white; -fx-stroke-width: 3;"); // Example styling on hover
-        });
-
-        // Show context menu when the circle is pressed
-        circle.setOnMousePressed(event -> {
-            System.out.println("Mouse is pressing the circle!");
-            circle.setStyle("-fx-stroke: white; -fx-stroke-width: 3;"); // Example styling on hover
-            contextMenu.show(circle, event.getScreenX(), event.getScreenY()); // Show the menu at the mouse location
-        });
-
-        // Set action when the mouse exits the circle area
-        circle.setOnMouseExited(event -> {
-            System.out.println("Mouse left the circle!");
-            circle.setStyle(""); // Reset styling when the mouse leaves
-            contextMenu.hide();
-        });
-
+        // load the data
         requestList = new RequestList();
         requestList.readRequest();
 
@@ -115,15 +67,19 @@ public class FacultyOfficerRequestListController {
         facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
         facultyOfficerList = facultyOfficerDatasource.readData();
 
+        // find user and set the menu bar
         UUID uuid = FXRouter.getCurrentUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
 
-        nameLabel.setText(facultyOfficer.getName());
-        roleLabel.setText(facultyOfficer.getRole());
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
+        MenuUtil.createContextMenu(circle);
 
+        // sort the content in table by most recent date of request
         requestList.sort(new RequestDateComparator());
         showTable(requestList);
 
+        // change page upto the subtype of selected request
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
             public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
@@ -228,15 +184,6 @@ public class FacultyOfficerRequestListController {
     public void onApproverMenuButtonClick() {
         try {
             FXRouter.goTo("faculty-officer-manage-approver-page");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
