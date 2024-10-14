@@ -59,9 +59,8 @@ public class ResignRequestController {
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         resignRequestListDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
         resignRequestList = resignRequestListDatasource.readData();
