@@ -97,7 +97,7 @@
                         <Font name="Sarabun Regular" size="18.0" />
                      </font>
                   </Label>
-                  <Label layoutX="522.0" layoutY="426.0" text="from">
+                  <Label layoutX="522.0" layoutY="426.0" text="to">
                      <font>
                         <Font name="Sarabun Regular" size="18.0" />
                      </font>
