@@ -1,19 +1,26 @@
 package ku.cs.controllers.admin.officerTeacher;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.User;
+import ku.cs.models.UserList;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 public class AdminManageOfficerTeacherController {
     @FXML
@@ -22,8 +29,11 @@ public class AdminManageOfficerTeacherController {
     private Circle profileCircle;
     @FXML
     private Circle profileUserCircle;
+
     @FXML
     private MenuButton facultyMenuButton;
+    @FXML
+    private TextField searchField;
 
     @FXML
     private TableView<User> officerTeacherTableView;
@@ -38,8 +48,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     TableColumn<User, String> departmentColumn;
 
-    @FXML
-    private TextField searchfield;
+    private UserList userList;
 
     @FXML
     public void initialize() {
@@ -49,6 +58,52 @@ public class AdminManageOfficerTeacherController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
+
+        userList = new UserList();
+        showTable(userList);
+    }
+
+    private void showTable(UserList userList) {
+        userNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
+        facultyColumn.setCellValueFactory(new PropertyValueFactory<>("faculty"));
+        departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+
+        ArrayList<User> allUsers = userList.readUser();
+
+        ObservableList<User> observableUsers = FXCollections.observableArrayList(
+                allUsers.stream().filter(user -> !user.getRole().equals("นักศึกษา") && !user.getRole().equals("ผู้ดูแลระบบ")).toList()
+        );
+
+        FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
+
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredData.setPredicate(user -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                if (user.getUsername().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (user.getName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (user.getRole().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (user.getStatus().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                }
+                return false;
+            });
+        });
+
+        SortedList<User> sortedData = new SortedList<>(filteredData);
+
+        sortedData.comparatorProperty().bind(officerTeacherTableView.comparatorProperty());
+
+        officerTeacherTableView.setItems(sortedData);
     }
 
     @FXML

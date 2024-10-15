@@ -148,7 +148,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TextField layoutX="63.0" layoutY="147.0" prefHeight="38.0" prefWidth="234.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
+      <TextField fx:id="searchField" layoutX="63.0" layoutY="147.0" prefHeight="38.0" prefWidth="234.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

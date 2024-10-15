@@ -106,14 +106,14 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TextField fx:id="nameOldFacultyTextField" layoutX="734.0" layoutY="326.0" prefHeight="38.0" prefWidth="201.0" promptText="กรุณาระบุคณะ" style="-fx-background-radius: 20;">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </TextField>
       <Label layoutX="96.0" layoutY="669.0" text="*โปรดเลือกข้อมูลในตารางเพื่อแก้ไข" textFill="#818181">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="nameOldFacultyLabel" layoutX="735.0" layoutY="332.0" text="nameOldFacultyLabel">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
    </children>
