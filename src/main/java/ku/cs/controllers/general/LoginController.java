@@ -59,6 +59,7 @@ public class LoginController {
         userList.readUser();
 
         User user = userList.login(username, password);
+        System.out.println(user);
 
         if (user != null) {
             if (FXRouter.getCurrentUserUuid() != null) {
@@ -97,7 +98,7 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
-            else if(user.getRole().equals("แอดมิน")) {
+            else if(user.getRole().equals("ผู้ดูแลระบบ")) {
                 try {
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("dashboard");

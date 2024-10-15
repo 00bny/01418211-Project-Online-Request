@@ -75,18 +75,32 @@ public class AdminManageUserController {
         userList = new UserList();
         showTable(userList);
 
-//        userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-//            if (newValue != null) {
-//                nameLabel.setText(newValue.getName());
+        userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                nameLabel.setText(newValue.getName());
 //                idLabel.setText(newValue.getId());
-//                usernameLabel.setText(newValue.getUsername());
+                usernameLabel.setText(newValue.getUsername());
 //                emailLabel.setText(newValue.getEmail());
 //                facultyLabel.setText(newValue.getFaculty());
 //                departmentLabel.setText(newValue.getDepartment());
-//                roleLabel.setText(newValue.getRole());
-//                statusLabel.setText(newValue.getStatus());
+                roleLabel.setText(newValue.getRole());
+                statusLabel.setText(newValue.getStatus());
+            }
+
+            // Check instanceof of select user
+//            if (newValue instanceof Department){
+//                Department department = (Department) newValue;
+//
+//                nameLabel.setText(department.getName());
+//                idLabel.setText(department.getId());
+//                usernameLabel.setText(department.getUsername());
+//                emailLabel.setText(department.getEmail());
+//                facultyLabel.setText(department.getFaculty());
+//                departmentLabel.setText(department.getDepartment());
+//                roleLabel.setText(department.getRole());
+//                statusLabel.setText(department.getStatus());
 //            }
-//        });
+      });
     }
 
     private void showTable(UserList userList) {

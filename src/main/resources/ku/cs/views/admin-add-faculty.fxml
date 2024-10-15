@@ -65,7 +65,7 @@
                   <TableColumn fx:id="numDepartmentColumn" prefWidth="156.0" style="-fx-font-family: Sarabun;" text="จำนวนภาควิชา" />
                </columns>
             </TableView>
-            <TextField fx:id="searchField" layoutX="95.0" layoutY="182.0" prefHeight="42.0" prefWidth="298.0" style="-fx-background-radius: 20;" text="ค้นหาคณะ">
+            <TextField fx:id="searchField" layoutX="95.0" layoutY="182.0" prefHeight="42.0" prefWidth="298.0" promptText="ค้นหาคณะ" style="-fx-background-radius: 20;">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font>
@@ -80,7 +80,7 @@
                   <Font name="Sarabun Regular" size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="idOldFacultytTextField" layoutX="749.0" layoutY="360.0" prefHeight="38.0" prefWidth="179.0" style="-fx-background-radius: 20;" text="idOldFacultytTextField">
+            <TextField fx:id="idOldFacultytTextField" layoutX="749.0" layoutY="360.0" prefHeight="38.0" prefWidth="179.0" promptText="กรุณาระบุรหัสคณะ" style="-fx-background-radius: 20;">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font></TextField>
@@ -89,7 +89,7 @@
                   <Font name="Sarabun Regular" size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="nameOldFacultytTextField" layoutX="749.0" layoutY="456.0" prefHeight="38.0" prefWidth="179.0" style="-fx-background-radius: 20;" text="nameOldFacultyTextField">
+            <TextField fx:id="nameOldFacultytTextField" layoutX="749.0" layoutY="456.0" prefHeight="38.0" prefWidth="179.0" promptText="กรุณาระบุชื่อคณะ" style="-fx-background-radius: 20;">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font></TextField>
