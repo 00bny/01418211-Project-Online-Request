@@ -11,6 +11,8 @@ import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class LoginController {
     @FXML
@@ -34,6 +36,10 @@ public class LoginController {
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-logo-full.png").toString());
         kuLogoView.setImage(image);
+
+        userList = new UserList();
+        userList.readUser();
+
         errorUsernameLabel.setText("");
         errorPasswordLabel.setText("");
     }
@@ -55,11 +61,10 @@ public class LoginController {
         String username = usernameTextField.getText().trim();
         String password = passwordTextField.getText().trim();
 
-        userList = new UserList();
-        userList.readUser();
-
         User user = userList.login(username, password);
-        System.out.println(user);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
 
         if (user != null) {
             if (FXRouter.getCurrentUserUuid() != null) {
@@ -68,6 +73,8 @@ public class LoginController {
 
             if(user.getRole().equals("นักศึกษา")) {
                 try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("track-request");
                 } catch (IOException e) {
@@ -76,6 +83,8 @@ public class LoginController {
             }
             else if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
                 try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("advisor-page");
                 } catch (IOException e) {
@@ -84,6 +93,8 @@ public class LoginController {
             }
             else if(user.getRole().equals("เจ้าหน้าที่คณะ")) {
                 try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("faculty-officer-request-list-page");
                 } catch (IOException e) {
@@ -92,6 +103,8 @@ public class LoginController {
             }
             else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา")) {
                 try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("department-officer-request-list-page");
                 } catch (IOException e) {
@@ -100,6 +113,8 @@ public class LoginController {
             }
             else if(user.getRole().equals("ผู้ดูแลระบบ")) {
                 try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
                     FXRouter.setCurrentUserUuid(user.getUuid());
                     FXRouter.goTo("dashboard");
                 } catch (IOException e) {

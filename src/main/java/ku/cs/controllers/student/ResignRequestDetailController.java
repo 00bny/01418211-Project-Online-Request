@@ -8,10 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.ResignRequestListDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.services.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -74,9 +71,8 @@ public class ResignRequestDetailController {
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();

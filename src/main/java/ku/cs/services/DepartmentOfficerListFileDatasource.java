@@ -1,6 +1,8 @@
 package ku.cs.services;
 
+import ku.cs.models.DepartmentOfficer;
 import ku.cs.models.DepartmentOfficerList;
+import ku.cs.models.Student;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -88,6 +90,42 @@ public class DepartmentOfficerListFileDatasource implements Datasource<Departmen
     }
 
     @Override
-    public void writeData(DepartmentOfficerList data) { }
+    public void writeData(DepartmentOfficerList data) {
+        String filePath = mainDirectoryName + File.separator + subDirectoryName + File.separator + fileName;
+        File file = new File(filePath);
+
+        FileOutputStream fileOutputStream = null;
+
+        try {
+            fileOutputStream = new FileOutputStream(file);
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+                fileOutputStream,
+                StandardCharsets.UTF_8
+        );
+        BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
+
+        try {
+            for (DepartmentOfficer departmentOfficer : data.getDepartmentOfficers()) {
+                String line = departmentOfficer.getUsername() + "," + departmentOfficer.getPassword() + "," + departmentOfficer.getName() + "," + departmentOfficer.getDate() + "," + departmentOfficer.getStatus() + "," + departmentOfficer.getProfile() + "," + departmentOfficer.getRole()  + "," + departmentOfficer.getUuid() + "," + departmentOfficer.getFacultyUuid() + "," + departmentOfficer.getDepartmentUuid() + "," + departmentOfficer.getEmail();
+                buffer.append(line);
+                buffer.append("\n");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                buffer.flush();
+                buffer.close();
+            }
+            catch (IOException e){
+                throw new RuntimeException(e);
+            }
+        }
+
+    }
 
 }

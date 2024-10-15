@@ -62,9 +62,8 @@ public class OtherRequestController {
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","other-request.csv");
         otherRequestList = otherRequestListDatasource.readData();

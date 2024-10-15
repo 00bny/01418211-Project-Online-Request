@@ -1,15 +1,10 @@
 package ku.cs.services;
 
-import ku.cs.models.LeaveOfAbsenceRequest;
-import ku.cs.models.LeaveOfAbsenceRequestList;
-import ku.cs.models.ResignRequest;
-import ku.cs.models.ResignRequestList;
+import ku.cs.models.*;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class LeaveOfAbsenceRequestListFileDatasource implements Datasource<LeaveOfAbsenceRequestList>{
     private String mainDirectoryName;
@@ -83,19 +78,19 @@ public class LeaveOfAbsenceRequestListFileDatasource implements Datasource<Leave
                 String presentSemester = data[14].trim();
                 String presentYear = data[15].trim();
 
-                HashMap<String, String> course = new HashMap<>();
+                LeaveOfAbsenceRequestCourseList courses = new LeaveOfAbsenceRequestCourseList();
                 int i = 16;
 
                 while (i < data.length) {
                     if (i + 1 < data.length) {
-                        String id = data[i].trim();
-                        String advisor = data[i + 1].trim();
-                        course.put(id, advisor);
+                        String courseCode = data[i].trim();
+                        String lecturer = data[i + 1].trim();
+                        courses.addNewLeaveOfAbsenceRequestCourse(courseCode, lecturer);
                     }
                     i += 2;
                 }
 
-                leaveOfAbsenceRequests.addNewLeaveOfAbsenceRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear, course);
+                leaveOfAbsenceRequests.addNewLeaveOfAbsenceRequest(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear, courses);
 
             }
 
@@ -128,13 +123,12 @@ public class LeaveOfAbsenceRequestListFileDatasource implements Datasource<Leave
         try {
             for (LeaveOfAbsenceRequest leaveOfAbsenceRequest : data.getLeaveOfAbsenceRequests()) {
                 String line = leaveOfAbsenceRequest.getDate() + "," + leaveOfAbsenceRequest.getStatus() + "," + leaveOfAbsenceRequest.getSecondStatus() + "," + leaveOfAbsenceRequest.getType() + "," + leaveOfAbsenceRequest.getUuid() + "," + leaveOfAbsenceRequest.getStudentUuid() + "," + leaveOfAbsenceRequest.getApproverUuid() + "," + leaveOfAbsenceRequest.getRejectionReason() + "," + leaveOfAbsenceRequest.getReason() + "," + leaveOfAbsenceRequest.getNumSemester() + "," + leaveOfAbsenceRequest.getFromSemester()  + "," + leaveOfAbsenceRequest.getFromYear() + "," + leaveOfAbsenceRequest.getToSemester() + "," + leaveOfAbsenceRequest.getToYear() + "," + leaveOfAbsenceRequest.getPresentSemester() + "," + leaveOfAbsenceRequest.getPresentYear();
-                String course = "";
-                for (Map.Entry<String, String> entry : leaveOfAbsenceRequest.getCourse().entrySet()) {
-                    String id = entry.getKey();
-                    String advisor = entry.getValue();
-                    course = course + "," + id + "," + advisor;
+                String courseLine = "";
+                LeaveOfAbsenceRequestCourseList courses = leaveOfAbsenceRequest.getCourses();
+                for(LeaveOfAbsenceRequestCourse course : courses.getLeaveOfAbsenceRequestCourses()){
+                    courseLine = courseLine + "," + course.getCourseCode() + "," + course.getLecturer();
                 }
-                line = line + course;
+                line = line + courseLine;
                 buffer.append(line);
                 buffer.append("\n");
             }
