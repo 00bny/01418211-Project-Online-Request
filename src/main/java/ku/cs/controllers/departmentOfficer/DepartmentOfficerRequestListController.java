@@ -53,12 +53,7 @@ public class DepartmentOfficerRequestListController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
+        // load the data
         requestList = new RequestList();
         requestList.readRequest();
 
@@ -74,15 +69,19 @@ public class DepartmentOfficerRequestListController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
+        // find current user login and set the menu bar
         UUID uuid = FXRouter.getCurrentUserUuid();
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
 
-        nameLabel.setText(departmentOfficer.getName());
-        roleLabel.setText(departmentOfficer.getRole());
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
+        MenuUtil.createContextMenu(circle);
 
+        // sort the content in table by most recent date of request
         requestList.sort(new RequestDateComparator());
         showTable(requestList);
 
+        // change page upto the subtype of selected request
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
             public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
@@ -196,15 +195,6 @@ public class DepartmentOfficerRequestListController {
     public void onManageStudentMenuButtonClick() {
         try {
             FXRouter.goTo("department-officer-manage-student-page");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
