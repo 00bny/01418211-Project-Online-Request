@@ -1,21 +1,16 @@
 package ku.cs.controllers.facultyOfficer;
 
-import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import javafx.stage.Stage;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
@@ -67,7 +62,7 @@ public class FacultyOfficerRequestListController {
         facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
         facultyOfficerList = facultyOfficerDatasource.readData();
 
-        // find user and set the menu bar
+        // find current user login and set the menu bar
         UUID uuid = FXRouter.getCurrentUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
 

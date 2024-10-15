@@ -10,7 +10,7 @@ import ku.cs.models.User;
 import java.io.IOException;
 
 public class MenuUtil {
-    // Utility class for all user to set KU logo, set ser information, and create ContextMenu
+    // Utility class for all user to set KU logo, set user information, and create ContextMenu
 
     // Method to set KU logo in ImageView
     public static void setKULogo(ImageView imageView) {
@@ -28,12 +28,12 @@ public class MenuUtil {
                 circle.setFill(new ImagePattern(profileImage));
             } catch (NullPointerException e) {
                 // Optionally, set a default image if the path is invalid or image loading fails
-                Image defaultProfileImage = new Image(MenuUtil.class.getResource("/images/default-profile.png").toString());
+                Image defaultProfileImage = new Image(MenuUtil.class.getResource("/images/profile.png").toString());
                 circle.setFill(new ImagePattern(defaultProfileImage));
             }
         } else {
             // Set a default image if no profile picture is found
-            Image defaultProfileImage = new Image(MenuUtil.class.getResource("/images/default-profile.png").toString());
+            Image defaultProfileImage = new Image(MenuUtil.class.getResource("/images/profile.png").toString());
             circle.setFill(new ImagePattern(defaultProfileImage));
         }
 
@@ -56,9 +56,9 @@ public class MenuUtil {
         );
 
         // Add menu items
-        MenuItem setting = new MenuItem("Setting");
-        MenuItem signOut = new MenuItem("Sign Out");
-        MenuItem about = new MenuItem("About Us");
+        MenuItem setting = new MenuItem("การตั้งค่า");
+        MenuItem signOut = new MenuItem("ออกจากระบบ");
+        MenuItem about = new MenuItem("เกี่ยวกับเรา");
 
         contextMenu.getItems().addAll(setting, signOut, about);
 
