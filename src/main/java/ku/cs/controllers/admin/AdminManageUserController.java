@@ -27,9 +27,9 @@ public class AdminManageUserController {
     private Circle profileUserCircle;
 
     @FXML
-    private TextField searchField;
-    @FXML
     private MenuButton facultyMenuButton;
+    @FXML
+    private TextField searchField;
 
     @FXML
     private Label nameLabel;
@@ -112,7 +112,9 @@ public class AdminManageUserController {
 
         ArrayList<User> allUsers = userList.readUser();
 
-        ObservableList<User> observableUsers = FXCollections.observableArrayList(allUsers);
+        ObservableList<User> observableUsers = FXCollections.observableArrayList(
+                allUsers.stream().filter(user -> !user.getRole().equals("ผู้ดูแลระบบ")).toList()
+        );
 
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
