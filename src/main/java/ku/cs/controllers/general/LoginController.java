@@ -5,6 +5,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import ku.cs.models.PassData;
 import ku.cs.models.User;
 import ku.cs.models.UserList;
 import ku.cs.services.Datasource;
@@ -67,16 +68,11 @@ public class LoginController {
         String formattedDateTime = currentDateTime.format(formatter);
 
         if (user != null) {
-            if (FXRouter.getCurrentUserUuid() != null) {
-                FXRouter.clearCurrentUserUuid();
-            }
-
             if(user.getRole().equals("นักศึกษา")) {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
-                    FXRouter.setCurrentUserUuid(user.getUuid());
-                    FXRouter.goTo("track-request");
+                    FXRouter.goTo("track-request", new PassData(user.getUuid()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -85,8 +81,7 @@ public class LoginController {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
-                    FXRouter.setCurrentUserUuid(user.getUuid());
-                    FXRouter.goTo("advisor-page");
+                    FXRouter.goTo("advisor-page", new PassData(user.getUuid()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -95,8 +90,7 @@ public class LoginController {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
-                    FXRouter.setCurrentUserUuid(user.getUuid());
-                    FXRouter.goTo("faculty-officer-request-list-page");
+                    FXRouter.goTo("faculty-officer-request-list-page", new PassData(user.getUuid()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -105,8 +99,7 @@ public class LoginController {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
-                    FXRouter.setCurrentUserUuid(user.getUuid());
-                    FXRouter.goTo("department-officer-request-list-page");
+                    FXRouter.goTo("department-officer-request-list-page", new PassData(user.getUuid()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -115,8 +108,7 @@ public class LoginController {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
-                    FXRouter.setCurrentUserUuid(user.getUuid());
-                    FXRouter.goTo("dashboard");
+                    FXRouter.goTo("dashboard", new PassData(user.getUuid()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

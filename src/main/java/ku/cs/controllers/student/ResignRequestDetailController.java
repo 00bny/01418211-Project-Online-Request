@@ -1,15 +1,24 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.rendering.ImageType;
+import org.apache.pdfbox.rendering.PDFRenderer;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -117,6 +126,18 @@ public class ResignRequestDetailController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + resignRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 
