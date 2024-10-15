@@ -12,8 +12,6 @@ import ku.cs.services.*;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class CreateRequestController {
@@ -52,9 +50,8 @@ public class CreateRequestController {
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }

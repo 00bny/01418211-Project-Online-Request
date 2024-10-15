@@ -80,9 +80,8 @@ public class ChangeSurnameRequestDetailPage {
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();

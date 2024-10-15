@@ -6,6 +6,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelReader;
+import javafx.scene.image.WritableImage;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
@@ -207,11 +209,14 @@ public class SettingController {
 
             Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-            Image image = new Image(newFile.toURI().toString());
-            circle.setFill(new ImagePattern(image));
-
             user.setProfile(newFile.getPath());
             userList.writeUser(userList);
+
+            CroppedImage croppedImageService = new CroppedImage();
+            circle.setFill(croppedImageService.showImage(newFile.toString()));
+
+        } catch (NullPointerException e) {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
         } catch (IOException e) {
             alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
         }
@@ -228,9 +233,8 @@ public class SettingController {
         userLabel.setText(user.getUsername());
 
         String profilePicturePath = user.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         if(user.getRole().equals("นักศึกษา")){
             student = (Student) user;
