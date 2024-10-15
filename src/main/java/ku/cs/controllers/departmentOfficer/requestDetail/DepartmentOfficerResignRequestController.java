@@ -195,6 +195,7 @@ public class DepartmentOfficerResignRequestController implements Initializable {
     private void showSelectApproverMenuButton(ApproverList approverList) {
         selectApproverMenuButton.getItems().clear();
         for (Approver approver : approverList.getApprovers()) {
+            // for department officer
             if (approver.getDepartmentUuid() != null && approver.getDepartmentUuid().equals(departmentOfficer.getDepartmentUuid())) {
                 String shownApproverName = approver.getName();
                 String position = approver.getPosition();
@@ -410,4 +411,7 @@ public class DepartmentOfficerResignRequestController implements Initializable {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onShowPdfButtonClick() {}
 }
