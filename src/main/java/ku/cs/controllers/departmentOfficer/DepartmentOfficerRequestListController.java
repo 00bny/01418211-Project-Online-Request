@@ -89,7 +89,7 @@ public class DepartmentOfficerRequestListController {
                 if (selectedRequest != null) {
                     try {
                         String requestType = selectedRequest.getType();
-                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตรสูญหาย/ชำรุด"))
+                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
                             FXRouter.goTo("department-officer-replace-certificate-request-page", selectedRequest.getUuid());
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
                             FXRouter.goTo("department-officer-change-name-request-page", selectedRequest.getUuid());
