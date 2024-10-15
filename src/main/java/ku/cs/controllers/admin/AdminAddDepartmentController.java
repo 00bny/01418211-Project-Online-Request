@@ -1,7 +1,8 @@
-package ku.cs.controllers.admin.faculty;
+package ku.cs.controllers.admin;
 
 import com.dustinredmond.fxalert.AlertBuilder;
 import com.dustinredmond.fxalert.FXAlert;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -16,39 +17,34 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import javafx.util.Pair;
-import ku.cs.models.Department;
-import ku.cs.models.DepartmentList;
-import ku.cs.models.Faculty;
-import ku.cs.models.FacultyList;
-import ku.cs.services.CustomDialog;
+import ku.cs.models.*;
 import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.FacultyListFileDatasource;
 
 import java.io.IOException;
-import java.util.Optional;
 import java.util.UUID;
 
-public class AdminAddFacultyController {
+public class AdminAddDepartmentController {
     @FXML
     private ImageView KULogoImageView;
     @FXML
     private Circle profileCircle;
 
     @FXML
-    private TableView<Faculty> facultyTableView;
+    private TableView<Department> departmentTableView;
     @FXML
-    TableColumn<Faculty, String> idFacultyColumn;
+    TableColumn<Department, String> idDepartmentColumn;
     @FXML
-    TableColumn<Faculty, String> nameFacultyColumn;
+    TableColumn<Department, String> nameDepartmentColumn;
     @FXML
-    TableColumn<Faculty, String> numDepartmentColumn;
-
+    TableColumn<Department, String> nameFacultyColumn;
     @FXML
-    TextField idOldFacultytTextField;
+    TextField nameOldFacultyTextField;
     @FXML
-    TextField nameOldFacultytTextField;
+    TextField nameOldDepartmentTextField;
+    @FXML
+    TextField idOldDepartmentTextField;
 
     @FXML
     TextField searchField;
@@ -58,8 +54,6 @@ public class AdminAddFacultyController {
 
     private FacultyList facultyList;
     private DepartmentList departmentList;
-
-    private CustomDialog addDialog;
 
     @FXML
     public void initialize() {
@@ -75,71 +69,68 @@ public class AdminAddFacultyController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        addDialog = new CustomDialog("เพิ่มคณะ", "ระบุชื่อคณะ", "ระบุรหัสคณะ");
+        showTable(departmentList);
 
-        showTable(facultyList);
-
-        facultyTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null) {
-                // แสดงข้อมูลใน TextField เมื่อเลือกแถว
-                idOldFacultytTextField.setText(newValue.getFacultyId());
-                nameOldFacultytTextField.setText(newValue.getFacultyName());
+        // Listener สำหรับเมื่อเลือกแถวใน TableView
+        departmentTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                // นำข้อมูลจากแถวที่เลือกมาแสดงใน TextField
+                idOldDepartmentTextField.setText(newSelection.getDepartmentId());
+                nameOldDepartmentTextField.setText(newSelection.getDepartmentName());
+                Faculty selectedFaculty = facultyList.findFacultyByUuid(newSelection.getFacultyUuid());
+                if (selectedFaculty != null) {
+                    nameOldFacultyTextField.setText(selectedFaculty.getFacultyName());
+                }
             }
         });
-
     }
 
-    private void showTable(FacultyList facultyList) {
-        idFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyId"));
-        nameFacultyColumn.setCellValueFactory(new PropertyValueFactory<>("facultyName"));
-        numDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("numDepartments"));
+    private void showTable(DepartmentList departmentList) {
+        idDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("departmentId"));
+        nameDepartmentColumn.setCellValueFactory(new PropertyValueFactory<>("departmentName"));
+
+        nameFacultyColumn.setCellValueFactory(cellData -> {
+            UUID facultyUuid = cellData.getValue().getFacultyUuid();
+            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
+            String facultyName = faculty.getFacultyName();
+            return new SimpleStringProperty(facultyName);
+        });
+
+        departmentTableView.getItems().clear();
+
+        for (Department d : departmentList.getDepartments()) {
+            departmentTableView.getItems().add(d);
+        }
 
         // Create ObservableList
-        ObservableList<Faculty> observableFacultyList = FXCollections.observableArrayList(facultyList.getFaculties());
+        ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
 
         // Create FilteredList
-        FilteredList<Faculty> filteredList = new FilteredList<>(observableFacultyList, p -> true);
+        FilteredList<Department> filteredList = new FilteredList<>(observableDepartmentList, p -> true);
 
         // Add a listener for search field
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredList.setPredicate(faculty -> {
+            filteredList.setPredicate(department -> {
                 if (newValue == null || newValue.isEmpty()) {
                     return true;
                 }
 
                 String lowerCaseFilter = newValue.toLowerCase();
 
-                if (faculty.getFacultyId().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match faculty ID
-                } else if (faculty.getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
+                if (department.getDepartmentId().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match department ID
+                } else if (department.getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true; // Match department name
+                } else if (facultyList.findFacultyByUuid(department.getFacultyUuid()).getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
                     return true; // Match faculty name
-                } else {
-                    for (Department department : departmentList.getDepartments()) {
-                        if (faculty.getFacultyUuid().equals(department.getFacultyUuid())
-                                && department.getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
-                            return true; // Match department name
-                        }
-                    }
                 }
                 return false;
             });
         });
 
         // Bind filtered list to TableView
-        facultyTableView.setItems(filteredList);
-
-        // Populate the table and count departments
-        for (Faculty faculty : filteredList) {
-            int count = 0;
-            for (Department department : departmentList.getDepartments()) {
-                if (faculty.getFacultyUuid().equals(department.getFacultyUuid())) {
-                    count++;
-                }
-            }
-            faculty.setNumDepartments(count);
-        }
+        departmentTableView.setItems(filteredList);
     }
-    
 
     @FXML
     public void onButtonDashboardClick() {
@@ -196,25 +187,13 @@ public class AdminAddFacultyController {
     }
 
     @FXML
-    public void onAddNewFacultyClick() {
-        Optional<Pair<String, String>> result = addDialog.showDialog(false);
-        result.ifPresent(c -> addNewFaculty(c.getKey(), c.getValue()));
-
-//        try {
-//            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
-//            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-faculty.fxml")));
-//            alert.show();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
+    public void onAddNewDepartmentClick() {
+        try {
+            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
+            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-department.fxml")));
+            alert.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
-
-    public void addNewFaculty(String facultyName, String facultyId) {
-        UUID newUuid = UUID.randomUUID();
-        facultyList.addNewFaculty(newUuid, facultyId, facultyName);
-        facultyDatasource.writeData(facultyList);
-        showTable(facultyList);
-    }
-
-
 }

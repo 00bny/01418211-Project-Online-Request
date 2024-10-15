@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admin.faculty.AdminAddFacultyController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admin.AdminAddFacultyController">
    <children>
       <AnchorPane prefHeight="768.0" prefWidth="1024.0">
          <children>
@@ -93,7 +93,7 @@
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font></TextField>
-            <Button layoutX="630.0" layoutY="548.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="302.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
+            <Button fx:id="saveButton" layoutX="630.0" layoutY="548.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="302.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
                <font>
                   <Font name="Sarabun Regular" size="18.0" />
                </font>
