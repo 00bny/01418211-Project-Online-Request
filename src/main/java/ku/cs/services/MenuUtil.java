@@ -7,6 +7,7 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.User;
 
+import java.io.File;
 import java.io.IOException;
 
 public class MenuUtil {
@@ -14,7 +15,8 @@ public class MenuUtil {
 
     // Method to set KU logo in ImageView
     public static void setKULogo(ImageView imageView) {
-        Image logo = new Image(MenuUtil.class.getResource("/images/ku-white-logo.png").toString());
+        File profilePictureFile = new File("data/image/ku-white-logo.png");
+        Image logo = new Image(profilePictureFile.toURI().toString());
         imageView.setImage(logo);
     }
 
@@ -24,17 +26,20 @@ public class MenuUtil {
         if (profilePicturePath != null && !profilePicturePath.isEmpty()) {
             try {
                 // Load the image and set it as the fill of the Circle
-                Image profileImage = new Image(MenuUtil.class.getResource(profilePicturePath).toString());
-                circle.setFill(new ImagePattern(profileImage));
+                File profilePictureFile = new File(profilePicturePath);
+                Image userPicture = new Image(profilePictureFile.toURI().toString());
+                circle.setFill(new ImagePattern(userPicture));
             } catch (NullPointerException e) {
                 // Optionally, set a default image if the path is invalid or image loading fails
-                Image defaultProfileImage = new Image(MenuUtil.class.getResource("/images/profile.png").toString());
-                circle.setFill(new ImagePattern(defaultProfileImage));
+                File profilePictureFile = new File("data/image/profile.png");
+                Image userPicture = new Image(profilePictureFile.toURI().toString());
+                circle.setFill(new ImagePattern(userPicture));
             }
         } else {
             // Set a default image if no profile picture is found
-            Image defaultProfileImage = new Image(MenuUtil.class.getResource("/images/profile.png").toString());
-            circle.setFill(new ImagePattern(defaultProfileImage));
+            File profilePictureFile = new File("data/image/profile.png");
+            Image userPicture = new Image(profilePictureFile.toURI().toString());
+            circle.setFill(new ImagePattern(userPicture));
         }
 
         // Set name and role labels
