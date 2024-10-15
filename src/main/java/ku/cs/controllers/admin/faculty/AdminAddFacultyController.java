@@ -16,15 +16,19 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.util.Pair;
 import ku.cs.models.Department;
 import ku.cs.models.DepartmentList;
 import ku.cs.models.Faculty;
 import ku.cs.models.FacultyList;
+import ku.cs.services.CustomDialog;
 import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.FacultyListFileDatasource;
 
 import java.io.IOException;
+import java.util.Optional;
+import java.util.UUID;
 
 public class AdminAddFacultyController {
     @FXML
@@ -55,6 +59,8 @@ public class AdminAddFacultyController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private CustomDialog addDialog;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -69,6 +75,8 @@ public class AdminAddFacultyController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        addDialog = new CustomDialog("เพิ่มคณะ", "ระบุชื่อคณะ", "ระบุรหัสคณะ");
+
         showTable(facultyList);
 
         facultyTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -78,6 +86,7 @@ public class AdminAddFacultyController {
                 nameOldFacultytTextField.setText(newValue.getFacultyName());
             }
         });
+
     }
 
     private void showTable(FacultyList facultyList) {
@@ -188,12 +197,24 @@ public class AdminAddFacultyController {
 
     @FXML
     public void onAddNewFacultyClick() {
-        try {
-            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
-            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-faculty.fxml")));
-            alert.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        Optional<Pair<String, String>> result = addDialog.showDialog(false);
+        result.ifPresent(c -> addNewFaculty(c.getKey(), c.getValue()));
+
+//        try {
+//            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
+//            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-faculty.fxml")));
+//            alert.show();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
     }
+
+    public void addNewFaculty(String facultyName, String facultyId) {
+        UUID newUuid = UUID.randomUUID();
+        facultyList.addNewFaculty(newUuid, facultyId, facultyName);
+        facultyDatasource.writeData(facultyList);
+        showTable(facultyList);
+    }
+
+
 }
