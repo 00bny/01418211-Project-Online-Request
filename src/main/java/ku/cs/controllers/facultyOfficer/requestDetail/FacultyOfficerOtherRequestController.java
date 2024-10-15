@@ -346,4 +346,7 @@ public class FacultyOfficerOtherRequestController implements Initializable {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onShowPdfButtonClick() {}
 }

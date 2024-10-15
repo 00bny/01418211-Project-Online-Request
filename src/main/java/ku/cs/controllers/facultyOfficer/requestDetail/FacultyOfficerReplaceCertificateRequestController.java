@@ -346,4 +346,7 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onShowPdfButtonClick() {}
 }

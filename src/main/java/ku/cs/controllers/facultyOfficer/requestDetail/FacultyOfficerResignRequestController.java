@@ -343,4 +343,7 @@ public class FacultyOfficerResignRequestController implements Initializable {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onShowPdfButtonClick() {}
 }

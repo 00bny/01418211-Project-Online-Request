@@ -369,4 +369,7 @@ public class FacultyOfficerAbsenceRequestController implements Initializable {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onShowPdfButtonClick() {}
 }

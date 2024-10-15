@@ -352,4 +352,7 @@ public class FacultyOfficerChangeSurnameRequestController implements Initializab
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onShowPdfButtonClick() {}
 }

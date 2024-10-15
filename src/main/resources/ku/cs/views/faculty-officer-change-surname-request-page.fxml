@@ -179,6 +179,11 @@
                         <Font name="Sarabun Regular" size="12.0" />
                      </font>
                   </MenuButton>
+                        <Button alignment="CENTER" layoutX="712.0" layoutY="306.0" mnemonicParsing="false" onAction="#onShowPdfButtonClick" prefHeight="29.0" prefWidth="180.0" style="-fx-background-color: lightgray; -fx-background-radius: 15;" text="ดูใบคำร้องนี้ในรูปแบบ .pdf">
+                            <font>
+                                <Font name="Sarabun Regular" size="14.0" />
+                            </font>
+                        </Button>
                     </children>
                 </AnchorPane>
             </content>
