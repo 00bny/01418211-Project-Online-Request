@@ -167,7 +167,8 @@ public class DepartmentOfficerRequestListController {
             UUID studentUuid = request.getStudentUuid();
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID departmentUuid = student.getDepartmentUuid();
-            if(departmentUuid.equals(departmentOfficer.getDepartmentUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
+            if(departmentUuid.equals(departmentOfficer.getDepartmentUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+            && request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")){
                 requestsTableView.getItems().add(request);
             }
         }

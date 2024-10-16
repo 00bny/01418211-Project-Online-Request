@@ -12,6 +12,7 @@ import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
 
 import java.io.File;
 import java.io.IOException;
@@ -162,15 +163,6 @@ public class FacultyOfficerOtherRequestController implements Initializable {
         }
     }
 
-    void setDisable() {
-        selectApproverMenuButton.setDisable(true);
-        addFileButton.setDisable(true);
-        rejectTextArea.setDisable(true);
-
-        approveButton.setDisable(true);
-        rejectButton.setDisable(true);
-    }
-
     private void showTable(OtherRequestList otherRequestList) {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
@@ -228,36 +220,8 @@ public class FacultyOfficerOtherRequestController implements Initializable {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
-
         if (selectedFile == null && selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ")) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนอนุมัติคำร้อง");
-            return;
-        }
-
-        if (selectedFile != null) {
-            File documentsDirectory = new File("data/documents");
-            if (!documentsDirectory.exists()) {
-                documentsDirectory.mkdirs();
-            }
-            Path destinationPath = Paths.get(documentsDirectory.getAbsolutePath(), selectedFile.getName());
-            try {
-                Files.copy(selectedFile.toPath(), destinationPath, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                e.printStackTrace();
-                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
-                return;
-            }
-        } else {
-            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
             return;
         }
 
@@ -266,18 +230,41 @@ public class FacultyOfficerOtherRequestController implements Initializable {
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            otherRequestList.addNewOtherRequest(formattedDateTime, "อนุมัติโดยคณบดี", "คำร้องดำเนินการครบถ้วน", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), approverUuid, null, otherRequest.getReason());
-            otherRequestDatasource.writeData(otherRequestList);
-            showTable(otherRequestList);
-            informationAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        // save the selected request file (upload by user) to path "data/request-pdf/"
+        if (selectedFile != null) {
+            File saveDirectory = new File("data/request-pdf/");
+            if (!saveDirectory.exists()) {
+                saveDirectory.mkdirs();  // Create the directory if it doesn't exist
+            }
+
+            String newFilePath = saveDirectory.getAbsolutePath() + "/" + requestUuid.toString() + ".pdf";
+
+            try (PDDocument document = PDDocument.load(selectedFile)) {
+                document.save(newFilePath);
+                informationAlert.showAlert("Done!", "อนุมัติคำร้องและบันทึกไฟล์เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        } else {
+            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
+            return;
+        }
+
+        otherRequestList.addNewOtherRequest(formattedDateTime, "อนุมัติโดยคณบดี", "คำร้องดำเนินการครบถ้วน", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), approverUuid, null, otherRequest.getReason());
+        otherRequestDatasource.writeData(otherRequestList);
+
+        try {
+            FXRouter.goTo("faculty-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @FXML
     void onRejectButtonClick(ActionEvent event) {
-        String rejectReason = rejectTextArea.getText();
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
 
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
@@ -285,16 +272,6 @@ public class FacultyOfficerOtherRequestController implements Initializable {
 
         String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
         UUID approverUuid = approverList.findApproverUuidByName(approverName);
-
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถปฏิเสธคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            errorAlert.showAlert("Error", "ไม่สามารถปฏิเสธคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
 
         if (selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ") && rejectReason.isEmpty()) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนปฏิเสธคำร้อง");
@@ -311,12 +288,14 @@ public class FacultyOfficerOtherRequestController implements Initializable {
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            otherRequestList.addNewOtherRequest(formattedDateTime, "ปฏิเสธโดยคณบดี", "คำร้องถูกปฏิเสธ", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), approverUuid, rejectReason, otherRequest.getReason());
-            otherRequestDatasource.writeData(otherRequestList);
-            showTable(otherRequestList);
-            informationAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        otherRequestList.addNewOtherRequest(formattedDateTime, "ปฏิเสธโดยคณบดี", "คำร้องถูกปฏิเสธ", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), approverUuid, rejectReason, otherRequest.getReason());
+        otherRequestDatasource.writeData(otherRequestList);
+        informationAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
+
+        try {
+            FXRouter.goTo("faculty-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -349,4 +328,35 @@ public class FacultyOfficerOtherRequestController implements Initializable {
 
     @FXML
     public void onShowPdfButtonClick() {}
+
+    @FXML
+    public void onDownloadPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + otherRequest.getUuid().toString() + ".pdf";
+        File sourceFile = new File(pdfFilePath);
+
+        if (!sourceFile.exists()) {
+            errorAlert.showAlert("Error", "ไฟล์ PDF ไม่พบในระบบ");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("บันทึกไฟล์ PDF");
+
+        // Set initial file name to save as
+        fileChooser.setInitialFileName(otherRequest.getUuid().toString() + ".pdf");
+
+        // Let user choose where to save the PDF
+        File destinationFile = fileChooser.showSaveDialog(null);
+
+        if (destinationFile != null) {
+            try {
+                // Copy the PDF to the selected location
+                Files.copy(sourceFile.toPath(), destinationFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                informationAlert.showAlert("Success", "ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        }
+    }
 }
