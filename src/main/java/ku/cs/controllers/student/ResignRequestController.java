@@ -38,7 +38,9 @@ public class ResignRequestController {
     private Label roleLabel;
 
     @FXML
-    private TextArea reasonTextArea;
+    private TextField reasonTextField;
+
+    private UUID userUuid;
 
     private Student student;
     private Faculty faculty;
@@ -73,8 +75,10 @@ public class ResignRequestController {
         advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
         advisorList = advisorListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
+        student = studentList.findStudentByUuid(userUuid);
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
@@ -96,7 +100,7 @@ public class ResignRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -105,7 +109,7 @@ public class ResignRequestController {
     @FXML
     public void onTrackRequestButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -116,7 +120,7 @@ public class ResignRequestController {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK) {
             try {
-                FXRouter.goTo("create-request");
+                FXRouter.goTo("create-request", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -125,7 +129,7 @@ public class ResignRequestController {
 
     @FXML
     public void onSubmitButtonClick() {
-        String reason = reasonTextArea.getText();
+        String reason = reasonTextField.getText();
 
         if (reason.isEmpty()) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
@@ -144,7 +148,7 @@ public class ResignRequestController {
         resignRequestList.addNewResignRequest(formattedDateTime, "ใบคำร้องใหม่", "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), defaultUuid, null, reason);
         resignRequestListDatasource.writeData(resignRequestList);
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

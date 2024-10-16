@@ -44,6 +44,8 @@ public class OtherRequestDetailController {
     @FXML
     private Label secondStatusLabel;
 
+    private UUID userUuid;
+
     private Student student;
     private Request request;
     private OtherRequest otherRequest;
@@ -64,8 +66,15 @@ public class OtherRequestDetailController {
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        student = studentList.findStudentByUuid(userUuid);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
@@ -77,7 +86,6 @@ public class OtherRequestDetailController {
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
         request = requestList.findLatestRequestByUuid(requestUuid);
         otherRequest = (OtherRequest) request;
 
@@ -97,7 +105,7 @@ public class OtherRequestDetailController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -106,7 +114,7 @@ public class OtherRequestDetailController {
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -115,7 +123,7 @@ public class OtherRequestDetailController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

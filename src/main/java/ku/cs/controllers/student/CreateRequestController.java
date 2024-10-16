@@ -27,6 +27,8 @@ public class CreateRequestController {
     @FXML
     private Label roleLabel;
 
+    private UUID userUuid;
+
     private Student student;
 
     private StudentList studentList;
@@ -43,8 +45,10 @@ public class CreateRequestController {
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
+
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
@@ -59,7 +63,7 @@ public class CreateRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -68,7 +72,7 @@ public class CreateRequestController {
     @FXML
     public void onTrackRequestButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -82,7 +86,7 @@ public class CreateRequestController {
             return;
         }
         try {
-            FXRouter.goTo("replace-certificate-request");
+            FXRouter.goTo("replace-certificate-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -96,7 +100,7 @@ public class CreateRequestController {
             return;
         }
         try {
-            FXRouter.goTo("change-name-request");
+            FXRouter.goTo("change-name-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -110,7 +114,7 @@ public class CreateRequestController {
             return;
         }
         try {
-            FXRouter.goTo("change-surname-request");
+            FXRouter.goTo("change-surname-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -124,7 +128,7 @@ public class CreateRequestController {
             return;
         }
         try {
-            FXRouter.goTo("other-request");
+            FXRouter.goTo("other-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -138,7 +142,7 @@ public class CreateRequestController {
             return;
         }
         try {
-            FXRouter.goTo("leave-of-absence-request");
+            FXRouter.goTo("leave-of-absence-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -152,7 +156,7 @@ public class CreateRequestController {
             return;
         }
         try {
-            FXRouter.goTo("resign-request");
+            FXRouter.goTo("resign-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

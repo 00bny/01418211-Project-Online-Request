@@ -50,6 +50,8 @@ public class ChangeNameRequestController {
     @FXML
     private TextField newNameEngTextField;
 
+    private UUID userUuid;
+
     private Student student;
     private Faculty faculty;
     private Department department;
@@ -83,8 +85,9 @@ public class ChangeNameRequestController {
         advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
         advisorList = advisorListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
@@ -107,7 +110,7 @@ public class ChangeNameRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -116,7 +119,7 @@ public class ChangeNameRequestController {
     @FXML
     public void onTrackRequestButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -127,7 +130,7 @@ public class ChangeNameRequestController {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
             try {
-                FXRouter.goTo("create-request");
+                FXRouter.goTo("create-request", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -159,7 +162,7 @@ public class ChangeNameRequestController {
         changeNameRequestListDatasource.writeData(changeNameRequestList);
 
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -269,27 +272,5 @@ public class ChangeNameRequestController {
             e.printStackTrace();
         }
     }
-
-//    public static void main(String[] args) {
-//        try {
-//            // Load the PDF
-//            PDDocument document = PDDocument.load(new File("data/request-pdf/General-Request-label.pdf"));
-//
-//            // Specify the text you want to find
-//            String searchText = "NNE";
-//
-//            // Create an instance of MyTextStripper with the text to find
-//            MyTextStripper myStripper = new MyTextStripper(searchText);
-//            myStripper.setSortByPosition(true);
-//
-//            // Extract text and search for the specific text
-//            myStripper.getText(document);
-//
-//            // Close the document
-//            document.close();
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
 }

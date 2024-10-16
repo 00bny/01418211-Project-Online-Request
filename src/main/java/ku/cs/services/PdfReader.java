@@ -22,14 +22,14 @@ public class PdfReader {
         PDFRenderer pdfRenderer = new PDFRenderer(document);
 
         BufferedImage bufferedImage = pdfRenderer.renderImageWithDPI(0, 150, ImageType.RGB);
-        File tempFile = new File("page_0.png");
+        File tempFile = new File("data/request-pdf/showPdf.png");
         ImageIO.write(bufferedImage, "png", tempFile);
 
         Image fxImage = new Image(tempFile.toURI().toString());
 
         Stage popupStage = new Stage();
         popupStage.initModality(Modality.APPLICATION_MODAL);
-        popupStage.setTitle("PDF Page Preview");
+        popupStage.setTitle("ใบคำร้อง");
 
         ImageView imageView = new ImageView(fxImage);
         imageView.setFitWidth(width);
