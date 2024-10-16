@@ -51,6 +51,8 @@ public class DepartmentOfficerRequestListController {
     @FXML TableColumn<Request, String> statusColumn;
     @FXML TableColumn<Request, String> secondStatusColumn;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -74,8 +76,9 @@ public class DepartmentOfficerRequestListController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
         nameLabel.setText(departmentOfficer.getName());
         roleLabel.setText(departmentOfficer.getRole());
@@ -90,17 +93,17 @@ public class DepartmentOfficerRequestListController {
                     try {
                         String requestType = selectedRequest.getType();
                         if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
-                            FXRouter.goTo("department-officer-replace-certificate-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("department-officer-replace-certificate-request-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
-                            FXRouter.goTo("department-officer-change-name-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("department-officer-change-name-request-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
-                            FXRouter.goTo("department-officer-change-surname-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("department-officer-change-surname-request-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
-                            FXRouter.goTo("department-officer-other-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("department-officer-other-request-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-                            FXRouter.goTo("department-officer-absence-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("department-officer-absence-request-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาออก"))
-                            FXRouter.goTo("department-officer-resign-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("department-officer-resign-request-page", new PassData(userUuid,selectedRequest.getUuid()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -177,7 +180,7 @@ public class DepartmentOfficerRequestListController {
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-request-list-page");
+            FXRouter.goTo("department-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -186,7 +189,7 @@ public class DepartmentOfficerRequestListController {
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-approver-page");
+            FXRouter.goTo("department-officer-manage-approver-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -195,7 +198,7 @@ public class DepartmentOfficerRequestListController {
     @FXML
     public void onManageStudentMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -204,7 +207,7 @@ public class DepartmentOfficerRequestListController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

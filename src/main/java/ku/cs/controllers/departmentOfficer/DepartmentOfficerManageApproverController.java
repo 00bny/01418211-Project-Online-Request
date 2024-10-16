@@ -46,6 +46,8 @@ public class DepartmentOfficerManageApproverController {
     @FXML TableColumn<Approver, String> facultyColumn;
     @FXML TableColumn<Approver, String> departmentColumn;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -66,8 +68,9 @@ public class DepartmentOfficerManageApproverController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
         nameLabel.setText(departmentOfficer.getName());
         roleLabel.setText(departmentOfficer.getRole());
@@ -205,7 +208,7 @@ public class DepartmentOfficerManageApproverController {
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-request-list-page");
+            FXRouter.goTo("department-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -214,7 +217,7 @@ public class DepartmentOfficerManageApproverController {
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-approver-page");
+            FXRouter.goTo("department-officer-manage-approver-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -223,11 +226,18 @@ public class DepartmentOfficerManageApproverController {
     @FXML
     public void onManageStudentMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    @FXML public void onSettingButtonClick() {}
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

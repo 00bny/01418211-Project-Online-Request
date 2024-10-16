@@ -45,6 +45,8 @@ public class FacultyOfficerManageApproverController {
     @FXML TableColumn<Approver, String> positionColumn;
     @FXML TableColumn<Approver, String> facultyColumn;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -62,8 +64,9 @@ public class FacultyOfficerManageApproverController {
         facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
         facultyOfficerList = facultyOfficerDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
         nameLabel.setText(facultyOfficer.getName());
         roleLabel.setText(facultyOfficer.getRole());
@@ -203,7 +206,7 @@ public class FacultyOfficerManageApproverController {
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("faculty-officer-request-list-page");
+            FXRouter.goTo("faculty-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -212,7 +215,7 @@ public class FacultyOfficerManageApproverController {
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("faculty-officer-manage-approver-page");
+            FXRouter.goTo("faculty-officer-manage-approver-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -221,7 +224,7 @@ public class FacultyOfficerManageApproverController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

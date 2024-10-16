@@ -78,6 +78,8 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
     private CustomAlert errorAlert;
     private CustomAlert informationAlert;
 
+    private UUID userUuid;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // set the scrollPane to start at the top of page
@@ -108,8 +110,15 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
         departmentOfficerList = departmentOfficerDatasource.readData();
 
         // find current user login and set the menu bar
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
         MenuUtil.setKULogo(KULogoView);
         MenuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
@@ -120,7 +129,6 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
         informationAlert = new CustomAlert(Alert.AlertType.INFORMATION);
 
         // contents shown in this page
-        requestUuid = (UUID) FXRouter.getData();
         requestList.sort(new RequestDateComparator());
         request = requestList.findRequestByUuid(requestUuid);
         showRequestDetail(request);
@@ -385,7 +393,7 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-request-list-page");
+            FXRouter.goTo("department-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -394,7 +402,7 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-approver-page");
+            FXRouter.goTo("department-officer-manage-approver-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -403,7 +411,7 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
     @FXML
     public void onManageStudentMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -412,7 +420,7 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("department-officer-request-list-page");
+            FXRouter.goTo("department-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

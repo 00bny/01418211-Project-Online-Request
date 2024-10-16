@@ -157,7 +157,6 @@ public class SettingController {
 
     @FXML
     public void onLogoutButtonClick() {
-        FXRouter.clearCurrentUserUuid();
         try {
             FXRouter.goTo("login");
         } catch (IOException e) {

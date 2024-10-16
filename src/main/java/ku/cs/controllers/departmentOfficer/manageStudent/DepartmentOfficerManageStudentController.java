@@ -36,6 +36,8 @@ public class DepartmentOfficerManageStudentController {
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
 
+    private UUID userUuid;
+
     private Student student;
     private StudentList studentList;
     private FacultyList facultyList;
@@ -68,8 +70,9 @@ public class DepartmentOfficerManageStudentController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
         nameLabel.setText(departmentOfficer.getName());
         roleLabel.setText(departmentOfficer.getRole());
@@ -81,7 +84,7 @@ public class DepartmentOfficerManageStudentController {
             public void changed(ObservableValue observable, Student oldValue, Student selectedStudent) {
                 if (selectedStudent != null) {
                     try {
-                        FXRouter.goTo("department-officer-edit-student-page", selectedStudent.getUuid());
+                        FXRouter.goTo("department-officer-edit-student-page", new PassData(userUuid ,selectedStudent.getUuid()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -161,7 +164,7 @@ public class DepartmentOfficerManageStudentController {
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-request-list-page");
+            FXRouter.goTo("department-officer-request-list-page", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -170,7 +173,7 @@ public class DepartmentOfficerManageStudentController {
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-approver-page");
+            FXRouter.goTo("department-officer-manage-approver-page", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -179,7 +182,7 @@ public class DepartmentOfficerManageStudentController {
     @FXML
     public void onManageStudentMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -188,7 +191,7 @@ public class DepartmentOfficerManageStudentController {
     @FXML
     public void onAddStudentButtonClick() {
         try {
-            FXRouter.goTo("department-officer-add-student-page");
+            FXRouter.goTo("department-officer-add-student-page", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

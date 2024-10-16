@@ -1,10 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -39,7 +36,7 @@ public class OtherRequestController {
     private Label roleLabel;
 
     @FXML
-    private TextArea reasonTextArea;
+    private TextField reasonTextField;
 
     private UUID userUuid;
 
@@ -58,7 +55,6 @@ public class OtherRequestController {
     private Datasource<OtherRequestList> otherRequestListDatasource;
     private Datasource<FacultyList> facultyDatasource;
     private Datasource<DepartmentList> departmentDatasource;
-
 
     private CustomAlert errorAlert;
     private CustomAlert confirmAlert;
@@ -131,7 +127,7 @@ public class OtherRequestController {
 
     @FXML
     public void onSubmitButtonClick() {
-        String reason = reasonTextArea.getText();
+        String reason = reasonTextField.getText();
 
         if (reason.isEmpty()) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
