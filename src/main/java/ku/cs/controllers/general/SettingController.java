@@ -235,6 +235,7 @@ public class SettingController {
         userLabel.setText(user.getUsername());
 
         String profilePicturePath = user.getProfile();
+        System.out.println(profilePicturePath);
         CroppedImage croppedImageService = new CroppedImage();
         circle.setFill(croppedImageService.showImage(profilePicturePath));
 
