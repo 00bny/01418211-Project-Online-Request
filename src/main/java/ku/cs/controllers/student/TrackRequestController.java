@@ -7,19 +7,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.WritableImage;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.models.Request;
-import ku.cs.models.RequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
+import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.File;
@@ -40,14 +35,13 @@ public class TrackRequestController {
     @FXML
     private Label roleLabel;
 
+    private UUID userUuid;
     private Student student;
-    private Request request;
 
     private StudentList studentList;
     private RequestList requestList;
 
     private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
 
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
@@ -59,6 +53,11 @@ public class TrackRequestController {
 
     @FXML private TextField searchTextField;
 
+    @FXML private Button allButton;
+    @FXML private Button approvedButton;
+    @FXML private Button pendingButton;
+    @FXML private Button rejectedButton;
+
     @FXML
     public void initialize() {
         Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -67,16 +66,16 @@ public class TrackRequestController {
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();
@@ -92,17 +91,17 @@ public class TrackRequestController {
                     try {
                         String requestType = selectedRequest.getType();
                         if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
-                            FXRouter.goTo("replace-certificate-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("replace-certificate-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
-                            FXRouter.goTo("change-name-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("change-name-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
-                            FXRouter.goTo("change-surname-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("change-surname-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
-                            FXRouter.goTo("other-request-detail", selectedRequest.getUuid());
-//                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-//                            FXRouter.goTo("faculty-officer-absence-request-page", selectedRequest.getUuid());
+                            FXRouter.goTo("other-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
+                            FXRouter.goTo("leave-of-absence-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาออก"))
-                            FXRouter.goTo("resign-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("resign-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -143,7 +142,36 @@ public class TrackRequestController {
         }
 
         FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
+        searchRequestWithNoFilter(filteredRequests);
 
+        allButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> true);
+            searchRequestWithNoFilter(filteredRequests);
+        });
+
+        approvedButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน"));
+            searchRequestAfterFilter(filteredRequests,"คำร้องดำเนินการครบถ้วน",null,false);
+        });
+
+        pendingButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> !request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+            searchRequestAfterFilter(filteredRequests,"คำร้องดำเนินการครบถ้วน","คำร้องถูกปฏิเสธ",true);
+        });
+
+        rejectedButton.setOnAction(event -> {
+            searchTextField.clear();
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+            searchRequestAfterFilter(filteredRequests,"คำร้องถูกปฏิเสธ",null,false);
+        });
+
+        requestsTableView.setItems(filteredRequests);
+    }
+
+    public void searchRequestWithNoFilter(FilteredList<Request> filteredRequests) {
         searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredRequests.setPredicate(request -> {
 
@@ -168,16 +196,41 @@ public class TrackRequestController {
                 return false;
             });
         });
-
-        requestsTableView.setItems(filteredRequests);
-
     }
 
+    public void searchRequestAfterFilter(FilteredList<Request> filteredRequests, String filterText, String secondFilterText, boolean except) {
+        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredRequests.setPredicate(request -> {
+                boolean filter;
+                if(!except) {
+                    filter = request.getSecondStatus().equals(filterText) || request.getSecondStatus().equals(secondFilterText);
+                }else{
+                    filter = !request.getSecondStatus().equals(filterText) && !request.getSecondStatus().equals(secondFilterText);
+                }
+
+                if (newValue == null || newValue.isEmpty()) {
+                    return filter;
+                }
+
+                String[] dateTime = request.getDate().toString().split("T");
+                String[] type = request.getType().toString().split("T");
+
+                boolean matchesSearch = dateTime[0].contains(newValue) ||
+                        dateTime[1].contains(newValue) ||
+                        type[0].contains(newValue) ||
+                        request.getSecondStatus().contains(newValue) ||
+                        request.getStatus().contains(newValue);
+
+                return matchesSearch && filter;
+            });
+        });
+
+    }
 
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -186,7 +239,7 @@ public class TrackRequestController {
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

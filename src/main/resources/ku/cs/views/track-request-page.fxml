@@ -41,22 +41,22 @@
             <TableColumn fx:id="typeColumn" prefWidth="205.5999755859375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
         </columns>
       </TableView>
-      <Button layoutX="755.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #FABC2C; -fx-background-radius: 10;" text="รออนุมัติ" textAlignment="CENTER" textFill="WHITE">
+      <Button fx:id="pendingButton" layoutX="755.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #FABC2C; -fx-background-radius: 10;" text="รออนุมัติ" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="531.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ทั้งหมด" textAlignment="CENTER" textFill="WHITE">
+      <Button fx:id="allButton" layoutX="531.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ทั้งหมด" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="643.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="อนุมัติ" textAlignment="CENTER" textFill="WHITE">
+      <Button fx:id="approvedButton" layoutX="643.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="อนุมัติ" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="867.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #EE4549; -fx-background-radius: 10;" text="ปฏิเสธ" textAlignment="CENTER" textFill="WHITE">
+      <Button fx:id="rejectedButton" layoutX="867.0" layoutY="140.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #EE4549; -fx-background-radius: 10;" text="ปฏิเสธ" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

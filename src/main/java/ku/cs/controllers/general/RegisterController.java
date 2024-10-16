@@ -7,13 +7,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
 import ku.cs.models.Student;
 import ku.cs.models.StudentList;
+import ku.cs.services.CroppedImage;
 import ku.cs.services.CustomAlert;
 import ku.cs.services.FXRouter;
 import ku.cs.services.StudentListFileDatasource;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
@@ -50,12 +55,11 @@ public class RegisterController {
     private StudentList studentList;
     private StudentListFileDatasource studentListFileDatasource;
     private CustomAlert alert;
+    private File file;
 
     @FXML
     public void initialize() {
-        Image user = new Image(getClass().getResource("/images/user.png").toString());
         Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        circle.setFill(new ImagePattern(user));
         KULogoView.setImage(logo);
 
         studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
@@ -103,7 +107,19 @@ public class RegisterController {
         student.setUuid(uuid);
         student.setDate(formattedDateTime);
         student.setStatus("active");
-        student.setProfile("/images/profile.png");
+
+        if(student.getProfile().isEmpty()) {
+            student.setProfile("data/image/profile.png");
+        }else{
+            String newFileName = student.getUuid() + getFileExtension(file.getName());
+            File newFile = new File("data/image/" + newFileName);
+
+            newFile.getParentFile().mkdirs();
+
+            Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            student.setProfile(newFile.getPath());
+        }
 
         studentListFileDatasource.writeData(studentList);
 
@@ -113,6 +129,28 @@ public class RegisterController {
             throw new RuntimeException(e);
         }
 
+    }
+
+    @FXML
+    private void onUploadPictureButtonClick() {
+        FileChooser fileChooser = new FileChooser();
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif", "*.bmp");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        file = fileChooser.showOpenDialog(circle.getScene().getWindow());
+
+        try {
+            CroppedImage croppedImageService = new CroppedImage();
+            circle.setFill(croppedImageService.showImage(file.toString()));
+
+        } catch (NullPointerException e) {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
+        }
+    }
+
+    private String getFileExtension(String fileName) {
+        int dotIndex = fileName.lastIndexOf('.');
+        return (dotIndex > 0) ? fileName.substring(dotIndex) : "";
     }
 
 }

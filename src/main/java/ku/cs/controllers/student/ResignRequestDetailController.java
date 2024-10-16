@@ -1,18 +1,24 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.ResignRequestListDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.rendering.ImageType;
+import org.apache.pdfbox.rendering.PDFRenderer;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -47,6 +53,8 @@ public class ResignRequestDetailController {
     @FXML
     private Label secondStatusLabel;
 
+    private UUID userUuid;
+
     private Student student;
     private Request request;
     private ResignRequest resignRequest;
@@ -67,21 +75,26 @@ public class ResignRequestDetailController {
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        student = studentList.findStudentByUuid(userUuid);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
         request = requestList.findLatestRequestByUuid(requestUuid);
         resignRequest = (ResignRequest) request;
 
@@ -99,7 +112,7 @@ public class ResignRequestDetailController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -108,7 +121,7 @@ public class ResignRequestDetailController {
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -117,10 +130,22 @@ public class ResignRequestDetailController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + resignRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 

@@ -29,7 +29,6 @@ public final class FXRouter {
     private static AbstractMap<String, RouteScene> routes = new HashMap();
     private static RouteScene currentRoute;
     private static Stack<RouteScene> history = new Stack<>();
-    private static UUID currentUserUuid;
 
     private FXRouter() {
     }
@@ -117,7 +116,7 @@ public final class FXRouter {
         routeAnimation(resource);
     }
 
-    public static void back() throws IOException {
+    public static void back(Object data) throws IOException {
         if (!history.isEmpty()) {
 
             RouteScene previousRoute = history.pop();
@@ -130,6 +129,7 @@ public final class FXRouter {
                 }
             }
 
+            previousRoute.data = data;
             loadNewRoute(previousRoute);
         }
     }
@@ -214,18 +214,5 @@ public final class FXRouter {
             return FXRouter.windowHeight != null ? FXRouter.windowHeight : FXRouter.WINDOW_HEIGHT;
         }
     }
-
-    public static void setCurrentUserUuid(UUID userUuid) {
-        currentUserUuid = userUuid;
-    }
-
-    public static UUID getCurrentUserUuid() {
-        return currentUserUuid;
-    }
-
-    public static void clearCurrentUserUuid() {
-        currentUserUuid = null;
-    }
-
 }
 

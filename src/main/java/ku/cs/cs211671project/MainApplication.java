@@ -37,6 +37,7 @@ public class MainApplication extends Application {
         FXRouter.when("replace-certificate-request-detail",viewPath + "replace-certificate-request-detail-page.fxml");
         FXRouter.when("change-name-request-detail",viewPath + "change-name-request-detail-page.fxml");
         FXRouter.when("change-surname-request-detail",viewPath + "change-surname-request-detail-page.fxml");
+        FXRouter.when("leave-of-absence-request-detail",viewPath + "leave-of-absence-request-detail-page.fxml");
 
 //      ADMIN
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");

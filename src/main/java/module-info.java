@@ -5,6 +5,7 @@ module ku.cs {
     requires java.desktop;
     requires jdk.httpserver;
     requires com.dustinredmond.fxalert;
+    requires org.apache.pdfbox;
 
     opens ku.cs.cs211671project to javafx.fxml;
     exports ku.cs.cs211671project;
