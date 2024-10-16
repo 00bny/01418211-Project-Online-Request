@@ -29,23 +29,6 @@ public class SettingController {
     @FXML
     private ImageView KULogoView;
 
-    private User user;
-    private Faculty faculty;
-    private Department department;
-
-    private Student student;
-    private Advisor advisor;
-    private DepartmentOfficer departmentOfficer;
-    private FacultyOfficer facultyOfficer;
-    private Admin admin;
-
-    private UserList userList;
-    private FacultyList facultyList;
-    private DepartmentList departmentList;
-
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
-
     @FXML
     private Label nameLabel;
 
@@ -112,6 +95,25 @@ public class SettingController {
     @FXML
     private Pane adminPane;
 
+    private UUID userUuid;
+
+    private User user;
+    private Faculty faculty;
+    private Department department;
+
+    private Student student;
+    private Advisor advisor;
+    private DepartmentOfficer departmentOfficer;
+    private FacultyOfficer facultyOfficer;
+    private Admin admin;
+
+    private UserList userList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+
+    private Datasource<FacultyList> facultyDatasource;
+    private Datasource<DepartmentList> departmentDatasource;
+
     private CustomAlert alert;
 
     @FXML
@@ -127,8 +129,9 @@ public class SettingController {
         userList = new UserList();
         userList.readUser();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        user = userList.findUserByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        user = userList.findUserByUuid(userUuid);
         showInformation();
 
         alert = new CustomAlert(Alert.AlertType.ERROR);
@@ -137,7 +140,7 @@ public class SettingController {
     @FXML
     public void onAboutUsButtonClick() {
         try {
-            FXRouter.goTo("aboutus");
+            FXRouter.goTo("aboutus", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -146,7 +149,7 @@ public class SettingController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.back();
+            FXRouter.back(new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -154,7 +157,6 @@ public class SettingController {
 
     @FXML
     public void onLogoutButtonClick() {
-        FXRouter.clearCurrentUserUuid();
         try {
             FXRouter.goTo("login");
         } catch (IOException e) {
@@ -233,6 +235,7 @@ public class SettingController {
         userLabel.setText(user.getUsername());
 
         String profilePicturePath = user.getProfile();
+        System.out.println(profilePicturePath);
         CroppedImage croppedImageService = new CroppedImage();
         circle.setFill(croppedImageService.showImage(profilePicturePath));
 

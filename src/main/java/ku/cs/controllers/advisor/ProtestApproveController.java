@@ -24,7 +24,6 @@ public class ProtestApproveController {
     @FXML
     private Circle circle;
 
-    private RequestListFileDatasource requestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
@@ -36,8 +35,6 @@ public class ProtestApproveController {
 
     private Request request;
     private Student student;
-    private Faculty faculty;
-    private Department department;
 
     @FXML private TableView<Request> requestsTableView;
 
@@ -60,9 +57,6 @@ public class ProtestApproveController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
-
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
@@ -72,31 +66,8 @@ public class ProtestApproveController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        showTable(requestList);
-
         student = (Student) FXRouter.getData();
         showStudent(student);
-    }
-
-    private void showTable(RequestList requestList) {
-        dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
-        });
-
-        timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
-        });
-
-        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
-        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-
-        requestsTableView.getItems().clear();
-
-        for(Request request: requestList.getRequests()) {
-            requestsTableView.getItems().add(request);
-        }
     }
 
     @FXML

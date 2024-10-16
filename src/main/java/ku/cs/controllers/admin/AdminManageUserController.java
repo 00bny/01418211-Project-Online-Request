@@ -27,16 +27,14 @@ public class AdminManageUserController {
     private Circle profileUserCircle;
 
     @FXML
-    private TextField searchField;
-    @FXML
     private MenuButton facultyMenuButton;
+    @FXML
+    private TextField searchField;
 
     @FXML
     private Label nameLabel;
     @FXML
-    private Label idLabel;
-    @FXML
-    private Label usernameLabel;
+    private Label userNameLabel;
     @FXML
     private Label emailLabel;
     @FXML
@@ -63,6 +61,12 @@ public class AdminManageUserController {
 
     private UserList userList;
 
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
+
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -72,21 +76,47 @@ public class AdminManageUserController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+
         userList = new UserList();
         showTable(userList);
 
-//        userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-//            if (newValue != null) {
-//                nameLabel.setText(newValue.getName());
-//                idLabel.setText(newValue.getId());
-//                usernameLabel.setText(newValue.getUsername());
-//                emailLabel.setText(newValue.getEmail());
-//                facultyLabel.setText(newValue.getFaculty());
-//                departmentLabel.setText(newValue.getDepartment());
-//                roleLabel.setText(newValue.getRole());
-//                statusLabel.setText(newValue.getStatus());
-//            }
-//        });
+        userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                nameLabel.setText(newValue.getName());
+                userNameLabel.setText(newValue.getUsername());
+                roleLabel.setText(newValue.getRole());
+                statusLabel.setText(newValue.getStatus());
+                if(newValue instanceof Student) {
+                    emailLabel.setText(((Student)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((Student)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((Student)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof Advisor) {
+                    emailLabel.setText(((Advisor)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((Advisor)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((Advisor)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof DepartmentOfficer) {
+                    emailLabel.setText(((DepartmentOfficer)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((DepartmentOfficer)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((DepartmentOfficer)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof FacultyOfficer) {
+                    emailLabel.setText(((FacultyOfficer)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((FacultyOfficer)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    departmentLabel.setText("-");
+                }
+            }
+      });
     }
 
     private void showTable(UserList userList) {
@@ -98,7 +128,9 @@ public class AdminManageUserController {
 
         ArrayList<User> allUsers = userList.readUser();
 
-        ObservableList<User> observableUsers = FXCollections.observableArrayList(allUsers);
+        ObservableList<User> observableUsers = FXCollections.observableArrayList(
+                allUsers.stream().filter(user -> !user.getRole().equals("ผู้ดูแลระบบ")).toList()
+        );
 
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 

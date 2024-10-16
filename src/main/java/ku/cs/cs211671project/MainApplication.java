@@ -73,7 +73,6 @@ public class MainApplication extends Application {
         FXRouter.when("department-officer-other-request-page", viewPath + "department-officer-other-request-page.fxml");
         FXRouter.when("department-officer-absence-request-page", viewPath + "department-officer-absence-request-page.fxml");
         FXRouter.when("department-officer-resign-request-page", viewPath + "department-officer-resign-request-page.fxml");
-        FXRouter.when("test","test.fxml");
 
 //      ADVISOR
         FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");

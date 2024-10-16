@@ -10,6 +10,7 @@
 <?import javafx.scene.text.Font?>
 
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.TextField?>
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.student.OtherRequestController">
     <children>
         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
@@ -74,6 +75,6 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Button>
-      <TextArea fx:id="reasonTextArea" layoutX="120.0" layoutY="254.0" prefHeight="200.0" prefWidth="775.0" />
+        <TextField fx:id="reasonTextField" layoutX="120.0" layoutY="254.0" prefHeight="38.0" prefWidth="794.0" />
     </children>
 </AnchorPane>

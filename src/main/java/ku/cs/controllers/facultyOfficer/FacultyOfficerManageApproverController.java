@@ -44,6 +44,8 @@ public class FacultyOfficerManageApproverController {
     private CustomAlert errorAlert;
     private CustomAlert informationAlert;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
         // load the data
@@ -57,8 +59,9 @@ public class FacultyOfficerManageApproverController {
         facultyOfficerList = facultyOfficerDatasource.readData();
 
         // find current user login and set the menu bar
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
         MenuUtil.setKULogo(KULogoView);
         MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
@@ -223,7 +226,7 @@ public class FacultyOfficerManageApproverController {
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("faculty-officer-request-list-page");
+            FXRouter.goTo("faculty-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -232,7 +235,7 @@ public class FacultyOfficerManageApproverController {
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("faculty-officer-manage-approver-page");
+            FXRouter.goTo("faculty-officer-manage-approver-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

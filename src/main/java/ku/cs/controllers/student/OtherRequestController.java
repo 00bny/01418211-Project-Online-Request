@@ -1,10 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -39,7 +36,9 @@ public class OtherRequestController {
     private Label roleLabel;
 
     @FXML
-    private TextArea reasonTextArea;
+    private TextField reasonTextField;
+
+    private UUID userUuid;
 
     private Student student;
     private Faculty faculty;
@@ -56,7 +55,6 @@ public class OtherRequestController {
     private Datasource<OtherRequestList> otherRequestListDatasource;
     private Datasource<FacultyList> facultyDatasource;
     private Datasource<DepartmentList> departmentDatasource;
-
 
     private CustomAlert errorAlert;
     private CustomAlert confirmAlert;
@@ -75,8 +73,10 @@ public class OtherRequestController {
         advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
         advisorList = advisorListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
+        student = studentList.findStudentByUuid(userUuid);
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
@@ -98,7 +98,7 @@ public class OtherRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -107,7 +107,7 @@ public class OtherRequestController {
     @FXML
     public void onTrackRequestButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -118,7 +118,7 @@ public class OtherRequestController {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
             try {
-                FXRouter.goTo("create-request");
+                FXRouter.goTo("create-request", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -127,7 +127,7 @@ public class OtherRequestController {
 
     @FXML
     public void onSubmitButtonClick() {
-        String reason = reasonTextArea.getText();
+        String reason = reasonTextField.getText();
 
         if (reason.isEmpty()) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
@@ -146,7 +146,7 @@ public class OtherRequestController {
         otherRequestList.addNewOtherRequest(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTอื่นๆ", newRequestUuid, student.getUuid(), defaultUuid, null, reason);
         otherRequestListDatasource.writeData(otherRequestList);
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

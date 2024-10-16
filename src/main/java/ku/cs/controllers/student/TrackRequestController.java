@@ -14,10 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.models.Request;
-import ku.cs.models.RequestList;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
+import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.File;
@@ -38,6 +35,7 @@ public class TrackRequestController {
     @FXML
     private Label roleLabel;
 
+    private UUID userUuid;
     private Student student;
 
     private StudentList studentList;
@@ -68,8 +66,9 @@ public class TrackRequestController {
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
@@ -92,17 +91,17 @@ public class TrackRequestController {
                     try {
                         String requestType = selectedRequest.getType();
                         if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
-                            FXRouter.goTo("replace-certificate-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("replace-certificate-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
-                            FXRouter.goTo("change-name-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("change-name-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
-                            FXRouter.goTo("change-surname-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("change-surname-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
-                            FXRouter.goTo("other-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("other-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-                            FXRouter.goTo("leave-of-absence-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("leave-of-absence-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาออก"))
-                            FXRouter.goTo("resign-request-detail", selectedRequest.getUuid());
+                            FXRouter.goTo("resign-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -231,7 +230,7 @@ public class TrackRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -240,7 +239,7 @@ public class TrackRequestController {
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

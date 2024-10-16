@@ -110,42 +110,42 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <TextField layoutX="483.0" layoutY="228.0" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="ระบุชื่อ">
+      <TextField layoutX="483.0" layoutY="228.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อ" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="705.0" layoutY="228.0" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="ระบุนามสกุล">
+      <TextField layoutX="705.0" layoutY="228.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุนามสกุล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="705.0" layoutY="340.0" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="ระบุบทบาท">
+      <TextField layoutX="705.0" layoutY="340.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุบทบาท" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="484.0" layoutY="340.0" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="ระบุรหัสประจำตัว">
+      <TextField layoutX="484.0" layoutY="340.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุรหัสประจำตัว" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="705.0" layoutY="448.0" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="ระบุสาขาที่สังกัดอยู่">
+      <TextField layoutX="705.0" layoutY="448.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุสาขาที่สังกัดอยู่" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="487.0" layoutY="448.0" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="ระบุคณะที่สังกัดอยู่">
+      <TextField layoutX="487.0" layoutY="448.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุคณะที่สังกัดอยู่" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="487.0" layoutY="553.0" prefHeight="35.0" prefWidth="319.0" style="-fx-background-radius: 20;" text="ระบุรหัสผ่านเพื่อเข้าใช้งานครั้งแรก">
+      <TextField layoutX="487.0" layoutY="553.0" prefHeight="35.0" prefWidth="319.0" promptText="ระบุรหัสผ่านเพื่อเข้าใช้งานครั้งแรก" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="138.0" layoutY="553.0" prefHeight="35.0" prefWidth="257.0" style="-fx-background-radius: 20;" text="ระบุชื่อบัญชีผู้ใช้งาน">
+      <TextField layoutX="138.0" layoutY="553.0" prefHeight="35.0" prefWidth="257.0" promptText="ระบุชื่อบัญชีผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>

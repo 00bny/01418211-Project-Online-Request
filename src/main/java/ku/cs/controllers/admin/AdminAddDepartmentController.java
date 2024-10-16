@@ -1,4 +1,4 @@
-package ku.cs.controllers.admin.department;
+package ku.cs.controllers.admin;
 
 import com.dustinredmond.fxalert.AlertBuilder;
 import com.dustinredmond.fxalert.FXAlert;
@@ -8,10 +8,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -39,8 +36,9 @@ public class AdminAddDepartmentController {
     TableColumn<Department, String> nameDepartmentColumn;
     @FXML
     TableColumn<Department, String> nameFacultyColumn;
+
     @FXML
-    TextField nameOldFacultyTextField;
+    private Label nameOldFacultyLabel;
     @FXML
     TextField nameOldDepartmentTextField;
     @FXML
@@ -79,7 +77,7 @@ public class AdminAddDepartmentController {
                 nameOldDepartmentTextField.setText(newSelection.getDepartmentName());
                 Faculty selectedFaculty = facultyList.findFacultyByUuid(newSelection.getFacultyUuid());
                 if (selectedFaculty != null) {
-                    nameOldFacultyTextField.setText(selectedFaculty.getFacultyName());
+                    nameOldFacultyLabel.setText(selectedFaculty.getFacultyName());
                 }
             }
         });

@@ -44,6 +44,8 @@ public class ReplaceCertificateRequestDetailController {
     @FXML
     private Label secondStatusLabel;
 
+    private UUID userUuid;
+
     private Student student;
     private Request request;
     private ReplaceCertificateRequest replaceCertificateRequest;
@@ -64,8 +66,15 @@ public class ReplaceCertificateRequestDetailController {
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        student = studentList.findStudentByUuid(userUuid);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
@@ -77,7 +86,6 @@ public class ReplaceCertificateRequestDetailController {
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
         request = requestList.findLatestRequestByUuid(requestUuid);
         replaceCertificateRequest = (ReplaceCertificateRequest) request;
 
@@ -94,7 +102,7 @@ public class ReplaceCertificateRequestDetailController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -103,7 +111,7 @@ public class ReplaceCertificateRequestDetailController {
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -112,9 +120,21 @@ public class ReplaceCertificateRequestDetailController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + replaceCertificateRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

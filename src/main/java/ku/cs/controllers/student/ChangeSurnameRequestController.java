@@ -49,6 +49,8 @@ public class ChangeSurnameRequestController {
     @FXML
     private TextField newSurnameEngTextField;
 
+    private UUID userUuid;
+
     private Student student;
     private Faculty faculty;
     private Department department;
@@ -82,8 +84,10 @@ public class ChangeSurnameRequestController {
         advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
         advisorList = advisorListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
+        student = studentList.findStudentByUuid(userUuid);
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
@@ -105,7 +109,7 @@ public class ChangeSurnameRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -114,7 +118,7 @@ public class ChangeSurnameRequestController {
     @FXML
     public void onTrackRequestButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -125,7 +129,7 @@ public class ChangeSurnameRequestController {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
             try {
-                FXRouter.goTo("create-request");
+                FXRouter.goTo("create-request", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -156,7 +160,7 @@ public class ChangeSurnameRequestController {
         changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -43,6 +43,8 @@ public class ReplaceCertificateRequestController {
 
     private ToggleGroup group = new ToggleGroup();
 
+    private UUID userUuid;
+
     private Student student;
     private Faculty faculty;
     private Department department;
@@ -77,8 +79,10 @@ public class ReplaceCertificateRequestController {
         advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
         advisorList = advisorListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
+        student = studentList.findStudentByUuid(userUuid);
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
@@ -104,7 +108,7 @@ public class ReplaceCertificateRequestController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -113,7 +117,7 @@ public class ReplaceCertificateRequestController {
     @FXML
     public void onTrackRequestButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -124,7 +128,7 @@ public class ReplaceCertificateRequestController {
         Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
         if (result.get() == ButtonType.OK){
             try {
-                FXRouter.goTo("create-request");
+                FXRouter.goTo("create-request", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -151,7 +155,7 @@ public class ReplaceCertificateRequestController {
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
 
             try {
-                FXRouter.goTo("track-request");
+                FXRouter.goTo("track-request", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

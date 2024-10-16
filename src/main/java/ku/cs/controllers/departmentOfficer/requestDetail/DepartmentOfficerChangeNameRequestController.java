@@ -84,6 +84,8 @@ public class DepartmentOfficerChangeNameRequestController implements Initializab
     private CustomAlert errorAlert;
     private CustomAlert informationAlert;
 
+    private UUID userUuid;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // set the scrollPane to start at the top of page
@@ -114,8 +116,15 @@ public class DepartmentOfficerChangeNameRequestController implements Initializab
         departmentOfficerList = departmentOfficerDatasource.readData();
 
         // find current user login and set the menu bar
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
         MenuUtil.setKULogo(KULogoView);
         MenuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
