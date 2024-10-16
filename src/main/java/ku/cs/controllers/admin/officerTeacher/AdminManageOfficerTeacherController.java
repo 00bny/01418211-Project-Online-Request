@@ -1,5 +1,6 @@
 package ku.cs.controllers.admin.officerTeacher;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -19,6 +20,7 @@ import ku.cs.services.FacultyListFileDatasource;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class AdminManageOfficerTeacherController {
     @FXML
@@ -122,8 +124,51 @@ public class AdminManageOfficerTeacherController {
         userNameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
-        facultyColumn.setCellValueFactory(new PropertyValueFactory<>("faculty"));
-        departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+
+        facultyColumn.setCellValueFactory(cellData -> {
+            UUID userUuid = cellData.getValue().getUuid();
+            User user = userList.findUserByUuid(userUuid);
+            String facultyName = "";
+            if (user != null) {
+                if(user instanceof Student) {
+                    UUID facultyUuid = ((Student)user).getFacultyUuid();
+                    facultyName = facultyList.findFacultyByUuid(facultyUuid).getFacultyName();
+                }else if(user instanceof Advisor) {
+                    UUID facultyUuid = ((Advisor)user).getFacultyUuid();
+                    facultyName = facultyList.findFacultyByUuid(facultyUuid).getFacultyName();
+                }else if(user instanceof DepartmentOfficer) {
+                    UUID facultyUuid = ((DepartmentOfficer)user).getFacultyUuid();
+                    facultyName = facultyList.findFacultyByUuid(facultyUuid).getFacultyName();
+                }else if(user instanceof FacultyOfficer) {
+                    UUID facultyUuid = ((FacultyOfficer)user).getFacultyUuid();
+                    facultyName = facultyList.findFacultyByUuid(facultyUuid).getFacultyName();
+                }
+                return new SimpleStringProperty(facultyName);
+            }
+            return new SimpleStringProperty(""); // Return empty string if student is not found
+        });
+
+        departmentColumn.setCellValueFactory(cellData -> {
+            UUID userUuid = cellData.getValue().getUuid();
+            User user = userList.findUserByUuid(userUuid);
+            String departmentName = "";
+            if (user != null) {
+                if(user instanceof Student) {
+                    UUID departmentUuid = ((Student)user).getDepartmentUuid();
+                    departmentName = departmentList.findDepartmentByUuid(departmentUuid).getDepartmentName();
+                }else if(user instanceof Advisor) {
+                    UUID departmentUuid = ((Advisor)user).getDepartmentUuid();
+                    departmentName = departmentList.findDepartmentByUuid(departmentUuid).getDepartmentName();
+                }else if(user instanceof DepartmentOfficer) {
+                    UUID departmentUuid = ((DepartmentOfficer)user).getDepartmentUuid();
+                    departmentName = departmentList.findDepartmentByUuid(departmentUuid).getDepartmentName();
+                }else if(user instanceof FacultyOfficer) {
+                    departmentName = "-";
+                }
+                return new SimpleStringProperty(departmentName);
+            }
+            return new SimpleStringProperty(""); // Return empty string if student is not found
+        });
 
         ArrayList<User> allUsers = userList.readUser();
 
