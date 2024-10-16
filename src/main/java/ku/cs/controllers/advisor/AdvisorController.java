@@ -31,8 +31,8 @@ public class AdvisorController {
     private StudentList studentListContainer;
     private ArrayList<Student> studentList;
 
-    private FacultyList facultyList;
-    private DepartmentList departmentList;
+    FacultyList facultyList = new FacultyList();
+    DepartmentList departmentList = new DepartmentList();
 
     @FXML
     private TableView<Student> studentsTableView;
@@ -52,12 +52,14 @@ public class AdvisorController {
 
     @FXML
     private void initialize() {
+        // ตั้งค่ารูปภาพสำหรับโลโก้และโปรไฟล์
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(image);
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
+        // อ่านข้อมูลจากไฟล์ CSV
         studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentListContainer = studentDatasource.readData();
 
@@ -67,43 +69,62 @@ public class AdvisorController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        // เก็บรายชื่อนักศึกษาใน ArrayList
         studentList = studentListContainer.getStudents();
         showTable(studentList);
 
+        // กำหนดการฟังการเปลี่ยนแปลงเมื่อเลือกแถวนักศึกษาใน TableView
         studentsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {
             @Override
             public void changed(ObservableValue<? extends Student> observable, Student oldValue, Student newValue) {
                 if (newValue != null) {
                     try {
-                        FXRouter.goTo("student-personal", newValue.getUuid());
+                        // ตรวจสอบและนำทางไปที่หน้าข้อมูลนักศึกษาพร้อมกับ UUID
+                        if (newValue.getUuid() != null) {
+                            FXRouter.goTo("student-personal", newValue.getUuid());
+                        } else {
+                            System.out.println("Student UUID is null");
+                        }
                     } catch (IOException e) {
-                        throw new RuntimeException(e);
+                        e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
                     }
                 }
             }
         });
     }
 
+    // แสดงตารางนักศึกษา
     private void showTable(ArrayList<Student> studentList) {
         nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
         studentIdColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getId()));
 
+        // ตรวจสอบและดึงข้อมูล Faculty
         facultyColumn.setCellValueFactory(cellData -> {
             UUID facultyUuid = cellData.getValue().getFacultyUuid();
-            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            String facultyName = faculty.getFacultyName();
-            return new SimpleStringProperty(facultyName);
+            if (facultyUuid != null) {
+                Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
+                String facultyName = (faculty != null) ? faculty.getFacultyName() : "Unknown Faculty";
+                return new SimpleStringProperty(facultyName);
+            } else {
+                return new SimpleStringProperty("Unknown Faculty");
+            }
         });
 
+        // ตรวจสอบและดึงข้อมูล Department
         departmentColumn.setCellValueFactory(cellData -> {
             UUID departmentUuid = cellData.getValue().getDepartmentUuid();
-            Department department = departmentList.findDepartmentByUuid(departmentUuid);
-            String departmentName = department.getDepartmentName();
-            return new SimpleStringProperty(departmentName);
+            if (departmentUuid != null) {
+                Department department = departmentList.findDepartmentByUuid(departmentUuid);
+                String departmentName = (department != null) ? department.getDepartmentName() : "Unknown Department";
+                return new SimpleStringProperty(departmentName);
+            } else {
+                return new SimpleStringProperty("Unknown Department");
+            }
         });
 
         emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
 
+        // ล้างข้อมูลใน TableView และเพิ่มข้อมูลใหม่
         studentsTableView.getItems().clear();
         studentsTableView.getItems().addAll(studentList);
     }
@@ -113,7 +134,7 @@ public class AdvisorController {
         try {
             FXRouter.goTo("student-personal");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
         }
     }
 
@@ -122,7 +143,7 @@ public class AdvisorController {
         try {
             FXRouter.goTo("setting");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
         }
     }
 }
