@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
@@ -26,7 +25,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
-public class FacultyOfficerChangeSurnameRequestController implements Initializable {
+public class FacultyOfficerChangeSurnameRequestController {
     @FXML private ImageView KULogoView;
     @FXML private Circle circle;
     @FXML private ScrollPane scrollPane;
@@ -81,8 +80,8 @@ public class FacultyOfficerChangeSurnameRequestController implements Initializab
 
     private UUID userUuid;
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
+    @FXML
+    public void initialize() {
         // set the scrollPane to start at the top of page
         Platform.runLater(() -> {
             scrollPane.setVvalue(0.0);
@@ -113,13 +112,13 @@ public class FacultyOfficerChangeSurnameRequestController implements Initializab
         // find current user login and set the menu bar
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
-        UUID requestUuid;
+        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
+
         if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
-        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
         MenuUtil.setKULogo(KULogoView);
         MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
