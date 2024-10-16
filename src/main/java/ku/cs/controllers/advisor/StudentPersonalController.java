@@ -41,6 +41,8 @@ public class StudentPersonalController {
     private DepartmentList departmentList;
     private RequestList requestList;
 
+    private UUID userUuid;
+
     private Student student;
 
     @FXML private Label studentnameLabel;
@@ -73,6 +75,9 @@ public class StudentPersonalController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+
         Object routerData = FXRouter.getData();
 
         if (routerData instanceof UUID) {
@@ -96,7 +101,7 @@ public class StudentPersonalController {
                     try {
                         // ตรวจสอบและนำทางไปที่หน้าข้อมูลนักศึกษาพร้อมกับ UUID ของคำร้อง
                         if (newValue.getUuid() != null) {
-                            FXRouter.goTo("protest-resign-page", newValue.getUuid());
+                            FXRouter.goTo("protest-resign-page", new PassData(userUuid, newValue.getUuid()));
                         } else {
                             System.out.println("Request UUID is null");
                         }

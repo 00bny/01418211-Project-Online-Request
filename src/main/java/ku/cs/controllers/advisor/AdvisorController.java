@@ -35,6 +35,8 @@ public class AdvisorController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private UUID userUuid;
+
     @FXML private TableView<Student> studentsTableView;
     @FXML TableColumn<Student, String> profileColumn;
     @FXML TableColumn<Student, String> nameColumn;
@@ -61,6 +63,9 @@ public class AdvisorController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+
         showTable(studentList);
 
         studentsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {
@@ -68,7 +73,7 @@ public class AdvisorController {
             public void changed(ObservableValue<? extends Student> observable, Student oldValue, Student newValue) {
                 if (newValue != null) {
                     try {
-                        FXRouter.goTo("student-personal", newValue.getUuid());
+                        FXRouter.goTo("student-personal", new PassData(userUuid, newValue.getUuid()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -139,7 +144,7 @@ public class AdvisorController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal");
+            FXRouter.goTo("student-personal", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

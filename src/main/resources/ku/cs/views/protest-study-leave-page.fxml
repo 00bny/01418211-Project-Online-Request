@@ -79,22 +79,22 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <Label layoutX="150.0" layoutY="310.0" text="studentidLabel" textFill="#4c7b6f">
+      <Label fx:id="studentidLabel" layoutX="150.0" layoutY="310.0" text="studentidLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="115.0" layoutY="350.0" text="studentfacultyLabel" textFill="#4c7b6f">
+      <Label fx:id="studentfacultyLabel" layoutX="115.0" layoutY="350.0" text="studentfacultyLabel" textFill="#4c7b6f">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label layoutX="125.0" layoutY="390.0" text="studentbranchLabel" textFill="#4c7b6f">
+      <Label fx:id="studentdepartmentLabel" layoutX="125.0" layoutY="390.0" text="studentdepartmentLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="125.0" layoutY="430.0" text="studentemailLabel" textFill="#4c7b6f">
+      <Label fx:id="studentemailLabel" layoutX="125.0" layoutY="430.0" text="studentemailLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -104,7 +104,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="180.0" layoutY="470.0" text="protestdayLabel" textFill="#4c7b6f">
+      <Label fx:id="requestDateLabel" layoutX="180.0" layoutY="470.0" text="requestDateLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -124,7 +124,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="195.0" layoutY="510.0" text="protesttimeLabel" textFill="#4c7b6f">
+      <Label fx:id="requestTimeLabel" layoutX="195.0" layoutY="510.0" text="requestTimeLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -134,7 +134,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="50.0" layoutY="590.0" text="proteststatusLabel" textFill="#4c7b6f">
+      <Label fx:id="requestStatusLabel" layoutX="50.0" layoutY="590.0" text="requestStatusLabel" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
