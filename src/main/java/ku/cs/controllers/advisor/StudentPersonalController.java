@@ -83,6 +83,7 @@ public class StudentPersonalController {
         showTable(requestList);
 
         UUID studentUuid = (UUID) FXRouter.getData();
+        System.out.println(studentUuid);
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(student);
 
