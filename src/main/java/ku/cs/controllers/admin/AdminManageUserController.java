@@ -34,9 +34,7 @@ public class AdminManageUserController {
     @FXML
     private Label nameLabel;
     @FXML
-    private Label idLabel;
-    @FXML
-    private Label usernameLabel;
+    private Label userNameLabel;
     @FXML
     private Label emailLabel;
     @FXML
@@ -63,6 +61,12 @@ public class AdminManageUserController {
 
     private UserList userList;
 
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
+
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -72,34 +76,46 @@ public class AdminManageUserController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+
         userList = new UserList();
         showTable(userList);
 
         userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 nameLabel.setText(newValue.getName());
-//                idLabel.setText(newValue.getId());
-                usernameLabel.setText(newValue.getUsername());
-//                emailLabel.setText(newValue.getEmail());
-//                facultyLabel.setText(newValue.getFaculty());
-//                departmentLabel.setText(newValue.getDepartment());
+                userNameLabel.setText(newValue.getUsername());
                 roleLabel.setText(newValue.getRole());
                 statusLabel.setText(newValue.getStatus());
+                if(newValue instanceof Student) {
+                    emailLabel.setText(((Student)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((Student)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((Student)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof Advisor) {
+                    emailLabel.setText(((Advisor)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((Advisor)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((Advisor)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof DepartmentOfficer) {
+                    emailLabel.setText(((DepartmentOfficer)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((DepartmentOfficer)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((DepartmentOfficer)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof FacultyOfficer) {
+                    emailLabel.setText(((FacultyOfficer)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((FacultyOfficer)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    departmentLabel.setText("-");
+                }
             }
-
-            // Check instanceof of select user
-//            if (newValue instanceof Department){
-//                Department department = (Department) newValue;
-//
-//                nameLabel.setText(department.getName());
-//                idLabel.setText(department.getId());
-//                usernameLabel.setText(department.getUsername());
-//                emailLabel.setText(department.getEmail());
-//                facultyLabel.setText(department.getFaculty());
-//                departmentLabel.setText(department.getDepartment());
-//                roleLabel.setText(department.getRole());
-//                statusLabel.setText(department.getStatus());
-//            }
       });
     }
 
