@@ -73,9 +73,6 @@ public class ChangeNameRequestController {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentListDatasource.readData();
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -89,11 +86,12 @@ public class ChangeNameRequestController {
         userUuid = passData.getUserUuid();
         student = studentList.findStudentByUuid(userUuid);
 
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        MenuUtil.createContextMenu(circle);
+
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
-
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
 
         String profilePicturePath = student.getProfile();
         CroppedImage croppedImageService = new CroppedImage();

@@ -98,13 +98,11 @@ public class MenuUtil {
         });
 
         circle.setOnMousePressed(event -> {
-            System.out.println("Mouse is pressing the circle!");
             circle.setStyle("-fx-stroke: white; -fx-stroke-width: 2;");
             contextMenu.show(circle, event.getScreenX(), event.getScreenY());
         });
 
         circle.setOnMouseExited(event -> {
-            System.out.println("Mouse left the circle!");
             circle.setStyle("");
             contextMenu.hide();
         });
