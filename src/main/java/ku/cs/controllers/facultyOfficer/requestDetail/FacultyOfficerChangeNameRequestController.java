@@ -340,7 +340,15 @@ public class FacultyOfficerChangeNameRequestController {
     }
 
     @FXML
-    public void onShowPdfButtonClick() {}
+    public void onShowPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + changeNameRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     @FXML
     public void onDownloadPdfButtonClick() {
