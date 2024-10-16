@@ -5,18 +5,16 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.models.User;
-import ku.cs.models.UserList;
+import ku.cs.models.*;
+import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.FacultyListFileDatasource;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -36,6 +34,19 @@ public class AdminManageOfficerTeacherController {
     private TextField searchField;
 
     @FXML
+    private Label nameLabel;
+    @FXML
+    private Label userNameLabel;
+    @FXML
+    private Label emailLabel;
+    @FXML
+    private Label facultyLabel;
+    @FXML
+    private Label departmentLabel;
+    @FXML
+    private Label roleLabel;
+
+    @FXML
     private TableView<User> officerTeacherTableView;
     @FXML
     TableColumn<User, String> userNameColumn;
@@ -50,6 +61,12 @@ public class AdminManageOfficerTeacherController {
 
     private UserList userList;
 
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
+
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -59,12 +76,50 @@ public class AdminManageOfficerTeacherController {
         profileCircle.setFill(new ImagePattern(profile));
         profileUserCircle.setFill(new ImagePattern(profile));
 
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+
         userList = new UserList();
         showTable(userList);
+
+        officerTeacherTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                nameLabel.setText(newValue.getName());
+                userNameLabel.setText(newValue.getUsername());
+                roleLabel.setText(newValue.getRole());
+                if(newValue instanceof Student) {
+                    emailLabel.setText(((Student)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((Student)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((Student)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof Advisor) {
+                    emailLabel.setText(((Advisor)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((Advisor)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((Advisor)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof DepartmentOfficer) {
+                    emailLabel.setText(((DepartmentOfficer)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((DepartmentOfficer)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    Department department = departmentList.findDepartmentByUuid(((DepartmentOfficer)newValue).getDepartmentUuid());
+                    departmentLabel.setText(department.getDepartmentName());
+                }else if(newValue instanceof FacultyOfficer) {
+                    emailLabel.setText(((FacultyOfficer)newValue).getEmail());
+                    Faculty faculty = facultyList.findFacultyByUuid(((FacultyOfficer)newValue).getFacultyUuid());
+                    facultyLabel.setText(faculty.getFacultyName());
+                    departmentLabel.setText("-");
+                }
+            }
+        });
     }
 
     private void showTable(UserList userList) {
-        userNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        userNameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
         facultyColumn.setCellValueFactory(new PropertyValueFactory<>("faculty"));
