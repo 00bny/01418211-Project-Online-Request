@@ -2,10 +2,7 @@ package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -44,14 +41,11 @@ public class DepartmentOfficerAddStudentController {
     private AdvisorListFileDatasource advisorDatasource;
     private DepartmentOfficerListFileDatasource departmentOfficerDatasource;
 
+    private CustomAlert errorAlert;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
+        // load the data
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
@@ -67,14 +61,20 @@ public class DepartmentOfficerAddStudentController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
-        UUID studentUuid = (UUID) FXRouter.getData();
-        student = studentList.findStudentByUuid(studentUuid);
-
+        // find current user login and set the menu bar
         UUID uuid = FXRouter.getCurrentUserUuid();
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
 
-        nameLabel.setText(departmentOfficer.getName());
-        roleLabel.setText(departmentOfficer.getRole());
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
+        MenuUtil.createContextMenu(circle);
+
+        // alert initialization
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+
+        // contents shown in this page
+        UUID studentUuid = (UUID) FXRouter.getData();
+        student = studentList.findStudentByUuid(studentUuid);
 
         UUID departmentUuid = departmentOfficer.getDepartmentUuid();
         Department departmentFromUuid = departmentList.findDepartmentByUuid(departmentUuid);
@@ -104,6 +104,11 @@ public class DepartmentOfficerAddStudentController {
 
     @FXML
     public void onSaveButtonClick() {
+        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty()) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
         String id = studentIdTextField.getText();
         String name = studentNameTextField.getText() + " " + studentSurnameTextField.getText();
         String email = studentEmailTextField.getText();

@@ -12,6 +12,11 @@ import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.font.PDType0Font;
+import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
 import java.io.File;
 import java.io.IOException;
@@ -44,6 +49,7 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
     private File selectedFile;
     @FXML private Button rejectButton;
     @FXML private TextArea rejectTextArea;
+    @FXML private Button sendButton;
 
     @FXML private Label studentNameLabel;
     @FXML private Label studentIdLabel;
@@ -168,15 +174,6 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
         }
     }
 
-    void setDisable() {
-        selectApproverMenuButton.setDisable(true);
-        addFileButton.setDisable(true);
-        rejectTextArea.setDisable(true);
-
-        approveButton.setDisable(true);
-        rejectButton.setDisable(true);
-    }
-
     private void showTable(ChangeSurnameRequestList changeSurnameRequestList) {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
@@ -234,36 +231,8 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
-
         if (selectedFile == null && selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา")) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนอนุมัติคำร้อง");
-            return;
-        }
-
-        if (selectedFile != null) {
-            File documentsDirectory = new File("data/documents");
-            if (!documentsDirectory.exists()) {
-                documentsDirectory.mkdirs();
-            }
-            Path destinationPath = Paths.get(documentsDirectory.getAbsolutePath(), selectedFile.getName());
-            try {
-                Files.copy(selectedFile.toPath(), destinationPath, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                e.printStackTrace();
-                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
-                return;
-            }
-        } else {
-            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
             return;
         }
 
@@ -272,12 +241,34 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องดำเนินการครบถ้วน", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), approverUuid, null, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
-            changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
-            showTable(changeSurnameRequestList);
-            informationAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        // save the selected request file (upload by user) to path "data/request-pdf/"
+        if (selectedFile != null) {
+            File saveDirectory = new File("data/request-pdf/");
+            if (!saveDirectory.exists()) {
+                saveDirectory.mkdirs();  // Create the directory if it doesn't exist
+            }
+
+            String newFilePath = saveDirectory.getAbsolutePath() + "/" + requestUuid.toString() + ".pdf";
+
+            try (PDDocument document = PDDocument.load(selectedFile)) {
+                document.save(newFilePath);
+                informationAlert.showAlert("Done!", "อนุมัติคำร้องและบันทึกไฟล์เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        } else {
+            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
+            return;
+        }
+
+        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องดำเนินการครบถ้วน", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), approverUuid, null, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
+        changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
+
+        try {
+            FXRouter.goTo("department-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -290,36 +281,8 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
-
         if (selectedFile == null && selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา")) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนอนุมัติคำร้อง");
-            return;
-        }
-
-        if (selectedFile != null) {
-            File documentsDirectory = new File("data/documents");
-            if (!documentsDirectory.exists()) {
-                documentsDirectory.mkdirs();
-            }
-            Path destinationPath = Paths.get(documentsDirectory.getAbsolutePath(), selectedFile.getName());
-            try {
-                Files.copy(selectedFile.toPath(), destinationPath, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                e.printStackTrace();
-                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
-                return;
-            }
-        } else {
-            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
             return;
         }
 
@@ -328,18 +291,41 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องส่งต่อให้คณบดี", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), approverUuid, null, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
-            changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
-            showTable(changeSurnameRequestList);
-            informationAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        // save the selected request file (upload by user) to path "data/request-pdf/"
+        if (selectedFile != null) {
+            File saveDirectory = new File("data/request-pdf/");
+            if (!saveDirectory.exists()) {
+                saveDirectory.mkdirs();  // Create the directory if it doesn't exist
+            }
+
+            String newFilePath = saveDirectory.getAbsolutePath() + "/" + requestUuid.toString() + ".pdf";
+
+            try (PDDocument document = PDDocument.load(selectedFile)) {
+                document.save(newFilePath);
+                informationAlert.showAlert("Done!", "อนุมัติคำร้องและบันทึกไฟล์เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        } else {
+            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
+            return;
+        }
+
+        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "อนุมัติโดยหัวหน้าภาควิชา", "คำร้องส่งต่อให้คณบดี", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), approverUuid, null, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
+        changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
+
+        try {
+            FXRouter.goTo("department-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @FXML
     void onRejectButtonClick(ActionEvent event) {
-        String rejectReason = rejectTextArea.getText();
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
 
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
@@ -347,16 +333,6 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
 
         String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
         UUID approverUuid = approverList.findApproverUuidByName(approverName);
-
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถปฏิเสธคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            errorAlert.showAlert("Error", "ไม่สามารถปฏิเสธคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
 
         if (selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับภาควิชา") && rejectReason.isEmpty()) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนปฏิเสธคำร้อง");
@@ -373,12 +349,14 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")) {
-            changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ปฏิเสธโดยหัวหน้าภาควิชา", "คำร้องถูกปฏิเสธ", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), approverUuid, rejectReason, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
-            changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
-            showTable(changeSurnameRequestList);
-            informationAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ปฏิเสธโดยหัวหน้าภาควิชา", "คำร้องถูกปฏิเสธ", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), approverUuid, rejectReason, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
+        changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
+        informationAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
+
+        try {
+            FXRouter.goTo("department-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -420,4 +398,34 @@ public class DepartmentOfficerChangeSurnameRequestController implements Initiali
 
     @FXML
     public void onShowPdfButtonClick() {}
+    @FXML
+    public void onDownloadPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + changeSurnameRequest.getUuid().toString() + ".pdf";
+        File sourceFile = new File(pdfFilePath);
+
+        if (!sourceFile.exists()) {
+            errorAlert.showAlert("Error", "ไฟล์ PDF ไม่พบในระบบ");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("บันทึกไฟล์ PDF");
+
+        // Set initial file name to save as
+        fileChooser.setInitialFileName(changeSurnameRequest.getUuid().toString() + ".pdf");
+
+        // Let user choose where to save the PDF
+        File destinationFile = fileChooser.showSaveDialog(null);
+
+        if (destinationFile != null) {
+            try {
+                // Copy the PDF to the selected location
+                Files.copy(sourceFile.toPath(), destinationFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                informationAlert.showAlert("Success", "ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        }
+    }
 }

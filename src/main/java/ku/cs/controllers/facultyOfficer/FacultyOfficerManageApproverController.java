@@ -6,16 +6,12 @@ import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.UUID;
 
 public class FacultyOfficerManageApproverController {
@@ -45,14 +41,12 @@ public class FacultyOfficerManageApproverController {
     @FXML TableColumn<Approver, String> positionColumn;
     @FXML TableColumn<Approver, String> facultyColumn;
 
+    private CustomAlert errorAlert;
+    private CustomAlert informationAlert;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
+        // load the data
         approverDatasource = new ApproverListFileDatasource("data", "approver", "approver.csv");
         approverList = approverDatasource.readData();
 
@@ -62,12 +56,19 @@ public class FacultyOfficerManageApproverController {
         facultyOfficerDatasource = new FacultyOfficerListFileDatasource("data", "role", "faculty-officer.csv");
         facultyOfficerList = facultyOfficerDatasource.readData();
 
+        // find current user login and set the menu bar
         UUID uuid = FXRouter.getCurrentUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(uuid);
 
-        nameLabel.setText(facultyOfficer.getName());
-        roleLabel.setText(facultyOfficer.getRole());
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
+        MenuUtil.createContextMenu(circle);
 
+        // alert initialization
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        informationAlert = new CustomAlert(Alert.AlertType.INFORMATION);
+
+        // contents shown in this page
         showSelectPositionMenuButton(facultyOfficer);
         showChangePositionMenuButton(facultyOfficer);
         showTable(approverList);
@@ -171,20 +172,37 @@ public class FacultyOfficerManageApproverController {
 
     @FXML
     public void onAddButtonClick() {
+        if (addNameTextField.toString().isEmpty() || addSurnameTextField.toString().isEmpty() || selectPositionMenuButton.getText().equals("เลือกตำแหน่งของผู้อนุมัติ")) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
         String name = addNameTextField.getText() + " " + addSurnameTextField.getText();
         String position = selectPositionMenuButton.getText();
 
-        approverList.addNewApprover(UUID.randomUUID(),name, position, facultyOfficer.getFacultyUuid());
+        approverList.addNewApprover(UUID.randomUUID(), name, position, facultyOfficer.getFacultyUuid());
         approverDatasource.writeData(approverList);
         showTable(approverList);
 
         addNameTextField.clear();
         addSurnameTextField.clear();
         selectPositionMenuButton.setText("เลือกตำแหน่งของผู้อนุมัติ");
+
+        informationAlert.showAlert("Done!", "เพิ่มผู้อนุมัติเรียบร้อยแล้ว");
     }
 
     @FXML
     public void onEditButtonClick() {
+        if (selectedApprover == null) {
+            errorAlert.showAlert("Error","กรุณาเลือกผู้อนุมัติจากตารางก่อนแก้ไขข้อมูล");
+            return;
+        }
+
+        if (editNameTextField.getText().isEmpty() || editSurnameTextField.getText().isEmpty() || changePositionMenuButton.getText().equals("เลือกตำแหน่งของผู้อนุมัติ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
         String name = editNameTextField.getText() + " " + editSurnameTextField.getText();
         String position = changePositionMenuButton.getText();
 
@@ -198,6 +216,8 @@ public class FacultyOfficerManageApproverController {
         editNameTextField.clear();
         editSurnameTextField.clear();
         changePositionMenuButton.setText("แก้ไขตำแหน่งของผู้อนุมัติ");
+
+        informationAlert.showAlert("Done!", "แก้ไขผู้อนุมัติเรียบร้อยแล้ว");
     }
 
     @FXML
@@ -213,15 +233,6 @@ public class FacultyOfficerManageApproverController {
     public void onApproverMenuButtonClick() {
         try {
             FXRouter.goTo("faculty-officer-manage-approver-page");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
