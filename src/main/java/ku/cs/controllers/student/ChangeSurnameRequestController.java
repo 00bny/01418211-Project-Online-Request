@@ -68,7 +68,6 @@ public class ChangeSurnameRequestController {
     private Datasource<DepartmentList> departmentDatasource;
 
     private CustomAlert errorAlert;
-    private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
@@ -89,7 +88,7 @@ public class ChangeSurnameRequestController {
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -102,16 +101,6 @@ public class ChangeSurnameRequestController {
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML
@@ -124,14 +113,19 @@ public class ChangeSurnameRequestController {
     }
 
     @FXML
+    public void onClearTextFieldButtonClick() {
+        oldSurnameEngTextField.clear();
+        oldSurnameEngTextField.clear();
+        newSurnameEngTextField.clear();
+        newSurnameEngTextField.clear();
+    }
+
+    @FXML
     public void onBackButtonClick() {
-        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
-        if (result.get() == ButtonType.OK){
-            try {
-                FXRouter.goTo("create-request", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXRouter.goTo("create-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -269,27 +263,5 @@ public class ChangeSurnameRequestController {
             e.printStackTrace();
         }
     }
-
-//        public static void main(String[] args) {
-//        try {
-//            // Load the PDF
-//            PDDocument document = PDDocument.load(new File("data/request-pdf/General-Request-label.pdf"));
-//
-//            // Specify the text you want to find
-//            String searchText = "OST";
-//
-//            // Create an instance of MyTextStripper with the text to find
-//            MyTextStripper myStripper = new MyTextStripper(searchText);
-//            myStripper.setSortByPosition(true);
-//
-//            // Extract text and search for the specific text
-//            myStripper.getText(document);
-//
-//            // Close the document
-//            document.close();
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
 }

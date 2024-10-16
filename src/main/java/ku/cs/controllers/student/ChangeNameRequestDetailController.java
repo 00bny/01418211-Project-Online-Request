@@ -84,7 +84,7 @@ public class ChangeNameRequestDetailController {
 
         student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -113,15 +113,6 @@ public class ChangeNameRequestDetailController {
         oldNameEngLabel.setText(changeNameRequest.getOldNameEng());
         newNameEngLabel.setText(changeNameRequest.getNewNameEng());
         secondStatusLabel.setText(changeNameRequest.getSecondStatus());
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML

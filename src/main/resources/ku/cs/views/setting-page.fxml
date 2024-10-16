@@ -85,24 +85,9 @@
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Button layoutX="915.0" layoutY="32.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69; -fx-underline: True;" text="เปลี่ยนธีม" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Button>
-      <Button layoutX="902.0" layoutY="711.0" mnemonicParsing="false" onAction="#onAboutUsButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="เกี่ยวกับเรา">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Button>
       <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onBackButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Button>
-      <Button layoutX="624.0" layoutY="655.0" mnemonicParsing="false" onAction="#onLogoutButtonClick" prefHeight="51.0" prefWidth="211.0" style="-fx-background-color: #EE4549; -fx-background-radius: 50;" text="ออกจากระบบ" textAlignment="CENTER" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="24.0" />
          </font>
       </Button>
       <Pane fx:id="advisorDepartmentOfficerPane" layoutX="523.0" layoutY="295.0" prefHeight="311.0" prefWidth="458.0">
@@ -251,5 +236,6 @@
             </Label>
          </children>
       </Pane>
+      <ImageView fx:id="testPic" fitHeight="150.0" fitWidth="150.0" layoutX="39.0" layoutY="155.0" pickOnBounds="true" preserveRatio="true" />
     </children>
 </AnchorPane>

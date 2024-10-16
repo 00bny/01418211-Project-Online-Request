@@ -92,7 +92,6 @@ public class LeaveOfAbsenceRequestController {
     private Datasource<DepartmentList> departmentDatasource;
 
     private CustomAlert errorAlert;
-    private CustomAlert confirmAlert;
     private CustomDialog addDialog;
     private CustomDialog changeDialog;
 
@@ -116,7 +115,7 @@ public class LeaveOfAbsenceRequestController {
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -129,7 +128,6 @@ public class LeaveOfAbsenceRequestController {
         leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
         addDialog = new CustomDialog("เพิ่มวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
         changeDialog = new CustomDialog("แก้ไขวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
 
@@ -158,16 +156,6 @@ public class LeaveOfAbsenceRequestController {
         });
     }
 
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     @FXML
     public void onTrackRequestButtonClick() {
         try {
@@ -179,14 +167,25 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void onBackButtonClick() {
-        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
-        if (result.get() == ButtonType.OK){
-            try {
-                FXRouter.goTo("create-request", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXRouter.goTo("create-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onClearTextFieldButtonClick() {
+        reasonTextField.clear();
+        numSemesterTextField.clear();
+        fromSemesterTextField.clear();
+        fromYearTextField.clear();
+        toSemesterTextField.clear();
+        toYearTextField.clear();
+        presentSemesterTextField.clear();
+        presentYearTextField.clear();
+        courses.getLeaveOfAbsenceRequestCourses().clear();
+        showTable();
     }
 
     @FXML

@@ -69,7 +69,7 @@ public class FacultyOfficerRequestListController {
         userUuid = passData.getUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
         menuUtil.createContextMenu(circle);

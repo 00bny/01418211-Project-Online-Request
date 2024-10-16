@@ -95,6 +95,9 @@ public class SettingController {
     @FXML
     private Pane adminPane;
 
+    @FXML
+    private ImageView testPic;
+
     private UUID userUuid;
 
     private User user;
@@ -138,27 +141,9 @@ public class SettingController {
     }
 
     @FXML
-    public void onAboutUsButtonClick() {
-        try {
-            FXRouter.goTo("aboutus", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
     public void onBackButtonClick() {
         try {
             FXRouter.back(new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onLogoutButtonClick() {
-        try {
-            FXRouter.goTo("login");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -235,7 +220,6 @@ public class SettingController {
         userLabel.setText(user.getUsername());
 
         String profilePicturePath = user.getProfile();
-        System.out.println(profilePicturePath);
         CroppedImage croppedImageService = new CroppedImage();
         circle.setFill(croppedImageService.showImage(profilePicturePath));
 

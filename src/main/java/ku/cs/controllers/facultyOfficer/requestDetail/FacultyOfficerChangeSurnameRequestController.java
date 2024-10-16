@@ -120,7 +120,7 @@ public class FacultyOfficerChangeSurnameRequestController {
             requestUuid = new UUID(0L, 0L);;
         }
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
         menuUtil.createContextMenu(circle);

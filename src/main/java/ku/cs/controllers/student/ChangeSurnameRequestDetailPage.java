@@ -82,7 +82,7 @@ public class ChangeSurnameRequestDetailPage {
         }
         student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -111,15 +111,6 @@ public class ChangeSurnameRequestDetailPage {
         oldSurnameEngLabel.setText(changeSurnameRequest.getOldSurnameEng());
         newSurnameEngLabel.setText(changeSurnameRequest.getNewSurnameEng());
         secondStatusLabel.setText(changeSurnameRequest.getSecondStatus());
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML

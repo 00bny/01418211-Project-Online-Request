@@ -80,13 +80,12 @@ public class ResignRequestDetailController {
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
+        student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
-
-        student = studentList.findStudentByUuid(userUuid);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
@@ -112,14 +111,6 @@ public class ResignRequestDetailController {
         secondStatusLabel.setText(resignRequest.getSecondStatus());
     }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @FXML
     public void onCreateRequestButtonClick() {

@@ -73,7 +73,7 @@ public class OtherRequestDetailController {
         }
         student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil();
+        MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -99,15 +99,6 @@ public class OtherRequestDetailController {
         subTypeLabel.setText(type[1]);
         reasonLabel.setText(otherRequest.getReason());
         secondStatusLabel.setText(otherRequest.getSecondStatus());
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML

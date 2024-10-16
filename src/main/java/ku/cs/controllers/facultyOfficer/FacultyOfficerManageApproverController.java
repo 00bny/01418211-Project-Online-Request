@@ -63,9 +63,10 @@ public class FacultyOfficerManageApproverController {
         userUuid = passData.getUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
-        MenuUtil.setKULogo(KULogoView);
-        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
-        MenuUtil.createContextMenu(circle);
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
+        menuUtil.createContextMenu(circle);
 
         // alert initialization
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);

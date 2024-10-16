@@ -5,13 +5,19 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.models.PassData;
 import ku.cs.models.User;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.UUID;
 
 public class MenuUtil {
-    // Utility class for all user to set KU logo, set user information, and create ContextMenu
+    UUID userUuid;
+
+    public MenuUtil(UUID userUuid) {
+        this.userUuid = userUuid;
+    }
 
     // Method to set KU logo in ImageView
     public void setKULogo(ImageView imageView) {
@@ -57,7 +63,8 @@ public class MenuUtil {
                         "-fx-border-radius: 15px; " +
                         "-fx-background-radius: 15px; " +
                         "-fx-padding: 10px; " +
-                        "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);"
+                        "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);" +
+                        "-fx-font-family: Sarabun;"
         );
 
         // Add menu items
@@ -70,7 +77,7 @@ public class MenuUtil {
         // Define actions for each menu item
         setting.setOnAction(event -> {
             try {
-                FXRouter.goTo("setting");
+                FXRouter.goTo("setting", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -86,7 +93,7 @@ public class MenuUtil {
 
         about.setOnAction(event -> {
             try {
-                FXRouter.goTo("aboutus");
+                FXRouter.goTo("aboutus", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
