@@ -29,10 +29,8 @@ public class AdvisorController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-    //private AdvisorListFileDatasource advisorDatasource;
+
     private StudentList studentList;
-    private StudentList studentListContainer;
-    private ArrayList<Student> studentList;
 
     private FacultyList facultyList;
     private DepartmentList departmentList;
@@ -44,23 +42,7 @@ public class AdvisorController {
     @FXML TableColumn<Student, String> facultyColumn;
     @FXML TableColumn<Student, String> departmentColumn;
     @FXML TableColumn<Student, String> emailColumn;
-    @FXML TableColumn<Student, String> advisorColumn;
     @FXML TextField searchField;
-    @FXML
-    private TableView<Student> studentsTableView;
-
-    @FXML
-    TableColumn<Student, String> profileColumn;
-    @FXML
-    TableColumn<Student, String> nameColumn;
-    @FXML
-    TableColumn<Student, String> studentIdColumn;
-    @FXML
-    TableColumn<Student, String> facultyColumn;
-    @FXML
-    TableColumn<Student, String> departmentColumn;
-    @FXML
-    TableColumn<Student, String> emailColumn;
 
     @FXML
     private void initialize() {
@@ -79,10 +61,6 @@ public class AdvisorController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-//        AdvisorDatasource = new AdvisorListFileDatasource("data", "faculty-and-department", "advisor.csv");
-//        advisorList = advisorDatasource.readData();
-
-        studentList = studentListContainer.getStudents();
         showTable(studentList);
 
         studentsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {
@@ -118,17 +96,6 @@ public class AdvisorController {
         });
 
         emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
-
-//        advisorColumn.setCellValueFactory(cellData -> {
-//            UUID advisorUuid = cellData.getValue().getAdvisorUuid();
-//            if (advisorUuid != null) {
-//                Advisor advisor = studentListContainer.findAdvisorByUuid(advisorUuid);
-//                if (advisor != null) {
-//                    return new SimpleStringProperty(advisor.getName());
-//                }
-//            }
-//            return new SimpleStringProperty("");
-//        });
 
         // Create a new mutable ObservableList
         ObservableList<Student> observableStudentList = FXCollections.observableArrayList(studentList.getStudents());
@@ -166,7 +133,7 @@ public class AdvisorController {
         // Bind the filtered list to the TableView
         studentsTableView.setItems(filteredList);
         studentsTableView.getItems().clear();
-        studentsTableView.getItems().addAll(studentList);
+        studentsTableView.getItems().addAll(studentList.getStudents());
     }
 
     @FXML
