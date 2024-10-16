@@ -3,6 +3,9 @@ package ku.cs.controllers.advisor;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -17,8 +20,11 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class StudentPersonalController {
     @FXML
@@ -26,23 +32,22 @@ public class StudentPersonalController {
     @FXML
     private Circle circle;
 
-    private RequestListFileDatasource requestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-    private AdvisorListFileDatasource advisorDatasource;
 
-    private RequestList requestList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
-    private AdvisorList advisorList;
+    private RequestList requestList;
 
-    private Request request;
     private Student student;
-    private Faculty faculty;
-    private Department department;
-    private Advisor advisor;
+
+    @FXML private Label studentnameLabel;
+    @FXML private Label studentidLabel;
+    @FXML private Label studentfacultyLabel;
+    @FXML private Label studentdepartmentLabel;
+    @FXML private Label studentemailLabel;
 
     @FXML private TableView<Request> requestsTableView;
 
@@ -50,12 +55,6 @@ public class StudentPersonalController {
     @FXML TableColumn<Request, String> timeColumn;
     @FXML TableColumn<Request, String> statusColumn;
     @FXML TableColumn<Request, String> typeColumn;
-
-    @FXML private Label studentnameLabel;
-    @FXML private Label studentidLabel;
-    @FXML private Label studentfacultyLabel;
-    @FXML private Label studentdepartmentLabel;
-    @FXML private Label studentemailLabel;
 
     @FXML
     private void initialize() {
@@ -65,10 +64,7 @@ public class StudentPersonalController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
-
-        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentDatasource.readData();
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -77,29 +73,45 @@ public class StudentPersonalController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        advisorDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
-        advisorList = advisorDatasource.readData();
+        Object routerData = FXRouter.getData();
+
+        if (routerData instanceof UUID) {
+            UUID studentUuid = (UUID) routerData;
+
+            student = studentList.findStudentByUuid(studentUuid);
+            if (student != null) {
+                showStudent(student);
+            }
+        }
+
+        requestList = readRequest();
+        requestList.sort(new RequestDateComparator());
 
         showTable(requestList);
 
-        UUID studentUuid = (UUID) FXRouter.getData();
-        System.out.println(studentUuid);
-        student = studentList.findStudentByUuid(studentUuid);
-        showStudent(student);
-
-
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
-            public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
-                if (selectedRequest != null) {
+            public void changed(ObservableValue<? extends Request> observable, Request oldValue, Request newValue) {
+                if (newValue != null) {
                     try {
-                        FXRouter.goTo("protest-resign-page", new Object[]{selectedRequest.getUuid(), student.getUuid()});
+                        // ตรวจสอบและนำทางไปที่หน้าข้อมูลนักศึกษาพร้อมกับ UUID ของคำร้อง
+                        if (newValue.getUuid() != null) {
+                            FXRouter.goTo("protest-resign-page", newValue.getUuid());
+                        } else {
+                            System.out.println("Request UUID is null");
+                        }
                     } catch (IOException e) {
-                        throw new RuntimeException(e);
+                        e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
                     }
                 }
             }
         });
+    }
+
+    public RequestList readRequest() {
+        RequestList requests = new RequestList();
+        requests.readRequest();  // เรียกใช้ฟังก์ชันที่อ่านคำร้องทุกประเภท
+        return requests;
     }
 
     @FXML
@@ -120,38 +132,61 @@ public class StudentPersonalController {
         }
     }
 
-    private void showTable(RequestList requestList) {
-        dateColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalDate().toString());
-        });
-
-        timeColumn.setCellValueFactory(cellData -> {
-            LocalDateTime dateTime = cellData.getValue().getDate();
-            return new SimpleStringProperty(dateTime.toLocalTime().toString());
-        });
-
-        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
-
-        requestsTableView.getItems().clear();
-
-        for(Request request: requestList.getRequests()) {
-                requestsTableView.getItems().add(request);
-            }
-        }
-
     public void showStudent(Student student) {
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
-        studentfacultyLabel.setText(faculty.getFacultyName());
+        if (faculty != null) {
+            studentfacultyLabel.setText(faculty.getFacultyName());
+        } else {
+            studentfacultyLabel.setText("Faculty not found");
+        }
 
         Department department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
-        studentdepartmentLabel.setText(department.getDepartmentName());
+        if (department != null) {
+            studentdepartmentLabel.setText(department.getDepartmentName());
+        } else {
+            studentdepartmentLabel.setText("Department not found");
+        }
 
         studentemailLabel.setText(student.getEmail());
     }
-}
 
+    public void showTable(RequestList requestList) {
+        for(Request request : requestList.getRequests()) {
+            System.out.println(request);
+        }
+        // การตั้งค่า dateColumn ให้แสดงวันที่ (ส่วนที่ 0 ของ T)
+        dateColumn.setCellValueFactory(cellData -> {
+            String dateTime = cellData.getValue().getDate(); // ดึงข้อมูลวันที่และเวลาในรูปแบบ "2024-09-21T10:15:30"
+            String[] parts = dateTime.split("T"); // แยกข้อมูลตาม "T" เพื่อแยกวันที่กับเวลา
+            return new SimpleStringProperty(parts[0]); // แสดงส่วนของวันที่
+        });
+
+        // การตั้งค่า timeColumn ให้แสดงเวลา (ส่วนที่ 1 ของ T)
+        timeColumn.setCellValueFactory(cellData -> {
+            String dateTime = cellData.getValue().getDate();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[1]); // แสดงส่วนของเวลา
+        });
+
+        // การตั้งค่า statusColumn ให้แสดงสถานะ
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        // การตั้งค่า typeColumn ให้แสดงประเภทคำร้อง
+        typeColumn.setCellValueFactory(cellData -> {
+            String type = cellData.getValue().getType();
+            return new SimpleStringProperty(type); // แสดงประเภทคำร้อง
+        });
+
+        // แสดงคำร้องใน TableView
+        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
+        for (Request req : requestList.getRequests()) {
+            if (req.getStudentUuid().equals(student.getUuid())) { // ตรวจสอบ UUID ของนักเรียน
+                observableRequests.add(req); // เพิ่มคำร้องไปยัง observable list
+            }
+        }
+        requestsTableView.setItems(observableRequests); // ตั้งค่า TableView
+    }
+}

@@ -22,17 +22,21 @@ public class ProtestResignController {
     @FXML
     private ImageView KULogoView;
 
-    private RequestListFileDatasource requestDatasource;
+    private ResignRequestListDatasource resignRequestDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private UUID requestUuid;
+    private Request request;
     private RequestList requestList;
+    private ResignRequestList resignRequestList;
+    private ResignRequest resignRequest;
+
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Request request;
     private Student student;
     private Faculty faculty;
     private Department department;
@@ -46,6 +50,7 @@ public class ProtestResignController {
     @FXML private Label requestDateLabel;
     @FXML private Label requestTimeLabel;
     @FXML private Label requestStatusLabel;
+    @FXML private Label resignreasonLabel;
 
     @FXML
     private void initialize() {
@@ -55,8 +60,11 @@ public class ProtestResignController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-        requestDatasource = new RequestListFileDatasource("data", "request");
-        requestList = requestDatasource.readData();
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        resignRequestDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
+        resignRequestList = resignRequestDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
@@ -67,18 +75,12 @@ public class ProtestResignController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        // รับข้อมูลทั้ง Request และ Student ที่ส่งมาผ่าน FXRouter
-        Object[] data = (Object[]) FXRouter.getData();
-        UUID requestUuid = (UUID) data[0];
-        UUID studentUuid = (UUID) data[1];
-
-        // หา Request และ Student ตาม UUID
+        requestUuid = (UUID) FXRouter.getData();
+        requestList.sort(new RequestDateComparator());
         request = requestList.findRequestByUuid(requestUuid);
-        student = studentList.findStudentByUuid(studentUuid);
+        showRequestDetail(request);
 
-        // แสดงข้อมูลในหน้าจอ
-        showRequest(request);
-        showStudent(student);
+        showTable(resignRequestList);
     }
 
     @FXML
@@ -117,7 +119,10 @@ public class ProtestResignController {
         }
     }
 
-    public void showRequest(Request request) {
+    public void showRequestDetail(Request request) {
+        resignRequest = (ResignRequest) request;
+        resignreasonLabel.setText(resignRequest.getReason());
+
         LocalDateTime localDateTime = request.getDate();
         String date = localDateTime.toLocalDate().toString();
         requestDateLabel.setText(date);
