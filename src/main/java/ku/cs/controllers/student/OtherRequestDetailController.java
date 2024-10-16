@@ -60,9 +60,6 @@ public class OtherRequestDetailController {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
@@ -76,8 +73,10 @@ public class OtherRequestDetailController {
         }
         student = studentList.findStudentByUuid(userUuid);
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
+        MenuUtil menuUtil = new MenuUtil();
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         String profilePicturePath = student.getProfile();
         CroppedImage croppedImageService = new CroppedImage();

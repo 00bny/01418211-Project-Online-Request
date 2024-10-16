@@ -69,9 +69,10 @@ public class FacultyOfficerRequestListController {
         userUuid = passData.getUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
-        MenuUtil.setKULogo(KULogoView);
-        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
-        MenuUtil.createContextMenu(circle);
+        MenuUtil menuUtil = new MenuUtil();
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
+        menuUtil.createContextMenu(circle);
 
         // sort the content in table by most recent date of request
         requestList.sort(new RequestDateComparator());

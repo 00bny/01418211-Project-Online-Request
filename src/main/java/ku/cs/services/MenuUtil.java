@@ -14,14 +14,14 @@ public class MenuUtil {
     // Utility class for all user to set KU logo, set user information, and create ContextMenu
 
     // Method to set KU logo in ImageView
-    public static void setKULogo(ImageView imageView) {
+    public void setKULogo(ImageView imageView) {
         File profilePictureFile = new File("data/image/ku-white-logo.png");
         Image logo = new Image(profilePictureFile.toURI().toString());
         imageView.setImage(logo);
     }
 
     // Method to set profile image, name, and role for the user
-    public static void setUserInfo(Circle circle, Label nameLabel, Label roleLabel, User user) {
+    public void setUserInfo(Circle circle, Label nameLabel, Label roleLabel, User user) {
         String profilePicturePath = user.getProfile();
         if (profilePicturePath != null && !profilePicturePath.isEmpty()) {
             try {
@@ -48,7 +48,7 @@ public class MenuUtil {
     }
 
     // Method to create, style, and attach the ContextMenu to a Circle
-    public static void createContextMenu(Circle circle) {
+    public void createContextMenu(Circle circle) {
         ContextMenu contextMenu = new ContextMenu();
 
         contextMenu.setStyle(
@@ -97,14 +97,18 @@ public class MenuUtil {
             circle.setStyle("-fx-stroke: white; -fx-stroke-width: 2;");
         });
 
-        circle.setOnMousePressed(event -> {
-            circle.setStyle("-fx-stroke: white; -fx-stroke-width: 2;");
+        circle.setOnMouseClicked(event -> {
+            // Show the context menu on single click
             contextMenu.show(circle, event.getScreenX(), event.getScreenY());
+            event.consume(); // Prevent further processing of the event
         });
 
         circle.setOnMouseExited(event -> {
             circle.setStyle("");
-            contextMenu.hide();
+        });
+
+        contextMenu.setOnHidden(event -> {
+            circle.setStyle("");
         });
     }
 }

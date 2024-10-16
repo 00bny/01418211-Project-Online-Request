@@ -63,9 +63,6 @@ public class ResignRequestController {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentListDatasource.readData();
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -83,8 +80,10 @@ public class ResignRequestController {
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
+        MenuUtil menuUtil = new MenuUtil();
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         String profilePicturePath = student.getProfile();
         CroppedImage croppedImageService = new CroppedImage();

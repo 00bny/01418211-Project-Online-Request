@@ -116,9 +116,10 @@ public class FacultyOfficerResignRequestController implements Initializable {
         }
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
-        MenuUtil.setKULogo(KULogoView);
-        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
-        MenuUtil.createContextMenu(circle);
+        MenuUtil menuUtil = new MenuUtil();
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
+        menuUtil.createContextMenu(circle);
 
         // alert initialization
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);

@@ -67,9 +67,10 @@ public class TrackRequestController {
         userUuid = passData.getUserUuid();
         student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil.setKULogo(KULogoView);
-        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
-        MenuUtil.createContextMenu(circle);
+        MenuUtil menuUtil = new MenuUtil();
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         String profilePicturePath = student.getProfile();
         CroppedImage croppedImageService = new CroppedImage();

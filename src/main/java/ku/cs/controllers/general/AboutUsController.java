@@ -26,11 +26,11 @@ public class AboutUsController {
 
     @FXML
     public void initialize() {
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        Image hana = new Image(getClass().getResource("/images/hana.jpg").toString());
-        Image ben = new Image(getClass().getResource("/images/ben.jpg").toString());
-        Image aomsin = new Image(getClass().getResource("/images/aomsin.jpg").toString());
-        Image mamilk = new Image(getClass().getResource("/images/mamilk.jpg").toString());
+        Image logo = new Image(getClass().getResource("data/image/ku-white-logo.png").toString());
+        Image hana = new Image(getClass().getResource("data/image/hana.jpg").toString());
+        Image ben = new Image(getClass().getResource("data/image/ben.jpg").toString());
+        Image aomsin = new Image(getClass().getResource("data/image/aomsin.jpg").toString());
+        Image mamilk = new Image(getClass().getResource("data/image/mamilk.jpg").toString());
         KULogoView.setImage(logo);
         HanaView.setImage(hana);
         BenView.setImage(ben);

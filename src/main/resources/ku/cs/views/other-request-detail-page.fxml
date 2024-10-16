@@ -75,7 +75,7 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <Label layoutX="120.0" layoutY="317.0" text="มีความประสงค์">
+        <Label layoutX="120.0" layoutY="317.0" text="เหตุผลในการยื่นคำร้อง">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
@@ -95,7 +95,7 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <Label fx:id="subTypeLabel" layoutX="256.0" layoutY="317.0" text="subTypeLabel" textFill="#1e6f69">
+        <Label fx:id="subTypeLabel" layoutX="306.0" layoutY="317.0" text="subTypeLabel" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>

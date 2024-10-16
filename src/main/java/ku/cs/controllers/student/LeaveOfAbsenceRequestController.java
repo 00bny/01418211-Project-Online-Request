@@ -100,67 +100,62 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void initialize() {
-        {
-            Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-            KULogoView.setImage(logoPicture);
+        studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
+        studentList = studentListDatasource.readData();
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+        advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
-            studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
-            studentList = studentListDatasource.readData();
-            facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
-            facultyList = facultyDatasource.readData();
-            departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
-            departmentList = departmentDatasource.readData();
-            advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
-            advisorList = advisorListDatasource.readData();
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
 
-            PassData passData = (PassData) FXRouter.getData();
-            userUuid = passData.getUserUuid();
-            student = studentList.findStudentByUuid(userUuid);
-            student = studentList.findStudentByUuid(userUuid);
+        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-            faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
-            department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        MenuUtil menuUtil = new MenuUtil();
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
-            nameLabel.setText(student.getName());
-            roleLabel.setText(student.getRole());
+        String profilePicturePath = student.getProfile();
+        CroppedImage croppedImageService = new CroppedImage();
+        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
-            String profilePicturePath = student.getProfile();
-            CroppedImage croppedImageService = new CroppedImage();
-            circle.setFill(croppedImageService.showImage(profilePicturePath));
+        leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "leave-of-absence-request.csv");
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
-            leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "leave-of-absence-request.csv");
-            leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
+        addDialog = new CustomDialog("เพิ่มวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
+        changeDialog = new CustomDialog("แก้ไขวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
 
-            errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-            confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-            addDialog = new CustomDialog("เพิ่มวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
-            changeDialog = new CustomDialog("แก้ไขวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
+        courses = new LeaveOfAbsenceRequestCourseList();
 
-            courses = new LeaveOfAbsenceRequestCourseList();
-
-            courseTableView.setRowFactory(tv -> {
-                TableRow<LeaveOfAbsenceRequestCourse> row = new TableRow<>();
-                row.setOnMouseClicked(event -> {
-                    if (!row.isEmpty() && event.getClickCount() == 1) { // Single click
-                        LeaveOfAbsenceRequestCourse selectedCourse = row.getItem();
-                        Optional<Pair<String, String>> result = changeDialog.showDialog(true);
-                        result.ifPresent(c -> {
-                            if (c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
-                                deleteSubject(selectedCourse);
-                            } else {
-                                changeSubject(selectedCourse, c.getKey(), c.getValue());
-                            }
-                        });
-                        Platform.runLater(() -> {
-                            courseTableView.getSelectionModel().clearSelection(); // Clear selection
-                            courseTableView.requestFocus(); // Refocus on the TableView
-                        });
-                    }
-                });
-                return row;
+        courseTableView.setRowFactory(tv -> {
+            TableRow<LeaveOfAbsenceRequestCourse> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (!row.isEmpty() && event.getClickCount() == 1) { // Single click
+                    LeaveOfAbsenceRequestCourse selectedCourse = row.getItem();
+                    Optional<Pair<String, String>> result = changeDialog.showDialog(true);
+                    result.ifPresent(c -> {
+                        if (c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
+                            deleteSubject(selectedCourse);
+                        } else {
+                            changeSubject(selectedCourse, c.getKey(), c.getValue());
+                        }
+                    });
+                    Platform.runLater(() -> {
+                        courseTableView.getSelectionModel().clearSelection(); // Clear selection
+                        courseTableView.requestFocus(); // Refocus on the TableView
+                    });
+                }
             });
-
-        }
+            return row;
+        });
     }
 
 
