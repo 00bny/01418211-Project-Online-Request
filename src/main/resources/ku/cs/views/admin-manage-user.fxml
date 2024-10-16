@@ -59,7 +59,7 @@
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <TextField fx:id="searchField" layoutX="66.0" layoutY="138.0" prefHeight="38.0" prefWidth="315.0" style="-fx-background-radius: 20;" text="ค้นหาผู้ใช้งาน">
+      <TextField fx:id="searchField" layoutX="66.0" layoutY="138.0" prefHeight="38.0" prefWidth="315.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -73,72 +73,72 @@
             <TableColumn fx:id="statusColumn" prefWidth="80.79998779296875" style="-fx-font-family: Sarabun;" text="สถานะ" />
         </columns>
       </TableView>
-      <Label layoutX="671.0" layoutY="324.0" text="ชื่อ-สกุล">
+      <Label layoutX="669.0" layoutY="324.0" text="ชื่อ-สกุล">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="671.0" layoutY="587.0" text="สถานะ">
+      <Label layoutX="669.0" layoutY="587.0" text="สถานะ">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="671.0" layoutY="372.0" text="ชื่อบัญชีผู้ใช้">
+      <Label layoutX="669.0" layoutY="372.0" text="ชื่อบัญชีผู้ใช้">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="671.0" layoutY="415.0" text="อีเมล">
+      <Label layoutX="669.0" layoutY="415.0" text="อีเมล">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="671.0" layoutY="544.0" text="บทบาท">
+      <Label layoutX="669.0" layoutY="544.0" text="บทบาท">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="671.0" layoutY="458.0" text="คณะ">
+      <Label layoutX="669.0" layoutY="458.0" text="คณะ">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="671.0" layoutY="501.0" text="ภาควิชา">
+      <Label layoutX="669.0" layoutY="501.0" text="ภาควิชา">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="nameLabel" layoutX="783.0" layoutY="324.0" text="nameLabel">
+      <Label fx:id="nameLabel" layoutX="773.0" layoutY="324.0" text="nameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="statusLabel" layoutX="783.0" layoutY="587.0" text="statusLabel">
+      <Label fx:id="statusLabel" layoutX="773.0" layoutY="587.0" text="statusLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="userNameLabel" layoutX="783.0" layoutY="372.0" text="userNameLabel">
+      <Label fx:id="userNameLabel" layoutX="773.0" layoutY="372.0" text="userNameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="emailLabel" layoutX="783.0" layoutY="415.0" text="emailLabel">
+      <Label fx:id="emailLabel" layoutX="773.0" layoutY="415.0" text="emailLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="783.0" layoutY="544.0" text="roleLabel">
+      <Label fx:id="roleLabel" layoutX="773.0" layoutY="544.0" text="roleLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="facultyLabel" layoutX="783.0" layoutY="458.0" text="facultyLabel">
+      <Label fx:id="facultyLabel" layoutX="773.0" layoutY="458.0" text="facultyLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="departmentLabel" layoutX="783.0" layoutY="501.0" text="departmentLabel">
+      <Label fx:id="departmentLabel" layoutX="773.0" layoutY="501.0" text="departmentLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>

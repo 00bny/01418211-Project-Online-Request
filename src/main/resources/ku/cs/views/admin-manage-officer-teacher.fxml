@@ -68,62 +68,62 @@
             <TableColumn fx:id="departmentColumn" prefWidth="128.79998779296875" style="-fx-font-family: Sarabun;" text="ภาควิชา" />
          </columns>
       </TableView>
-      <Label layoutX="672.0" layoutY="331.0" text="ชื่อ-สกุล">
+      <Label layoutX="666.0" layoutY="333.0" text="ชื่อ-สกุล">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="672.0" layoutY="382.0" text="ชื่อบัญชีผู้ใช้">
+      <Label layoutX="666.0" layoutY="384.0" text="ชื่อบัญชีผู้ใช้">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="672.0" layoutY="432.0" text="อีเมลล์">
+      <Label layoutX="666.0" layoutY="434.0" text="อีเมลล์">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="672.0" layoutY="584.0" text="บทบาท">
+      <Label layoutX="666.0" layoutY="586.0" text="บทบาท">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="672.0" layoutY="483.0" text="คณะ">
+      <Label layoutX="666.0" layoutY="485.0" text="คณะ">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="672.0" layoutY="534.0" text="ภาควิชา">
+      <Label layoutX="666.0" layoutY="536.0" text="ภาควิชา">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="nameLabel" layoutX="776.0" layoutY="333.0" text="nameLabel">
+      <Label fx:id="nameLabel" layoutX="764.0" layoutY="332.0" text="nameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="userNameLabel" layoutX="776.0" layoutY="382.0" text="userNameLabel">
+      <Label fx:id="userNameLabel" layoutX="764.0" layoutY="381.0" text="userNameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="emailLabel" layoutX="776.0" layoutY="434.0" text="emailLabel">
+      <Label fx:id="emailLabel" layoutX="764.0" layoutY="433.0" text="emailLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="776.0" layoutY="586.0" text="roleLabel">
+      <Label fx:id="roleLabel" layoutX="764.0" layoutY="585.0" text="roleLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="facultyLabel" layoutX="776.0" layoutY="485.0" text="facultyLabel">
+      <Label fx:id="facultyLabel" layoutX="764.0" layoutY="484.0" text="facultyLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="departmentLabel" layoutX="776.0" layoutY="536.0" text="departmentLabel">
+      <Label fx:id="departmentLabel" layoutX="764.0" layoutY="535.0" text="departmentLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -139,7 +139,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <TextField fx:id="searchField" layoutX="63.0" layoutY="138.0" prefHeight="38.0" prefWidth="280.0" style="-fx-background-radius: 20;" text="ค้นหาผู้ใช้งาน">
+      <TextField fx:id="searchField" layoutX="63.0" layoutY="138.0" prefHeight="38.0" prefWidth="280.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
