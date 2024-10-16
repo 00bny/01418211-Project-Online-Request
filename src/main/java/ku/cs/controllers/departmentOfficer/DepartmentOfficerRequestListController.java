@@ -55,12 +55,7 @@ public class DepartmentOfficerRequestListController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
+        // load the data
         requestList = new RequestList();
         requestList.readRequest();
 
@@ -76,16 +71,20 @@ public class DepartmentOfficerRequestListController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
+        // find current user login and set the menu bar
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
-        nameLabel.setText(departmentOfficer.getName());
-        roleLabel.setText(departmentOfficer.getRole());
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
+        MenuUtil.createContextMenu(circle);
 
+        // sort the content in table by most recent date of request
         requestList.sort(new RequestDateComparator());
         showTable(requestList);
 
+        // change page upto the subtype of selected request
         requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
             @Override
             public void changed(ObservableValue observable, Request oldValue, Request selectedRequest) {
@@ -171,7 +170,8 @@ public class DepartmentOfficerRequestListController {
             UUID studentUuid = request.getStudentUuid();
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID departmentUuid = student.getDepartmentUuid();
-            if(departmentUuid.equals(departmentOfficer.getDepartmentUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
+            if(departmentUuid.equals(departmentOfficer.getDepartmentUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+            && request.getStatus().equals("อนุมัติโดยอาจารย์ที่ปรึกษา") && request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")){
                 requestsTableView.getItems().add(request);
             }
         }
@@ -199,15 +199,6 @@ public class DepartmentOfficerRequestListController {
     public void onManageStudentMenuButtonClick() {
         try {
             FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

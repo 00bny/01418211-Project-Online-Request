@@ -52,12 +52,7 @@ public class DepartmentOfficerManageStudentController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
+        // load the data
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
@@ -70,13 +65,16 @@ public class DepartmentOfficerManageStudentController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
+        // find current user login and set the menu bar
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
-        nameLabel.setText(departmentOfficer.getName());
-        roleLabel.setText(departmentOfficer.getRole());
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
+        MenuUtil.createContextMenu(circle);
 
+        // contents shown in this page
         showTable(studentList);
 
         studentTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>() {

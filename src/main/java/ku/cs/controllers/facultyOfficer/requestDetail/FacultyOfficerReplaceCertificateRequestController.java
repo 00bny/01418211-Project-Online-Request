@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
@@ -12,6 +11,7 @@ import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,7 +25,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
-public class FacultyOfficerReplaceCertificateRequestController implements Initializable {
+public class FacultyOfficerReplaceCertificateRequestController {
     @FXML private ImageView KULogoView;
     @FXML private Circle circle;
     @FXML private ScrollPane scrollPane;
@@ -77,8 +77,8 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
 
     private UUID userUuid;
 
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
+    @FXML
+    public void initialize() {
         // set the scrollPane to start at the top of page
         Platform.runLater(() -> {
             scrollPane.setVvalue(0.0);
@@ -109,13 +109,13 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
         // find current user login and set the menu bar
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
-        UUID requestUuid;
+        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
+
         if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
-        facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
         MenuUtil menuUtil = new MenuUtil();
         menuUtil.setKULogo(KULogoView);
@@ -169,15 +169,6 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
         if (request.getRejectionReason() != null && !request.getRejectionReason().equals("null")) {
             rejectTextArea.setText(request.getRejectionReason());
         }
-    }
-
-    void setDisable() {
-        selectApproverMenuButton.setDisable(true);
-        addFileButton.setDisable(true);
-        rejectTextArea.setDisable(true);
-
-        approveButton.setDisable(true);
-        rejectButton.setDisable(true);
     }
 
     private void showTable(ReplaceCertificateRequestList replaceCertificateRequestList) {
@@ -237,36 +228,8 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            errorAlert.showAlert("Error", "ไม่สามารถอนุมัติคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
-
         if (selectedFile == null && selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ")) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนอนุมัติคำร้อง");
-            return;
-        }
-
-        if (selectedFile != null) {
-            File documentsDirectory = new File("data/documents");
-            if (!documentsDirectory.exists()) {
-                documentsDirectory.mkdirs();
-            }
-            Path destinationPath = Paths.get(documentsDirectory.getAbsolutePath(), selectedFile.getName());
-            try {
-                Files.copy(selectedFile.toPath(), destinationPath, StandardCopyOption.REPLACE_EXISTING);
-            } catch (IOException e) {
-                e.printStackTrace();
-                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
-                return;
-            }
-        } else {
-            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
             return;
         }
 
@@ -275,18 +238,41 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "อนุมัติโดยคณบดี", "คำร้องดำเนินการครบถ้วน", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), approverUuid, null, replaceCertificateRequest.getReason());
-            replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
-            showTable(replaceCertificateRequestList);
-            informationAlert.showAlert("Done!", "อนุมัติคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        // save the selected request file (upload by user) to path "data/request-pdf/"
+        if (selectedFile != null) {
+            File saveDirectory = new File("data/request-pdf/");
+            if (!saveDirectory.exists()) {
+                saveDirectory.mkdirs();  // Create the directory if it doesn't exist
+            }
+
+            String newFilePath = saveDirectory.getAbsolutePath() + "/" + requestUuid.toString() + ".pdf";
+
+            try (PDDocument document = PDDocument.load(selectedFile)) {
+                document.save(newFilePath);
+                informationAlert.showAlert("Done!", "อนุมัติคำร้องและบันทึกไฟล์เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        } else {
+            errorAlert.showAlert("Error", "กรุณาเลือกไฟล์ก่อนอนุมัติคำร้อง");
+            return;
+        }
+
+        replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "อนุมัติโดยคณบดี", "คำร้องดำเนินการครบถ้วน", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), approverUuid, null, replaceCertificateRequest.getReason());
+        replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
+
+        try {
+            FXRouter.goTo("faculty-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @FXML
     void onRejectButtonClick(ActionEvent event) {
-        String rejectReason = rejectTextArea.getText();
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
 
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
@@ -294,16 +280,6 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
 
         String approverName = selectApproverMenuButton.getText().split(" \\(")[0];
         UUID approverUuid = approverList.findApproverUuidByName(approverName);
-
-        if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") || request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
-            errorAlert.showAlert("Error", "ไม่สามารถปฏิเสธคำร้องนี้ได้\nเนื่องจากคำร้องมีการดำเนินการครบถ้วนแล้วหรือถูกปฏิเสธ");
-            return;
-        }
-
-        if (!request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && !request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            errorAlert.showAlert("Error", "ไม่สามารถปฏิเสธคำร้องนี้ได้\nเนื่องจากคำร้องยังไม่ถูกอนุมัติโดยผู้อนุมัติระดับภาควิชา");
-            return;
-        }
 
         if (selectApproverMenuButton.getText().equals("เลือกผู้อนุมัติระดับคณะ") && rejectReason.isEmpty()) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่องก่อนปฏิเสธคำร้อง");
@@ -320,12 +296,14 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
             return;
         }
 
-        if (request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")) {
-            replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "ปฏิเสธโดยคณบดี", "คำร้องถูกปฏิเสธ", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), approverUuid, rejectReason, replaceCertificateRequest.getReason());
-            replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
-            showTable(replaceCertificateRequestList);
-            informationAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
-            setDisable();
+        replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "ปฏิเสธโดยคณบดี", "คำร้องถูกปฏิเสธ", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), approverUuid, rejectReason, replaceCertificateRequest.getReason());
+        replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
+        informationAlert.showAlert("Done!", "ปฏิเสธคำร้องเรียบร้อยแล้ว");
+
+        try {
+            FXRouter.goTo("faculty-officer-request-list-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -357,5 +335,44 @@ public class FacultyOfficerReplaceCertificateRequestController implements Initia
     }
 
     @FXML
-    public void onShowPdfButtonClick() {}
+    public void onShowPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + replaceCertificateRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onDownloadPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + replaceCertificateRequest.getUuid().toString() + ".pdf";
+        File sourceFile = new File(pdfFilePath);
+
+        if (!sourceFile.exists()) {
+            errorAlert.showAlert("Error", "ไฟล์ PDF ไม่พบในระบบ");
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("บันทึกไฟล์ PDF");
+
+        // Set initial file name to save as
+        fileChooser.setInitialFileName(replaceCertificateRequest.getUuid().toString() + ".pdf");
+
+        // Let user choose where to save the PDF
+        File destinationFile = fileChooser.showSaveDialog(null);
+
+        if (destinationFile != null) {
+            try {
+                // Copy the PDF to the selected location
+                Files.copy(sourceFile.toPath(), destinationFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                informationAlert.showAlert("Success", "ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว");
+            } catch (IOException e) {
+                e.printStackTrace();
+                errorAlert.showAlert("Error", "ไม่สามารถบันทึกไฟล์ได้: " + e.getMessage());
+            }
+        }
+    }
 }

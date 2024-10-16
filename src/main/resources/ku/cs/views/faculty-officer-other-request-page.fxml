@@ -149,9 +149,14 @@
                         <Font name="Sarabun Regular" size="12.0" />
                      </font>
                   </MenuButton>
-                        <Button alignment="CENTER" layoutX="712.0" layoutY="306.0" mnemonicParsing="false" onAction="#onShowPdfButtonClick" prefHeight="29.0" prefWidth="180.0" style="-fx-background-color: lightgray; -fx-background-radius: 15;" text="ดูใบคำร้องนี้ในรูปแบบ .pdf">
+                        <Button alignment="CENTER_RIGHT" layoutX="724.0" layoutY="304.0" mnemonicParsing="false" onAction="#onShowPdfButtonClick" prefHeight="29.0" prefWidth="175.0" style="-fx-background-color: e9e9e9; -fx-underline: true;" text="ดูใบคำร้องนี้ในรูปแบบ .pdf" textFill="GREY">
                             <font>
-                                <Font name="Sarabun Regular" size="14.0" />
+                                <Font name="Sarabun Regular" size="12.0" />
+                            </font>
+                        </Button>
+                        <Button alignment="CENTER_RIGHT" layoutX="678.0" layoutY="331.0" mnemonicParsing="false" onAction="#onDownloadPdfButtonClick" prefHeight="29.0" prefWidth="221.0" style="-fx-background-color: e9e9e9; -fx-underline: true;" text="ดาวน์โหลดไฟล์ .pdf ของใบคำร้องนี้" textFill="GREY">
+                            <font>
+                                <Font name="Sarabun Regular" size="12.0" />
                             </font>
                         </Button>
                     </children>
