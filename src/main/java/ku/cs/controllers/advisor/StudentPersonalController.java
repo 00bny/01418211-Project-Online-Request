@@ -1,6 +1,8 @@
 package ku.cs.controllers.advisor;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -86,6 +88,24 @@ public class StudentPersonalController {
         requestList.sort(new RequestDateComparator());
 
         showTable(requestList);
+
+        requestsTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
+            @Override
+            public void changed(ObservableValue<? extends Request> observable, Request oldValue, Request newValue) {
+                if (newValue != null) {
+                    try {
+                        // ตรวจสอบและนำทางไปที่หน้าข้อมูลนักศึกษาพร้อมกับ UUID ของคำร้อง
+                        if (newValue.getUuid() != null) {
+                            FXRouter.goTo("protest-resign-page", newValue.getUuid());
+                        } else {
+                            System.out.println("Request UUID is null");
+                        }
+                    } catch (IOException e) {
+                        e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
+                    }
+                }
+            }
+        });
     }
 
     public RequestList readRequest() {
