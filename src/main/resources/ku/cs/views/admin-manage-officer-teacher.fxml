@@ -140,15 +140,11 @@
          </font>
       </TextField>
       <MenuButton fx:id="filterByFacultyMenuButton" layoutX="339.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="คณะ">
-         <items>
-            <MenuItem mnemonicParsing="false" text="Action 1" />
-            <MenuItem mnemonicParsing="false" text="Action 2" />
-         </items>
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </MenuButton>
-      <MenuButton fx:id="departmentMenuButton" layoutX="568.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="ภาควิชา">
+      <MenuButton fx:id="filterBydepartmentMenuButton" layoutX="568.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="ภาควิชา">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />

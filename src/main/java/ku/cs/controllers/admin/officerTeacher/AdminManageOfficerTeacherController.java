@@ -38,7 +38,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     private MenuButton filterByFacultyMenuButton;
     @FXML
-    private MenuButton departmentMenuButton;
+    private MenuButton filterBydepartmentMenuButton;
 
     @FXML
     private MenuButton addNewAccountMenuButton;
@@ -81,8 +81,6 @@ public class AdminManageOfficerTeacherController {
     private DepartmentList departmentList;
 
     private UUID userUuid;
-
-    private String selectedFaculty = "";
 
     @FXML
     public void initialize() {
@@ -141,8 +139,6 @@ public class AdminManageOfficerTeacherController {
                 }
             }
         });
-
-//        searchFilterByFacultyMenuButton(facultyList);
     }
 
     private void showTable(UserList userList) {
@@ -201,32 +197,9 @@ public class AdminManageOfficerTeacherController {
                 allUsers.stream().filter(user -> !user.getRole().equals("นักศึกษา") && !user.getRole().equals("ผู้ดูแลระบบ")).toList()
         );
 
-//        if (filterByFacultyMenuButton.getText().equals("คณะ")) {
-//            observableUsers.addAll(userList.getUsers());
-//        }
-//        else {
-//            String facultyName = selectedFaculty;  // ใช้ selectedFaculty ซึ่งอัปเดตไว้แล้ว
-//            for (User user : userList.getUsers()) {
-//                String userFaculty = "";  // ประกาศตัวแปรเพื่อเก็บคณะของผู้ใช้แต่ละคน
-//                if (user instanceof Student) {
-//                    userFaculty = facultyList.findFacultyByUuid(((Student) user).getFacultyUuid()).getFacultyName();
-//                } else if (user instanceof Advisor) {
-//                    userFaculty = facultyList.findFacultyByUuid(((Advisor) user).getFacultyUuid()).getFacultyName();
-//                } else if (user instanceof DepartmentOfficer) {
-//                    userFaculty = facultyList.findFacultyByUuid(((DepartmentOfficer) user).getFacultyUuid()).getFacultyName();
-//                } else if (user instanceof FacultyOfficer) {
-//                    userFaculty = facultyList.findFacultyByUuid(((FacultyOfficer) user).getFacultyUuid()).getFacultyName();
-//                }
-//
-//                if (userFaculty.equals(facultyName)) {
-//                    observableUsers.add(user);
-//                }
-//            }
-//        }
-
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
-        departmentMenuButton.setDisable(true);
+        filterBydepartmentMenuButton.setDisable(true);
         filterByFacultyMenuButton.getItems().clear();
 
         for (Faculty faculty : facultyList.getFaculties()) {
@@ -236,9 +209,9 @@ public class AdminManageOfficerTeacherController {
             menuItem.setOnAction(fac -> {
                 filterByFacultyMenuButton.setText(shownFacultyName);
 
-                departmentMenuButton.setText("ภาควิชา");
-                departmentMenuButton.setDisable(false);
-                departmentMenuButton.getItems().clear();
+                filterBydepartmentMenuButton.setText("ภาควิชา");
+                filterBydepartmentMenuButton.setDisable(false);
+                filterBydepartmentMenuButton.getItems().clear();
 
                 MenuItem allItemDec = new MenuItem("ทั้งหมด");
                 allItemDec.setOnAction(all -> {
@@ -253,10 +226,10 @@ public class AdminManageOfficerTeacherController {
                         }
                         return false;
                     });
-                    departmentMenuButton.setText("ทั้งหมด");
+                    filterBydepartmentMenuButton.setText("ทั้งหมด");
                     officerTeacherTableView.refresh();
                 });
-                departmentMenuButton.getItems().add(allItemDec);
+                filterBydepartmentMenuButton.getItems().add(allItemDec);
 
                 for (Department department : departmentList.getDepartments()) {
                     if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
@@ -264,7 +237,7 @@ public class AdminManageOfficerTeacherController {
                         MenuItem menuItemDep = new MenuItem(shownDepartmentName);
 
                         menuItemDep.setOnAction(dep -> {
-                            departmentMenuButton.setText(shownDepartmentName);
+                            filterBydepartmentMenuButton.setText(shownDepartmentName);
                             filteredData.setPredicate(user -> {
                                 if (user instanceof Advisor) {
                                     Advisor advisor = (Advisor) user;
@@ -274,7 +247,7 @@ public class AdminManageOfficerTeacherController {
                             });
                             officerTeacherTableView.refresh();
                         });
-                        departmentMenuButton.getItems().add(menuItemDep);
+                        filterBydepartmentMenuButton.getItems().add(menuItemDep);
                     }
                 }
 
@@ -297,7 +270,7 @@ public class AdminManageOfficerTeacherController {
 
         MenuItem allItemFac = new MenuItem("ทั้งหมด");
         allItemFac.setOnAction(all -> {
-            departmentMenuButton.setDisable(true);
+            filterBydepartmentMenuButton.setDisable(true);
             filterByFacultyMenuButton.setText("ทั้งหมด");
             filteredData.setPredicate(user -> true);
             officerTeacherTableView.refresh();
@@ -331,20 +304,6 @@ public class AdminManageOfficerTeacherController {
 
         officerTeacherTableView.getItems().clear();
         officerTeacherTableView.setItems(sortedData);
-    }
-
-    private void searchFilterByFacultyMenuButton(FacultyList facultyList) {
-        filterByFacultyMenuButton.getItems().clear();
-        for (Faculty faculty : facultyList.getFaculties()) {
-            String shownFacultyName = faculty.getFacultyName();
-            MenuItem menuItem = new MenuItem(shownFacultyName);
-            menuItem.setOnAction(e -> {
-                filterByFacultyMenuButton.setText(shownFacultyName);
-                selectedFaculty = shownFacultyName; // อัปเดตคณะที่ถูกเลือก
-                officerTeacherTableView.refresh();  // รีเฟรชตารางเพื่อตรวจสอบการกรองข้อมูลใหม่
-            });
-            filterByFacultyMenuButton.getItems().add(menuItem);
-        }
     }
 
     @FXML
