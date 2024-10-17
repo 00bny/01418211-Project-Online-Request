@@ -1,5 +1,6 @@
 package ku.cs.controllers.general;
 
+import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -15,6 +16,8 @@ import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -95,6 +98,9 @@ public class SettingController {
     @FXML
     private Pane adminPane;
 
+    @FXML
+    private ImageView testPic;
+
     private UUID userUuid;
 
     private User user;
@@ -138,27 +144,9 @@ public class SettingController {
     }
 
     @FXML
-    public void onAboutUsButtonClick() {
-        try {
-            FXRouter.goTo("aboutus", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
     public void onBackButtonClick() {
         try {
             FXRouter.back(new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onLogoutButtonClick() {
-        try {
-            FXRouter.goTo("login");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -204,25 +192,37 @@ public class SettingController {
         File file = fileChooser.showOpenDialog(circle.getScene().getWindow());
 
         try {
+            BufferedImage originalImage = ImageIO.read(file);
+            BufferedImage croppedImage = cropImageToSquare(originalImage);
+
             String newFileName = user.getUuid() + getFileExtension(file.getName());
             File newFile = new File("data/image/" + newFileName);
-
             newFile.getParentFile().mkdirs();
 
-            Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            ImageIO.write(croppedImage, "png", newFile);
 
             user.setProfile(newFile.getPath());
             userList.writeUser(userList);
 
-            CroppedImage croppedImageService = new CroppedImage();
-            circle.setFill(croppedImageService.showImage(newFile.toString()));
+            Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
+            circle.setFill(new ImagePattern(croppedFXImage));
 
         } catch (NullPointerException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
         } catch (IOException e) {
             alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
         }
+    }
 
+    private BufferedImage cropImageToSquare(BufferedImage originalImage) {
+        int width = originalImage.getWidth();
+        int height = originalImage.getHeight();
+        int squareSize = Math.min(width, height);
+
+        int x = (width - squareSize) / 2;
+        int y = (height - squareSize) / 2;
+
+        return originalImage.getSubimage(x, y, squareSize, squareSize);
     }
 
     private String getFileExtension(String fileName) {
@@ -235,8 +235,7 @@ public class SettingController {
         userLabel.setText(user.getUsername());
 
         String profilePicturePath = user.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
+        circle.setFill(new ImagePattern(new Image(new File(profilePicturePath).toURI().toString())));
 
         if(user.getRole().equals("นักศึกษา")){
             student = (Student) user;

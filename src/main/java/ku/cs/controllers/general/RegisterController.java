@@ -8,9 +8,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
+import ku.cs.models.PassData;
 import ku.cs.models.Student;
 import ku.cs.models.StudentList;
-import ku.cs.services.CroppedImage;
 import ku.cs.services.CustomAlert;
 import ku.cs.services.FXRouter;
 import ku.cs.services.StudentListFileDatasource;
@@ -140,8 +140,7 @@ public class RegisterController {
         file = fileChooser.showOpenDialog(circle.getScene().getWindow());
 
         try {
-            CroppedImage croppedImageService = new CroppedImage();
-            circle.setFill(croppedImageService.showImage(file.toString()));
+            circle.setFill(new ImagePattern(new Image(file.toURI().toString())));
 
         } catch (NullPointerException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
@@ -151,6 +150,15 @@ public class RegisterController {
     private String getFileExtension(String fileName) {
         int dotIndex = fileName.lastIndexOf('.');
         return (dotIndex > 0) ? fileName.substring(dotIndex) : "";
+    }
+
+    @FXML
+    public void onBackButtonClick() {
+        try {
+            FXRouter.goTo("login");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

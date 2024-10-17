@@ -69,13 +69,9 @@ public class ChangeNameRequestController {
     private Datasource<DepartmentList> departmentDatasource;
 
     private CustomAlert errorAlert;
-    private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentListDatasource.readData();
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -89,31 +85,18 @@ public class ChangeNameRequestController {
         userUuid = passData.getUserUuid();
         student = studentList.findStudentByUuid(userUuid);
 
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
+
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
-
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeNameRequestList = changeNameRequestListDatasource.readData();
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML
@@ -127,14 +110,19 @@ public class ChangeNameRequestController {
 
     @FXML
     public void onBackButtonClick() {
-        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
-        if (result.get() == ButtonType.OK){
-            try {
-                FXRouter.goTo("create-request", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXRouter.goTo("create-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onClearTextFieldButtonClick() {
+        oldNameThaiTextField.clear();
+        oldNameEngTextField.clear();
+        newNameThaiTextField.clear();
+        newNameEngTextField.clear();
     }
 
     @FXML
@@ -176,7 +164,7 @@ public class ChangeNameRequestController {
             // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
-            File fontFile = new File("data/font/Sarabun-Regular.ttf");
+            File fontFile = new File("data/font/THSarabunNew.ttf");
             PDType0Font thaiFont = PDType0Font.load(document, fontFile);
 
             PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);

@@ -92,7 +92,6 @@ public class LeaveOfAbsenceRequestController {
     private Datasource<DepartmentList> departmentDatasource;
 
     private CustomAlert errorAlert;
-    private CustomAlert confirmAlert;
     private CustomDialog addDialog;
     private CustomDialog changeDialog;
 
@@ -100,77 +99,57 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void initialize() {
-        {
-            Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-            KULogoView.setImage(logoPicture);
+        studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
+        studentList = studentListDatasource.readData();
+        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyDatasource.readData();
+        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentDatasource.readData();
+        advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
-            studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
-            studentList = studentListDatasource.readData();
-            facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
-            facultyList = facultyDatasource.readData();
-            departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
-            departmentList = departmentDatasource.readData();
-            advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
-            advisorList = advisorListDatasource.readData();
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        student = studentList.findStudentByUuid(userUuid);
 
-            PassData passData = (PassData) FXRouter.getData();
-            userUuid = passData.getUserUuid();
-            student = studentList.findStudentByUuid(userUuid);
-            student = studentList.findStudentByUuid(userUuid);
+        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-            faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
-            department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
-            nameLabel.setText(student.getName());
-            roleLabel.setText(student.getRole());
+        leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "leave-of-absence-request.csv");
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
-            String profilePicturePath = student.getProfile();
-            CroppedImage croppedImageService = new CroppedImage();
-            circle.setFill(croppedImageService.showImage(profilePicturePath));
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        addDialog = new CustomDialog("เพิ่มวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
+        changeDialog = new CustomDialog("แก้ไขวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
 
-            leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "leave-of-absence-request.csv");
-            leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
+        courses = new LeaveOfAbsenceRequestCourseList();
 
-            errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-            confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-            addDialog = new CustomDialog("เพิ่มวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
-            changeDialog = new CustomDialog("แก้ไขวิชา", "รหัสวิชา", "ชื่ออาจารย์ประจำวิชา");
-
-            courses = new LeaveOfAbsenceRequestCourseList();
-
-            courseTableView.setRowFactory(tv -> {
-                TableRow<LeaveOfAbsenceRequestCourse> row = new TableRow<>();
-                row.setOnMouseClicked(event -> {
-                    if (!row.isEmpty() && event.getClickCount() == 1) { // Single click
-                        LeaveOfAbsenceRequestCourse selectedCourse = row.getItem();
-                        Optional<Pair<String, String>> result = changeDialog.showDialog(true);
-                        result.ifPresent(c -> {
-                            if (c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
-                                deleteSubject(selectedCourse);
-                            } else {
-                                changeSubject(selectedCourse, c.getKey(), c.getValue());
-                            }
-                        });
-                        Platform.runLater(() -> {
-                            courseTableView.getSelectionModel().clearSelection(); // Clear selection
-                            courseTableView.requestFocus(); // Refocus on the TableView
-                        });
-                    }
-                });
-                return row;
+        courseTableView.setRowFactory(tv -> {
+            TableRow<LeaveOfAbsenceRequestCourse> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (!row.isEmpty() && event.getClickCount() == 1) { // Single click
+                    LeaveOfAbsenceRequestCourse selectedCourse = row.getItem();
+                    Optional<Pair<String, String>> result = changeDialog.showDialog(true);
+                    result.ifPresent(c -> {
+                        if (c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
+                            deleteSubject(selectedCourse);
+                        } else {
+                            changeSubject(selectedCourse, c.getKey(), c.getValue());
+                        }
+                    });
+                    Platform.runLater(() -> {
+                        courseTableView.getSelectionModel().clearSelection(); // Clear selection
+                        courseTableView.requestFocus(); // Refocus on the TableView
+                    });
+                }
             });
-
-        }
-    }
-
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+            return row;
+        });
     }
 
     @FXML
@@ -184,14 +163,25 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void onBackButtonClick() {
-        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
-        if (result.get() == ButtonType.OK){
-            try {
-                FXRouter.goTo("create-request", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXRouter.goTo("create-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onClearTextFieldButtonClick() {
+        reasonTextField.clear();
+        numSemesterTextField.clear();
+        fromSemesterTextField.clear();
+        fromYearTextField.clear();
+        toSemesterTextField.clear();
+        toYearTextField.clear();
+        presentSemesterTextField.clear();
+        presentYearTextField.clear();
+        courses.getLeaveOfAbsenceRequestCourses().clear();
+        showTable();
     }
 
     @FXML
@@ -267,7 +257,7 @@ public class LeaveOfAbsenceRequestController {
             // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
-            File fontFile = new File("data/font/Sarabun-Regular.ttf");
+            File fontFile = new File("data/font/THSarabunNew.ttf");
             PDType0Font thaiFont = PDType0Font.load(document, fontFile);
 
             PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
@@ -411,8 +401,6 @@ public class LeaveOfAbsenceRequestController {
                 posY -= 22;
                 count = count+1;
             }
-
-            //NAMEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 
             contentStream.close();
 

@@ -69,9 +69,10 @@ public class FacultyOfficerRequestListController {
         userUuid = passData.getUserUuid();
         facultyOfficer = facultyOfficerList.findFacultyOfficerByUuid(userUuid);
 
-        MenuUtil.setKULogo(KULogoView);
-        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
-        MenuUtil.createContextMenu(circle);
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, facultyOfficer);
+        menuUtil.createContextMenu(circle);
 
         // sort the content in table by most recent date of request
         requestList.sort(new RequestDateComparator());
@@ -163,7 +164,8 @@ public class FacultyOfficerRequestListController {
             UUID studentUuid = request.getStudentUuid();
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID facultyUuid = student.getFacultyUuid();
-            if(facultyUuid.equals(facultyOfficer.getFacultyUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())){
+            if(facultyUuid.equals(facultyOfficer.getFacultyUuid()) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+            && request.getStatus().equals("อนุมัติโดยหัวหน้าภาควิชา") && request.getSecondStatus().equals("คำร้องส่งต่อให้คณบดี")){
                 requestsTableView.getItems().add(request);
             }
         }

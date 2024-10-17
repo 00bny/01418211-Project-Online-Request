@@ -11,18 +11,19 @@ public class AdvisorList {
         advisors = new ArrayList<>();
     }
 
-    public void addNewAdvisor(String username, String password, String name, String date, String status, String profile, String role, UUID uuid, UUID facultyUuid, UUID departmentUuid, String email) {
+    public void addNewAdvisor(String username, String password, String name, String date, String status, String profile, String role, UUID uuid, String id, UUID facultyUuid, UUID departmentUuid, String email) {
         username = username.trim();
         password = password.trim();
         name = name.trim();
         status = status.trim();
         profile = profile.trim();
         role = role.trim();
+        id = id.trim();
         email = email.trim();
-        if(!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !email.isEmpty()) {
+        if(!username.isEmpty() && !password.isEmpty() && !name.isEmpty() && !status.isEmpty() && !profile.isEmpty() && !role.isEmpty() && !id.isEmpty() && !email.isEmpty()) {
             Advisor exist = findAdvisorByUuid(uuid);
             if(exist == null) {
-                advisors.add(new Advisor(username, password, name, date, status, profile, role, uuid, facultyUuid, departmentUuid, email));
+                advisors.add(new Advisor(username, password, name, date, status, profile, role, uuid, id, facultyUuid, departmentUuid, email));
             }
         }
 

@@ -3,9 +3,12 @@ package ku.cs.controllers.general;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import ku.cs.models.PassData;
 import ku.cs.services.FXRouter;
 
+import java.io.File;
 import java.io.IOException;
+import java.util.UUID;
 
 public class AboutUsController {
 
@@ -24,13 +27,28 @@ public class AboutUsController {
     @FXML
     private ImageView MamilkView;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        Image hana = new Image(getClass().getResource("/images/hana.jpg").toString());
-        Image ben = new Image(getClass().getResource("/images/ben.jpg").toString());
-        Image aomsin = new Image(getClass().getResource("/images/aomsin.jpg").toString());
-        Image mamilk = new Image(getClass().getResource("/images/mamilk.jpg").toString());
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+
+        File logoFile = new File("data/image/ku-white-logo.png");
+        Image logo = new Image(logoFile.toURI().toString());
+
+        File hanaFile = new File("data/image/hana.jpg");
+        Image hana = new Image(hanaFile.toURI().toString());
+
+        File benFile = new File("data/image/ben.jpg");
+        Image ben = new Image(benFile.toURI().toString());
+
+        File aomsinFile = new File("data/image/aomsin.jpg");
+        Image aomsin =  new Image(aomsinFile.toURI().toString());
+
+        File mamilkFile = new File("data/image/aomsin.jpg");
+        Image mamilk  =  new Image(mamilkFile.toURI().toString());
+
         KULogoView.setImage(logo);
         HanaView.setImage(hana);
         BenView.setImage(ben);
@@ -41,7 +59,7 @@ public class AboutUsController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.back(new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

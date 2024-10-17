@@ -68,13 +68,9 @@ public class ChangeSurnameRequestController {
     private Datasource<DepartmentList> departmentDatasource;
 
     private CustomAlert errorAlert;
-    private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentListDatasource.readData();
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -92,27 +88,15 @@ public class ChangeSurnameRequestController {
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML
@@ -125,14 +109,19 @@ public class ChangeSurnameRequestController {
     }
 
     @FXML
+    public void onClearTextFieldButtonClick() {
+        oldSurnameEngTextField.clear();
+        oldSurnameEngTextField.clear();
+        newSurnameEngTextField.clear();
+        newSurnameEngTextField.clear();
+    }
+
+    @FXML
     public void onBackButtonClick() {
-        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
-        if (result.get() == ButtonType.OK){
-            try {
-                FXRouter.goTo("create-request", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXRouter.goTo("create-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -168,7 +157,7 @@ public class ChangeSurnameRequestController {
 
     public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
         try {
-            File file = new File("data/request-pdf/General-Request.pdf");
+            File file = new File("data/font/THSarabunNew.ttf");
             PDDocument document = PDDocument.load(file);
 
             // Get the page you want to modify (0-based index)
@@ -270,27 +259,5 @@ public class ChangeSurnameRequestController {
             e.printStackTrace();
         }
     }
-
-//        public static void main(String[] args) {
-//        try {
-//            // Load the PDF
-//            PDDocument document = PDDocument.load(new File("data/request-pdf/General-Request-label.pdf"));
-//
-//            // Specify the text you want to find
-//            String searchText = "OST";
-//
-//            // Create an instance of MyTextStripper with the text to find
-//            MyTextStripper myStripper = new MyTextStripper(searchText);
-//            myStripper.setSortByPosition(true);
-//
-//            // Extract text and search for the specific text
-//            myStripper.getText(document);
-//
-//            // Close the document
-//            document.close();
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
 }

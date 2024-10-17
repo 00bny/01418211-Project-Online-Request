@@ -1,15 +1,18 @@
 package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import ku.cs.models.PassData;
 import ku.cs.models.User;
 import ku.cs.models.UserList;
 import ku.cs.services.FXRouter;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -34,14 +37,27 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-logo-full.png").toString());
-        kuLogoView.setImage(image);
+        File profilePictureFile = new File("data/image/ku-logo-full.png");
+        Image logo = new Image(profilePictureFile.toURI().toString());
+        kuLogoView.setImage(logo);
 
         userList = new UserList();
         userList.readUser();
 
         errorUsernameLabel.setText("");
         errorPasswordLabel.setText("");
+
+        usernameTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onLoginButtonClick();
+            }
+        });
+
+        passwordTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onLoginButtonClick();
+            }
+        });
     }
 
     @FXML
@@ -54,7 +70,7 @@ public class LoginController {
     }
 
     @FXML
-    public void loginButton() {
+    public void onLoginButtonClick() {
         errorUsernameLabel.setText("");
         errorPasswordLabel.setText("");
 
@@ -65,6 +81,11 @@ public class LoginController {
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
+
+        if(username.isEmpty() || password.isEmpty()) {
+            errorUsernameLabel.setText("กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
 
         if (user != null) {
             if(user.getRole().equals("นักศึกษา")) {
