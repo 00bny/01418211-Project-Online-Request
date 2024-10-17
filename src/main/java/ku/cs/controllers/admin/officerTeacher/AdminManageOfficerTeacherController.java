@@ -34,11 +34,11 @@ public class AdminManageOfficerTeacherController {
     private Label nameLabel;
 
     @FXML
-    private MenuButton facultyMenuButton;
+    private TextField searchField;
+    @FXML
+    private MenuButton filterByFacultyMenuButton;
     @FXML
     private MenuButton departmentMenuButton;
-    @FXML
-    private TextField searchField;
 
     @FXML
     private MenuButton addNewAccountMenuButton;
@@ -84,20 +84,20 @@ public class AdminManageOfficerTeacherController {
 
     @FXML
     public void initialize() {
-        // find current user login and set the menu bar
-        PassData passData = (PassData) FXRouter.getData();
-        userUuid = passData.getUserUuid();
-        UUID requestUuid;
-        if(passData.getData() instanceof UUID){
-            requestUuid = (UUID)passData.getData();
-        }else{
-            requestUuid = new UUID(0L, 0L);;
-        }
-        admin = adminList.findAdminByUuid(userUuid);
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
 
-        MenuUtil.setKULogo(KULogoView);
-        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
-        MenuUtil.createContextMenu(circle);
+        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
+        circle.setFill(new ImagePattern(profile));
+//        // find current user login and set the menu bar
+//        PassData passData = (PassData) FXRouter.getData();
+//        userUuid = passData.getUserUuid();
+//        admin = adminList.findAdminByUuid(userUuid);
+//
+//        MenuUtil menuUtil = new MenuUtil(userUuid);
+//        menuUtil.setKULogo(KULogoView);
+//        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+//        menuUtil.createContextMenu(circle);
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
@@ -139,6 +139,8 @@ public class AdminManageOfficerTeacherController {
                 }
             }
         });
+
+        searchFilterByFacultyMenuButton(facultyList);
     }
 
     private void showTable(UserList userList) {
@@ -225,6 +227,16 @@ public class AdminManageOfficerTeacherController {
         sortedData.comparatorProperty().bind(officerTeacherTableView.comparatorProperty());
 
         officerTeacherTableView.setItems(sortedData);
+    }
+
+    private void searchFilterByFacultyMenuButton(FacultyList facultyList) {
+        filterByFacultyMenuButton.getItems().clear();
+        for (Faculty faculty : facultyList.getFaculties()) {
+            String shownFacultyName = faculty.getFacultyName();
+            MenuItem menuItem = new MenuItem(shownFacultyName);
+            menuItem.setOnAction(e -> filterByFacultyMenuButton.setText(shownFacultyName));
+            filterByFacultyMenuButton.getItems().add(menuItem);
+        }
     }
 
     @FXML
