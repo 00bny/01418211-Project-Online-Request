@@ -64,7 +64,8 @@ public class MenuUtil {
                         "-fx-background-radius: 15px; " +
                         "-fx-padding: 10px; " +
                         "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);" +
-                        "-fx-font-family: Sarabun;"
+                        "-fx-font-family: Sarabun;"+
+                        "-fx-font-size: 14px;"
         );
 
         // Add menu items

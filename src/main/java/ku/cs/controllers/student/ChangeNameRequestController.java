@@ -62,11 +62,11 @@ public class ChangeNameRequestController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<AdvisorList> advisorListDatasource;
-    private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private AdvisorListFileDatasource advisorListDatasource;
+    private ChangeNameRequestListFileDatasource changeNameRequestListDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert errorAlert;
 
@@ -92,10 +92,6 @@ public class ChangeNameRequestController {
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeNameRequestList = changeNameRequestListDatasource.readData();
@@ -168,7 +164,7 @@ public class ChangeNameRequestController {
             // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
-            File fontFile = new File("data/font/Sarabun-Regular.ttf");
+            File fontFile = new File("data/font/THSarabunNew.ttf");
             PDType0Font thaiFont = PDType0Font.load(document, fontFile);
 
             PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);

@@ -84,8 +84,8 @@ public class LeaveOfAbsenceRequestDetailController {
     private RequestList requestList;
     private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<LeaveOfAbsenceRequestList> leaveOfAbsenceRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -106,10 +106,6 @@ public class LeaveOfAbsenceRequestDetailController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();
