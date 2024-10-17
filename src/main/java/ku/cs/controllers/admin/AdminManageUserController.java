@@ -32,7 +32,7 @@ public class AdminManageUserController {
     private TextField searchField;
 
     @FXML
-    private Label nameLabel;
+    private Label selectedNameLabel;
     @FXML
     private Label userNameLabel;
     @FXML
@@ -42,7 +42,7 @@ public class AdminManageUserController {
     @FXML
     private Label departmentLabel;
     @FXML
-    private Label roleLabel;
+    private Label selectedRoleLabel;
     @FXML
     private Label statusLabel;
 
@@ -87,9 +87,9 @@ public class AdminManageUserController {
 
         userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
-                nameLabel.setText(newValue.getName());
+                selectedNameLabel.setText(newValue.getName());
                 userNameLabel.setText(newValue.getUsername());
-                roleLabel.setText(newValue.getRole());
+                selectedRoleLabel.setText(newValue.getRole());
                 statusLabel.setText(newValue.getStatus());
                 if(newValue instanceof Student) {
                     emailLabel.setText(((Student)newValue).getEmail());

@@ -16,6 +16,7 @@ import ku.cs.models.*;
 import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.FacultyListFileDatasource;
+import ku.cs.services.MenuUtil;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -24,19 +25,26 @@ import java.util.UUID;
 
 public class AdminManageOfficerTeacherController {
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
     @FXML
-    private Circle profileUserCircle;
+    private Label roleLabel;
+    @FXML
+    private Label nameLabel;
 
     @FXML
     private MenuButton facultyMenuButton;
     @FXML
+    private MenuButton departmentMenuButton;
+    @FXML
     private TextField searchField;
 
     @FXML
-    private Label nameLabel;
+    private MenuButton addNewAccountMenuButton;
+
+    @FXML
+    private Label selectedNameLabel;
     @FXML
     private Label userNameLabel;
     @FXML
@@ -46,7 +54,8 @@ public class AdminManageOfficerTeacherController {
     @FXML
     private Label departmentLabel;
     @FXML
-    private Label roleLabel;
+    private Label selectedRoleLabel;
+
 
     @FXML
     private TableView<User> officerTeacherTableView;
@@ -62,6 +71,8 @@ public class AdminManageOfficerTeacherController {
     TableColumn<User, String> departmentColumn;
 
     private UserList userList;
+    private Admin admin;
+    private AdminList adminList;
 
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
@@ -69,14 +80,24 @@ public class AdminManageOfficerTeacherController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
+        // find current user login and set the menu bar
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        admin = adminList.findAdminByUuid(userUuid);
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-        profileUserCircle.setFill(new ImagePattern(profile));
+        MenuUtil.setKULogo(KULogoView);
+        MenuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        MenuUtil.createContextMenu(circle);
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
@@ -89,9 +110,9 @@ public class AdminManageOfficerTeacherController {
 
         officerTeacherTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
-                nameLabel.setText(newValue.getName());
+                selectedNameLabel.setText(newValue.getName());
                 userNameLabel.setText(newValue.getUsername());
-                roleLabel.setText(newValue.getRole());
+                selectedRoleLabel.setText(newValue.getRole());
                 if(newValue instanceof Student) {
                     emailLabel.setText(((Student)newValue).getEmail());
                     Faculty faculty = facultyList.findFacultyByUuid(((Student)newValue).getFacultyUuid());
@@ -207,23 +228,22 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    private void handleSciFaculty() {
-        facultyMenuButton.setText("คณะวิทยาศาสตร์");
+    public void onButtonGoToEditOfficerTeacherPageClick() {
+        try {
+            FXRouter.goTo("admin-edit-officer-teacher");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
+//Navigation bar
     @FXML
-    private void handleVetFaculty() {
-        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
-    }
-
-    @FXML
-    private void handleEngFaculty() {
-        facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
-    }
-
-    @FXML
-    private void handleHumFaculty() {
-        facultyMenuButton.setText("คณะมนุษยศาสตร์");
+    public void onButtonSettingClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -271,30 +291,4 @@ public class AdminManageOfficerTeacherController {
         }
     }
 
-    @FXML
-    public void onButtonGoToAddOfficerTeacherPageClick() {
-        try {
-            FXRouter.goTo("admin-add-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonGoToEditOfficerTeacherPageClick() {
-        try {
-            FXRouter.goTo("admin-edit-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

@@ -83,7 +83,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="669.0" layoutY="372.0" text="ชื่อบัญชีผู้ใช้">
+      <Label layoutX="669.0" layoutY="369.0" text="ชื่อบัญชีผู้ใช้">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -108,7 +108,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="nameLabel" layoutX="773.0" layoutY="324.0" text="nameLabel">
+      <Label fx:id="selectedNameLabel" layoutX="773.0" layoutY="324.0" text="selectedNameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -118,7 +118,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="userNameLabel" layoutX="773.0" layoutY="372.0" text="userNameLabel">
+      <Label fx:id="userNameLabel" layoutX="773.0" layoutY="369.0" text="userNameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -128,7 +128,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="773.0" layoutY="544.0" text="roleLabel">
+      <Label fx:id="selectedRoleLabel" layoutX="773.0" layoutY="544.0" text="selectedRoleLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -145,7 +145,7 @@
       </Label>
       <Button layoutX="643.0" layoutY="634.0" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: #EE4549;" text="ระงับสิทธิ์การใช้งาน" textFill="WHITE">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Bold" size="15.0" />
          </font>
       </Button>
       <Circle fx:id="profileUserCircle" fill="WHITE" layoutX="794.0" layoutY="260.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" />
@@ -170,7 +170,7 @@
       </MenuButton>
       <Button layoutX="801.0" layoutY="633.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="150.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="คืนสิทธิ์การใช้งาน" textFill="WHITE">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Bold" size="15.0" />
          </font>
       </Button>
       <Label layoutX="63.0" layoutY="696.0" text="*โปรดเลือกข้อมูลในตารางเพื่อจัดการสิทธิ์" textFill="#818181">

@@ -93,17 +93,17 @@
          </font></TextField>
       <Button layoutX="625.0" layoutY="592.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="315.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Button>
       <Label layoutX="629.0" layoutY="241.0" prefHeight="51.0" prefWidth="297.0" style="-fx-alignment: center;" text="แก้ไขข้อมูลสาขา" textAlignment="CENTER" textFill="#1e6f69">
          <font>
-            <Font name="Sarabun Regular" size="28.0" />
+            <Font name="Sarabun Bold" size="25.0" />
          </font>
       </Label>
       <Button layoutX="406.0" layoutY="182.0" mnemonicParsing="false" onAction="#onAddNewDepartmentClick" prefHeight="42.0" prefWidth="161.0" style="-fx-background-radius: 20; -fx-background-color: #9747ff;" text="+เพิ่มภาควิชา" textFill="WHITE">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Button>
       <Label layoutX="96.0" layoutY="669.0" text="*โปรดเลือกข้อมูลในตารางเพื่อแก้ไข" textFill="#818181">
