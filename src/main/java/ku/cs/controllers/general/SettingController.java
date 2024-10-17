@@ -174,6 +174,10 @@ public class SettingController {
             return;
         }
 
+        if (oldPassword.equals(newPassword)) {
+            alert.showAlert("Error", "กรุณากำหนดรหัสผ่านใหม่ที่แตกต่างจากรหัสผ่านเดิม");
+        }
+
         user.setPassword(newPassword);
         userList.writeUser(userList);
 
