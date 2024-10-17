@@ -30,6 +30,15 @@ public class FacultyList {
         return null;
     }
 
+    public Faculty findFacultyByName(String name) {
+        for (Faculty faculty : faculties) {
+            if (faculty.isFacultyName(name)) {
+                return faculty;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Faculty> getFaculties() {
         return faculties;
     }

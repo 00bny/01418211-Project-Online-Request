@@ -19,7 +19,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="440.0" mnemonicParsing="false" onAction="#onButtonAddDepartmentClick" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #076156;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
+      <Button layoutX="440.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #076156;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -91,7 +91,7 @@
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font></TextField>
-      <Button layoutX="625.0" layoutY="592.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="315.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
+      <Button fx:id="saveButton" layoutX="625.0" layoutY="592.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="315.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="บันทึก" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
