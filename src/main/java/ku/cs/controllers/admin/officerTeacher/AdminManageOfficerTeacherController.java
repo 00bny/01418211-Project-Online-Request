@@ -82,6 +82,8 @@ public class AdminManageOfficerTeacherController {
 
     private UUID userUuid;
 
+    private String selectedFaculty = "";
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -140,7 +142,7 @@ public class AdminManageOfficerTeacherController {
             }
         });
 
-        searchFilterByFacultyMenuButton(facultyList);
+//        searchFilterByFacultyMenuButton(facultyList);
     }
 
     private void showTable(UserList userList) {
@@ -199,7 +201,108 @@ public class AdminManageOfficerTeacherController {
                 allUsers.stream().filter(user -> !user.getRole().equals("นักศึกษา") && !user.getRole().equals("ผู้ดูแลระบบ")).toList()
         );
 
+//        if (filterByFacultyMenuButton.getText().equals("คณะ")) {
+//            observableUsers.addAll(userList.getUsers());
+//        }
+//        else {
+//            String facultyName = selectedFaculty;  // ใช้ selectedFaculty ซึ่งอัปเดตไว้แล้ว
+//            for (User user : userList.getUsers()) {
+//                String userFaculty = "";  // ประกาศตัวแปรเพื่อเก็บคณะของผู้ใช้แต่ละคน
+//                if (user instanceof Student) {
+//                    userFaculty = facultyList.findFacultyByUuid(((Student) user).getFacultyUuid()).getFacultyName();
+//                } else if (user instanceof Advisor) {
+//                    userFaculty = facultyList.findFacultyByUuid(((Advisor) user).getFacultyUuid()).getFacultyName();
+//                } else if (user instanceof DepartmentOfficer) {
+//                    userFaculty = facultyList.findFacultyByUuid(((DepartmentOfficer) user).getFacultyUuid()).getFacultyName();
+//                } else if (user instanceof FacultyOfficer) {
+//                    userFaculty = facultyList.findFacultyByUuid(((FacultyOfficer) user).getFacultyUuid()).getFacultyName();
+//                }
+//
+//                if (userFaculty.equals(facultyName)) {
+//                    observableUsers.add(user);
+//                }
+//            }
+//        }
+
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
+
+        departmentMenuButton.setDisable(true);
+        filterByFacultyMenuButton.getItems().clear();
+
+        for (Faculty faculty : facultyList.getFaculties()) {
+            String shownFacultyName = faculty.getFacultyName();
+            MenuItem menuItem = new MenuItem(shownFacultyName);
+
+            menuItem.setOnAction(fac -> {
+                filterByFacultyMenuButton.setText(shownFacultyName);
+
+                departmentMenuButton.setText("ภาควิชา");
+                departmentMenuButton.setDisable(false);
+                departmentMenuButton.getItems().clear();
+
+                MenuItem allItemDec = new MenuItem("ทั้งหมด");
+                allItemDec.setOnAction(all -> {
+                    filteredData.setPredicate(user -> {
+                        if (user instanceof Advisor) {
+                            Advisor advisor = (Advisor) user;
+                            return advisor.getFacultyUuid().equals(faculty.getFacultyUuid());
+                        }
+                        if (user instanceof FacultyOfficer) {
+                            FacultyOfficer facultyOfficer = (FacultyOfficer) user;
+                            return facultyOfficer.getFacultyUuid().equals(faculty.getFacultyUuid());
+                        }
+                        return false;
+                    });
+                    departmentMenuButton.setText("ทั้งหมด");
+                    officerTeacherTableView.refresh();
+                });
+                departmentMenuButton.getItems().add(allItemDec);
+
+                for (Department department : departmentList.getDepartments()) {
+                    if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        String shownDepartmentName = department.getDepartmentName();
+                        MenuItem menuItemDep = new MenuItem(shownDepartmentName);
+
+                        menuItemDep.setOnAction(dep -> {
+                            departmentMenuButton.setText(shownDepartmentName);
+                            filteredData.setPredicate(user -> {
+                                if (user instanceof Advisor) {
+                                    Advisor advisor = (Advisor) user;
+                                    return advisor.getDepartmentUuid().equals(department.getDepartmentUuid());
+                                }
+                                return false;
+                            });
+                            officerTeacherTableView.refresh();
+                        });
+                        departmentMenuButton.getItems().add(menuItemDep);
+                    }
+                }
+
+                filteredData.setPredicate(user -> {
+                    if (user instanceof Advisor) {
+                        Advisor advisor = (Advisor) user;
+                        return advisor.getFacultyUuid().equals(faculty.getFacultyUuid());
+                    }
+                    if (user instanceof FacultyOfficer) {
+                        FacultyOfficer facultyOfficer = (FacultyOfficer) user;
+                        return facultyOfficer.getFacultyUuid().equals(faculty.getFacultyUuid());
+                    }
+                    return false;
+                });
+                officerTeacherTableView.refresh();
+            });
+
+            filterByFacultyMenuButton.getItems().add(menuItem);
+        }
+
+        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        allItemFac.setOnAction(all -> {
+            departmentMenuButton.setDisable(true);
+            filterByFacultyMenuButton.setText("ทั้งหมด");
+            filteredData.setPredicate(user -> true);
+            officerTeacherTableView.refresh();
+        });
+        filterByFacultyMenuButton.getItems().add(allItemFac);
 
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredData.setPredicate(user -> {
@@ -226,6 +329,7 @@ public class AdminManageOfficerTeacherController {
 
         sortedData.comparatorProperty().bind(officerTeacherTableView.comparatorProperty());
 
+        officerTeacherTableView.getItems().clear();
         officerTeacherTableView.setItems(sortedData);
     }
 
@@ -234,7 +338,11 @@ public class AdminManageOfficerTeacherController {
         for (Faculty faculty : facultyList.getFaculties()) {
             String shownFacultyName = faculty.getFacultyName();
             MenuItem menuItem = new MenuItem(shownFacultyName);
-            menuItem.setOnAction(e -> filterByFacultyMenuButton.setText(shownFacultyName));
+            menuItem.setOnAction(e -> {
+                filterByFacultyMenuButton.setText(shownFacultyName);
+                selectedFaculty = shownFacultyName; // อัปเดตคณะที่ถูกเลือก
+                officerTeacherTableView.refresh();  // รีเฟรชตารางเพื่อตรวจสอบการกรองข้อมูลใหม่
+            });
             filterByFacultyMenuButton.getItems().add(menuItem);
         }
     }
