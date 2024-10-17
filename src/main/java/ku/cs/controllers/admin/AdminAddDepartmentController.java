@@ -184,14 +184,4 @@ public class AdminAddDepartmentController {
         }
     }
 
-    @FXML
-    public void onAddNewDepartmentClick() {
-        try {
-            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
-            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-department.fxml")));
-            alert.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }
