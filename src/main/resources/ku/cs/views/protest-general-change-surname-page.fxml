@@ -13,12 +13,7 @@
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.advisor.ProtestGeneralChangeSurnameController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-      <Button layoutX="98.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1E6F69;" text="รายชื่อนิสิต" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Button>
-      <Button layoutX="209.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายละเอียดคำร้อง" textFill="WHITE">
+      <Button layoutX="98.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #1e6f69;" text="รายชื่อนิสิต" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -151,32 +146,42 @@
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="100.0" text="ชื่อสกุลเดิม" textFill="#4c7b6f">
+                  <Label layoutX="25.0" layoutY="100.0" text="จาก" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="130.0" layoutY="100.0" text="generaloldchangefirstnameLabel " textFill="#4c7b6f">
+                  <Label fx:id="generalOldChangeThaiSurnameLabel" layoutX="80.0" layoutY="100.0" text="generalOldChangeThaiSurnameLabel" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="140.0" text="ชื่อสกุลใหม่" textFill="#4c7b6f">
+                  <Label layoutX="25.0" layoutY="140.0" text="เป็น" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="130.0" layoutY="140.0" text="generalnewchangefirstnameLabel" textFill="#4c7b6f">
+                  <Label fx:id="generalNewChangeThaiSurnameLabel" layoutX="80.0" layoutY="140.0" text="generalNewChangeThaiSurnameLabel" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="180.0" text="แสดงใบเปลี่ยนชื่อสกุล" textFill="#4c7b6f">
+                  <Label layoutX="25.0" layoutY="180.0" text="from" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="220.0" layoutY="180.0" text="generalchangelastnameLabel " textFill="#4c7b6f">
+                  <Label fx:id="generalOldChangeEngSurnameLabel" layoutX="80.0" layoutY="180.0" text="generalOldChangeEngSurnameLabel" textFill="#4c7b6f">
+                     <font>
+                        <Font name="Sarabun Regular" size="20.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="25.0" layoutY="220.0" text="to" textFill="#4c7b6f">
+                     <font>
+                        <Font name="Sarabun Regular" size="20.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="generalNewChangeEngSurnameLabel" layoutX="80.0" layoutY="220.0" text="generalNewChangeEngSurnameLabel" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
@@ -191,5 +196,10 @@
             <Font size="20.0" />
          </font>
       </Label>
+      <Button layoutX="228.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายการคำร้อง" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
    </children>
 </AnchorPane>

@@ -66,7 +66,6 @@ public class ProtestApproveController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        student = (Student) FXRouter.getData();
         showStudent(student);
     }
 

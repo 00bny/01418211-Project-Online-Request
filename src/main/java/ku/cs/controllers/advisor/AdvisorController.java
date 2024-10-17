@@ -136,9 +136,9 @@ public class AdvisorController {
         });
 
         // Bind the filtered list to the TableView
-        studentsTableView.setItems(filteredList);
+//        studentsTableView.setItems(filteredList);
         studentsTableView.getItems().clear();
-        studentsTableView.getItems().addAll(studentList.getStudents());
+        studentsTableView.getItems().addAll(filteredList);
     }
 
     @FXML
@@ -153,7 +153,16 @@ public class AdvisorController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

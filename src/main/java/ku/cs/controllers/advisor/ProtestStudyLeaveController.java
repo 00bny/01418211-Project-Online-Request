@@ -2,10 +2,14 @@ package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.controllers.student.LeaveOfAbsenceRequestDetailController;
 import ku.cs.models.*;
 import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
@@ -32,6 +36,8 @@ public class ProtestStudyLeaveController {
     private RequestList requestList;
 
     private UUID userUuid;
+    private UUID requestUuid;
+    private UUID studentUuid;
 
     private Request request;
     private Student student;
@@ -45,6 +51,19 @@ public class ProtestStudyLeaveController {
     @FXML private Label requestDateLabel;
     @FXML private Label requestTimeLabel;
     @FXML private Label requestStatusLabel;
+
+    @FXML private Label studentLeaveReasonLabel;
+    @FXML private Label studentLeaveNumLabel;
+    @FXML private Label studentLeaveFirstSemesterLabel;
+    @FXML private Label studentLeaveFirstYearLabel;
+    @FXML private Label studentLeaveLastSemesterLabel;
+    @FXML private Label studentLeaveLastYearLabel;
+    @FXML private Label studentLeaveRegisterSemesterLabel;
+    @FXML private Label studentLeaveRegisterYearLabel;
+
+    @FXML private TableView<LeaveOfAbsenceRequestCourse> courseTableView;
+    @FXML TableColumn<LeaveOfAbsenceRequestCourse, String> courseCodeColumn;
+    @FXML TableColumn<LeaveOfAbsenceRequestCourse, String> lecturerColumn;
 
     @FXML
     private void initialize() {
@@ -63,19 +82,25 @@ public class ProtestStudyLeaveController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        requestList = new RequestList();
+        requestList.readRequest();
+
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        Object routerData = FXRouter.getData();
-
-        if (routerData instanceof UUID) {
-            UUID studentUuid = (UUID) routerData;
-
-            student = studentList.findStudentByUuid(studentUuid);
-            if (student != null) {
-                showStudent(student);
-            }
+        if(passData.getData() instanceof UUID) {
+            requestUuid = (UUID)passData.getData();
         }
+
+        if(passData.getSecondData() instanceof UUID) {
+            studentUuid = (UUID)passData.getSecondData();
+        }
+
+        request = requestList.findRequestByUuid(requestUuid);
+        showRequest(request);
+
+        student = studentList.findStudentByUuid(studentUuid);
+        showStudent(request);
     }
 
     @FXML
@@ -96,7 +121,66 @@ public class ProtestStudyLeaveController {
         }
     }
 
-    public void showStudent(Student student) {
+    @FXML
+    public void onBackToAdviserPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void showRequest(Request request) {
+        String dateTime = request.getDate(); // Get the full date-time string
+        String[] parts = dateTime.split("T"); // Split the string into date and time components
+
+        if (parts.length == 2) {
+            String date = parts[0];  // Extract the date part
+            String time = parts[1];  // Extract the time part
+
+            // Set the date and time to the respective labels
+            requestDateLabel.setText(date);
+            requestTimeLabel.setText(time);
+        } else {
+            // Handle the case where the date and time format might not be correct
+            requestDateLabel.setText("Invalid date");
+            requestTimeLabel.setText("Invalid time");
+        }
+        requestStatusLabel.setText(request.getStatus());
+        studentLeaveReasonLabel.setText(((LeaveOfAbsenceRequest)request).getReason());
+        studentLeaveNumLabel.setText(((LeaveOfAbsenceRequest)request).getNumSemester());
+        studentLeaveFirstSemesterLabel.setText(((LeaveOfAbsenceRequest)request).getFromSemester());
+        studentLeaveFirstYearLabel.setText(((LeaveOfAbsenceRequest)request).getFromYear());
+        studentLeaveLastSemesterLabel.setText(((LeaveOfAbsenceRequest)request).getToSemester());
+        studentLeaveLastYearLabel.setText(((LeaveOfAbsenceRequest)request).getToYear());
+        studentLeaveRegisterSemesterLabel.setText(((LeaveOfAbsenceRequest)request).getPresentSemester());
+        studentLeaveRegisterYearLabel.setText(((LeaveOfAbsenceRequest)request).getPresentYear());
+
+        showCourseTableView(request);
+    }
+
+    public void showStudent(Request request) {
+        studentUuid = request.getStudentUuid();
+        Student student = studentList.findStudentByUuid(studentUuid);
+
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
 
@@ -107,5 +191,13 @@ public class ProtestStudyLeaveController {
         studentdepartmentLabel.setText(department.getDepartmentName());
 
         studentemailLabel.setText(student.getEmail());
+    }
+
+    public void showCourseTableView(Request request) {
+        courseCodeColumn.setCellValueFactory(new PropertyValueFactory<>("courseCode"));
+        lecturerColumn.setCellValueFactory(new PropertyValueFactory<>("lecturer"));
+
+        courseTableView.getItems().clear();
+        courseTableView.getItems().addAll(((LeaveOfAbsenceRequest)request).getCourses().getLeaveOfAbsenceRequestCourses());
     }
 }

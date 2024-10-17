@@ -15,6 +15,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class ProtestRejectController {
     @FXML
@@ -48,6 +49,8 @@ public class ProtestRejectController {
     @FXML private Label studentdepartmentLabel;
     @FXML private Label studentemailLabel;
 
+    private UUID userUuid;
+
     @FXML
     private void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -73,6 +76,15 @@ public class ProtestRejectController {
     public void onBackToAdviserPageButtonClick() {
         try {
             FXRouter.goTo("advisor-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

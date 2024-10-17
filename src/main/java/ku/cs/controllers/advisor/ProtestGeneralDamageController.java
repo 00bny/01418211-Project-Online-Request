@@ -32,6 +32,8 @@ public class ProtestGeneralDamageController {
     private RequestList requestList;
 
     private UUID userUuid;
+    private UUID requestUuid;
+    private UUID studentUuid;
 
     private Request request;
     private Student student;
@@ -63,19 +65,27 @@ public class ProtestGeneralDamageController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        requestList = new RequestList();
+        requestList.readRequest();
+
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        Object routerData = FXRouter.getData();
-
-        if (routerData instanceof UUID) {
-            UUID studentUuid = (UUID) routerData;
-
-            student = studentList.findStudentByUuid(studentUuid);
-            if (student != null) {
-                showStudent(student);
-            }
+        if(passData.getData() instanceof UUID) {
+            requestUuid = (UUID)passData.getData();
         }
+
+        if(passData.getSecondData() instanceof UUID) {
+            studentUuid = (UUID)passData.getSecondData();
+        }
+
+        request = requestList.findRequestByUuid(requestUuid);
+        showRequest(request);
+
+        System.out.println(studentUuid);
+        student = studentList.findStudentByUuid(studentUuid);
+        System.out.println(student);
+        showStudent(request);
     }
 
     @FXML
@@ -96,7 +106,29 @@ public class ProtestGeneralDamageController {
         }
     }
 
-    public void showStudent(Student student) {
+    public void showRequest(Request request) {
+        String dateTime = request.getDate(); // Get the full date-time string
+        String[] parts = dateTime.split("T"); // Split the string into date and time components
+
+        if (parts.length == 2) {
+            String date = parts[0];  // Extract the date part
+            String time = parts[1];  // Extract the time part
+
+            // Set the date and time to the respective labels
+            requestDateLabel.setText(date);
+            requestTimeLabel.setText(time);
+        } else {
+            // Handle the case where the date and time format might not be correct
+            requestDateLabel.setText("Invalid date");
+            requestTimeLabel.setText("Invalid time");
+        }
+        requestStatusLabel.setText(request.getStatus());
+    }
+
+    public void showStudent(Request request) {
+        studentUuid = request.getStudentUuid();
+        Student student = studentList.findStudentByUuid(studentUuid);
+
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
 

@@ -29,11 +29,6 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="209.0" layoutY="-2.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #1E6F69;" text="รายละเอียดคำร้อง" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
       <Label layoutX="843.0" layoutY="10.0" text=" nameLabel" textFill="WHITE">
          <font>
@@ -66,5 +61,10 @@
             <Font name="Sarabun SemiBold" size="24.0" />
          </font>
       </Label>
+      <Button layoutX="208.0" layoutY="-2.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1e6f69;" text="รายการคำร้อง" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>

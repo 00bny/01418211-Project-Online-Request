@@ -33,10 +33,6 @@ module ku.cs {
     opens ku.cs.controllers.facultyOfficer.requestDetail to javafx.fxml;
     exports ku.cs.controllers.departmentOfficer.manageStudent;
     opens ku.cs.controllers.departmentOfficer.manageStudent to javafx.fxml;
-    exports ku.cs.controllers.admin.department;
-    opens ku.cs.controllers.admin.department to javafx.fxml;
-    exports ku.cs.controllers.admin.faculty;
-    opens ku.cs.controllers.admin.faculty to javafx.fxml;
     exports ku.cs.controllers.admin.officerTeacher;
     opens ku.cs.controllers.admin.officerTeacher to javafx.fxml;
 
