@@ -64,9 +64,8 @@ public class ChangeNameRequestDetailController {
     private RequestList requestList;
     private ChangeNameRequestList changeNameRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ChangeNameRequestListFileDatasource changeNameRequestListDatasource;
 
     @FXML
     public void initialize() {

@@ -52,11 +52,11 @@ public class ResignRequestController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<AdvisorList> advisorListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private AdvisorListFileDatasource advisorListDatasource;
+    private ResignRequestListDatasource resignRequestListDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert errorAlert;
 

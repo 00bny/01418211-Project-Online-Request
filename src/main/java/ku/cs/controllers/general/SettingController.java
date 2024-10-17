@@ -117,8 +117,8 @@ public class SettingController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert alert;
 

@@ -63,9 +63,8 @@ public class ResignRequestDetailController {
     private RequestList requestList;
     private ResignRequestList resignRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ResignRequestListDatasource resignRequestListDatasource;
 
     @FXML
     public void initialize() {

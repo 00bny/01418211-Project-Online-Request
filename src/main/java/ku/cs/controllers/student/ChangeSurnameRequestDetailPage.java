@@ -63,9 +63,8 @@ public class ChangeSurnameRequestDetailPage {
     private RequestList requestList;
     private ChangeSurnameRequestList changeSurnameRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ChangeSurnameRequestListFileDatasource changeSurnameRequestListDatasource;
 
     @FXML
     public void initialize() {

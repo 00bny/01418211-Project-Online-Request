@@ -33,7 +33,7 @@ public class CreateRequestController {
 
     private StudentList studentList;
 
-    private Datasource<StudentList> studentListDatasource;
+    private StudentListFileDatasource studentListDatasource;
 
     private CustomAlert errorAlert;
 
