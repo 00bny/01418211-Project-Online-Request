@@ -54,27 +54,27 @@
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <Label layoutX="88.0" layoutY="227.0" text="แก้ไขข้อมูลบัญชีผู้ใช้งาน" textFill="#3995db">
+      <Label layoutX="165.0" layoutY="226.0" text="แก้ไขข้อมูล" textFill="#3995db">
          <font>
             <Font name="Sarabun Regular" size="28.0" />
          </font>
       </Label>
-      <Label layoutX="425.0" layoutY="232.0" text="ชื่อ">
+      <Label layoutX="425.0" layoutY="211.0" text="ชื่อ">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="700.0" layoutY="231.0" text="นามสกุล">
+      <Label layoutX="700.0" layoutY="210.0" text="นามสกุล">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="425.0" layoutY="358.0" text="รหัสประจำตัว">
+      <Label layoutX="425.0" layoutY="398.0" text="รหัสประจำตัว">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="700.0" layoutY="356.0" text="บทบาท">
+      <Label layoutX="700.0" layoutY="396.0" text="บทบาท">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -89,33 +89,28 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="153.0" layoutY="429.0" text="ชื่อบัญชีผู้ใช้งาน">
-         <font>
-            <Font name="Sarabun Regular" size="20.0" />
-         </font>
-      </Label>
-      <Button layoutX="182.0" layoutY="530.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
+      <Button layoutX="785.0" layoutY="653.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
       <Circle fx:id="profileOldUserCircle" fill="WHITE" layoutX="220.0" layoutY="353.0" radius="62.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <TextField layoutX="424.0" layoutY="276.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขชื่อ" style="-fx-background-radius: 20;">
+      <TextField layoutX="424.0" layoutY="255.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขชื่อ" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField layoutX="700.0" layoutY="275.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขนามสกุล" style="-fx-background-radius: 20;">
+      <TextField layoutX="700.0" layoutY="254.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขนามสกุล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField layoutX="700.0" layoutY="402.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขบทบาท" style="-fx-background-radius: 20;">
+      <TextField layoutX="700.0" layoutY="442.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขบทบาท" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField layoutX="425.0" layoutY="404.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
+      <TextField layoutX="425.0" layoutY="444.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -135,7 +130,22 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <TextField layoutX="111.0" layoutY="473.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขชื่อผู้ใช้งาน" style="-fx-background-radius: 20;">
+      <Label layoutX="424.0" layoutY="303.0" text="ชื่อบัญชีผู้ใช้งาน">
+         <font>
+            <Font name="Sarabun Regular" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="699.0" layoutY="301.0" text="อีเมล">
+         <font>
+            <Font name="Sarabun Regular" size="20.0" />
+         </font>
+      </Label>
+      <TextField layoutX="699.0" layoutY="347.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขบทบาท" style="-fx-background-radius: 20;">
+         <font>
+            <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </TextField>
+      <TextField layoutX="424.0" layoutY="349.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

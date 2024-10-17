@@ -89,6 +89,7 @@ public class AdminManageOfficerTeacherController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
+
 //        // find current user login and set the menu bar
 //        PassData passData = (PassData) FXRouter.getData();
 //        userUuid = passData.getUserUuid();
@@ -139,6 +140,8 @@ public class AdminManageOfficerTeacherController {
                 }
             }
         });
+
+        setupAddNewAccountMenuButton();
     }
 
     private void showTable(UserList userList) {
@@ -306,6 +309,38 @@ public class AdminManageOfficerTeacherController {
         officerTeacherTableView.setItems(sortedData);
     }
 
+    private void setupAddNewAccountMenuButton() {
+        MenuItem addTeacherItem = new MenuItem("อาจารย์");
+        MenuItem addFacultyOfficerItem = new MenuItem("เจ้าหน้าที่คณะ");
+        MenuItem addDepartmentOfficerItem = new MenuItem("เจ้าหน้าที่สาขา");
+
+        addTeacherItem.setOnAction(event -> {
+            try {
+                FXRouter.goTo("admin-add-teacher");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        addFacultyOfficerItem.setOnAction(event -> {
+            try {
+                FXRouter.goTo("admin-add-faculty-officer");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        addDepartmentOfficerItem.setOnAction(event -> {
+            try {
+                FXRouter.goTo("admin-add-officer-teacher");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        addNewAccountMenuButton.getItems().addAll(addTeacherItem, addFacultyOfficerItem, addDepartmentOfficerItem);
+    }
+
     @FXML
     public void onButtonGoToEditOfficerTeacherPageClick() {
         try {
@@ -315,7 +350,7 @@ public class AdminManageOfficerTeacherController {
         }
     }
 
-//Navigation bar
+    //Navigation bar
     @FXML
     public void onButtonSettingClick() {
         try {
@@ -344,7 +379,7 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    public void onButtonAddFacultyClick() {
+    public void onButtonManageFacultyClick() {
         try {
             FXRouter.goTo("admin-add-faculty");
         } catch (IOException e) {
@@ -353,7 +388,7 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    public void onButtonAddDepartmentClick() {
+    public void onButtonManageDepartmentClick() {
         try {
             FXRouter.goTo("admin-add-department");
         } catch (IOException e) {

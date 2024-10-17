@@ -22,7 +22,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="440.0" mnemonicParsing="false" onAction="#onButtonAddDepartmentClick" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
+      <Button layoutX="440.0" mnemonicParsing="false" onAction="#onButtonManageDepartmentClick" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -32,7 +32,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="307.0" mnemonicParsing="false" onAction="#onButtonAddFacultyClick" prefHeight="80.0" prefWidth="133.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลคณะ" textFill="WHITE">
+      <Button layoutX="307.0" mnemonicParsing="false" onAction="#onButtonManageFacultyClick" prefHeight="80.0" prefWidth="133.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลคณะ" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -78,7 +78,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="666.0" layoutY="434.0" text="อีเมลล์">
+      <Label layoutX="666.0" layoutY="434.0" text="อีเมล">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -159,11 +159,6 @@
          </font>
       </Label>
       <MenuButton fx:id="addNewAccountMenuButton" layoutX="797.0" layoutY="139.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="161.0" style="-fx-background-radius: 20; -fx-background-color: #9747FF;" text="+ เพิ่มบัญชี" textFill="WHITE">
-         <items>
-            <MenuItem mnemonicParsing="false" text="อาจารย์" />
-            <MenuItem mnemonicParsing="false" text="เจ้าหน้าที่คณะ" />
-            <MenuItem mnemonicParsing="false" text="เจ้าหน้าที่ภาควิชา" />
-         </items>
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
