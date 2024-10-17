@@ -124,7 +124,8 @@ public class SettingController {
 
     @FXML
     public void initialize() {
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        File profilePictureFile = new File("data/image/ku-white-logo.png");
+        Image logo = new Image(profilePictureFile.toURI().toString());
         KULogoView.setImage(logo);
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
