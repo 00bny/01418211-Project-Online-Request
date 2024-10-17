@@ -54,9 +54,8 @@ public class OtherRequestDetailController {
     private RequestList requestList;
     private OtherRequestList otherRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<OtherRequestList> otherRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private OtherRequestListFileDatasource otherRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -77,10 +76,6 @@ public class OtherRequestDetailController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();

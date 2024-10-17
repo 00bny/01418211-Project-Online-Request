@@ -1,10 +1,12 @@
 package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import ku.cs.models.PassData;
 import ku.cs.models.User;
 import ku.cs.models.UserList;
@@ -44,6 +46,18 @@ public class LoginController {
 
         errorUsernameLabel.setText("");
         errorPasswordLabel.setText("");
+
+        usernameTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onLoginButtonClick();
+            }
+        });
+
+        passwordTextField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                onLoginButtonClick();
+            }
+        });
     }
 
     @FXML
@@ -56,7 +70,7 @@ public class LoginController {
     }
 
     @FXML
-    public void loginButton() {
+    public void onLoginButtonClick() {
         errorUsernameLabel.setText("");
         errorPasswordLabel.setText("");
 
@@ -67,6 +81,11 @@ public class LoginController {
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
+
+        if(username.isEmpty() || password.isEmpty()) {
+            errorUsernameLabel.setText("กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
 
         if (user != null) {
             if(user.getRole().equals("นักศึกษา")) {

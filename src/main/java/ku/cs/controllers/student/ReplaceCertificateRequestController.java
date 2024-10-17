@@ -55,11 +55,11 @@ public class ReplaceCertificateRequestController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<AdvisorList> advisorListDatasource;
-    private Datasource<ReplaceCertificateRequestList> replaceCertificateRequestListDatasource;
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private AdvisorListFileDatasource advisorListDatasource;
+    private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestListDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert errorAlert;
 
@@ -86,10 +86,6 @@ public class ReplaceCertificateRequestController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         replaceCertificateRequestListDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","replace-certificate-request.csv");
         replaceCertificateRequestList = replaceCertificateRequestListDatasource.readData();
@@ -155,7 +151,7 @@ public class ReplaceCertificateRequestController {
 
     public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String reason) {
         try {
-            File file = new File("data/request-pdf/General-Request.pdf");
+            File file = new File("data/font/THSarabunNew.ttf");
             PDDocument document = PDDocument.load(file);
 
             // Get the page you want to modify (0-based index)

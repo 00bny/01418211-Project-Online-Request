@@ -169,8 +169,8 @@ public class AdminAddFacultyController {
 
     @FXML
     public void onAddNewFacultyClick() {
-        Optional<Pair<String, String>> result = addDialog.showDialog(false);
-        result.ifPresent(c -> addNewFaculty(c.getKey(), c.getValue()));
+        Optional<DialogResult> result = addDialog.showDialog(false,false,null);
+        result.ifPresent(c -> addNewFaculty(c.getFirstText(), c.getSecondText()));
     }
 
     public void addNewFaculty(String facultyName, String facultyId) {

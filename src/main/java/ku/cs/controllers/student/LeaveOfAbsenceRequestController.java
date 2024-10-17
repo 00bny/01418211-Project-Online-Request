@@ -85,11 +85,11 @@ public class LeaveOfAbsenceRequestController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<AdvisorList> advisorListDatasource;
-    private Datasource<LeaveOfAbsenceRequestList> leaveOfAbsenceRequestListDatasource;
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private AdvisorListFileDatasource advisorListDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestListDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert errorAlert;
     private CustomDialog addDialog;
@@ -120,10 +120,6 @@ public class LeaveOfAbsenceRequestController {
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
 
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
-
         leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "leave-of-absence-request.csv");
         leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
@@ -138,12 +134,12 @@ public class LeaveOfAbsenceRequestController {
             row.setOnMouseClicked(event -> {
                 if (!row.isEmpty() && event.getClickCount() == 1) { // Single click
                     LeaveOfAbsenceRequestCourse selectedCourse = row.getItem();
-                    Optional<Pair<String, String>> result = changeDialog.showDialog(true);
+                    Optional<DialogResult> result = changeDialog.showDialog(true,false,null);
                     result.ifPresent(c -> {
-                        if (c.getKey().equals("DELETE") && c.getValue().equals("DELETE")) {
+                        if (c.getFirstText().equals("DELETE") && c.getSecondText().equals("DELETE")) {
                             deleteSubject(selectedCourse);
                         } else {
-                            changeSubject(selectedCourse, c.getKey(), c.getValue());
+                            changeSubject(selectedCourse, c.getFirstText(), c.getSecondText());
                         }
                     });
                     Platform.runLater(() -> {
@@ -224,8 +220,8 @@ public class LeaveOfAbsenceRequestController {
 
     @FXML
     public void onAddCourseButtonClick() {
-        Optional<Pair<String, String>> result = addDialog.showDialog(false);
-        result.ifPresent(c -> addSubject(c.getKey(), c.getValue()));
+        Optional<DialogResult> result = addDialog.showDialog(false,false,null);
+        result.ifPresent(c -> addSubject(c.getFirstText(), c.getSecondText()));
     }
 
     private void addSubject(String courseCode, String Lecturer) {
@@ -261,7 +257,7 @@ public class LeaveOfAbsenceRequestController {
             // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
-            File fontFile = new File("data/font/Sarabun-Regular.ttf");
+            File fontFile = new File("data/font/THSarabunNew.ttf");
             PDType0Font thaiFont = PDType0Font.load(document, fontFile);
 
             PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
@@ -405,8 +401,6 @@ public class LeaveOfAbsenceRequestController {
                 posY -= 22;
                 count = count+1;
             }
-
-            //NAMEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 
             contentStream.close();
 

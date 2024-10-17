@@ -33,7 +33,7 @@ public class CreateRequestController {
 
     private StudentList studentList;
 
-    private Datasource<StudentList> studentListDatasource;
+    private StudentListFileDatasource studentListDatasource;
 
     private CustomAlert errorAlert;
 
@@ -50,10 +50,6 @@ public class CreateRequestController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }

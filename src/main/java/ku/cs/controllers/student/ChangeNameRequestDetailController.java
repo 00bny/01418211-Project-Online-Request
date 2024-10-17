@@ -64,9 +64,8 @@ public class ChangeNameRequestDetailController {
     private RequestList requestList;
     private ChangeNameRequestList changeNameRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ChangeNameRequestListFileDatasource changeNameRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -88,10 +87,6 @@ public class ChangeNameRequestDetailController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();

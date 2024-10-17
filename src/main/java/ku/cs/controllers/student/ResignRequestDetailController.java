@@ -63,9 +63,8 @@ public class ResignRequestDetailController {
     private RequestList requestList;
     private ResignRequestList resignRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ResignRequestListDatasource resignRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -89,10 +88,6 @@ public class ResignRequestDetailController {
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
 
         requestList = new RequestList();
         requestList.readRequest();
