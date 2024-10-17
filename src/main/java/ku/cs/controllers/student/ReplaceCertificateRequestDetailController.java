@@ -78,10 +78,6 @@ public class ReplaceCertificateRequestDetailController {
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
 
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
-
         requestList = new RequestList();
         requestList.readRequest();
 

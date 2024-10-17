@@ -93,10 +93,6 @@ public class ChangeSurnameRequestController {
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
 
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
-
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
 
@@ -161,7 +157,7 @@ public class ChangeSurnameRequestController {
 
     public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
         try {
-            File file = new File("data/request-pdf/General-Request.pdf");
+            File file = new File("data/font/THSarabunNew.ttf");
             PDDocument document = PDDocument.load(file);
 
             // Get the page you want to modify (0-based index)

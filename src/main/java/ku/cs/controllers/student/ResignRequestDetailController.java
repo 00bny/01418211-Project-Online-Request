@@ -90,10 +90,6 @@ public class ResignRequestDetailController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
-
         requestList = new RequestList();
         requestList.readRequest();
 
