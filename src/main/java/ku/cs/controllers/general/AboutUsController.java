@@ -46,7 +46,7 @@ public class AboutUsController {
         File aomsinFile = new File("data/image/aomsin.jpg");
         Image aomsin =  new Image(aomsinFile.toURI().toString());
 
-        File mamilkFile = new File("data/image/aomsin.jpg");
+        File mamilkFile = new File("data/image/mamilk.jpg");
         Image mamilk  =  new Image(mamilkFile.toURI().toString());
 
         KULogoView.setImage(logo);

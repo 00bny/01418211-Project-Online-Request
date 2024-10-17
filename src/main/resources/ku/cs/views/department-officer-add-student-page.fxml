@@ -45,7 +45,7 @@
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="145.0" layoutY="310.0" text="อีเมลล์ของนิสิต" textAlignment="CENTER" textFill="#1e6f69">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="145.0" layoutY="310.0" text="อีเมลของนิสิต" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>
@@ -75,7 +75,7 @@
             <Font name="Sarabun Regular" size="14.0" />
          </font>
       </TextField>
-      <TextField fx:id="studentEmailTextField" layoutX="370.0" layoutY="310.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="28.0" prefWidth="500.0" promptText="กรุณากรอกอีเมลล์ของนิสิต">
+      <TextField fx:id="studentEmailTextField" layoutX="370.0" layoutY="310.0" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="28.0" prefWidth="500.0" promptText="กรุณากรอกอีเมลของนิสิต">
          <font>
             <Font name="Sarabun Regular" size="14.0" />
          </font>

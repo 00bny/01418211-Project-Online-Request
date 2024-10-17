@@ -124,7 +124,8 @@ public class SettingController {
 
     @FXML
     public void initialize() {
-        Image logo = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        File profilePictureFile = new File("data/image/ku-white-logo.png");
+        Image logo = new Image(profilePictureFile.toURI().toString());
         KULogoView.setImage(logo);
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -171,6 +172,10 @@ public class SettingController {
         if (!newPassword.equals(confirmNewPassword)) {
             alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
             return;
+        }
+
+        if (oldPassword.equals(newPassword)) {
+            alert.showAlert("Error", "กรุณากำหนดรหัสผ่านใหม่ที่แตกต่างจากรหัสผ่านเดิม");
         }
 
         user.setPassword(newPassword);
