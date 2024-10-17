@@ -69,9 +69,6 @@ public class ChangeSurnameRequestDetailPage {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
@@ -85,8 +82,10 @@ public class ChangeSurnameRequestDetailPage {
         }
         student = studentList.findStudentByUuid(userUuid);
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         String profilePicturePath = student.getProfile();
         CroppedImage croppedImageService = new CroppedImage();
@@ -112,15 +111,6 @@ public class ChangeSurnameRequestDetailPage {
         oldSurnameEngLabel.setText(changeSurnameRequest.getOldSurnameEng());
         newSurnameEngLabel.setText(changeSurnameRequest.getNewSurnameEng());
         secondStatusLabel.setText(changeSurnameRequest.getSecondStatus());
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML

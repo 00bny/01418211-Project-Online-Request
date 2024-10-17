@@ -118,17 +118,7 @@ public final class FXRouter {
 
     public static void back(Object data) throws IOException {
         if (!history.isEmpty()) {
-
             RouteScene previousRoute = history.pop();
-
-            //In case user click about us page
-            if(previousRoute.scenePath.equals("ku/cs/views/about-us-page.fxml")) {
-                if (!history.isEmpty()) {
-                    history.pop();
-                    previousRoute = history.pop();
-                }
-            }
-
             previousRoute.data = data;
             loadNewRoute(previousRoute);
         }

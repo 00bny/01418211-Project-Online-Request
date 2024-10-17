@@ -61,15 +61,10 @@ public class ReplaceCertificateRequestController {
     private Datasource<FacultyList> facultyDatasource;
     private Datasource<DepartmentList> departmentDatasource;
 
-
     private CustomAlert errorAlert;
-    private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentListDatasource.readData();
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -87,8 +82,10 @@ public class ReplaceCertificateRequestController {
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         String profilePicturePath = student.getProfile();
         CroppedImage croppedImageService = new CroppedImage();
@@ -101,18 +98,8 @@ public class ReplaceCertificateRequestController {
         damageButton.setToggleGroup(group);
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
     }
 
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @FXML
     public void onTrackRequestButtonClick() {
@@ -125,14 +112,16 @@ public class ReplaceCertificateRequestController {
 
     @FXML
     public void onBackButtonClick() {
-        Optional<ButtonType> result = confirmAlert.confirmAlert("Warning", "โปรดยืนยันว่าท่านต้องการออกจากระบบ หากท่านออกจากระบบ ใบคำร้องนี้จะไม่ถูกบันทึก");
-        if (result.get() == ButtonType.OK){
-            try {
-                FXRouter.goTo("create-request", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try {
+            FXRouter.goTo("create-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onClearButtonClick() {
+        group.selectToggle(null);
     }
 
     @FXML

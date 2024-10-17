@@ -10,6 +10,7 @@ import ku.cs.models.User;
 import ku.cs.models.UserList;
 import ku.cs.services.FXRouter;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -34,8 +35,9 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-logo-full.png").toString());
-        kuLogoView.setImage(image);
+        File profilePictureFile = new File("data/image/ku-logo-full.png");
+        Image logo = new Image(profilePictureFile.toURI().toString());
+        kuLogoView.setImage(logo);
 
         userList = new UserList();
         userList.readUser();

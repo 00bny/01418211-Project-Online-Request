@@ -5,23 +5,29 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import ku.cs.models.PassData;
 import ku.cs.models.User;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.UUID;
 
 public class MenuUtil {
-    // Utility class for all user to set KU logo, set user information, and create ContextMenu
+    UUID userUuid;
+
+    public MenuUtil(UUID userUuid) {
+        this.userUuid = userUuid;
+    }
 
     // Method to set KU logo in ImageView
-    public static void setKULogo(ImageView imageView) {
+    public void setKULogo(ImageView imageView) {
         File profilePictureFile = new File("data/image/ku-white-logo.png");
         Image logo = new Image(profilePictureFile.toURI().toString());
         imageView.setImage(logo);
     }
 
     // Method to set profile image, name, and role for the user
-    public static void setUserInfo(Circle circle, Label nameLabel, Label roleLabel, User user) {
+    public void setUserInfo(Circle circle, Label nameLabel, Label roleLabel, User user) {
         String profilePicturePath = user.getProfile();
         if (profilePicturePath != null && !profilePicturePath.isEmpty()) {
             try {
@@ -48,7 +54,7 @@ public class MenuUtil {
     }
 
     // Method to create, style, and attach the ContextMenu to a Circle
-    public static void createContextMenu(Circle circle) {
+    public void createContextMenu(Circle circle) {
         ContextMenu contextMenu = new ContextMenu();
 
         contextMenu.setStyle(
@@ -57,7 +63,8 @@ public class MenuUtil {
                         "-fx-border-radius: 15px; " +
                         "-fx-background-radius: 15px; " +
                         "-fx-padding: 10px; " +
-                        "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);"
+                        "-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);" +
+                        "-fx-font-family: Sarabun;"
         );
 
         // Add menu items
@@ -70,7 +77,7 @@ public class MenuUtil {
         // Define actions for each menu item
         setting.setOnAction(event -> {
             try {
-                FXRouter.goTo("setting");
+                FXRouter.goTo("setting", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -86,7 +93,7 @@ public class MenuUtil {
 
         about.setOnAction(event -> {
             try {
-                FXRouter.goTo("aboutus");
+                FXRouter.goTo("aboutus", new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -97,16 +104,18 @@ public class MenuUtil {
             circle.setStyle("-fx-stroke: white; -fx-stroke-width: 2;");
         });
 
-        circle.setOnMousePressed(event -> {
-            System.out.println("Mouse is pressing the circle!");
-            circle.setStyle("-fx-stroke: white; -fx-stroke-width: 2;");
+        circle.setOnMouseClicked(event -> {
+            // Show the context menu on single click
             contextMenu.show(circle, event.getScreenX(), event.getScreenY());
+            event.consume(); // Prevent further processing of the event
         });
 
         circle.setOnMouseExited(event -> {
-            System.out.println("Mouse left the circle!");
             circle.setStyle("");
-            contextMenu.hide();
+        });
+
+        contextMenu.setOnHidden(event -> {
+            circle.setStyle("");
         });
     }
 }

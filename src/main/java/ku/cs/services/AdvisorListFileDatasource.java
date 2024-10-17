@@ -78,11 +78,12 @@ public class AdvisorListFileDatasource implements Datasource<AdvisorList> {
                 String profile = data[5].trim();
                 String role = data[6].trim();
                 UUID uuid = UUID.fromString(data[7].trim());
-                UUID facultyUuid = UUID.fromString(data[8].trim());
-                UUID departmentUuid = UUID.fromString(data[9].trim());
-                String email = data[10].trim();
+                String id = data[8].trim();
+                UUID facultyUuid = UUID.fromString(data[9].trim());
+                UUID departmentUuid = UUID.fromString(data[10].trim());
+                String email = data[11].trim();
 
-                advisors.addNewAdvisor(username, password, name, date, status, profile, role, uuid, facultyUuid, departmentUuid, email);
+                advisors.addNewAdvisor(username, password, name, date, status, profile, role, uuid, id, facultyUuid, departmentUuid, email);
             }
 
         } catch (IOException e) {
@@ -115,7 +116,7 @@ public class AdvisorListFileDatasource implements Datasource<AdvisorList> {
         try {
             // สร้าง csv ของ Student และเขียนลงในไฟล์ทีละบรรทัด
             for (Advisor advisor : data.getAdvisors()) {
-                String line = advisor.getUsername() + "," + advisor.getPassword() + "," + advisor.getName() + "," + advisor.getDate() + "," + advisor.getStatus() + "," + advisor.getProfile() + "," + advisor.getRole()  + "," + advisor.getUuid() + "," + advisor.getFacultyUuid() + "," + advisor.getDepartmentUuid() + "," + advisor.getEmail();
+                String line = advisor.getUsername() + "," + advisor.getPassword() + "," + advisor.getName() + "," + advisor.getDate() + "," + advisor.getStatus() + "," + advisor.getProfile() + "," + advisor.getRole()  + "," + advisor.getUuid() + "," + advisor.getId() + "," + advisor.getFacultyUuid() + "," + advisor.getDepartmentUuid() + "," + advisor.getEmail();
                 buffer.append(line);
                 buffer.append("\n");
             }
