@@ -54,7 +54,7 @@
         </StackPane>
         <StackPane alignment="CENTER_RIGHT" layoutX="728.0" layoutY="30.0" prefHeight="26.0" prefWidth="200.0">
             <children>
-                <Label fx:id="r" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" text="roleLabel" textFill="#e9e9e9">
+                <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" text="roleLabel" textFill="#e9e9e9">
                     <font>
                         <Font name="Sarabun Regular" size="15.0" />
                     </font>
