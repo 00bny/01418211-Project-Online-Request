@@ -73,9 +73,6 @@ public class ProtestResignController {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(image);
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 

@@ -151,7 +151,7 @@
         </content>
       </ScrollPane>
       <TextArea fx:id="rejectTextArea" layoutX="372.0" layoutY="512.0" prefHeight="128.0" prefWidth="604.0" />
-      <Button layoutX="228.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายการคำร้อง" textFill="WHITE">
+      <Button layoutX="228.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายการคำร้อง" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>

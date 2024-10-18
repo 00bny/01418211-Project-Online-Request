@@ -1,7 +1,9 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -10,6 +12,8 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralLostController {
@@ -29,12 +33,14 @@ public class ProtestGeneralLostController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestDatasource;
 
     private AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private RequestList requestList;
+    private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
 
     private UUID userUuid;
     private UUID requestUuid;
@@ -43,6 +49,7 @@ public class ProtestGeneralLostController {
     private Advisor advisor;
     private Request request;
     private Student student;
+    private LeaveOfAbsenceRequest leaveOfAbsenceRequest;
 
     @FXML private Label studentnameLabel;
     @FXML private Label studentidLabel;
@@ -55,6 +62,10 @@ public class ProtestGeneralLostController {
     @FXML private Label requestStatusLabel;
 
     @FXML private Label generalDiplomacertificateLabel;
+
+    @FXML private TextArea rejectTextArea;
+
+    private CustomAlert errorAlert;
 
     @FXML
     private void initialize() {
@@ -73,8 +84,8 @@ public class ProtestGeneralLostController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        requestList = new RequestList();
-        requestList.readRequest();
+        leaveOfAbsenceRequestDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "replace-certificate-request");
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
@@ -94,15 +105,31 @@ public class ProtestGeneralLostController {
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
 
+        requestList = new RequestList();
+        requestList.readRequest();
+
         request = requestList.findRequestByUuid(requestUuid);
         showRequest(request);
 
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(request);
+
+        if(request instanceof LeaveOfAbsenceRequest) {
+            leaveOfAbsenceRequest = (LeaveOfAbsenceRequest) request;
+        }
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
     public void onApproveProtestButtonClick() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+//        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, null, leaveOfAbsenceRequest.getReason());
+//        leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
+
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid));
         } catch (IOException e) {
@@ -112,6 +139,21 @@ public class ProtestGeneralLostController {
 
     @FXML
     public void onRejectProtestButtonClick() {
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (rejectReason.isEmpty()) {
+            errorAlert.showAlert("Error", "กรุณากรอกเหตุผลที่ปฏิเสธก่อนปฏิเสธคำร้อง");
+            return;
+        }
+
+//        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, rejectReason, leaveOfAbsenceRequest.getReason());
+//        leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
+
         try {
             FXRouter.goTo("protest-reject-page", new PassData(userUuid));
         } catch (IOException e) {

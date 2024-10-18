@@ -92,17 +92,17 @@ public class AdvisorRequestListController {
                     try {
                         String requestType = selectedRequest.getType();
                         if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
-                            FXRouter.goTo("replace-certificate-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                            FXRouter.goTo("protest-general-lost-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
-                            FXRouter.goTo("change-name-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                            FXRouter.goTo("protest-general-change-name-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
-                            FXRouter.goTo("change-surname-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                            FXRouter.goTo("protest-general-change-surname-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
-                            FXRouter.goTo("other-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                            FXRouter.goTo("protest-general-others-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-                            FXRouter.goTo("leave-of-absence-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                            FXRouter.goTo("protest-student-leave-page", new PassData(userUuid,selectedRequest.getUuid()));
                         else if (requestType.equals("คำร้องขอลาออก"))
-                            FXRouter.goTo("resign-request-detail", new PassData(userUuid,selectedRequest.getUuid()));
+                            FXRouter.goTo("protest-resign-page", new PassData(userUuid,selectedRequest.getUuid()));
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -246,6 +246,15 @@ public class AdvisorRequestListController {
     public void onBackToAdviserPageButtonClick() {
         try {
             FXRouter.goTo("advisor-page",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

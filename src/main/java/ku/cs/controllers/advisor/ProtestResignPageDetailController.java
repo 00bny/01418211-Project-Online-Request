@@ -142,4 +142,22 @@ public class ProtestResignPageDetailController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    public void onBackToAdviserPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSeeStudentPersonalButtonClick() {
+        try {
+            FXRouter.goTo("student-personal", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

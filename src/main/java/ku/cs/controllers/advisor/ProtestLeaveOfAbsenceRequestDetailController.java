@@ -12,6 +12,7 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.UUID;
 
 public class ProtestLeaveOfAbsenceRequestDetailController {
@@ -74,17 +75,18 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
 
     private UUID userUuid;
 
-    private Advisor advisor;
+    private Student student;
     private Request request;
-   private LeaveOfAbsenceRequest leaveOfAbsenceRequest;
+    private LeaveOfAbsenceRequest LeaveOfAbsenceRequest;
 
     private AdvisorList advisorList;
+    private StudentList studentList;
     private RequestList requestList;
     private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
 
-    private Datasource<AdvisorList> advisorListDatasource;
-    Datasource<RequestList> requestListDatasource;
-    private Datasource<LeaveOfAbsenceRequestList> leaveOfAbsenceRequestListFileDatasource;
+    private AdvisorListFileDatasource advisorListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestListDatasource;
 
     @FXML
     public void initialize() {
@@ -94,56 +96,48 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         UUID requestUuid;
-
         if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
-
-        advisor = advisorList.findAdvisorByUuid(userUuid);
+        student = studentList.findStudentByUuid(userUuid);
 
         MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
         requestList.readRequest();
 
         request = requestList.findLatestRequestByUuid(requestUuid);
-        leaveOfAbsenceRequest = (LeaveOfAbsenceRequest) request;
+        LeaveOfAbsenceRequest = (LeaveOfAbsenceRequest) request;
 
-        leaveOfAbsenceRequestListFileDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
-        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListFileDatasource.readData();
+        leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
-        String[] parts = leaveOfAbsenceRequest.getDate().split("T");
+        String[] parts = LeaveOfAbsenceRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
-        statusLabel.setText(leaveOfAbsenceRequest.getStatus());
-        secondStatusLabel.setText(leaveOfAbsenceRequest.getSecondStatus());
-        reasonLabel.setText(leaveOfAbsenceRequest.getReason());
-        numSemesterLabel.setText(leaveOfAbsenceRequest.getNumSemester());
-        fromSemesterLabel.setText(leaveOfAbsenceRequest.getFromSemester());
-        fromYearLabel.setText(leaveOfAbsenceRequest.getFromYear());
-        toSemesterLabel.setText(leaveOfAbsenceRequest.getToSemester());
-        toYearLabel.setText(leaveOfAbsenceRequest.getToYear());
-        presentSemesterLabel.setText(leaveOfAbsenceRequest.getPresentSemester());
-        presentYearLabel.setText(leaveOfAbsenceRequest.getPresentYear());
+        statusLabel.setText(LeaveOfAbsenceRequest.getStatus());
+        secondStatusLabel.setText(LeaveOfAbsenceRequest.getSecondStatus());
+        reasonLabel.setText(LeaveOfAbsenceRequest.getReason());
+        numSemesterLabel.setText(LeaveOfAbsenceRequest.getNumSemester());
+        fromSemesterLabel.setText(LeaveOfAbsenceRequest.getFromSemester());
+        fromYearLabel.setText(LeaveOfAbsenceRequest.getFromYear());
+        toSemesterLabel.setText(LeaveOfAbsenceRequest.getToSemester());
+        toYearLabel.setText(LeaveOfAbsenceRequest.getToYear());
+        presentSemesterLabel.setText(LeaveOfAbsenceRequest.getPresentSemester());
+        presentYearLabel.setText(LeaveOfAbsenceRequest.getPresentYear());
         showTable();
 
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML
@@ -164,27 +158,18 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         }
     }
 
-    @FXML
-    public void onRequestListButtonClick() {
-        try {
-            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     private void showTable() {
         courseCodeColumn.setCellValueFactory(new PropertyValueFactory<>("courseCode"));
         lecturerColumn.setCellValueFactory(new PropertyValueFactory<>("lecturer"));
 
         courseTableView.getItems().clear();
-        courseTableView.getItems().addAll(leaveOfAbsenceRequest.getCourses().getLeaveOfAbsenceRequestCourses());
+        courseTableView.getItems().addAll(LeaveOfAbsenceRequest.getCourses().getLeaveOfAbsenceRequestCourses());
 
     }
 
     @FXML
     public void onPdfButtonClick() {
-        String pdfFilePath = "data/request-pdf/" + leaveOfAbsenceRequest.getUuid().toString() + ".pdf";
+        String pdfFilePath = "data/request-pdf/" + LeaveOfAbsenceRequest.getUuid().toString() + ".pdf";
         try {
             PdfReader pdfReader = new PdfReader();
             pdfReader.showPdf(pdfFilePath, 600, 800);

@@ -119,9 +119,9 @@ public class ProtestOtherDetailController {
     }
 
     @FXML
-    public void onBackButtonClick() {
+    public void onBackStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("track-request",new PassData(userUuid));
+            FXRouter.goTo("student-personal",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -143,6 +143,24 @@ public class ProtestOtherDetailController {
     public void onRequestListButtonClick() {
         try {
             FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onBackToAdviserPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSeeStudentPersonalButtonClick() {
+        try {
+            FXRouter.goTo("student-personal", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

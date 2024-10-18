@@ -2,6 +2,7 @@ package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -10,6 +11,8 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralChangeNameController {
@@ -29,12 +32,14 @@ public class ProtestGeneralChangeNameController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private ChangeNameRequestListFileDatasource changeNameRequestDatasource;
 
     private AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private RequestList requestList;
+    private ChangeNameRequestList changeNameRequestList;
 
     private UUID userUuid;
     private UUID requestUuid;
@@ -43,6 +48,7 @@ public class ProtestGeneralChangeNameController {
     private Advisor advisor;
     private Request request;
     private Student student;
+    private ChangeNameRequest changeNameRequest;
 
     @FXML private Label studentnameLabel;
     @FXML private Label studentidLabel;
@@ -58,6 +64,9 @@ public class ProtestGeneralChangeNameController {
     @FXML private Label generalNewChangeThaiNameLabel;
     @FXML private Label generalOldChangeEngNameLabel;
     @FXML private Label generalNewChangeEngNameLabel;
+
+    @FXML private TextArea rejectTextArea;
+    private CustomAlert errorAlert;
 
     @FXML
     private void initialize() {
@@ -106,6 +115,13 @@ public class ProtestGeneralChangeNameController {
 
     @FXML
     public void onApproveProtestButtonClick() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        changeNameRequestList.addNewChangeNameRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", changeNameRequest.getType(), changeNameRequest.getUuid(), changeNameRequest.getStudentUuid(), userUuid, null, changeNameRequest.getOldNameThai(), changeNameRequest.getNewNameThai(), changeNameRequest.getOldNameEng(), changeNameRequest.getNewNameEng());
+        changeNameRequestDatasource.writeData(changeNameRequestList);
+
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid));
         } catch (IOException e) {
@@ -115,6 +131,21 @@ public class ProtestGeneralChangeNameController {
 
     @FXML
     public void onRejectProtestButtonClick() {
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (rejectReason.isEmpty()) {
+            errorAlert.showAlert("Error", "กรุณากรอกเหตุผลที่ปฏิเสธก่อนปฏิเสธคำร้อง");
+            return;
+        }
+
+        changeNameRequestList.addNewChangeNameRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", changeNameRequest.getType(), changeNameRequest.getUuid(), changeNameRequest.getStudentUuid(), userUuid, rejectReason, changeNameRequest.getOldNameThai(), changeNameRequest.getNewNameThai(), changeNameRequest.getOldNameEng(), changeNameRequest.getNewNameEng());
+        changeNameRequestDatasource.writeData(changeNameRequestList);
+
         try {
             FXRouter.goTo("protest-reject-page", new PassData(userUuid));
         } catch (IOException e) {

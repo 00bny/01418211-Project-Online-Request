@@ -2,6 +2,7 @@ package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -10,6 +11,8 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralOthersController {
@@ -29,12 +32,14 @@ public class ProtestGeneralOthersController {
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private OtherRequestListFileDatasource otherRequestDatasource;
 
     private  AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private RequestList requestList;
+    private OtherRequestList otherRequestList;
 
     private UUID userUuid;
     private UUID requestUuid;
@@ -43,6 +48,7 @@ public class ProtestGeneralOthersController {
     private Advisor advisor;
     private Request request;
     private Student student;
+    private OtherRequest otherRequest;
 
     @FXML private Label studentnameLabel;
     @FXML private Label studentidLabel;
@@ -55,6 +61,10 @@ public class ProtestGeneralOthersController {
     @FXML private Label requestStatusLabel;
 
     @FXML private Label generalOthersLabel;
+
+    @FXML private TextArea rejectTextArea;
+
+    private CustomAlert errorAlert;
 
     @FXML
     private void initialize() {
@@ -72,6 +82,9 @@ public class ProtestGeneralOthersController {
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
+
+        otherRequestDatasource = new OtherRequestListFileDatasource("data", "request", "other-request.csv");
+        otherRequestList = otherRequestDatasource.readData();
 
         requestList = new RequestList();
         requestList.readRequest();
@@ -103,6 +116,13 @@ public class ProtestGeneralOthersController {
 
     @FXML
     public void onApproveProtestButtonClick() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        otherRequestList.addNewOtherRequest(formattedDateTime,  "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), userUuid, null, otherRequest.getReason());
+        otherRequestDatasource.writeData(otherRequestList);
+
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid));
         } catch (IOException e) {
@@ -112,6 +132,21 @@ public class ProtestGeneralOthersController {
 
     @FXML
     public void onRejectProtestButtonClick() {
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (rejectReason.isEmpty()) {
+            errorAlert.showAlert("Error", "กรุณากรอกเหตุผลที่ปฏิเสธก่อนปฏิเสธคำร้อง");
+            return;
+        }
+
+        otherRequestList.addNewOtherRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), userUuid, rejectReason, otherRequest.getReason());
+        otherRequestDatasource.writeData(otherRequestList);
+
         try {
             FXRouter.goTo("protest-reject-page", new PassData(userUuid));
         } catch (IOException e) {
