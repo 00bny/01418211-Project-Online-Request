@@ -143,7 +143,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Button layoutX="643.0" layoutY="634.0" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: #EE4549;" text="ระงับสิทธิ์การใช้งาน" textFill="WHITE">
+      <Button fx:id="blockButton" layoutX="643.0" layoutY="634.0" mnemonicParsing="false" style="-fx-background-radius: 20; -fx-background-color: #EE4549;" text="ระงับสิทธิ์การใช้งาน" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="15.0" />
          </font>
@@ -166,7 +166,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </MenuButton>
-      <Button layoutX="801.0" layoutY="633.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="150.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="คืนสิทธิ์การใช้งาน" textFill="WHITE">
+      <Button fx:id="unblockButton" layoutX="801.0" layoutY="633.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="150.0" style="-fx-background-radius: 20; -fx-background-color: #3BB537;" text="คืนสิทธิ์การใช้งาน" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="15.0" />
          </font>
