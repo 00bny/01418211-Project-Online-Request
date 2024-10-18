@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -37,7 +38,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <ImageView fx:id="KULogoImageView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
       <Label layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
@@ -48,15 +49,15 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="profileCircle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
       <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" onAction="#onButtonSettingClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="12.0" />
          </font>
       </Button>
-      <Label layoutX="165.0" layoutY="226.0" text="แก้ไขข้อมูล" textFill="#3995db">
+      <Label layoutX="165.0" layoutY="238.0" text="แก้ไขข้อมูล" textFill="#3995db">
          <font>
-            <Font name="Sarabun Regular" size="28.0" />
+            <Font name="Sarabun Bold" size="28.0" />
          </font>
       </Label>
       <Label layoutX="425.0" layoutY="211.0" text="ชื่อ">
@@ -89,38 +90,23 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Button layoutX="785.0" layoutY="653.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
+      <Button layoutX="847.0" layoutY="690.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Circle fx:id="profileOldUserCircle" fill="WHITE" layoutX="220.0" layoutY="353.0" radius="62.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <TextField layoutX="424.0" layoutY="255.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขชื่อ" style="-fx-background-radius: 20;">
+      <Circle fx:id="profileOldUserCircle" fill="WHITE" layoutX="232.0" layoutY="389.0" radius="86.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <TextField fx:id="nameField" layoutX="424.0" layoutY="255.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขชื่อ" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField layoutX="700.0" layoutY="254.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขนามสกุล" style="-fx-background-radius: 20;">
+      <TextField fx:id="surnameField" layoutX="700.0" layoutY="254.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขนามสกุล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField layoutX="700.0" layoutY="442.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขบทบาท" style="-fx-background-radius: 20;">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </TextField>
-      <TextField layoutX="425.0" layoutY="444.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </TextField>
-      <TextField layoutX="700.0" layoutY="530.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขภาควิชาที่สังกัด" style="-fx-background-radius: 20;">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </TextField>
-      <TextField layoutX="425.0" layoutY="530.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขคณะที่สังกัด" style="-fx-background-radius: 20;">
+      <TextField fx:id="idField" layoutX="425.0" layoutY="444.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -140,15 +126,35 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="699.0" layoutY="347.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขบทบาท" style="-fx-background-radius: 20;">
+      <TextField fx:id="emailField" layoutX="699.0" layoutY="347.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขอีเมล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField layoutX="424.0" layoutY="349.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
+      <TextField fx:id="userNameField" layoutX="424.0" layoutY="349.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
+      <MenuButton fx:id="departmentMenuButton" layoutX="700.0" layoutY="531.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="234.0" style="-fx-background-radius: 20;" text="เลือกภาควิชา">
+         <font>
+            <Font name="Sarabun Regular" size="16.0" />
+         </font>
+      </MenuButton>
+      <MenuButton fx:id="facultyMenuButton" layoutX="425.0" layoutY="532.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="234.0" style="-fx-background-radius: 20;" text="เลือกคณะ">
+         <font>
+            <Font name="Sarabun Regular" size="16.0" />
+         </font>
+      </MenuButton>
+      <Button layoutX="172.0" layoutY="499.0" mnemonicParsing="false" onAction="#onUploadPictureButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="รูปภาพโปรไฟล์">
+         <font>
+            <Font name="Sarabun Regular" size="16.0" />
+         </font>
+      </Button>
+      <MenuButton fx:id="roleMenuButton" layoutX="700.0" layoutY="442.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="234.0" style="-fx-background-radius: 20;" text="เลือกบทบาท">
+         <font>
+            <Font name="Sarabun Regular" size="16.0" />
+         </font>
+      </MenuButton>
    </children>
 </AnchorPane>
