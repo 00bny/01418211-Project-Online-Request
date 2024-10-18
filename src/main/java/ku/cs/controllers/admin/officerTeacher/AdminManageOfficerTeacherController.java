@@ -1,6 +1,8 @@
 package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -15,6 +17,7 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -53,7 +56,8 @@ public class AdminManageOfficerTeacherController {
     private Label departmentLabel;
     @FXML
     private Label selectedRoleLabel;
-
+    @FXML
+    private Circle profileUserCircle;
 
     @FXML
     private TableView<User> officerTeacherTableView;
@@ -85,12 +89,6 @@ public class AdminManageOfficerTeacherController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
@@ -121,6 +119,17 @@ public class AdminManageOfficerTeacherController {
                 selectedNameLabel.setText(newValue.getName());
                 userNameLabel.setText(newValue.getUsername());
                 selectedRoleLabel.setText(newValue.getRole());
+
+                String profilePicturePath;
+                if (selectedUser.getProfile() == null) {
+                    profilePicturePath = "data/image/profile.png";
+                } else {
+                    profilePicturePath = selectedUser.getProfile();
+                }
+                File profilePictureFile = new File(profilePicturePath);
+                Image userPicture = new Image(profilePictureFile.toURI().toString());
+                profileUserCircle.setFill(new ImagePattern(userPicture));
+
                 if(newValue instanceof Student) {
                     emailLabel.setText(((Student)newValue).getEmail());
                     Faculty faculty = facultyList.findFacultyByUuid(((Student)newValue).getFacultyUuid());
@@ -352,7 +361,7 @@ public class AdminManageOfficerTeacherController {
     public void onButtonGoToEditPageClick() {
         if (selectedUser != null) {
             try {
-                PassData passData = new PassData(userUuid, selectedUser);
+//                PassData passData = new PassData(userUuid, selectedUser);
                 FXRouter.goTo("admin-edit-officer-teacher", new PassData(userUuid ,selectedUser.getUuid()));
             } catch (IOException e) {
                 throw new RuntimeException(e);

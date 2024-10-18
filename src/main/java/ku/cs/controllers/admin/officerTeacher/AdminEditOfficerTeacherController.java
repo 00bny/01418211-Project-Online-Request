@@ -12,6 +12,7 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 import org.apache.fontbox.ttf.TrueTypeCollection;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Map;
 import java.util.UUID;
@@ -67,6 +68,9 @@ public class AdminEditOfficerTeacherController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        userList = new UserList();
+        userList.readUser();
+
         // -------------------------------------------------- //
         adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
         adminList = adminListFileDatasource.readData();
@@ -81,7 +85,8 @@ public class AdminEditOfficerTeacherController {
         menuUtil.createContextMenu(circle);
         // --------------------------------------------------- //
 
-        selectedUser = (User) passData.getData();
+        UUID selectedUserUuid = (UUID) passData.getData();
+        selectedUser = userList.findUserByUuid(selectedUserUuid);
 
         if (selectedUser != null) {
             displaySelectedUserData();
@@ -89,8 +94,21 @@ public class AdminEditOfficerTeacherController {
     }
 
     private void displaySelectedUserData() {
-        nameField.setText(selectedUser.getName());
+        String name = selectedUser.getName().split(" ")[0];
+        String surName = selectedUser.getName().split(" ")[1];
+        nameField.setText(name);
+        surnameField.setText(surName);
         userNameField.setText(selectedUser.getUsername());
+
+        String profilePicturePath;
+        if (selectedUser.getProfile() == null) {
+            profilePicturePath = "data/image/profile.png";
+        } else {
+            profilePicturePath = selectedUser.getProfile();
+        }
+        File profilePictureFile = new File(profilePicturePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        profileOldUserCircle.setFill(new ImagePattern(userPicture));
 
         if (selectedUser instanceof Advisor) {
             Advisor advisor = (Advisor) selectedUser;
@@ -123,6 +141,9 @@ public class AdminEditOfficerTeacherController {
         }
 
     }
+
+    @FXML
+    public void onSaveButtonClick() {}
 
     //Navigation Bar
     @FXML
