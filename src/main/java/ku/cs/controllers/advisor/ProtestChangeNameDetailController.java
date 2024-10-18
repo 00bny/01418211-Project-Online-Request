@@ -53,43 +53,39 @@ public class ProtestChangeNameDetailController {
 
     private UUID userUuid;
 
-    private Student student;
+    private Advisor advisor;
     private Request request;
     private ChangeNameRequest changeNameRequest;
 
-    private StudentList studentList;
+    private AdvisorList advisorList;
     private RequestList requestList;
     private ChangeNameRequestList changeNameRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
+    private Datasource<AdvisorList> advisorListDatasource;
     private Datasource<RequestList> requestListDatasource;
     private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
-        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
-        studentList = studentListDatasource.readData();
+        advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         UUID requestUuid;
+
         if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
 
-        student = studentList.findStudentByUuid(userUuid);
+        advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
-
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
         requestList.readRequest();

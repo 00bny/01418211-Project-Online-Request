@@ -50,6 +50,7 @@ public class ProtestChangeSurnameDetailController {
 
     private UUID userUuid;
 
+    private Advisor advisor;
     private Student student;
     private Faculty faculty;
     private Department department;
@@ -74,19 +75,16 @@ public class ProtestChangeSurnameDetailController {
         Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(logoPicture);
 
-        studentListDatasource = new StudentListFileDatasource("data", "role", "student.csv");
-        studentList = studentListDatasource.readData();
+        advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListDatasource.readData();
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
-        advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
-        advisorList = advisorListDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
-        student = studentList.findStudentByUuid(userUuid);
-        student = studentList.findStudentByUuid(userUuid);
+        advisor  = advisorList.findAdvisorByUuid(userUuid);
 
         faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
@@ -94,9 +92,10 @@ public class ProtestChangeSurnameDetailController {
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        String profilePicturePath = student.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();

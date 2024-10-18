@@ -59,8 +59,8 @@ public class AdvisorRequestListController {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
 
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
@@ -72,6 +72,11 @@ public class AdvisorRequestListController {
         userUuid = passData.getUserUuid();
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
         requestList.readRequest();

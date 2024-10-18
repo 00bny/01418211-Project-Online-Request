@@ -24,11 +24,19 @@ public class ProtestResignController {
     @FXML
     private ImageView KULogoView;
 
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
     private ResignRequestListDatasource resignRequestDatasource;;
 
+    private AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
@@ -39,6 +47,7 @@ public class ProtestResignController {
     private UUID requestUuid;
     private UUID studentUuid;
 
+    private Advisor advisor;
     private ResignRequest resignRequest;
     private Request request;
     private Student student;
@@ -67,6 +76,9 @@ public class ProtestResignController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
+        advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListDatasource.readData();
+
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
@@ -89,6 +101,13 @@ public class ProtestResignController {
         if(passData.getSecondData() instanceof UUID) {
             studentUuid = (UUID)passData.getSecondData();
         }
+
+        advisor = advisorList.findAdvisorByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
         requestList.readRequest();

@@ -55,8 +55,8 @@ public class ProtestResignPageDetailController {
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
 
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
@@ -64,19 +64,19 @@ public class ProtestResignPageDetailController {
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         UUID requestUuid;
+
         if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
+
         advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        nameLabel.setText(advisor.getName());
-        roleLabel.setText(advisor.getRole());
-
-        String profilePicturePath = advisor.getProfile();
-        CroppedImage croppedImageService = new CroppedImage();
-        circle.setFill(croppedImageService.showImage(profilePicturePath));
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
         requestList.readRequest();
