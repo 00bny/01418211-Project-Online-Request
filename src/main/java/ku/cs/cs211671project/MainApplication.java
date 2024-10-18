@@ -91,7 +91,7 @@ public class MainApplication extends Application {
         FXRouter.when("protest-resign-page-detail", viewPath + "protest-resign-page-detail.fxml");
         FXRouter.when("protest-replace-certificate-detail", viewPath + "protest-replace-certificate-detail.fxml");
         FXRouter.when("protest-other-detail", viewPath + "protest-other-detail.fxml");
-        FXRouter.when("protest-leave-of-absence-detail", viewPath + "protest-leave-of-absence-detail.fxml");
+        FXRouter.when("protest-leave-of-absence-detail", viewPath + "protest-leave-of-absence-datail.fxml");
         FXRouter.when("protest-change-name-detail", viewPath + "protest-change-name-detail.fxml");
         FXRouter.when("protest-change-surname-detail", viewPath + "protest-change-surname-detail.fxml");
     }
