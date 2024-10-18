@@ -168,8 +168,6 @@ public class AdminAddDepartmentController {
         });
     }
 
-
-
     public void onSaveButtonClick(Department department) {
         String updatedId = idOldDepartmentTextField.getText();
         String updatedName = nameOldDepartmentTextField.getText();
@@ -189,7 +187,7 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonDashboardClick() {
         try {
-            FXRouter.goTo("dashboard");
+            FXRouter.goTo("dashboard",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -198,7 +196,7 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user");
+            FXRouter.goTo("admin-manage-user",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -207,7 +205,7 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonAddFacultyClick() {
         try {
-            FXRouter.goTo("admin-add-faculty");
+            FXRouter.goTo("admin-add-faculty",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -216,16 +214,7 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonManageOfficerTeacherClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

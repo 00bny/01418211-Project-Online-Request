@@ -13,10 +13,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.DepartmentListFileDatasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.FacultyListFileDatasource;
-import ku.cs.services.MenuUtil;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -75,6 +72,7 @@ public class AdminManageOfficerTeacherController {
     private Admin admin;
     private AdminList adminList;
 
+    private AdminListFileDatasource adminListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
@@ -96,6 +94,20 @@ public class AdminManageOfficerTeacherController {
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
+
+        // -------------------------------------------------- //
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+        // --------------------------------------------------- //
 
         userList = new UserList();
         showTable(userList);
@@ -307,7 +319,7 @@ public class AdminManageOfficerTeacherController {
 
         addTeacherItem.setOnAction(event -> {
             try {
-                FXRouter.goTo("admin-add-teacher");
+                FXRouter.goTo("admin-add-teacher",new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -315,7 +327,7 @@ public class AdminManageOfficerTeacherController {
 
         addFacultyOfficerItem.setOnAction(event -> {
             try {
-                FXRouter.goTo("admin-add-faculty-officer");
+                FXRouter.goTo("admin-add-faculty-officer",new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -323,7 +335,7 @@ public class AdminManageOfficerTeacherController {
 
         addDepartmentOfficerItem.setOnAction(event -> {
             try {
-                FXRouter.goTo("admin-add-officer-teacher");
+                FXRouter.goTo("admin-add-officer-teacher",new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -337,7 +349,7 @@ public class AdminManageOfficerTeacherController {
         User selectedUser = officerTeacherTableView.getSelectionModel().getSelectedItem();
         if (selectedUser != null) {
             try {
-                FXRouter.goTo("admin-edit-officer-teacher", selectedUser);
+                FXRouter.goTo("admin-edit-officer-teacher",new PassData(userUuid));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -346,18 +358,9 @@ public class AdminManageOfficerTeacherController {
 
     //Navigation bar
     @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
     public void onButtonDashboardClick() {
         try {
-            FXRouter.goTo("dashboard");
+            FXRouter.goTo("dashboard",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -366,7 +369,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user");
+            FXRouter.goTo("admin-manage-user",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -375,7 +378,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     public void onButtonManageFacultyClick() {
         try {
-            FXRouter.goTo("admin-add-faculty");
+            FXRouter.goTo("admin-add-faculty",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -384,7 +387,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     public void onButtonManageDepartmentClick() {
         try {
-            FXRouter.goTo("admin-add-department");
+            FXRouter.goTo("admin-add-department",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -393,7 +396,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     public void onButtonManageOfficerTeacherClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher");
+            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
