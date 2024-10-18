@@ -114,7 +114,7 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
 
         MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
