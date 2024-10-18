@@ -84,8 +84,8 @@ public class LeaveOfAbsenceRequestDetailController {
     private RequestList requestList;
     private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<LeaveOfAbsenceRequestList> leaveOfAbsenceRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestListDatasource;
 
     @FXML
     public void initialize() {

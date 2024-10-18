@@ -30,6 +30,15 @@ public class DepartmentList {
         return null;
     }
 
+    public Department findDepartmentByName(String name) {
+        for (Department department : departments) {
+            if (department.isDepartmentName(name)) {
+                return department;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Department> getDepartments() {
         return departments;
     }

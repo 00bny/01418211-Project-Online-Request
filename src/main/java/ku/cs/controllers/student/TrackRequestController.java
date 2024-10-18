@@ -20,6 +20,7 @@ import ku.cs.services.*;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 public class TrackRequestController {
@@ -41,7 +42,7 @@ public class TrackRequestController {
     private StudentList studentList;
     private RequestList requestList;
 
-    private Datasource<StudentList> studentListDatasource;
+    private StudentListFileDatasource studentListDatasource;
 
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;

@@ -55,11 +55,11 @@ public class ReplaceCertificateRequestController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<AdvisorList> advisorListDatasource;
-    private Datasource<ReplaceCertificateRequestList> replaceCertificateRequestListDatasource;
-    private Datasource<FacultyList> facultyDatasource;
-    private Datasource<DepartmentList> departmentDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private AdvisorListFileDatasource advisorListDatasource;
+    private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestListDatasource;
+    private FacultyListFileDatasource facultyDatasource;
+    private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert errorAlert;
 

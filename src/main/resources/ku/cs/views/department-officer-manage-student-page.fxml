@@ -39,7 +39,7 @@
          <columns>
             <TableColumn fx:id="idColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="รหัสนิสิต" />
             <TableColumn fx:id="nameColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลของนิสิต" />
-            <TableColumn fx:id="emailColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="อีเมลล์ของนิสิต" />
+            <TableColumn fx:id="emailColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="อีเมลของนิสิต" />
             <TableColumn fx:id="facultyColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
             <TableColumn fx:id="departmentColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
          </columns>

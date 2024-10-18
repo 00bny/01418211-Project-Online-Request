@@ -43,6 +43,26 @@ public class DepartmentOfficerList {
         return null;
     }
 
+    public int countDepartmentOfficerByFaculty(UUID uuid) {
+        int count = 0;
+        for (DepartmentOfficer departmentOfficer : departmentOfficers) {
+            if (departmentOfficer.getFacultyUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countDepartmentOfficerByDepartment(UUID uuid) {
+        int count = 0;
+        for (DepartmentOfficer departmentOfficer : departmentOfficers) {
+            if (departmentOfficer.getDepartmentUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public ArrayList<DepartmentOfficer> getDepartmentOfficers() {
         return departmentOfficers;
     }

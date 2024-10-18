@@ -54,9 +54,8 @@ public class ReplaceCertificateRequestDetailController {
     private RequestList requestList;
     private ReplaceCertificateRequestList replaceCertificateRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ReplaceCertificateRequestList> replaceCertificateRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestListDatasource;
 
     @FXML
     public void initialize() {

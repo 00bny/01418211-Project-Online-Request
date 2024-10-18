@@ -15,11 +15,14 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
+import ku.cs.services.CustomDialog;
 import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.FacultyListFileDatasource;
 
+import java.io.File;
 import java.io.IOException;
+import java.util.Optional;
 import java.util.UUID;
 
 public class AdminAddDepartmentController {
@@ -47,6 +50,9 @@ public class AdminAddDepartmentController {
     @FXML
     TextField searchField;
 
+    @FXML
+    private Button saveButton;
+
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
@@ -55,10 +61,10 @@ public class AdminAddDepartmentController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        Image image = new Image(new File("data/image/ku-white-logo.png").toURI().toString());
         KULogoImageView.setImage(image);
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
+        Image profile = new Image(new File("data/image/profile.png").toURI().toString());
         profileCircle.setFill(new ImagePattern(profile));
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -79,6 +85,7 @@ public class AdminAddDepartmentController {
                 if (selectedFaculty != null) {
                     nameOldFacultyLabel.setText(selectedFaculty.getFacultyName());
                 }
+                saveButton.setOnAction(event -> onSaveButtonClick(newSelection));
             }
         });
     }
@@ -93,12 +100,6 @@ public class AdminAddDepartmentController {
             String facultyName = faculty.getFacultyName();
             return new SimpleStringProperty(facultyName);
         });
-
-        departmentTableView.getItems().clear();
-
-        for (Department d : departmentList.getDepartments()) {
-            departmentTableView.getItems().add(d);
-        }
 
         // Create ObservableList
         ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
@@ -126,6 +127,7 @@ public class AdminAddDepartmentController {
             });
         });
 
+        departmentTableView.getItems().clear();
         // Bind filtered list to TableView
         departmentTableView.setItems(filteredList);
     }
@@ -158,12 +160,42 @@ public class AdminAddDepartmentController {
     }
 
     @FXML
-    public void onButtonAddDepartmentClick() {
-        try {
-            FXRouter.goTo("admin-add-department");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    public void onAddNewDepartmentClick() {
+        String[] options = new String[facultyList.getFaculties().size()];
+        int index = 0;
+        for(Faculty faculty : facultyList.getFaculties()) {
+            options[index] = faculty.getFacultyName();
+            index++;
         }
+
+        CustomDialog dialogWithDropdown = new CustomDialog("เพิ่มภาควิชา", "รหัสภาควิชา", "ชื่อภาควิชา","คณะ","เลือกคณะ");
+        Optional<DialogResult> resultWithDropdown = dialogWithDropdown.showDialog(false, true, options);
+
+        resultWithDropdown.ifPresent(result -> {
+            UUID newDepartmentUuid = UUID.randomUUID();
+            Faculty faculty = facultyList.findFacultyByName(result.getDropdownValue());
+            departmentList.addNewDepartment(newDepartmentUuid,result.getFirstText(), result.getSecondText(), faculty.getFacultyUuid());
+            departmentDatasource.writeData(departmentList);
+            ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
+            departmentTableView.setItems(observableDepartmentList);
+        });
+    }
+
+
+
+    public void onSaveButtonClick(Department department) {
+        String updatedId = idOldDepartmentTextField.getText();
+        String updatedName = nameOldDepartmentTextField.getText();
+
+        department.setDepartmentId(updatedId);
+        department.setDepartmentName(updatedName);
+
+        departmentDatasource.writeData(departmentList);
+
+        departmentTableView.refresh();
+
+        idOldDepartmentTextField.clear();
+        nameOldDepartmentTextField.clear();
     }
 
     @FXML
@@ -184,14 +216,4 @@ public class AdminAddDepartmentController {
         }
     }
 
-    @FXML
-    public void onAddNewDepartmentClick() {
-        try {
-            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
-            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-department.fxml")));
-            alert.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

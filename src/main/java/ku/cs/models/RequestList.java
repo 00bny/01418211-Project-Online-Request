@@ -76,6 +76,59 @@ public class RequestList {
         return null;
     }
 
+    public int countApproveRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน")) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countApproveRequestByFaculty(UUID faculty, StudentList studentList) {
+        int count = 0;
+        for (Request request : requests) {
+            Student student = studentList.findStudentByUuid(request.getStudentUuid());
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && student.getFacultyUuid().equals(faculty)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countApproveRequestByDepartment(UUID department, StudentList studentList) {
+        int count = 0;
+        for (Request request : requests) {
+            Student student = studentList.findStudentByUuid(request.getStudentUuid());
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && student.getDepartmentUuid().equals(department)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+
+    public int countInProgressRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (!request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countRejectRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public void sort(Comparator<Request> comparator) {
         Collections.sort(requests, comparator);
     }

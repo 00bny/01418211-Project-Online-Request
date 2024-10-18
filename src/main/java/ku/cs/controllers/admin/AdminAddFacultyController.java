@@ -74,7 +74,7 @@ public class AdminAddFacultyController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        addDialog = new CustomDialog("เพิ่มคณะ", "ระบุชื่อคณะ", "ระบุรหัสคณะ");
+        addDialog = new CustomDialog("เพิ่มคณะ", "ระบุชื่อคณะ", "ระบุรหัสคณะ",null, null);
 
         showTable();
 
@@ -123,9 +123,6 @@ public class AdminAddFacultyController {
 
         // Create FilteredList
         FilteredList<Faculty> filteredList = new FilteredList<>(observableFacultyList, p -> true);
-        for(Faculty faculty : filteredList) {
-            System.out.println(faculty.getFacultyId());
-        }
 
 //        // Add a listener for search field
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -169,8 +166,8 @@ public class AdminAddFacultyController {
 
     @FXML
     public void onAddNewFacultyClick() {
-        Optional<Pair<String, String>> result = addDialog.showDialog(false);
-        result.ifPresent(c -> addNewFaculty(c.getKey(), c.getValue()));
+        Optional<DialogResult> result = addDialog.showDialog(false,false,null);
+        result.ifPresent(c -> addNewFaculty(c.getFirstText(), c.getSecondText()));
     }
 
     public void addNewFaculty(String facultyName, String facultyId) {

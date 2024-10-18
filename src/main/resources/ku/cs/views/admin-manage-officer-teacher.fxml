@@ -22,7 +22,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="440.0" mnemonicParsing="false" onAction="#onButtonAddDepartmentClick" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
+      <Button layoutX="440.0" mnemonicParsing="false" onAction="#onButtonManageDepartmentClick" prefHeight="80.0" prefWidth="154.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลภาควิชา" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -32,7 +32,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="307.0" mnemonicParsing="false" onAction="#onButtonAddFacultyClick" prefHeight="80.0" prefWidth="133.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลคณะ" textFill="WHITE">
+      <Button layoutX="307.0" mnemonicParsing="false" onAction="#onButtonManageFacultyClick" prefHeight="80.0" prefWidth="133.0" style="-fx-background-color: #1e6f69;" text="จัดการข้อมูลคณะ" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -42,18 +42,18 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <ImageView fx:id="KULogoImageView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="nameLabel" layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="profileCircle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
       <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" onAction="#onButtonSettingClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="12.0" />
@@ -78,7 +78,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label layoutX="666.0" layoutY="434.0" text="อีเมลล์">
+      <Label layoutX="666.0" layoutY="434.0" text="อีเมล">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -98,7 +98,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="nameLabel" layoutX="764.0" layoutY="332.0" text="nameLabel">
+      <Label fx:id="selectedNameLabel" layoutX="764.0" layoutY="332.0" text="selectedNameLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -113,7 +113,7 @@
             <Font name="Sarabun Regular" size="17.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="764.0" layoutY="585.0" text="roleLabel">
+      <Label fx:id="selectedRoleLabel" layoutX="764.0" layoutY="585.0" text="selectedRoleLabel">
          <font>
             <Font name="Sarabun Regular" size="17.0" />
          </font>
@@ -129,33 +129,22 @@
          </font>
       </Label>
       <Circle fx:id="profileUserCircle" fill="WHITE" layoutX="788.0" layoutY="260.0" radius="55.0" stroke="WHITE" strokeType="INSIDE" />
-      <Button layoutX="732.0" layoutY="630.0" mnemonicParsing="false" onAction="#onButtonGoToEditOfficerTeacherPageClick" prefHeight="35.0" prefWidth="122.0" style="-fx-background-color: #3995DB; -fx-background-radius: 20;" text="แก้ไขข้อมูล" textFill="WHITE">
+      <Button layoutX="732.0" layoutY="630.0" mnemonicParsing="false" onAction="#onButtonGoToEditOfficerTeacherPageClick" prefHeight="35.0" prefWidth="122.0" style="-fx-background-color: #3995DB; -fx-background-radius: 20;" text="แก้ไขข้อมูล" textAlignment="CENTER" textFill="WHITE">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="844.0" layoutY="138.0" mnemonicParsing="false" onAction="#onButtonGoToAddOfficerTeacherPageClick" prefHeight="38.0" prefWidth="116.0" style="-fx-background-color: #9747FF; -fx-background-radius: 20;" text="+ เพิ่มข้อมูล" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Button>
-      <TextField fx:id="searchField" layoutX="63.0" layoutY="138.0" prefHeight="38.0" prefWidth="280.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
+      <TextField fx:id="searchField" layoutX="63.0" layoutY="138.0" prefHeight="38.0" prefWidth="261.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <MenuButton fx:id="facultyMenuButton" layoutX="356.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="230.0" style="-fx-background-radius: 20;" text="คณะ">
-         <items>
-            <MenuItem mnemonicParsing="false" onAction="#handleSciFaculty" text="คณะวิทยาศาสตร์" />
-            <MenuItem mnemonicParsing="false" onAction="#handleVetFaculty" text="คณะสัตวแพทยศาสตร์" />
-            <MenuItem mnemonicParsing="false" onAction="#handleEngFaculty" text="คณะวิศวกรรมศาสตร์" />
-            <MenuItem mnemonicParsing="false" onAction="#handleHumFaculty" text="คณะมนุษยศาสตร์" />
-         </items>
+      <MenuButton fx:id="filterByFacultyMenuButton" layoutX="339.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="คณะ">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </MenuButton>
-      <MenuButton layoutX="601.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="230.0" style="-fx-background-radius: 20;" text="ภาควิชา">
+      <MenuButton fx:id="filterBydepartmentMenuButton" layoutX="568.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="ภาควิชา">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -169,5 +158,10 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Label>
+      <MenuButton fx:id="addNewAccountMenuButton" layoutX="797.0" layoutY="139.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="161.0" style="-fx-background-radius: 20; -fx-background-color: #9747FF;" text="+ เพิ่มบัญชี" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Bold" size="18.0" />
+         </font>
+      </MenuButton>
    </children>
 </AnchorPane>

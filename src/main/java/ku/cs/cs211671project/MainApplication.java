@@ -45,6 +45,8 @@ public class MainApplication extends Application {
         FXRouter.when("admin-add-faculty", viewPath + "admin-add-faculty.fxml");
         FXRouter.when("admin-add-department", viewPath + "admin-add-department.fxml");
         FXRouter.when("admin-manage-officer-teacher", viewPath + "admin-manage-officer-teacher.fxml");
+        FXRouter.when("admin-add-teacher", viewPath + "admin-add-teacher.fxml");
+        FXRouter.when("admin-add-faculty-officer", viewPath + "admin-add-faculty-officer.fxml");
         FXRouter.when("admin-add-officer-teacher", viewPath + "admin-add-officer-teacher.fxml");
         FXRouter.when("admin-edit-officer-teacher", viewPath + "admin-edit-officer-teacher.fxml");
 

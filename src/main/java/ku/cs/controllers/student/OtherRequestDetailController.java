@@ -54,9 +54,8 @@ public class OtherRequestDetailController {
     private RequestList requestList;
     private OtherRequestList otherRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<OtherRequestList> otherRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private OtherRequestListFileDatasource otherRequestListDatasource;
 
     @FXML
     public void initialize() {

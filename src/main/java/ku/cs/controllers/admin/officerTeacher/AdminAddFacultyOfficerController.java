@@ -11,9 +11,8 @@ import ku.cs.models.User;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 
-public class AdminAddOfficerTeacherController {
+public class AdminAddFacultyOfficerController {
     @FXML
     private ImageView KULogoImageView;
     @FXML
@@ -21,18 +20,6 @@ public class AdminAddOfficerTeacherController {
     @FXML
     private Circle profileNewUserCircle;
 
-    @FXML
-    private TableView<User> officerTeacherTableView;
-    @FXML
-    private TableColumn<User, String> userNameColumn;
-    @FXML
-    private TableColumn<User, String> nameColumn;
-    @FXML
-    private TableColumn<User, String> roleColumn;
-    @FXML
-    private TableColumn<User, String> facultyColumn;
-    @FXML
-    private TableColumn<User, String> departmentColumn;
 
     @FXML
     public void initialize() {

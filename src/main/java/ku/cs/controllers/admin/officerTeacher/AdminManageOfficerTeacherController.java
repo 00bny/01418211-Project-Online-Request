@@ -16,6 +16,7 @@ import ku.cs.models.*;
 import ku.cs.services.DepartmentListFileDatasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.FacultyListFileDatasource;
+import ku.cs.services.MenuUtil;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -24,19 +25,26 @@ import java.util.UUID;
 
 public class AdminManageOfficerTeacherController {
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
     @FXML
-    private Circle profileUserCircle;
-
-    @FXML
-    private MenuButton facultyMenuButton;
-    @FXML
-    private TextField searchField;
-
+    private Label roleLabel;
     @FXML
     private Label nameLabel;
+
+    @FXML
+    private TextField searchField;
+    @FXML
+    private MenuButton filterByFacultyMenuButton;
+    @FXML
+    private MenuButton filterBydepartmentMenuButton;
+
+    @FXML
+    private MenuButton addNewAccountMenuButton;
+
+    @FXML
+    private Label selectedNameLabel;
     @FXML
     private Label userNameLabel;
     @FXML
@@ -46,7 +54,8 @@ public class AdminManageOfficerTeacherController {
     @FXML
     private Label departmentLabel;
     @FXML
-    private Label roleLabel;
+    private Label selectedRoleLabel;
+
 
     @FXML
     private TableView<User> officerTeacherTableView;
@@ -62,6 +71,8 @@ public class AdminManageOfficerTeacherController {
     TableColumn<User, String> departmentColumn;
 
     private UserList userList;
+    private Admin admin;
+    private AdminList adminList;
 
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
@@ -69,14 +80,25 @@ public class AdminManageOfficerTeacherController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private UUID userUuid;
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
+        KULogoView.setImage(image);
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-        profileUserCircle.setFill(new ImagePattern(profile));
+        circle.setFill(new ImagePattern(profile));
+
+//        // find current user login and set the menu bar
+//        PassData passData = (PassData) FXRouter.getData();
+//        userUuid = passData.getUserUuid();
+//        admin = adminList.findAdminByUuid(userUuid);
+//
+//        MenuUtil menuUtil = new MenuUtil(userUuid);
+//        menuUtil.setKULogo(KULogoView);
+//        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+//        menuUtil.createContextMenu(circle);
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
@@ -89,9 +111,9 @@ public class AdminManageOfficerTeacherController {
 
         officerTeacherTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
-                nameLabel.setText(newValue.getName());
+                selectedNameLabel.setText(newValue.getName());
                 userNameLabel.setText(newValue.getUsername());
-                roleLabel.setText(newValue.getRole());
+                selectedRoleLabel.setText(newValue.getRole());
                 if(newValue instanceof Student) {
                     emailLabel.setText(((Student)newValue).getEmail());
                     Faculty faculty = facultyList.findFacultyByUuid(((Student)newValue).getFacultyUuid());
@@ -118,6 +140,8 @@ public class AdminManageOfficerTeacherController {
                 }
             }
         });
+
+        setupAddNewAccountMenuButton();
     }
 
     private void showTable(UserList userList) {
@@ -178,6 +202,84 @@ public class AdminManageOfficerTeacherController {
 
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
+        filterBydepartmentMenuButton.setDisable(true);
+        filterByFacultyMenuButton.getItems().clear();
+
+        for (Faculty faculty : facultyList.getFaculties()) {
+            String shownFacultyName = faculty.getFacultyName();
+            MenuItem menuItem = new MenuItem(shownFacultyName);
+
+            menuItem.setOnAction(fac -> {
+                filterByFacultyMenuButton.setText(shownFacultyName);
+
+                filterBydepartmentMenuButton.setText("ภาควิชา");
+                filterBydepartmentMenuButton.setDisable(false);
+                filterBydepartmentMenuButton.getItems().clear();
+
+                MenuItem allItemDec = new MenuItem("ทั้งหมด");
+                allItemDec.setOnAction(all -> {
+                    filteredData.setPredicate(user -> {
+                        if (user instanceof Advisor) {
+                            Advisor advisor = (Advisor) user;
+                            return advisor.getFacultyUuid().equals(faculty.getFacultyUuid());
+                        }
+                        if (user instanceof FacultyOfficer) {
+                            FacultyOfficer facultyOfficer = (FacultyOfficer) user;
+                            return facultyOfficer.getFacultyUuid().equals(faculty.getFacultyUuid());
+                        }
+                        return false;
+                    });
+                    filterBydepartmentMenuButton.setText("ทั้งหมด");
+                    officerTeacherTableView.refresh();
+                });
+                filterBydepartmentMenuButton.getItems().add(allItemDec);
+
+                for (Department department : departmentList.getDepartments()) {
+                    if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        String shownDepartmentName = department.getDepartmentName();
+                        MenuItem menuItemDep = new MenuItem(shownDepartmentName);
+
+                        menuItemDep.setOnAction(dep -> {
+                            filterBydepartmentMenuButton.setText(shownDepartmentName);
+                            filteredData.setPredicate(user -> {
+                                if (user instanceof Advisor) {
+                                    Advisor advisor = (Advisor) user;
+                                    return advisor.getDepartmentUuid().equals(department.getDepartmentUuid());
+                                }
+                                return false;
+                            });
+                            officerTeacherTableView.refresh();
+                        });
+                        filterBydepartmentMenuButton.getItems().add(menuItemDep);
+                    }
+                }
+
+                filteredData.setPredicate(user -> {
+                    if (user instanceof Advisor) {
+                        Advisor advisor = (Advisor) user;
+                        return advisor.getFacultyUuid().equals(faculty.getFacultyUuid());
+                    }
+                    if (user instanceof FacultyOfficer) {
+                        FacultyOfficer facultyOfficer = (FacultyOfficer) user;
+                        return facultyOfficer.getFacultyUuid().equals(faculty.getFacultyUuid());
+                    }
+                    return false;
+                });
+                officerTeacherTableView.refresh();
+            });
+
+            filterByFacultyMenuButton.getItems().add(menuItem);
+        }
+
+        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        allItemFac.setOnAction(all -> {
+            filterBydepartmentMenuButton.setDisable(true);
+            filterByFacultyMenuButton.setText("ทั้งหมด");
+            filteredData.setPredicate(user -> true);
+            officerTeacherTableView.refresh();
+        });
+        filterByFacultyMenuButton.getItems().add(allItemFac);
+
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredData.setPredicate(user -> {
                 if (newValue == null || newValue.isEmpty()) {
@@ -203,27 +305,59 @@ public class AdminManageOfficerTeacherController {
 
         sortedData.comparatorProperty().bind(officerTeacherTableView.comparatorProperty());
 
+        officerTeacherTableView.getItems().clear();
         officerTeacherTableView.setItems(sortedData);
     }
 
-    @FXML
-    private void handleSciFaculty() {
-        facultyMenuButton.setText("คณะวิทยาศาสตร์");
+    private void setupAddNewAccountMenuButton() {
+        MenuItem addTeacherItem = new MenuItem("อาจารย์");
+        MenuItem addFacultyOfficerItem = new MenuItem("เจ้าหน้าที่คณะ");
+        MenuItem addDepartmentOfficerItem = new MenuItem("เจ้าหน้าที่สาขา");
+
+        addTeacherItem.setOnAction(event -> {
+            try {
+                FXRouter.goTo("admin-add-teacher");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        addFacultyOfficerItem.setOnAction(event -> {
+            try {
+                FXRouter.goTo("admin-add-faculty-officer");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        addDepartmentOfficerItem.setOnAction(event -> {
+            try {
+                FXRouter.goTo("admin-add-officer-teacher");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        addNewAccountMenuButton.getItems().addAll(addTeacherItem, addFacultyOfficerItem, addDepartmentOfficerItem);
     }
 
     @FXML
-    private void handleVetFaculty() {
-        facultyMenuButton.setText("คณะสัตวแพทยศาสตร์");
+    public void onButtonGoToEditOfficerTeacherPageClick() {
+        try {
+            FXRouter.goTo("admin-edit-officer-teacher");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
+    //Navigation bar
     @FXML
-    private void handleEngFaculty() {
-        facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
-    }
-
-    @FXML
-    private void handleHumFaculty() {
-        facultyMenuButton.setText("คณะมนุษยศาสตร์");
+    public void onButtonSettingClick() {
+        try {
+            FXRouter.goTo("setting");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
@@ -245,7 +379,7 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    public void onButtonAddFacultyClick() {
+    public void onButtonManageFacultyClick() {
         try {
             FXRouter.goTo("admin-add-faculty");
         } catch (IOException e) {
@@ -254,7 +388,7 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    public void onButtonAddDepartmentClick() {
+    public void onButtonManageDepartmentClick() {
         try {
             FXRouter.goTo("admin-add-department");
         } catch (IOException e) {
@@ -271,30 +405,4 @@ public class AdminManageOfficerTeacherController {
         }
     }
 
-    @FXML
-    public void onButtonGoToAddOfficerTeacherPageClick() {
-        try {
-            FXRouter.goTo("admin-add-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonGoToEditOfficerTeacherPageClick() {
-        try {
-            FXRouter.goTo("admin-edit-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

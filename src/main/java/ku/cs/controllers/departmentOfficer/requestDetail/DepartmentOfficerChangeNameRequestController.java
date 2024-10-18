@@ -135,7 +135,6 @@ public class DepartmentOfficerChangeNameRequestController {
         informationAlert = new CustomAlert(Alert.AlertType.INFORMATION);
 
         // contents shown in this page
-        requestUuid = (UUID) FXRouter.getData();
         requestList.sort(new RequestDateComparator());
         request = requestList.findRequestByUuid(requestUuid);
         showRequestDetail(request);

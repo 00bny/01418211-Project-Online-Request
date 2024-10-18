@@ -19,6 +19,10 @@ public class Department {
         return this.departmentUuid.equals(uuid);
     }
 
+    public boolean isDepartmentName(String departmentName) {
+        return this.departmentName.equals(departmentName);
+    }
+
 
     public UUID getDepartmentUuid() {
         return departmentUuid;
@@ -34,5 +38,21 @@ public class Department {
 
     public UUID getFacultyUuid() {
         return facultyUuid;
+    }
+
+    public void setDepartmentUuid(UUID departmentUuid) {
+        this.departmentUuid = departmentUuid;
+    }
+
+    public void setDepartmentId(String departmentId) {
+        this.departmentId = departmentId;
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
+    }
+
+    public void setFacultyUuid(UUID facultyUuid) {
+        this.facultyUuid = facultyUuid;
     }
 }

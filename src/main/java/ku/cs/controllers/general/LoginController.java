@@ -106,11 +106,29 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
+            else if(user.getRole().equals("เจ้าหน้าที่คณะ") && user.validatePassword("ku1234")) {
+                try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
+                    FXRouter.goTo("setting", new PassData(user.getUuid()));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
             else if(user.getRole().equals("เจ้าหน้าที่คณะ")) {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
                     FXRouter.goTo("faculty-officer-request-list-page", new PassData(user.getUuid()));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา") && user.validatePassword("ku1234")) {
+                try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
+                    FXRouter.goTo("setting", new PassData(user.getUuid()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
