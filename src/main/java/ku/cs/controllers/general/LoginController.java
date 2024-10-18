@@ -1,6 +1,7 @@
 package ku.cs.controllers.general;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -10,6 +11,7 @@ import javafx.scene.input.KeyCode;
 import ku.cs.models.PassData;
 import ku.cs.models.User;
 import ku.cs.models.UserList;
+import ku.cs.services.CustomAlert;
 import ku.cs.services.FXRouter;
 
 import java.io.File;
@@ -88,6 +90,12 @@ public class LoginController {
         }
 
         if (user != null) {
+            if(user.getStatus().equals("inactive")){
+                CustomAlert errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+                errorAlert.showAlert("Error","บัญชีผู้ใช้ถูกระงับ");
+                return;
+            }
+
             if(user.getRole().equals("นักศึกษา")) {
                 try {
                     user.setDate(formattedDateTime);

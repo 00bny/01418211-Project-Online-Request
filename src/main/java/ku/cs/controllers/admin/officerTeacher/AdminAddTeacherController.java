@@ -55,7 +55,6 @@ public class AdminAddTeacherController {
     private AdvisorListFileDatasource advisorListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-    private AdminListFileDatasource adminListFileDatasource;
 
     private AdvisorList advisorList;
     private FacultyList facultyList;
@@ -65,13 +64,20 @@ public class AdminAddTeacherController {
     private Faculty selectedFaculty;
     private Department selectedDepartment;
 
-    private UUID userUuid;
+    private UUID advisorUuid;
+    private String uploadedPicturePath = null;
 
     private CustomAlert errorAlert;
     private CustomAlert alert;
 
     @FXML
     public void initialize() {
+        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
+        KULogoView.setImage(image);
+
+        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
+        circle.setFill(new ImagePattern(profile));
+
         advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListFileDatasource.readData();
 
@@ -81,17 +87,17 @@ public class AdminAddTeacherController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
-        adminList = adminListFileDatasource.readData();
+//        PassData passData = (PassData) FXRouter.getData();
+//        userUuid = passData.getUserUuid();
+//
+//        admin = adminList.findAdminByUuid(userUuid);
+//
+//        MenuUtil menuUtil = new MenuUtil(userUuid);
+//        menuUtil.setKULogo(KULogoView);
+//        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+//        menuUtil.createContextMenu(circle);
 
-        PassData passData = (PassData) FXRouter.getData();
-        userUuid = passData.getUserUuid();
-        admin = adminList.findAdminByUuid(userUuid);
-
-        MenuUtil menuUtil = new MenuUtil(userUuid);
-        menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
-        menuUtil.createContextMenu(circle);
+        advisorUuid = UUID.randomUUID();
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
         alert = new CustomAlert(Alert.AlertType.ERROR);
@@ -106,30 +112,28 @@ public class AdminAddTeacherController {
         FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif", "*.bmp");
         fileChooser.getExtensionFilters().add(extFilter);
 
-        File file = fileChooser.showOpenDialog(profileNewUserCircle.getScene().getWindow());
+        File file = fileChooser.showOpenDialog(circle.getScene().getWindow());
 
-        if (file != null) {  // ตรวจสอบว่าไฟล์ถูกเลือกหรือไม่
-            try {
-                BufferedImage originalImage = ImageIO.read(file);
-                BufferedImage croppedImage = cropImageToSquare(originalImage);
+        try {
+            BufferedImage originalImage = ImageIO.read(file);
+            BufferedImage croppedImage = cropImageToSquare(originalImage);
 
-                String newFileName = advisor.getUuid() + getFileExtension(file.getName());
-                File newFile = new File("data/image/" + newFileName);
-                newFile.getParentFile().mkdirs();
+            String newFileName = advisorUuid + getFileExtension(file.getName());
+            File newFile = new File("data/image/" + newFileName);
+            newFile.getParentFile().mkdirs();
 
-                ImageIO.write(croppedImage, "png", newFile);
+            ImageIO.write(croppedImage, "png", newFile);
 
-                advisor.setProfile(newFile.getPath());
-                advisorListFileDatasource.writeData(advisorList);
+            uploadedPicturePath = newFile.getPath();
 
-                Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
-                profileNewUserCircle.setFill(new ImagePattern(croppedFXImage));
+            Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
+            profileNewUserCircle.setFill(new ImagePattern(croppedFXImage));
+            circle.setFill(new ImagePattern(croppedFXImage));
 
-            } catch (IOException e) {
-                alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
-            }
-        } else {
-            alert.showAlert("Error", "ไม่มีการบันทึกภาพ"); // แสดงข้อความแจ้งเมื่อไม่มีการเลือกไฟล์
+        } catch (NullPointerException e) {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
+        } catch (IOException e) {
+            alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
         }
     }
 
@@ -163,7 +167,7 @@ public class AdminAddTeacherController {
         String defaultPassword = defaultPasswordField.getText();
 
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", null, "อาจารย์", UUID.randomUUID(), id, null, null, email);
+        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์", advisorUuid, id, null, null, email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {
@@ -225,7 +229,7 @@ public class AdminAddTeacherController {
     @FXML
     public void onButtonDashboardClick() {
         try {
-            FXRouter.goTo("dashboard",new PassData(userUuid));
+            FXRouter.goTo("dashboard");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -234,7 +238,7 @@ public class AdminAddTeacherController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user",new PassData(userUuid));
+            FXRouter.goTo("admin-manage-user");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -243,7 +247,7 @@ public class AdminAddTeacherController {
     @FXML
     public void onButtonManageFacultyClick() {
         try {
-            FXRouter.goTo("admin-add-faculty",new PassData(userUuid));
+            FXRouter.goTo("admin-add-faculty");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -252,7 +256,7 @@ public class AdminAddTeacherController {
     @FXML
     public void onButtonManageDepartmentClick() {
         try {
-            FXRouter.goTo("admin-add-department",new PassData(userUuid));
+            FXRouter.goTo("admin-add-department");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -261,7 +265,16 @@ public class AdminAddTeacherController {
     @FXML
     public void onButtonManageOfficerTeacherClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
+            FXRouter.goTo("admin-manage-officer-teacher");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onButtonSettingClick() {
+        try {
+            FXRouter.goTo("setting");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -270,7 +283,7 @@ public class AdminAddTeacherController {
     @FXML
     public void onButtonBackClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
+            FXRouter.goTo("admin-manage-officer-teacher");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

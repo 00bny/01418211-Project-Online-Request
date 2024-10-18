@@ -62,9 +62,14 @@ public class AdminManageUserController {
     @FXML
     private TableColumn<User, String> roleColumn;
     @FXML
-    private TableColumn<User, LocalDateTime> dateColumn;
+    private TableColumn<User, String> dateColumn;
     @FXML
     private TableColumn<User, String> statusColumn;
+
+    @FXML
+    private Button blockButton;
+    @FXML
+    private Button unblockButton;
 
     private UserList userList;
 
@@ -134,6 +139,20 @@ public class AdminManageUserController {
                     facultyLabel.setText(faculty.getFacultyName());
                     departmentLabel.setText("-");
                 }
+
+                blockButton.setOnAction(event -> {
+                    newValue.setStatus("inactive");
+                    statusLabel.setText("inactive");
+                    userList.writeUser(userList);
+                    userTableView.refresh();
+                });
+
+                unblockButton.setOnAction(event -> {
+                    newValue.setStatus("active");
+                    statusLabel.setText("active");
+                    userList.writeUser(userList);
+                    userTableView.refresh();
+                });
             }
       });
     }
@@ -144,6 +163,36 @@ public class AdminManageUserController {
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        // Handle null values for userNameColumn
+        userNameColumn.setCellFactory(column -> new TableCell<User, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.trim().isEmpty()) {
+                    setText("");
+                } else if ("null".equals(item)) {
+                    setText("-");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        // Handle null values for dateColumn
+        dateColumn.setCellFactory(column -> new TableCell<User, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.trim().isEmpty()) {
+                    setText("");
+                } else if ("null".equals(item)) {
+                    setText("-");
+                } else {
+                    setText(item);
+                }
+            }
+        });
 
         ArrayList<User> allUsers = userList.readUser();
 

@@ -173,6 +173,24 @@ public class ProtestChangeSurnameDetailController {
         }
     }
 
+    @FXML
+    public void onBackToAdviserPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSeeStudentPersonalButtonClick() {
+        try {
+            FXRouter.goTo("student-personal", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
         try {
             File file = new File("data/request-pdf/General-Request.pdf");

@@ -140,8 +140,7 @@ public class DepartmentOfficerAddStudentController {
             }
         }
 
-        // localDateTime and profile must be modified later
-        studentList.addNewStudent(null, null, name, null, "inactive", null, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
+        studentList.addNewStudent(null, null, name, null, "ใช้งานได้", null, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
         studentDatasource.writeData(studentList);
 
         try {
