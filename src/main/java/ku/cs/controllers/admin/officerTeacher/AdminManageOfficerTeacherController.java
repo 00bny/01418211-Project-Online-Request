@@ -349,7 +349,7 @@ public class AdminManageOfficerTeacherController {
         User selectedUser = officerTeacherTableView.getSelectionModel().getSelectedItem();
         if (selectedUser != null) {
             try {
-                FXRouter.goTo("admin-edit-officer-teacher",new PassData(userUuid));
+                FXRouter.goTo("admin-edit-officer-teacher", selectedUser);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

@@ -141,15 +141,15 @@ public class AdminManageUserController {
                 }
 
                 blockButton.setOnAction(event -> {
-                    newValue.setStatus("inactive");
-                    statusLabel.setText("inactive");
+                    newValue.setStatus("ถูกระงับ");
+                    statusLabel.setText("ถูกระงับ");
                     userList.writeUser(userList);
                     userTableView.refresh();
                 });
 
                 unblockButton.setOnAction(event -> {
-                    newValue.setStatus("active");
-                    statusLabel.setText("active");
+                    newValue.setStatus("ใช้งานได้");
+                    statusLabel.setText("ใช้งานได้");
                     userList.writeUser(userList);
                     userTableView.refresh();
                 });

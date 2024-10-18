@@ -85,7 +85,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Button layoutX="847.0" layoutY="690.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
+      <Button layoutX="847.0" layoutY="690.0" mnemonicParsing="false" onAction="#onSvaeButtonClick" prefHeight="29.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
