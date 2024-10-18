@@ -70,6 +70,7 @@ public class AdminAddTeacherController {
     private CustomAlert errorAlert;
     private CustomAlert alert;
 
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -166,8 +167,12 @@ public class AdminAddTeacherController {
         String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
 
+        if(uploadedPicturePath == null){
+            uploadedPicturePath = "data/image/profile.png";
+        }
+
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์", advisorUuid, id, null, null, email);
+        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {
