@@ -151,13 +151,13 @@ public class ReplaceCertificateRequestController {
 
     public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String reason) {
         try {
-            File file = new File("data/font/THSarabunNew.ttf");
+            File file = new File("data/request-pdf/General-Request.pdf");
             PDDocument document = PDDocument.load(file);
 
             // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
-            File fontFile = new File("data/font/Sarabun-Regular.ttf");
+            File fontFile = new File("data/font/THSarabunNew.ttf");
             PDType0Font thaiFont = PDType0Font.load(document, fontFile);
 
             PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);

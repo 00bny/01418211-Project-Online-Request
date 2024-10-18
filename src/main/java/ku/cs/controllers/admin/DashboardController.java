@@ -28,9 +28,13 @@ public class DashboardController {
     private MenuButton departmentRequestMenuButton;
 
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
 
     @FXML
     private Label numAllUserLabel;
@@ -65,6 +69,7 @@ public class DashboardController {
     private UserList userList;
     private RequestList requestList;
 
+    private AdminListFileDatasource adminListFileDatasource;
     private DepartmentListFileDatasource departmentListFileDatasource;
     private DepartmentList departmentList;
 
@@ -83,14 +88,12 @@ public class DashboardController {
     private FacultyOfficerListFileDatasource facultyOfficerListFileDatasource;
     private FacultyOfficerList facultyOfficerList;
 
+    private AdminList adminList;
+    private UUID userUuid;
+    private Admin admin;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-
         departmentListFileDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentListFileDatasource.readData();
 
@@ -111,6 +114,20 @@ public class DashboardController {
 
         userList = new UserList();
         userList.readUser();
+
+        // -------------------------------------------------- //
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+        // --------------------------------------------------- //
 
         requestList = new RequestList();
         requestList.readRequest();

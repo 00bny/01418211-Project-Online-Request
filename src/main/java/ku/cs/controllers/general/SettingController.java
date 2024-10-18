@@ -265,13 +265,14 @@ public class SettingController {
             faculty = facultyList.findFacultyByUuid(advisor.getFacultyUuid());
             department = departmentList.findDepartmentByUuid(advisor.getDepartmentUuid());
 
-            roleLabel.setText(advisor.getRole());
-            facultyLabel.setText(faculty.getFacultyName());
-            departmentLabel.setText(department.getDepartmentName());
-            emailLabel.setText(advisor.getEmail());
+            studentIdLabel.setText(advisor.getId());
+            studentRoleLabel.setText(advisor.getRole());
+            studentFacultyLabel.setText(faculty.getFacultyName());
+            studentDepartmentLabel.setText(department.getDepartmentName());
+            studentEmailLabel.setText(advisor.getEmail());
 
-            studentPane.setVisible(false);
-            advisorDepartmentOfficerPane.setVisible(true);
+            studentPane.setVisible(true);
+            advisorDepartmentOfficerPane.setVisible(false);
             facultyOfficerPane.setVisible(false);
             adminPane.setVisible(false);
         }else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา")){

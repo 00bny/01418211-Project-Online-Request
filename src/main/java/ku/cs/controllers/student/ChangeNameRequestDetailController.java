@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.image.Image;
@@ -53,6 +54,9 @@ public class ChangeNameRequestDetailController {
 
     @FXML
     private Label secondStatusLabel;
+
+    @FXML
+    private Button pdfButton;
 
     private UUID userUuid;
 
@@ -108,6 +112,11 @@ public class ChangeNameRequestDetailController {
         oldNameEngLabel.setText(changeNameRequest.getOldNameEng());
         newNameEngLabel.setText(changeNameRequest.getNewNameEng());
         secondStatusLabel.setText(changeNameRequest.getSecondStatus());
+
+        pdfButton.setVisible(false);
+        if(!changeNameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeNameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
     }
 
     @FXML

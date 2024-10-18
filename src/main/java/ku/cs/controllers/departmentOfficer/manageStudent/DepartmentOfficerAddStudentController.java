@@ -113,7 +113,7 @@ public class DepartmentOfficerAddStudentController {
     }
 
     @FXML
-    public void onSaveButtonClick() {
+    public void onSaveButtonClick(){
         if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty()) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
