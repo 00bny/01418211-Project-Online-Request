@@ -7,6 +7,7 @@ module ku.cs {
     requires com.dustinredmond.fxalert;
     requires org.apache.pdfbox;
     requires javafx.swing;
+    requires org.apache.fontbox;
 
     opens ku.cs.cs211671project to javafx.fxml;
     exports ku.cs.cs211671project;

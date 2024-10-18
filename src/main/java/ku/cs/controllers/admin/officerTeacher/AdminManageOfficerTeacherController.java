@@ -68,6 +68,7 @@ public class AdminManageOfficerTeacherController {
     @FXML
     TableColumn<User, String> departmentColumn;
 
+    private User selectedUser;
     private UserList userList;
     private Admin admin;
     private AdminList adminList;
@@ -80,6 +81,7 @@ public class AdminManageOfficerTeacherController {
     private DepartmentList departmentList;
 
     private UUID userUuid;
+    private CustomAlert errorAlert;
 
     @FXML
     public void initialize() {
@@ -109,11 +111,13 @@ public class AdminManageOfficerTeacherController {
         menuUtil.createContextMenu(circle);
         // --------------------------------------------------- //
 
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
         userList = new UserList();
         showTable(userList);
 
         officerTeacherTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
+                selectedUser = newValue;
                 selectedNameLabel.setText(newValue.getName());
                 userNameLabel.setText(newValue.getUsername());
                 selectedRoleLabel.setText(newValue.getRole());
@@ -345,14 +349,16 @@ public class AdminManageOfficerTeacherController {
     }
 
     @FXML
-    public void onButtonGoToEditOfficerTeacherPageClick() {
-        User selectedUser = officerTeacherTableView.getSelectionModel().getSelectedItem();
+    public void onButtonGoToEditPageClick() {
         if (selectedUser != null) {
             try {
-                FXRouter.goTo("admin-edit-officer-teacher", selectedUser);
+                PassData passData = new PassData(userUuid, selectedUser);
+                FXRouter.goTo("admin-edit-officer-teacher", new PassData(userUuid ,selectedUser.getUuid()));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+        } else {
+            errorAlert.showAlert("Error", "กรุณาเลือกผู้ใช้งานเพื่อแก้ไข");
         }
     }
 

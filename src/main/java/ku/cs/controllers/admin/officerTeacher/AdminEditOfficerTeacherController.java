@@ -10,6 +10,7 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.fontbox.ttf.TrueTypeCollection;
 
 import java.io.IOException;
 import java.util.Map;
@@ -56,6 +57,7 @@ public class AdminEditOfficerTeacherController {
 
     private UUID userUuid;
     private Admin admin;
+    private User selectedUser;
 
     @FXML
     public void initialize() {
@@ -79,27 +81,47 @@ public class AdminEditOfficerTeacherController {
         menuUtil.createContextMenu(circle);
         // --------------------------------------------------- //
 
-        // Get the passed user data from the previous controller
-        User selectedUser = (User) FXRouter.getData();
+        selectedUser = (User) passData.getData();
 
         if (selectedUser != null) {
-            // Fill the fields with the selected user's data
-            nameField.setText(selectedUser.getName());
-            userNameField.setText(selectedUser.getUsername());
-
-            // Assuming you have a method to split the name into first and last name
-            String[] nameParts = selectedUser.getName().split(" ");
-            if (nameParts.length > 1) {
-                surnameField.setText(nameParts[1]);
-            }
-
-            if (selectedUser instanceof Student) {
-                emailField.setText(((Student) selectedUser).getEmail());
-                facultyMenuButton.setText(facultyList.findFacultyByUuid(((Student) selectedUser).getFacultyUuid()).getFacultyName());
-                departmentMenuButton.setText(departmentList.findDepartmentByUuid(((Student) selectedUser).getDepartmentUuid()).getDepartmentName());
-            }
-            // Similarly, handle other roles like Advisor, DepartmentOfficer, etc.
+            displaySelectedUserData();
         }
+    }
+
+    private void displaySelectedUserData() {
+        nameField.setText(selectedUser.getName());
+        userNameField.setText(selectedUser.getUsername());
+
+        if (selectedUser instanceof Advisor) {
+            Advisor advisor = (Advisor) selectedUser;
+            Faculty faculty = facultyList.findFacultyByUuid(advisor.getFacultyUuid());
+            Department department = departmentList.findDepartmentByUuid(advisor.getDepartmentUuid());
+            idField.setText(advisor.getId());
+            emailField.setText(advisor.getEmail());
+            facultyMenuButton.setText(faculty.getFacultyName());
+            departmentMenuButton.setText(department.getDepartmentName());
+            roleMenuButton.setText("อาจารย์ที่ปรึกษา");
+        } else if (selectedUser instanceof FacultyOfficer) {
+            FacultyOfficer facultyOfficer = (FacultyOfficer) selectedUser;
+            idField.setDisable(true);
+            emailField.setText(facultyOfficer.getEmail());
+            Faculty faculty = facultyList.findFacultyByUuid(facultyOfficer.getFacultyUuid());
+
+            facultyMenuButton.setText(faculty.getFacultyName());
+            departmentMenuButton.setText("-");
+            roleMenuButton.setText("เจ้าหน้าที่คณะ");
+        } else if (selectedUser instanceof DepartmentOfficer) {
+            DepartmentOfficer departmentOfficer = (DepartmentOfficer) selectedUser;
+            idField.setDisable(true);
+            emailField.setText(departmentOfficer.getEmail());
+            Faculty faculty = facultyList.findFacultyByUuid(departmentOfficer.getFacultyUuid());
+            Department department = departmentList.findDepartmentByUuid(departmentOfficer.getDepartmentUuid());
+
+            facultyMenuButton.setText(faculty.getFacultyName());
+            departmentMenuButton.setText(department.getDepartmentName());
+            roleMenuButton.setText("เจ้าหน้าที่ภาควิชา");
+        }
+
     }
 
     //Navigation Bar

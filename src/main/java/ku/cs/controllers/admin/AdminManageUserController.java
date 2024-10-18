@@ -26,7 +26,7 @@ public class AdminManageUserController {
     @FXML
     private Circle circle;
     @FXML
-    private Label nameMenuLabel;
+    private Label nameLabel;
     @FXML
     private Label roleLabel;
 
@@ -103,7 +103,7 @@ public class AdminManageUserController {
 
         MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameMenuLabel, roleLabel, admin);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
         menuUtil.createContextMenu(circle);
         // --------------------------------------------------- //
 
