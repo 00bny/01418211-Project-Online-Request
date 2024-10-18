@@ -105,7 +105,7 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <Label fx:id="oldSurnameThaiLabel" layoutX="182.0" layoutY="365.0" text="oldSurnameThaiLabel" textFill="#1e6f69">
+        <Label fx:id="oldSurnameThaiTextField" layoutX="182.0" layoutY="365.0" text="oldSurnameThaiTextField" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
@@ -125,17 +125,17 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <Label fx:id="newSurnameThaiLabel" layoutX="572.0" layoutY="365.0" text="newSurnameThaiLabel" textFill="#1e6f69">
+        <Label fx:id="newSurnameThaiTextField" layoutX="572.0" layoutY="365.0" text="newSurnameThaiTextField" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <Label fx:id="oldSurnameEngLabel" layoutX="182.0" layoutY="413.0" text="oldSurnameEngLabel" textFill="#1e6f69">
+        <Label fx:id="oldSurnameEngTextField" layoutX="182.0" layoutY="413.0" text="oldSurnameEngTextField" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <Label fx:id="newSurnameEngLabel" layoutX="572.0" layoutY="413.0" text="newSurnameEngLabel" textFill="#1e6f69">
+        <Label fx:id="newSurnameEngTextField" layoutX="572.0" layoutY="413.0" text="newSurnameEngTextField" textFill="#1e6f69">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>

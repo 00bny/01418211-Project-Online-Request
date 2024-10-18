@@ -80,9 +80,8 @@ public class MainApplication extends Application {
         FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");
         FXRouter.when("student-personal", viewPath + "student-personal.fxml");
         FXRouter.when("protest-resign-page", viewPath + "protest-resign-page.fxml");
-        FXRouter.when("protest-study-leave-page", viewPath + "protest-study-leave-page.fxml");
+        FXRouter.when("protest-student-leave-page", viewPath + "protest-study-leave-page.fxml");
         FXRouter.when("protest-general-lost-page", viewPath + "protest-general-lost-page.fxml");
-        FXRouter.when("protest-general-damage-page", viewPath + "protest-general-damage-page.fxml");
         FXRouter.when("protest-general-change-name-page", viewPath + "protest-general-change-name-page.fxml");
         FXRouter.when("protest-general-change-surname-page", viewPath + "protest-general-change-surname-page.fxml");
         FXRouter.when("protest-general-others-page", viewPath + "protest-general-others-page.fxml");
