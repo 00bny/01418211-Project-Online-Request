@@ -18,6 +18,9 @@ public class Faculty {
         return this.facultyUuid.equals(uuid);
     }
 
+    public boolean isFacultyName(String facultyName) {
+        return this.facultyName.equals(facultyName);
+    }
 
     public UUID getFacultyUuid() {
         return facultyUuid;

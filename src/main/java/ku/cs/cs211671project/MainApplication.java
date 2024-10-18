@@ -13,7 +13,7 @@ public class MainApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXRouter.bind(this, stage, "CS211 Project", 1024, 768);
         configRoutes();
-        FXRouter.goTo("admin-manage-officer-teacher");
+        FXRouter.goTo("login");
     }
 
     private void configRoutes() {
@@ -88,6 +88,13 @@ public class MainApplication extends Application {
         FXRouter.when("protest-general-others-page", viewPath + "protest-general-others-page.fxml");
         FXRouter.when("protest-approve-page", viewPath + "protest-approve-page.fxml");
         FXRouter.when("protest-reject-page", viewPath + "protest-reject-page.fxml");
+        FXRouter.when("advisor-request-list", viewPath + "advisor-request-list.fxml");
+        FXRouter.when("protest-resign-page-detail", viewPath + "protest-resign-page-detail.fxml");
+        FXRouter.when("protest-replace-certificate-detail", viewPath + "protest-replace-certificate-detail.fxml");
+        FXRouter.when("protest-other-detail", viewPath + "protest-other-detail.fxml");
+        FXRouter.when("protest-leave-of-absence-detail", viewPath + "protest-leave-of-absence-detail.fxml");
+        FXRouter.when("protest-change-name-detail", viewPath + "protest-change-name-detail.fxml");
+        FXRouter.when("protest-change-surname-detail", viewPath + "protest-change-surname-detail.fxml");
     }
 
     public static void main(String[] args) {

@@ -14,11 +14,15 @@ public class CustomDialog {
     private String title;
     private String firstText;
     private String secondText;
+    private String dropDownText;
+    private String dropDownPromptText;
 
-    public CustomDialog(String title, String firstText, String secondText) {
+    public CustomDialog(String title, String firstText, String secondText, String dropDownText, String dropDownPromptText) {
         this.title = title;
         this.firstText = firstText;
         this.secondText = secondText;
+        this.dropDownText = dropDownText;
+        this.dropDownPromptText = dropDownPromptText;
     }
 
     public Optional<DialogResult> showDialog(boolean showDeleteButton, boolean showDropdown, String[] dropdownOptions) {
@@ -56,8 +60,8 @@ public class CustomDialog {
         if (showDropdown && dropdownOptions != null) {
             dropdown[0] = new ComboBox<>();
             dropdown[0].getItems().addAll(dropdownOptions);
-            dropdown[0].setPromptText("Select an option");
-            grid.add(new Label("Options:"), 0, 2);
+            dropdown[0].setPromptText(dropDownPromptText);
+            grid.add(new Label(dropDownText), 0, 2);
             grid.add(dropdown[0], 1, 2);
         }
 

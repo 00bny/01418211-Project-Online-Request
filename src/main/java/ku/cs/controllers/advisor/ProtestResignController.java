@@ -1,7 +1,9 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -9,6 +11,8 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 import java.io.IOException;
@@ -20,17 +24,31 @@ public class ProtestResignController {
     @FXML
     private ImageView KULogoView;
 
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private ResignRequestListDatasource resignRequestDatasource;;
 
+    private AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private ResignRequestList resignRequestList;
     private RequestList requestList;
 
     private UUID userUuid;
+    private UUID requestUuid;
+    private UUID studentUuid;
 
+    private Advisor advisor;
+    private ResignRequest resignRequest;
     private Request request;
     private Student student;
 
@@ -44,6 +62,12 @@ public class ProtestResignController {
     @FXML private Label requestTimeLabel;
     @FXML private Label requestStatusLabel;
 
+    @FXML private Label resignReasonLabel;
+    @FXML private TextArea rejectTextArea;
+
+    private CustomAlert errorAlert;
+
+
     @FXML
     private void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
@@ -51,6 +75,9 @@ public class ProtestResignController {
 
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
+
+        advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
@@ -61,23 +88,51 @@ public class ProtestResignController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        resignRequestDatasource = new ResignRequestListDatasource("data","request","resignation-request.csv");
+        resignRequestList = resignRequestDatasource.readData();
+
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        Object routerData = FXRouter.getData();
-
-        if (routerData instanceof UUID) {
-            UUID studentUuid = (UUID) routerData;
-
-            student = studentList.findStudentByUuid(studentUuid);
-            if (student != null) {
-                showStudent(student);
-            }
+        if(passData.getData() instanceof UUID) {
+            requestUuid = (UUID)passData.getData();
         }
+
+        if(passData.getSecondData() instanceof UUID) {
+            studentUuid = (UUID)passData.getSecondData();
+        }
+
+        advisor = advisorList.findAdvisorByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
+
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        request = requestList.findRequestByUuid(requestUuid);
+        showRequest(request);
+
+        student = studentList.findStudentByUuid(studentUuid);
+        showStudent(request);
+
+        if(request instanceof ResignRequest) {
+            resignRequest = (ResignRequest)request;
+        }
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
     public void onApproveProtestButtonClick() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        resignRequestList.addNewResignRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), userUuid, null, resignRequest.getReason());
+        resignRequestDatasource.writeData(resignRequestList);
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid));
         } catch (IOException e) {
@@ -87,6 +142,20 @@ public class ProtestResignController {
 
     @FXML
     public void onRejectProtestButtonClick() {
+        String rejectReasonWithNewline = rejectTextArea.getText();
+        String rejectReason = rejectReasonWithNewline.replace("\n", " ").replace("\r", " ");
+
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        if (rejectReason.isEmpty()) {
+            errorAlert.showAlert("Error", "กรุณากรอกเหตุผลที่ปฏิเสธก่อนปฏิเสธคำร้อง");
+            return;
+        }
+
+        resignRequestList.addNewResignRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), userUuid, rejectReason, resignRequest.getReason());
+        resignRequestDatasource.writeData(resignRequestList);
         try {
             FXRouter.goTo("protest-reject-page", new PassData(userUuid));
         } catch (IOException e) {
@@ -106,7 +175,16 @@ public class ProtestResignController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -128,11 +206,15 @@ public class ProtestResignController {
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
-
         requestStatusLabel.setText(request.getStatus());
+
+        resignReasonLabel.setText(((ResignRequest)request).getReason());
     }
 
-    public void showStudent(Student student) {
+    public void showStudent(Request request) {
+        studentUuid = request.getStudentUuid();
+        Student student = studentList.findStudentByUuid(studentUuid);
+
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
 
