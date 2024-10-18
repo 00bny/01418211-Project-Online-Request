@@ -10,15 +10,15 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1024.0" stylesheets="@../font/styles/fontstyles.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admin.DashboardController">
+<AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admin.DashboardController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e9e9e9" height="413.0" layoutX="45.0" layoutY="260.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-height: 20; -fx-arc-width: 20;" width="402.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e9e9e9" height="444.0" layoutX="475.0" layoutY="178.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-height: 20; -fx-arc-width: 20;" width="506.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3bb537" height="93.0" layoutX="505.0" layoutY="317.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="135.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e9e9e9" height="495.0" layoutX="475.0" layoutY="178.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-height: 20; -fx-arc-width: 20;" width="506.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3bb537" height="93.0" layoutX="505.0" layoutY="318.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="135.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3995db" height="75.0" layoutX="506.0" layoutY="222.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="444.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fabc2c" height="93.0" layoutX="660.0" layoutY="317.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="135.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ee4549" height="93.0" layoutX="814.0" layoutY="317.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="135.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fabc2c" height="93.0" layoutX="660.0" layoutY="318.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="135.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ee4549" height="93.0" layoutX="814.0" layoutY="318.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 20; -fx-arc-height: 20;" width="135.0" />
       <Label layoutX="74.0" layoutY="471.0" text="นิสิต">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
@@ -34,22 +34,22 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="numAllUserLabel" layoutX="268.0" layoutY="288.0" text="numAllUserLabel">
+      <Label fx:id="numAllUserLabel" alignment="CENTER_RIGHT" layoutX="207.0" layoutY="288.0" prefWidth="200.0" text="numAllUserLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="numNisitUserLabel" layoutX="257.0" layoutY="467.0" text="numNisitUserLabel">
+      <Label fx:id="numNisitUserLabel" alignment="CENTER_RIGHT" layoutX="207.0" layoutY="467.0" prefWidth="200.0" text="numNisitUserLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="numTeacherUserLabel" layoutX="229.0" layoutY="515.0" text="numTeacherUserLabel">
+      <Label fx:id="numTeacherUserLabel" alignment="CENTER_RIGHT" layoutX="207.0" layoutY="515.0" prefWidth="200.0" text="numTeacherUserLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="numDepartmentOfficerUserLabel" layoutX="237.0" layoutY="561.0" text="numOfficerUserLabel">
+      <Label fx:id="numDepartmentOfficerUserLabel" alignment="CENTER_RIGHT" layoutX="207.0" layoutY="561.0" prefWidth="200.0" text="numOfficerUserLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -59,44 +59,44 @@
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label fx:id="allPetitionLabel" layoutX="763.0" layoutY="242.0" text="allPetitionLabel" textFill="WHITE">
+      <Label fx:id="allPetitionLabel" alignment="CENTER_RIGHT" layoutX="705.0" layoutY="242.0" prefWidth="200.0" text="allPetitionLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label layoutX="548.0" layoutY="325.0" text="อนุมัติ" textFill="WHITE">
+      <Label layoutX="548.0" layoutY="326.0" text="อนุมัติ" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label fx:id="numAllApproveLabel" layoutX="563.0" layoutY="365.0" text="numAllApproveLabel" textFill="WHITE">
+      <Label fx:id="numAllApproveLabel" alignment="CENTER" layoutX="449.0" layoutY="368.0" prefWidth="250.0" text="numAllApproveLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label layoutX="676.0" layoutY="324.0" text="รอพิจารณา" textFill="WHITE">
+      <Label layoutX="676.0" layoutY="325.0" text="รอพิจารณา" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label fx:id="numAllWaitingLabel" layoutX="723.0" layoutY="365.0" text="numAllWaitingLabel" textFill="WHITE">
+      <Label fx:id="numAllWaitingLabel" alignment="CENTER" layoutX="602.0" layoutY="368.0" prefWidth="250.0" text="numAllWaitingLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label layoutX="851.0" layoutY="324.0" text="ปฏิเสธ" textFill="WHITE">
+      <Label layoutX="851.0" layoutY="325.0" text="ปฏิเสธ" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label fx:id="numAllRejectLabel" layoutX="881.0" layoutY="365.0" text="numAllRejectLabel" textFill="WHITE">
+      <Label fx:id="numAllRejectLabel" alignment="CENTER" layoutX="756.0" layoutY="368.0" prefWidth="250.0" text="numAllRejectLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="21.0" />
          </font>
       </Label>
-      <Label layoutX="508.0" layoutY="503.0" text="คำร้องที่อนุมัติ">
+      <Label layoutX="674.0" layoutY="566.0" text="คำร้องที่อนุมัติ">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
       <Button layoutX="98.0" mnemonicParsing="false" onAction="#onButtonDashboardClick" prefHeight="80.0" prefWidth="109.0" style="-fx-background-color: #076156;" text="Dashboard" textFill="WHITE">
@@ -124,34 +124,29 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <ImageView fx:id="KULogoImageView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="numApporvedByFacAndDeLabel" layoutX="699.0" layoutY="503.0" text="numApporvedByFacAndDeLabel">
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+      <Label fx:id="numApporvedByFacAndDeLabel" alignment="CENTER" layoutX="580.0" layoutY="605.0" prefWidth="300.0" text="numApporvedByFacAndDeLabel">
          <font>
-            <Font name="Sarabun Regular" size="18.0" />
+            <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="22.0" prefWidth="200.0" text=" nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" prefHeight="22.0" prefWidth="200.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="profileCircle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" onAction="#onButtonSettingClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="12.0" />
-         </font>
-      </Button>
-      <MenuButton fx:id="facultyRequestMenuButton" layoutX="508.0" layoutY="432.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="คณะ">
+      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <MenuButton fx:id="facultyRequestMenuButton" layoutX="505.0" layoutY="432.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="444.0" style="-fx-background-radius: 20;" text="คณะ">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </MenuButton>
-      <MenuButton fx:id="departmentRequestMenuButton" layoutX="729.0" layoutY="432.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="215.0" style="-fx-background-radius: 20;" text="ภาควิชา">
+      <MenuButton fx:id="departmentRequestMenuButton" layoutX="505.0" layoutY="496.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="444.0" style="-fx-background-radius: 20;" text="ภาควิชา">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
@@ -182,7 +177,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="numFacultyOfficerUserLabel" layoutX="235.0" layoutY="607.0" text="numOfficerUserLabel">
+      <Label fx:id="numFacultyOfficerUserLabel" alignment="CENTER_RIGHT" layoutX="207.0" layoutY="607.0" prefWidth="200.0" text="numOfficerUserLabel">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

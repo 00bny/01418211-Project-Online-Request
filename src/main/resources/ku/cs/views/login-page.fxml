@@ -33,7 +33,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Label layoutX="463.0" layoutY="579.0" text="คุณยังไม่มีบัญใช้ผู้ใช้งานใช่หรือไม่?" textFill="#1e6f69">
+      <Label layoutX="463.0" layoutY="579.0" text="คุณยังไม่มีบัญชีผู้ใช้งานใช่หรือไม่?" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

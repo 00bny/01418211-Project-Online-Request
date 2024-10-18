@@ -138,6 +138,11 @@ public class DepartmentOfficerEditStudentController {
             return;
         }
 
+        if (studentNameTextField.getText().contains(" ") || studentSurnameTextField.getText().contains(" ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกชื่อและนามสกุล โดยไม่มีเว้นวรรค");
+            return;
+        }
+
         String id = studentIdTextField.getText();
         student.setId(id);
 

@@ -136,7 +136,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-        <Button layoutX="205.0" layoutY="128.0" mnemonicParsing="false" onAction="#onPdfButtonClick" prefHeight="38.0" prefWidth="65.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10; -fx-underline: true;" text=".pdf" textAlignment="CENTER" textFill="WHITE">
+        <Button fx:id="pdfButton" layoutX="205.0" layoutY="128.0" mnemonicParsing="false" onAction="#onPdfButtonClick" prefHeight="38.0" prefWidth="65.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10; -fx-underline: true;" text=".pdf" textAlignment="CENTER" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>

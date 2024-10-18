@@ -113,9 +113,14 @@ public class DepartmentOfficerAddStudentController {
     }
 
     @FXML
-    public void onSaveButtonClick() {
+    public void onSaveButtonClick(){
         if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty()) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        if (studentNameTextField.getText().contains(" ") || studentSurnameTextField.getText().contains(" ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกชื่อและนามสกุล โดยไม่มีเว้นวรรค");
             return;
         }
 
@@ -135,8 +140,7 @@ public class DepartmentOfficerAddStudentController {
             }
         }
 
-        // localDateTime and profile must be modified later
-        studentList.addNewStudent(null, null, name, null, "inactive", null, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
+        studentList.addNewStudent(null, null, name, null, "ใช้งานได้", null, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
         studentDatasource.writeData(studentList);
 
         try {

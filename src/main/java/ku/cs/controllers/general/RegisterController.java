@@ -1,5 +1,6 @@
 package ku.cs.controllers.general;
 
+import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
@@ -15,6 +16,8 @@ import ku.cs.services.CustomAlert;
 import ku.cs.services.FXRouter;
 import ku.cs.services.StudentListFileDatasource;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -51,11 +54,12 @@ public class RegisterController {
     @FXML
     private TextField confirmPasswordTextField;
 
+    private UUID studentUUID;
     private Student student;
     private StudentList studentList;
     private StudentListFileDatasource studentListFileDatasource;
     private CustomAlert alert;
-    private File file;
+    private String uploadedPicturePath = null;
 
     @FXML
     public void initialize() {
@@ -66,11 +70,13 @@ public class RegisterController {
         studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListFileDatasource.readData();
 
+        studentUUID = UUID.randomUUID();
+
         alert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
-    public void onCreateAccountButtonClick() throws Exception {
+    public void onCreateAccountButtonClick(){
         String name = nameTextField.getText();
         String surname = surnameTextField.getText();
         String id = idTextField.getText();
@@ -91,13 +97,13 @@ public class RegisterController {
         }
 
         student = studentList.findStudentById(id);
+        System.out.println(student);
 
         if (student == null || !student.getName().equals(name + " " + surname)  || !student.getId().equals(id) || !student.getEmail().equals(email)) {
             alert.showAlert("Error","ไม่พบข้อมูลในระบบ กรุณาตรวจสอบข้อมูลอีกครั้ง");
             return;
         }
 
-        UUID uuid = UUID.randomUUID();
 
         LocalDateTime currentDateTime = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
@@ -105,21 +111,14 @@ public class RegisterController {
 
         student.setUsername(username);
         student.setPassword(password);
-        student.setUuid(uuid);
+        student.setUuid(studentUUID);
         student.setDate(formattedDateTime);
         student.setStatus("active");
 
-        if(student.getProfile().isEmpty()) {
+        if (uploadedPicturePath != null) {
+            student.setProfile(uploadedPicturePath);
+        } else {
             student.setProfile("data/image/profile.png");
-        }else{
-            String newFileName = student.getUuid() + getFileExtension(file.getName());
-            File newFile = new File("data/image/" + newFileName);
-
-            newFile.getParentFile().mkdirs();
-
-            Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-
-            student.setProfile(newFile.getPath());
         }
 
         studentListFileDatasource.writeData(studentList);
@@ -138,14 +137,40 @@ public class RegisterController {
         FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif", "*.bmp");
         fileChooser.getExtensionFilters().add(extFilter);
 
-        file = fileChooser.showOpenDialog(circle.getScene().getWindow());
+        File file = fileChooser.showOpenDialog(circle.getScene().getWindow());
 
         try {
-            circle.setFill(new ImagePattern(new Image(file.toURI().toString())));
+            BufferedImage originalImage = ImageIO.read(file);
+            BufferedImage croppedImage = cropImageToSquare(originalImage);
+
+            String newFileName = studentUUID + getFileExtension(file.getName());
+            File newFile = new File("data/image/" + newFileName);
+            newFile.getParentFile().mkdirs();
+
+            ImageIO.write(croppedImage, "png", newFile);
+
+            uploadedPicturePath = newFile.getPath();
+
+            Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
+            circle.setFill(new ImagePattern(croppedFXImage));
 
         } catch (NullPointerException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
+        } catch (IOException e) {
+            alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
         }
+    }
+
+
+    private BufferedImage cropImageToSquare(BufferedImage originalImage) {
+        int width = originalImage.getWidth();
+        int height = originalImage.getHeight();
+        int squareSize = Math.min(width, height);
+
+        int x = (width - squareSize) / 2;
+        int y = (height - squareSize) / 2;
+
+        return originalImage.getSubimage(x, y, squareSize, squareSize);
     }
 
     private String getFileExtension(String fileName) {

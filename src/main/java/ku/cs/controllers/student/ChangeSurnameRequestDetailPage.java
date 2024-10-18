@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -52,6 +53,9 @@ public class ChangeSurnameRequestDetailPage {
 
     @FXML
     private Label secondStatusLabel;
+
+    @FXML
+    private Button pdfButton;
 
     private UUID userUuid;
 
@@ -106,6 +110,11 @@ public class ChangeSurnameRequestDetailPage {
         oldSurnameEngLabel.setText(changeSurnameRequest.getOldSurnameEng());
         newSurnameEngLabel.setText(changeSurnameRequest.getNewSurnameEng());
         secondStatusLabel.setText(changeSurnameRequest.getSecondStatus());
+
+        pdfButton.setVisible(false);
+        if(!changeSurnameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
     }
 
     @FXML

@@ -186,6 +186,11 @@ public class DepartmentOfficerManageApproverController {
             return;
         }
 
+        if (addNameTextField.getText().contains(" ") || addSurnameTextField.getText().contains(" ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกชื่อและนามสกุล โดยไม่มีเว้นวรรค");
+            return;
+        }
+
         String name = addNameTextField.getText() + " " + addSurnameTextField.getText();
         String position = selectPositionMenuButton.getText();
 
@@ -209,6 +214,11 @@ public class DepartmentOfficerManageApproverController {
 
         if (editNameTextField.getText().isEmpty() || editSurnameTextField.getText().isEmpty() || changePositionMenuButton.getText().equals("เลือกตำแหน่งของผู้อนุมัติ")) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        if (editNameTextField.getText().contains(" ") || editSurnameTextField.getText().contains(" ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกชื่อและนามสกุล โดยไม่มีเว้นวรรค");
             return;
         }
 

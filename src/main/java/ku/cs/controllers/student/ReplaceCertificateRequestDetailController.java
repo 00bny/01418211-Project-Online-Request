@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -43,6 +44,10 @@ public class ReplaceCertificateRequestDetailController {
 
     @FXML
     private Label secondStatusLabel;
+
+    @FXML
+    private Button pdfButton;
+
 
     private UUID userUuid;
 
@@ -91,6 +96,11 @@ public class ReplaceCertificateRequestDetailController {
         subTypeLabel.setText(type[1]);
         reasonLabel.setText(replaceCertificateRequest.getReason());
         secondStatusLabel.setText(replaceCertificateRequest.getSecondStatus());
+
+        pdfButton.setVisible(false);
+        if(!replaceCertificateRequest.getStatus().equals("ใบคำร้องใหม่") && !replaceCertificateRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
     }
 
     @FXML

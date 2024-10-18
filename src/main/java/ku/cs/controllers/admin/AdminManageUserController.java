@@ -17,14 +17,17 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class AdminManageUserController {
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
     @FXML
-    private Circle profileUserCircle;
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
 
     @FXML
     private TextField searchField;
@@ -33,6 +36,8 @@ public class AdminManageUserController {
     @FXML
     private MenuButton filterBydepartmentMenuButton;
 
+    @FXML
+    private Circle profileUserCircle;
     @FXML
     private Label selectedNameLabel;
     @FXML
@@ -57,32 +62,49 @@ public class AdminManageUserController {
     @FXML
     private TableColumn<User, String> roleColumn;
     @FXML
-    private TableColumn<User, LocalDateTime> dateColumn;
+    private TableColumn<User, String> dateColumn;
     @FXML
     private TableColumn<User, String> statusColumn;
 
+    @FXML
+    private Button blockButton;
+    @FXML
+    private Button unblockButton;
+
     private UserList userList;
 
+    private AdminListFileDatasource adminListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdminList adminList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private UUID userUuid;
+    private Admin admin;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-        profileUserCircle.setFill(new ImagePattern(profile));
-
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
+
+        // -------------------------------------------------- //
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+        // --------------------------------------------------- //
 
         userList = new UserList();
         showTable(userList);
@@ -117,6 +139,20 @@ public class AdminManageUserController {
                     facultyLabel.setText(faculty.getFacultyName());
                     departmentLabel.setText("-");
                 }
+
+                blockButton.setOnAction(event -> {
+                    newValue.setStatus("inactive");
+                    statusLabel.setText("inactive");
+                    userList.writeUser(userList);
+                    userTableView.refresh();
+                });
+
+                unblockButton.setOnAction(event -> {
+                    newValue.setStatus("active");
+                    statusLabel.setText("active");
+                    userList.writeUser(userList);
+                    userTableView.refresh();
+                });
             }
       });
     }
@@ -127,6 +163,36 @@ public class AdminManageUserController {
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        // Handle null values for userNameColumn
+        userNameColumn.setCellFactory(column -> new TableCell<User, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.trim().isEmpty()) {
+                    setText("");
+                } else if ("null".equals(item)) {
+                    setText("-");
+                } else {
+                    setText(item);
+                }
+            }
+        });
+
+        // Handle null values for dateColumn
+        dateColumn.setCellFactory(column -> new TableCell<User, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null || item.trim().isEmpty()) {
+                    setText("");
+                } else if ("null".equals(item)) {
+                    setText("-");
+                } else {
+                    setText(item);
+                }
+            }
+        });
 
         ArrayList<User> allUsers = userList.readUser();
 
