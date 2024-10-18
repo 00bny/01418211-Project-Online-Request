@@ -2,6 +2,7 @@ package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -52,6 +53,9 @@ public class ResignRequestDetailController {
 
     @FXML
     private Label secondStatusLabel;
+
+    @FXML
+    private Button pdfButton;
 
     private UUID userUuid;
 
@@ -104,6 +108,12 @@ public class ResignRequestDetailController {
         statusLabel.setText(resignRequest.getStatus());
         reasonLabel.setText(resignRequest.getReason());
         secondStatusLabel.setText(resignRequest.getSecondStatus());
+
+        pdfButton.setVisible(false);
+        if(!resignRequest.getStatus().equals("ใบคำร้องใหม่") && !resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
+
     }
 
 

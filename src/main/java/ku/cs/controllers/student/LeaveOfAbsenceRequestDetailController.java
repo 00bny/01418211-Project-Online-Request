@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -74,6 +75,9 @@ public class LeaveOfAbsenceRequestDetailController {
     @FXML
     private TableColumn<LeaveOfAbsenceRequestCourse, String> lecturerColumn;
 
+    @FXML
+    private Button pdfButton;
+
     private UUID userUuid;
 
     private Student student;
@@ -130,6 +134,11 @@ public class LeaveOfAbsenceRequestDetailController {
         presentSemesterLabel.setText(LeaveOfAbsenceRequest.getPresentSemester());
         presentYearLabel.setText(LeaveOfAbsenceRequest.getPresentYear());
         showTable();
+
+        pdfButton.setVisible(false);
+        if(!LeaveOfAbsenceRequest.getStatus().equals("ใบคำร้องใหม่") && !LeaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
 
     }
 
