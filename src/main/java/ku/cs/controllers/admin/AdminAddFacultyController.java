@@ -6,10 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -17,10 +14,7 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.util.Pair;
 import ku.cs.models.*;
-import ku.cs.services.CustomDialog;
-import ku.cs.services.DepartmentListFileDatasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.FacultyListFileDatasource;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -28,9 +22,13 @@ import java.util.UUID;
 
 public class AdminAddFacultyController {
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
 
     @FXML
     private TableView<Faculty> facultyTableView;
@@ -52,48 +50,43 @@ public class AdminAddFacultyController {
     @FXML
     Button saveButton;
 
+    private Admin admin;
+
+    private AdminListFileDatasource adminListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdminList adminList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+
+    private UUID userUuid;
 
     private CustomDialog addDialog;
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+
         addDialog = new CustomDialog("เพิ่มคณะ", "ระบุชื่อคณะ", "ระบุรหัสคณะ",null, null);
 
         showTable();
-
-//        facultyTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Faculty>() {
-//            @Override
-//            public void changed(ObservableValue observable, Faculty oldValue, Faculty newSelectedFaculty) {
-//                if (newSelectedFaculty != null) {
-//                    try {
-//                        selectedFaculty = newSelectedFaculty;
-//
-//                        idOldFacultytTextField.setText(selectedFaculty.getFacultyId());
-//                        nameOldFacultytTextField.setText(selectedFaculty.getFacultyName());
-//
-//                    } catch (Exception e) {
-//                        throw new RuntimeException(e);
-//                    }
-//                }
-//            }
-//        });
 
         facultyTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {

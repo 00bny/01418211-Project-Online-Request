@@ -21,6 +21,7 @@ import ku.cs.services.MenuUtil;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.UUID;
 
 public class AdminManageOfficerTeacherController {
@@ -333,10 +334,13 @@ public class AdminManageOfficerTeacherController {
 
     @FXML
     public void onButtonGoToEditOfficerTeacherPageClick() {
-        try {
-            FXRouter.goTo("admin-edit-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        User selectedUser = officerTeacherTableView.getSelectionModel().getSelectedItem();
+        if (selectedUser != null) {
+            try {
+                FXRouter.goTo("admin-edit-officer-teacher", selectedUser);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 

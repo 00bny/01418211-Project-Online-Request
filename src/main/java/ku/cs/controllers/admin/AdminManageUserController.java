@@ -17,14 +17,17 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class AdminManageUserController {
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
     @FXML
-    private Circle profileUserCircle;
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
 
     @FXML
     private TextField searchField;
@@ -33,6 +36,8 @@ public class AdminManageUserController {
     @FXML
     private MenuButton filterBydepartmentMenuButton;
 
+    @FXML
+    private Circle profileUserCircle;
     @FXML
     private Label selectedNameLabel;
     @FXML
@@ -63,27 +68,38 @@ public class AdminManageUserController {
 
     private UserList userList;
 
+    private AdminListFileDatasource adminListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdminList adminList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private UUID userUuid;
+    private Admin admin;
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-        profileUserCircle.setFill(new ImagePattern(profile));
-
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
+
+        // -------------------------------------------------- //
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+        // --------------------------------------------------- //
 
         userList = new UserList();
         showTable(userList);

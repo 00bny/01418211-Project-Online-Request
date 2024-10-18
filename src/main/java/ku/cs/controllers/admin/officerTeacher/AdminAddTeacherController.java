@@ -1,14 +1,19 @@
 package ku.cs.controllers.admin.officerTeacher;
 
+import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +25,10 @@ public class AdminAddTeacherController {
     private ImageView KULogoView;
     @FXML
     private Circle circle;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
 
     @FXML
     private TextField nameField;
@@ -28,7 +37,7 @@ public class AdminAddTeacherController {
     @FXML
     private TextField idField;
     @FXML
-    private TextField usernameField;
+    private TextField userNameField;
     @FXML
     private TextField emailField;
     @FXML
@@ -40,6 +49,9 @@ public class AdminAddTeacherController {
     @FXML
     private Circle profileNewUserCircle;
 
+    private Advisor advisor;
+    private Admin admin;
+
     private AdvisorListFileDatasource advisorListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
@@ -47,11 +59,15 @@ public class AdminAddTeacherController {
     private AdvisorList advisorList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private AdminList adminList;
 
     private Faculty selectedFaculty;
     private Department selectedDepartment;
 
+    private UUID userUuid;
+
     private CustomAlert errorAlert;
+    private CustomAlert alert;
 
     @FXML
     public void initialize() {
@@ -68,35 +84,86 @@ public class AdminAddTeacherController {
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
-
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+//        PassData passData = (PassData) FXRouter.getData();
+//        userUuid = passData.getUserUuid();
+//
+//        admin = adminList.findAdminByUuid(userUuid);
+//
+//        MenuUtil menuUtil = new MenuUtil(userUuid);
+//        menuUtil.setKULogo(KULogoView);
+//        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+//        menuUtil.createContextMenu(circle);
+
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        alert = new CustomAlert(Alert.AlertType.ERROR);
 
         setupFacultyMenuButton();
         departmentMenuButton.setDisable(true);
     }
 
     @FXML
-    public void onSaveButtonClick() {
-        if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || idField.getText().isEmpty() || usernameField.getText().isEmpty() || emailField.getText().isEmpty() || defaultPasswordField.getText().isEmpty()) {
-            errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
-            return;
+    private void onUploadPictureButtonClick() {
+        FileChooser fileChooser = new FileChooser();
+        FileChooser.ExtensionFilter extFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif", "*.bmp");
+        fileChooser.getExtensionFilters().add(extFilter);
+
+        File file = fileChooser.showOpenDialog(profileNewUserCircle.getScene().getWindow());
+
+        if (file != null) {  // ตรวจสอบว่าไฟล์ถูกเลือกหรือไม่
+            try {
+                BufferedImage originalImage = ImageIO.read(file);
+                BufferedImage croppedImage = cropImageToSquare(originalImage);
+
+                String newFileName = advisor.getUuid() + getFileExtension(file.getName());
+                File newFile = new File("data/image/" + newFileName);
+                newFile.getParentFile().mkdirs();
+
+                ImageIO.write(croppedImage, "png", newFile);
+
+                advisor.setProfile(newFile.getPath());
+                advisorListFileDatasource.writeData(advisorList);
+
+                Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
+                profileNewUserCircle.setFill(new ImagePattern(croppedFXImage));
+
+            } catch (IOException e) {
+                alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
+            }
+        } else {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ"); // แสดงข้อความแจ้งเมื่อไม่มีการเลือกไฟล์
         }
+    }
 
-        String selectedFaculty = facultyMenuButton.getText();
-        String selectedDepartment = departmentMenuButton.getText();
+    private String getFileExtension(String fileName) {
+        int dotIndex = fileName.lastIndexOf('.');
+        return (dotIndex > 0) ? fileName.substring(dotIndex) : "";
+    }
 
-        if ("คณะ".equals(selectedFaculty) || "ภาควิชา".equals(selectedDepartment)) {
-            errorAlert.showAlert("Error", "กรุณาเลือกคณะและภาควิชา");
+    private BufferedImage cropImageToSquare(BufferedImage originalImage) {
+        int width = originalImage.getWidth();
+        int height = originalImage.getHeight();
+        int squareSize = Math.min(width, height);
+
+        int x = (width - squareSize) / 2;
+        int y = (height - squareSize) / 2;
+
+        return originalImage.getSubimage(x, y, squareSize, squareSize);
+    }
+
+    @FXML
+    public void onSaveButtonClick() {
+        if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || idField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || defaultPasswordField.getText().isEmpty()) {
+            errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
         }
 
         String name = nameField.getText() + " " + surnameField.getText();
         String id = idField.getText();
         String email = emailField.getText();
-        String username = usernameField.getText();
+        String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
 
         // localDateTime and profile must be modified later
