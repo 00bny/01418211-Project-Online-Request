@@ -176,6 +176,7 @@ public class SettingController {
 
         if (oldPassword.equals(newPassword)) {
             alert.showAlert("Error", "กรุณากำหนดรหัสผ่านใหม่ที่แตกต่างจากรหัสผ่านเดิม");
+            return;
         }
 
         user.setPassword(newPassword);

@@ -119,6 +119,11 @@ public class DepartmentOfficerAddStudentController {
             return;
         }
 
+        if (studentNameTextField.getText().contains(" ") || studentSurnameTextField.getText().contains(" ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกชื่อและนามสกุล โดยไม่มีเว้นวรรค");
+            return;
+        }
+
         String id = studentIdTextField.getText();
         String name = studentNameTextField.getText() + " " + studentSurnameTextField.getText();
         String email = studentEmailTextField.getText();
