@@ -37,16 +37,16 @@ public class ProtestChangeSurnameDetailController {
     private Label roleLabel;
 
     @FXML
-    private TextField oldSurnameThaiTextField;
+    private Label oldSurnameThaiTextField;
 
     @FXML
-    private TextField newSurnameThaiTextField;
+    private Label newSurnameThaiTextField;
 
     @FXML
-    private TextField oldSurnameEngTextField;
+    private Label oldSurnameEngTextField;
 
     @FXML
-    private TextField newSurnameEngTextField;
+    private Label newSurnameEngTextField;
 
     private UUID userUuid;
 
@@ -54,6 +54,7 @@ public class ProtestChangeSurnameDetailController {
     private Student student;
     private Faculty faculty;
     private Department department;
+    private ChangeSurnameRequest changeSurnameRequest;
 
     private StudentList studentList;
     private AdvisorList advisorList;
@@ -189,6 +190,18 @@ public class ProtestChangeSurnameDetailController {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + changeSurnameRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {

@@ -75,6 +75,7 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
 
     private UUID userUuid;
 
+    private Advisor advisor;
     private Student student;
     private Request request;
     private LeaveOfAbsenceRequest LeaveOfAbsenceRequest;
@@ -102,16 +103,18 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         UUID requestUuid;
+
         if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
         }else{
             requestUuid = new UUID(0L, 0L);;
         }
-        student = studentList.findStudentByUuid(userUuid);
+
+        advisor = advisorList.findAdvisorByUuid(userUuid);
 
         MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
@@ -178,4 +181,41 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         }
 
     }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onBackToAdviserPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSeeStudentPersonalButtonClick() {
+        try {
+            FXRouter.goTo("student-personal", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onSettingButtonClick() {
+        try {
+            FXRouter.goTo("setting",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
