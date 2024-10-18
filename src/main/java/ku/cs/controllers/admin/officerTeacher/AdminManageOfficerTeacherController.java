@@ -90,16 +90,6 @@ public class AdminManageOfficerTeacherController {
         Image profile = new Image(getClass().getResource("/images/profile.png").toString());
         circle.setFill(new ImagePattern(profile));
 
-//        // find current user login and set the menu bar
-//        PassData passData = (PassData) FXRouter.getData();
-//        userUuid = passData.getUserUuid();
-//        admin = adminList.findAdminByUuid(userUuid);
-//
-//        MenuUtil menuUtil = new MenuUtil(userUuid);
-//        menuUtil.setKULogo(KULogoView);
-//        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
-//        menuUtil.createContextMenu(circle);
-
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 

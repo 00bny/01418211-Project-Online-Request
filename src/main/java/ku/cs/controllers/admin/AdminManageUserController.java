@@ -69,6 +69,7 @@ public class AdminManageUserController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+
     @FXML
     public void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
