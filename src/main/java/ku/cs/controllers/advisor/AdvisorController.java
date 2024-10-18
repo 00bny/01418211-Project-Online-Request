@@ -7,6 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -25,17 +26,23 @@ import java.util.UUID;
 public class AdvisorController {
     @FXML private Circle circle;
     @FXML private ImageView KULogoView;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
+    private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdvisorList advisorList;
     private StudentList studentList;
 
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
     private UUID userUuid;
+
+    private Advisor advisor;
 
     @FXML private TableView<Student> studentsTableView;
     @FXML TableColumn<Student, String> profileColumn;
@@ -51,8 +58,8 @@ public class AdvisorController {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(image);
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
+        advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentDatasource.readData();
@@ -65,6 +72,13 @@ public class AdvisorController {
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
+
+        advisor = advisorList.findAdvisorByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         showTable(studentList);
 
@@ -136,9 +150,9 @@ public class AdvisorController {
         });
 
         // Bind the filtered list to the TableView
-        studentsTableView.setItems(filteredList);
+//        studentsTableView.setItems(filteredList);
         studentsTableView.getItems().clear();
-        studentsTableView.getItems().addAll(studentList.getStudents());
+        studentsTableView.getItems().addAll(filteredList);
     }
 
     @FXML
@@ -153,7 +167,16 @@ public class AdvisorController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

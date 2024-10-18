@@ -13,12 +13,12 @@
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.advisor.ProtestGeneralLostController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-      <Button layoutX="98.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1E6F69;" text="รายชื่อนิสิต" textFill="WHITE">
+      <Button layoutX="98.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1E6F69;" text="รายชื่อนิสิต" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="209.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายละเอียดคำร้อง" textFill="WHITE">
+      <Button layoutX="209.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายละเอียดคำร้อง" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -146,37 +146,7 @@
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="200.0" layoutY="60.0" text="diplomacertificateLabel" textFill="#4c7b6f">
-                     <font>
-                        <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="25.0" layoutY="100.0" text="- สูญหาย" textFill="#4c7b6f">
-                     <font>
-                        <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="25.0" layoutY="140.0" text="แสดงใบแจ้งความ" textFill="#4c7b6f">
-                     <font>
-                        <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="180.0" layoutY="140.0" text="diplomacertificateLabel" textFill="#4c7b6f">
-                     <font>
-                        <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="25.0" layoutY="180.0" text="แสดงสำเนาบัตรประชาชน" textFill="#4c7b6f">
-                     <font>
-                        <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="250.0" layoutY="180.0" text="diplomacertificatecopyofidLabel" textFill="#4c7b6f">
-                     <font>
-                        <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="25.0" layoutY="220.0" text="กรณีให้ผู้อื่นดำเนินการแทน แนบใบมอบฉันทะ พร้อมสำเนาบัตรประชาชน" textFill="#4c7b6f">
+                  <Label fx:id="generalDiplomacertificateLabel" layoutX="200.0" layoutY="60.0" text=" generalDiplomacertificateLabel" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
@@ -184,26 +154,6 @@
                   <Label layoutX="25.0" layoutY="20.0" text="&gt; เหตุผลในการยื่นคำร้องทั่วไป" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="25.0" layoutY="260.0" text="แสดงใบมอบฉันทะ" textFill="#4c7b6f">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="200.0" layoutY="260.0" text="diplomacertificateattorneyLabel" textFill="#4c7b6f">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="25.0" layoutY="300.0" text="แสดงสำเนาบัตรประชาชน" textFill="#4c7b6f">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
-                  <Label layoutX="240.0" layoutY="300.0" text="diplomacertificatecopyofidothersLabel" textFill="#4c7b6f">
-                     <font>
-                        <Font size="20.0" />
                      </font>
                   </Label>
                </children>

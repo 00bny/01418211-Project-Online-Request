@@ -32,17 +32,27 @@ public class StudentPersonalController {
     @FXML
     private Circle circle;
 
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private RequestList requestList;
 
     private UUID userUuid;
+    private UUID studentUuid;
 
+    private Advisor advisor;
     private Student student;
 
     @FXML private Label studentnameLabel;
@@ -63,8 +73,8 @@ public class StudentPersonalController {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(image);
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
+        advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
         studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentDatasource.readData();
@@ -78,11 +88,16 @@ public class StudentPersonalController {
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        Object routerData = FXRouter.getData();
+        advisor = advisorList.findAdvisorByUuid(userUuid);
 
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
+
+        Object routerData = passData.getData();
         if (routerData instanceof UUID) {
-            UUID studentUuid = (UUID) routerData;
-
+            studentUuid = (UUID) routerData;
             student = studentList.findStudentByUuid(studentUuid);
             if (student != null) {
                 showStudent(student);
@@ -99,12 +114,19 @@ public class StudentPersonalController {
             public void changed(ObservableValue<? extends Request> observable, Request oldValue, Request newValue) {
                 if (newValue != null) {
                     try {
-                        // ตรวจสอบและนำทางไปที่หน้าข้อมูลนักศึกษาพร้อมกับ UUID ของคำร้อง
-                        if (newValue.getUuid() != null) {
-                            FXRouter.goTo("protest-resign-page", new PassData(userUuid, newValue.getUuid()));
-                        } else {
-                            System.out.println("Request UUID is null");
-                        }
+                        String requestType = newValue.getType();
+                        if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
+                            FXRouter.goTo("protest-replace-certificate-detail", new PassData(userUuid,newValue.getUuid()));
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
+                            FXRouter.goTo("protest-change-name-detail", new PassData(userUuid,newValue.getUuid()));
+                        else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
+                            FXRouter.goTo("protest-change-surname-detail", new PassData(userUuid,newValue.getUuid()));
+                        else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
+                            FXRouter.goTo("protest-other-detail", new PassData(userUuid,newValue.getUuid()));
+                        else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
+                            FXRouter.goTo("protest-leave-of-absence-detail", new PassData(userUuid,newValue.getUuid()));
+                        else if (requestType.equals("คำร้องขอลาออก"))
+                            FXRouter.goTo("protest-resign-page-detail", new PassData(userUuid,newValue.getUuid()));
                     } catch (IOException e) {
                         e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
                     }
@@ -131,7 +153,16 @@ public class StudentPersonalController {
     @FXML
     public void onSettingButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("setting", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -159,9 +190,6 @@ public class StudentPersonalController {
     }
 
     public void showTable(RequestList requestList) {
-        for(Request request : requestList.getRequests()) {
-            System.out.println(request);
-        }
         // การตั้งค่า dateColumn ให้แสดงวันที่ (ส่วนที่ 0 ของ T)
         dateColumn.setCellValueFactory(cellData -> {
             String dateTime = cellData.getValue().getDate(); // ดึงข้อมูลวันที่และเวลาในรูปแบบ "2024-09-21T10:15:30"

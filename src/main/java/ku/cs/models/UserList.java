@@ -91,6 +91,17 @@ public class UserList {
         return null;
     }
 
+    public int countUserWithoutAdmin(){
+        int count = 0;
+        for (User user : users) {
+            if(user instanceof Admin) {
+                continue;
+            }
+            count += 1;
+        }
+        return count;
+    }
+
     public User login(String username, String password) {
         User exist = findUserByUsername(username);
         if(exist != null && exist.validatePassword(password)) {

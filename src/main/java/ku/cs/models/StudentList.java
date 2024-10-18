@@ -44,6 +44,26 @@ public class StudentList {
         return null;
     }
 
+    public int countStudentByFaculty(UUID uuid) {
+        int count = 0;
+        for (Student student : students) {
+            if (student.getFacultyUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countStudentByDepartment(UUID uuid) {
+        int count = 0;
+        for (Student student : students) {
+            if (student.getDepartmentUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public ArrayList<Student> getStudents() {
         return students;
     }

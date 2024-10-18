@@ -15,6 +15,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class ProtestRejectController {
     @FXML
@@ -23,15 +24,24 @@ public class ProtestRejectController {
     @FXML
     private Circle circle;
 
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label roleLabel;
+
+    private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdvisorList advisorList;
     private RequestList requestList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private Advisor advisor;
     private Request request;
     private Student student;
 
@@ -48,15 +58,17 @@ public class ProtestRejectController {
     @FXML private Label studentdepartmentLabel;
     @FXML private Label studentemailLabel;
 
+    private UUID userUuid;
+
     @FXML
     private void initialize() {
         Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
         KULogoView.setImage(image);
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
+        advisorListDatasource = new AdvisorListFileDatasource("data", "role", "advisor.csv");
+        advisorList = advisorListDatasource.readData();
 
-        studentDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentDatasource.readData();
 
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
@@ -64,6 +76,16 @@ public class ProtestRejectController {
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+
+        advisor = advisorList.findAdvisorByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         student = (Student) FXRouter.getData();
         showStudent(student);
@@ -73,6 +95,15 @@ public class ProtestRejectController {
     public void onBackToAdviserPageButtonClick() {
         try {
             FXRouter.goTo("advisor-page");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

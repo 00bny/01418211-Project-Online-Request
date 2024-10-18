@@ -44,6 +44,26 @@ public class AdvisorList {
         return null;
     }
 
+    public int countAdvisorByFaculty(UUID uuid) {
+        int count = 0;
+        for (Advisor advisor : advisors) {
+            if (advisor.getFacultyUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countAdvisorByDepartment(UUID uuid) {
+        int count = 0;
+        for (Advisor advisor : advisors) {
+            if (advisor.getDepartmentUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public ArrayList<Advisor> getAdvisors() {
         return advisors;
     }
