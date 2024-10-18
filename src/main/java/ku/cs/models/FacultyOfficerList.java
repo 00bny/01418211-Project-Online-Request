@@ -43,6 +43,16 @@ public class FacultyOfficerList {
         return null;
     }
 
+    public int countFacultyOfficerByFaculty(UUID uuid) {
+        int count = 0;
+        for (FacultyOfficer facultyOfficer : facultyOfficers) {
+            if (facultyOfficer.getFacultyUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public ArrayList<FacultyOfficer> getFacultyOfficers() {
         return facultyOfficers;
     }
