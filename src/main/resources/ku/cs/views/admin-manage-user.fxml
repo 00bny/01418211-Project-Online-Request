@@ -16,6 +16,16 @@
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admin.AdminManageUserController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+      <Label fx:id="nameMenuLabel" alignment="CENTER_RIGHT" layoutX="777.0" layoutY="19.0" prefHeight="22.0" prefWidth="163.0" text=" nameLabel" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="744.0" layoutY="40.0" prefHeight="22.0" prefWidth="196.0" text="roleLabel" textFill="#e9e9e9">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
       <Button layoutX="98.0" mnemonicParsing="false" onAction="#onButtonDashboardClick" prefHeight="80.0" prefWidth="109.0" style="-fx-background-color: #1e6f69;" text="Dashboard" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
@@ -43,16 +53,6 @@
       </Button>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e9e9e9" height="496.0" layoutX="624.0" layoutY="192.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-height: 20; -fx-arc-width: 20;" width="343.0" />
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="19.0" prefHeight="22.0" prefWidth="200.0" text=" nameLabel" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Label>
-      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" prefHeight="22.0" prefWidth="200.0" text="roleLabel" textFill="#e9e9e9">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Label>
       <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
       <TextField fx:id="searchField" layoutX="66.0" layoutY="138.0" prefHeight="38.0" prefWidth="315.0" promptText="ค้นหาผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>

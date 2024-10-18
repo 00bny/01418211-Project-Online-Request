@@ -277,7 +277,7 @@ public class DashboardController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user");
+            FXRouter.goTo("admin-manage-user", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

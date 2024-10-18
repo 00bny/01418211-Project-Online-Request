@@ -17,6 +17,7 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.UUID;
 
 public class AdminManageUserController {
@@ -25,7 +26,7 @@ public class AdminManageUserController {
     @FXML
     private Circle circle;
     @FXML
-    private Label nameLabel;
+    private Label nameMenuLabel;
     @FXML
     private Label roleLabel;
 
@@ -102,12 +103,14 @@ public class AdminManageUserController {
 
         MenuUtil menuUtil = new MenuUtil(userUuid);
         menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.setUserInfo(circle, nameMenuLabel, roleLabel, admin);
         menuUtil.createContextMenu(circle);
         // --------------------------------------------------- //
 
         userList = new UserList();
         showTable(userList);
+
+        userList.sort(new UserDateComparator());
 
         userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {

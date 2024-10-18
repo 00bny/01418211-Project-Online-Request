@@ -4,6 +4,8 @@ import ku.cs.services.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.UUID;
 
 public class UserList {
@@ -108,6 +110,10 @@ public class UserList {
             return exist;
         }
         return null;
+    }
+
+    public void sort(Comparator<User> comparator) {
+        Collections.sort(users, comparator);
     }
 
     public ArrayList<User> getUsers() {
