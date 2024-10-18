@@ -110,8 +110,6 @@ public class AdminManageUserController {
         userList = new UserList();
         showTable(userList);
 
-        userList.sort(new UserDateComparator());
-
         userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 selectedNameLabel.setText(newValue.getName());
@@ -144,15 +142,15 @@ public class AdminManageUserController {
                 }
 
                 blockButton.setOnAction(event -> {
-                    newValue.setStatus("inactive");
-                    statusLabel.setText("inactive");
+                    newValue.setStatus("ถูกระงับ");
+                    statusLabel.setText("ถูกระงับ");
                     userList.writeUser(userList);
                     userTableView.refresh();
                 });
 
                 unblockButton.setOnAction(event -> {
-                    newValue.setStatus("active");
-                    statusLabel.setText("active");
+                    newValue.setStatus("ใช้งานได้");
+                    statusLabel.setText("ใช้งานได้");
                     userList.writeUser(userList);
                     userTableView.refresh();
                 });
@@ -198,6 +196,8 @@ public class AdminManageUserController {
         });
 
         ArrayList<User> allUsers = userList.readUser();
+
+        userList.sort(new UserDateComparator());
 
         ObservableList<User> observableUsers = FXCollections.observableArrayList(
                 allUsers.stream().filter(user -> !user.getRole().equals("ผู้ดูแลระบบ")).toList()

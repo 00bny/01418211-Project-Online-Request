@@ -23,24 +23,20 @@ public class UserDateComparator implements Comparator<User> {
             return 1; // Non-null date is greater than null date
         }
 
-        // Try parsing dates
         LocalDateTime date1;
         LocalDateTime date2;
         try {
             date1 = LocalDateTime.parse(dateStr1, formatter);
         } catch (DateTimeParseException e) {
-            System.err.println("Error parsing date for User 1: " + e.getMessage());
-            date1 = LocalDateTime.MIN; // Use the minimum value if parsing fails
+            date1 = LocalDateTime.MIN;
         }
 
         try {
             date2 = LocalDateTime.parse(dateStr2, formatter);
         } catch (DateTimeParseException e) {
-            System.err.println("Error parsing date for User 2: " + e.getMessage());
-            date2 = LocalDateTime.MIN; // Use the minimum value if parsing fails
+            date2 = LocalDateTime.MIN;
         }
 
-        // Compare the parsed dates
-        return date1.compareTo(date2); // date1 is compared to date2
+        return date2.compareTo(date1);
     }
 }
