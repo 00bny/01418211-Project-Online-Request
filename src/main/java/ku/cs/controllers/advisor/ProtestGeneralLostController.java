@@ -83,7 +83,7 @@ public class ProtestGeneralLostController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        replaceCertificateRequestDatasource = new ReplaceCertificateRequestListFileDatasource("data", "request", "replace-certificate-request");
+        replaceCertificateRequestDatasource = new ReplaceCertificateRequestListFileDatasource("data", "request", "replace-certificate-request.csv");
         replaceCertificateRequestList = replaceCertificateRequestDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();

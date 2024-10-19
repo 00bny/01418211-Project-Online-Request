@@ -233,9 +233,9 @@ public class AdvisorController {
             };
         });
 
-        ObservableList<Student> observableStudentList = FXCollections.observableArrayList(studentList.getStudents());
+        ObservableList<Student> observableStudentList = FXCollections.observableArrayList();
         for (Student student : studentList.getStudents()) {
-            if (student.getUuid().equals(advisor.getUuid())) {
+            if (student.getAdvisorUuid().equals(advisor.getUuid())) {
                 observableStudentList.add(student);
             }
         }
@@ -266,6 +266,7 @@ public class AdvisorController {
             });
         });
 
+        studentsTableView.getItems().clear();
         studentsTableView.setItems(filteredList);
     }
 

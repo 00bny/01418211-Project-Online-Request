@@ -85,7 +85,7 @@ public class ProtestGeneralChangeNameController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        changeNameRequestDatasource = new ChangeNameRequestListFileDatasource("data","role","change-name-request.csv");
+        changeNameRequestDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeNameRequestList = changeNameRequestDatasource.readData();
 
         requestList = new RequestList();
