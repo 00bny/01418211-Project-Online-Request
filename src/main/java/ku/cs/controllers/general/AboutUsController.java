@@ -57,7 +57,6 @@ public class AboutUsController {
         MamilkView.setImage(mamilk);
     }
 
-
     @FXML
     public void onBackButtonClick() {
         try {
