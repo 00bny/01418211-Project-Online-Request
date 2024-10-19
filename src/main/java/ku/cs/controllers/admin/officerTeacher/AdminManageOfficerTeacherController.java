@@ -328,7 +328,7 @@ public class AdminManageOfficerTeacherController {
     private void setupAddNewAccountMenuButton() {
         MenuItem addTeacherItem = new MenuItem("อาจารย์");
         MenuItem addFacultyOfficerItem = new MenuItem("เจ้าหน้าที่คณะ");
-        MenuItem addDepartmentOfficerItem = new MenuItem("เจ้าหน้าที่สาขา");
+        MenuItem addDepartmentOfficerItem = new MenuItem("เจ้าหน้าที่ภาควิชา");
 
         addTeacherItem.setOnAction(event -> {
             try {

@@ -170,7 +170,7 @@ public class AdminAddTeacherController {
         }
 
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
+        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {
