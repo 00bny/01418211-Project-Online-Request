@@ -59,9 +59,6 @@ public class AdvisorRequestListController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 

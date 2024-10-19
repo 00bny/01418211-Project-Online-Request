@@ -12,32 +12,15 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class ProtestResignPageDetailController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
-
-    @FXML
-    private Label dateLabel;
-
-    @FXML
-    private Label timeLabel;
-
-    @FXML
-    private Label statusLabel;
-
-    @FXML
-    private Label reasonLabel;
-
-    @FXML
-    private Label secondStatusLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
+    @FXML private Label dateLabel;
+    @FXML private Label timeLabel;
+    @FXML private Label statusLabel;
+    @FXML private Label reasonLabel;
+    @FXML private Label secondStatusLabel;
 
     private UUID userUuid;
 
@@ -53,11 +36,12 @@ public class ProtestResignPageDetailController {
     private Datasource<RequestList> requestListDatasource;
     private Datasource<ResignRequestList> resignRequestListDatasource;
 
+    private Student student;
+    private Datasource<StudentList> studentListDatasource;
+    private StudentList studentList;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -93,14 +77,15 @@ public class ProtestResignPageDetailController {
         statusLabel.setText(resignRequest.getStatus());
         reasonLabel.setText(resignRequest.getReason());
         secondStatusLabel.setText(resignRequest.getSecondStatus());
-    }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID studentUuid = resignRequest.getStudentUuid();
+        for (Student st: studentList.getStudents()) {
+            if (st.getUuid().equals(studentUuid)) {
+                student = st;
+            }
         }
     }
 
@@ -146,7 +131,7 @@ public class ProtestResignPageDetailController {
     @FXML
     public void onBackToAdviserPageButtonClick() {
         try {
-            FXRouter.goTo("advisor-page", new PassData(userUuid));
+            FXRouter.goTo("advisor-page");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -155,7 +140,7 @@ public class ProtestResignPageDetailController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal", new PassData(userUuid));
+            FXRouter.goTo("student-personal", new PassData(userUuid, student.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

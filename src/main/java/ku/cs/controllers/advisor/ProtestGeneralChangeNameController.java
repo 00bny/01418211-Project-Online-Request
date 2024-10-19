@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -10,23 +11,18 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralChangeNameController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -70,9 +66,6 @@ public class ProtestGeneralChangeNameController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -85,18 +78,19 @@ public class ProtestGeneralChangeNameController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        changeNameRequestDatasource = new ChangeNameRequestListFileDatasource("data","role","change-name-request.csv");
+        changeNameRequestList = changeNameRequestDatasource.readData();
+
         requestList = new RequestList();
         requestList.readRequest();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        if(passData.getData() instanceof UUID) {
+        if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
-        }
-
-        if(passData.getSecondData() instanceof UUID) {
-            studentUuid = (UUID)passData.getSecondData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
         }
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
@@ -106,11 +100,20 @@ public class ProtestGeneralChangeNameController {
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
 
+        requestList = new RequestList();
+        requestList.readRequest();
+
         request = requestList.findRequestByUuid(requestUuid);
         showRequest(request);
 
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(request);
+
+        if(request instanceof ChangeNameRequest) {
+            changeNameRequest = (ChangeNameRequest)request;
+        }
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -123,7 +126,7 @@ public class ProtestGeneralChangeNameController {
         changeNameRequestDatasource.writeData(changeNameRequestList);
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, changeNameRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -147,7 +150,7 @@ public class ProtestGeneralChangeNameController {
         changeNameRequestDatasource.writeData(changeNameRequestList);
 
         try {
-            FXRouter.goTo("protest-reject-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, changeNameRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -181,18 +184,16 @@ public class ProtestGeneralChangeNameController {
     }
 
     public void showRequest(Request request) {
-        String dateTime = request.getDate(); // Get the full date-time string
-        String[] parts = dateTime.split("T"); // Split the string into date and time components
+        String dateTime = request.getDate();
+        String[] parts = dateTime.split("T");
 
         if (parts.length == 2) {
-            String date = parts[0];  // Extract the date part
-            String time = parts[1];  // Extract the time part
+            String date = parts[0];
+            String time = parts[1];
 
-            // Set the date and time to the respective labels
             requestDateLabel.setText(date);
             requestTimeLabel.setText(time);
         } else {
-            // Handle the case where the date and time format might not be correct
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
@@ -210,6 +211,17 @@ public class ProtestGeneralChangeNameController {
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
+
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());
