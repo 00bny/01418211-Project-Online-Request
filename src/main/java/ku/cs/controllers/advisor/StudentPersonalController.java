@@ -7,9 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -18,6 +16,7 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -27,16 +26,11 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class StudentPersonalController {
-    @FXML
-    private ImageView KULogoView;
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle circle;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -68,11 +62,13 @@ public class StudentPersonalController {
     @FXML TableColumn<Request, String> statusColumn;
     @FXML TableColumn<Request, String> typeColumn;
 
+    @FXML private Button allButton;
+    @FXML private Button approvedButton;
+    @FXML private Button pendingButton;
+    @FXML private Button rejectedButton;
+
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -116,17 +112,17 @@ public class StudentPersonalController {
                     try {
                         String requestType = newValue.getType();
                         if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
-                            FXRouter.goTo("protest-replace-certificate-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-replace-certificate-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
-                            FXRouter.goTo("protest-change-name-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-change-name-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
-                            FXRouter.goTo("protest-change-surname-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-change-surname-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
-                            FXRouter.goTo("protest-other-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-other-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-                            FXRouter.goTo("protest-leave-of-absence-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-leave-of-absence-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องขอลาออก"))
-                            FXRouter.goTo("protest-resign-page-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-resign-page-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                     } catch (IOException e) {
                         e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
                     }
@@ -151,15 +147,6 @@ public class StudentPersonalController {
     }
 
     @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
     public void onRequestListButtonClick() {
         try {
             FXRouter.goTo("advisor-request-list", new PassData(userUuid));
@@ -171,6 +158,17 @@ public class StudentPersonalController {
     public void showStudent(Student student) {
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
+
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         if (faculty != null) {
@@ -189,37 +187,56 @@ public class StudentPersonalController {
         studentemailLabel.setText(student.getEmail());
     }
 
+    @FXML
     public void showTable(RequestList requestList) {
-        // การตั้งค่า dateColumn ให้แสดงวันที่ (ส่วนที่ 0 ของ T)
+        // Date and time column configurations
         dateColumn.setCellValueFactory(cellData -> {
-            String dateTime = cellData.getValue().getDate(); // ดึงข้อมูลวันที่และเวลาในรูปแบบ "2024-09-21T10:15:30"
-            String[] parts = dateTime.split("T"); // แยกข้อมูลตาม "T" เพื่อแยกวันที่กับเวลา
-            return new SimpleStringProperty(parts[0]); // แสดงส่วนของวันที่
+            String dateTime = cellData.getValue().getDate();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[0]);
         });
 
-        // การตั้งค่า timeColumn ให้แสดงเวลา (ส่วนที่ 1 ของ T)
         timeColumn.setCellValueFactory(cellData -> {
             String dateTime = cellData.getValue().getDate();
             String[] parts = dateTime.split("T");
-            return new SimpleStringProperty(parts[1]); // แสดงส่วนของเวลา
+            return new SimpleStringProperty(parts[1]);
         });
 
-        // การตั้งค่า statusColumn ให้แสดงสถานะ
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        // การตั้งค่า typeColumn ให้แสดงประเภทคำร้อง
         typeColumn.setCellValueFactory(cellData -> {
             String type = cellData.getValue().getType();
-            return new SimpleStringProperty(type); // แสดงประเภทคำร้อง
+            String mainType = type.split("T")[0];
+            return new SimpleStringProperty(mainType);
         });
 
-        // แสดงคำร้องใน TableView
         ObservableList<Request> observableRequests = FXCollections.observableArrayList();
         for (Request req : requestList.getRequests()) {
-            if (req.getStudentUuid().equals(student.getUuid())) { // ตรวจสอบ UUID ของนักเรียน
-                observableRequests.add(req); // เพิ่มคำร้องไปยัง observable list
+            if (req.getStudentUuid().equals(student.getUuid()) &&
+                    req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
+                observableRequests.add(req);
             }
         }
-        requestsTableView.setItems(observableRequests); // ตั้งค่า TableView
+
+        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
+
+        allButton.setOnAction(event -> {
+            filteredRequests.setPredicate(request -> true);
+        });
+
+        approvedButton.setOnAction(event -> {
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน"));
+        });
+
+        pendingButton.setOnAction(event -> {
+            filteredRequests.setPredicate(request -> !request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+        });
+
+        rejectedButton.setOnAction(event -> {
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+        });
+
+        requestsTableView.setItems(filteredRequests);
     }
+
 }

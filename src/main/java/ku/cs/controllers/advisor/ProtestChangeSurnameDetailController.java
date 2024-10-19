@@ -2,9 +2,9 @@ package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
@@ -24,93 +24,116 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class ProtestChangeSurnameDetailController {
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Button pdfButton;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
+    @FXML private Label dateLabel;
+    @FXML private Label timeLabel;
+    @FXML private Label statusLabel;
+    @FXML private Label secondStatusLabel;
+    @FXML private Label subTypeLabel;
+    @FXML private Label oldSurnameThaiLabel;
+    @FXML private Label newSurnameThaiLabel;
+    @FXML private Label oldSurnameEngLabel;
+    @FXML private Label newSurnameEngLabel;
     @FXML
-    private Circle circle;
+    private Label rejectionReasonLabel;
 
     @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
-
-    @FXML
-    private Label oldSurnameThaiTextField;
-
-    @FXML
-    private Label newSurnameThaiTextField;
-
-    @FXML
-    private Label oldSurnameEngTextField;
-
-    @FXML
-    private Label newSurnameEngTextField;
+    private Label rejectionLabel;
 
     private UUID userUuid;
 
     private Advisor advisor;
-    private Student student;
+    private Request request;
     private Faculty faculty;
     private Department department;
     private ChangeSurnameRequest changeSurnameRequest;
 
-    private StudentList studentList;
     private AdvisorList advisorList;
     private ChangeSurnameRequestList changeSurnameRequestList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private RequestList requestList;
 
-    private Datasource<StudentList> studentListDatasource;
     private Datasource<AdvisorList> advisorListDatasource;
     private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
     private Datasource<FacultyList> facultyDatasource;
     private Datasource<DepartmentList> departmentDatasource;
+
+    private Student student;
+    private Datasource<StudentList> studentListDatasource;
+    private StudentList studentList;
 
     private CustomAlert errorAlert;
     private CustomAlert confirmAlert;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
-        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
-        facultyList = facultyDatasource.readData();
-        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
-        departmentList = departmentDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
-        advisor  = advisorList.findAdvisorByUuid(userUuid);
+        UUID requestUuid;
 
-        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
-        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
+        advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
 
-        changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        request = requestList.findLatestRequestByUuid(requestUuid);
+        changeSurnameRequest = (ChangeSurnameRequest) request;
+
+        changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-name-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
 
-        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
-        confirmAlert = new CustomAlert(Alert.AlertType.CONFIRMATION);
-    }
+        pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
+        if(!changeSurnameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        if(changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(changeSurnameRequest.getRejectionReason());
+        }
+
+        String[] parts = changeSurnameRequest.getDate().split("T");
+        dateLabel.setText(parts[0]);
+        timeLabel.setText(parts[1]);
+        statusLabel.setText(changeSurnameRequest.getStatus());
+        String[] type = changeSurnameRequest.getType().split("T");
+        subTypeLabel.setText(type[1]);
+        oldSurnameThaiLabel.setText(changeSurnameRequest.getOldSurnameThai());
+        newSurnameThaiLabel.setText(changeSurnameRequest.getNewSurnameThai());
+        oldSurnameEngLabel.setText(changeSurnameRequest.getOldSurnameEng());
+        newSurnameEngLabel.setText(changeSurnameRequest.getNewSurnameEng());
+        secondStatusLabel.setText(changeSurnameRequest.getSecondStatus());
+
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID studentUuid = changeSurnameRequest.getStudentUuid();
+        for (Student st: studentList.getStudents()) {
+            if (st.getUuid().equals(studentUuid)) {
+                student = st;
+            }
         }
     }
 
@@ -137,10 +160,10 @@ public class ProtestChangeSurnameDetailController {
 
     @FXML
     public void onSubmitButtonClick() {
-        String oldSurnameThai = oldSurnameThaiTextField.getText();
-        String newSurnameThai = newSurnameThaiTextField.getText();
-        String oldSurnameEng = oldSurnameEngTextField.getText();
-        String newSurnameEng = newSurnameEngTextField.getText();
+        String oldSurnameThai = oldSurnameThaiLabel.getText();
+        String newSurnameThai = newSurnameThaiLabel.getText();
+        String oldSurnameEng = oldSurnameEngLabel.getText();
+        String newSurnameEng = newSurnameEngLabel.getText();
 
         if (oldSurnameThai.isEmpty() || newSurnameThai.isEmpty() || oldSurnameEng.isEmpty() || newSurnameEng.isEmpty()) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
@@ -156,7 +179,7 @@ public class ProtestChangeSurnameDetailController {
 
         generatedPdf(newRequestUuid, currentDateTime, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
 
-        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
+        changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้หัวหน้าภาควิชา", "คำร้องทั่วไปTเปลี่ยนชื่อสกุล", newRequestUuid, student.getUuid(), defaultUuid, null, oldSurnameThai, newSurnameThai, oldSurnameEng, newSurnameEng);
         changeSurnameRequestListDatasource.writeData(changeSurnameRequestList);
         try {
             FXRouter.goTo("track-request", new PassData(userUuid));
@@ -177,7 +200,7 @@ public class ProtestChangeSurnameDetailController {
     @FXML
     public void onBackToAdviserPageButtonClick() {
         try {
-            FXRouter.goTo("advisor-page", new PassData(userUuid));
+            FXRouter.goTo("advisor-page");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -186,7 +209,7 @@ public class ProtestChangeSurnameDetailController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal", new PassData(userUuid));
+            FXRouter.goTo("student-personal", new PassData(userUuid, student.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

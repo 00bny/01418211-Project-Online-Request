@@ -141,5 +141,15 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Button>
+        <Label fx:id="rejectionLabel" layoutX="248.0" layoutY="135.0" text="ถูกปฏิเสธ เพราะ" textFill="RED">
+            <font>
+                <Font name="Sarabun Bold" size="18.0" />
+            </font>
+        </Label>
+        <Label fx:id="rejectionReasonLabel" layoutX="382.0" layoutY="134.0" text="rejectionReasonLabel">
+            <font>
+                <Font name="Sarabun Regular" size="18.0" />
+            </font>
+        </Label>
     </children>
 </AnchorPane>

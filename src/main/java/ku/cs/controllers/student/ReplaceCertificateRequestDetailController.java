@@ -48,6 +48,12 @@ public class ReplaceCertificateRequestDetailController {
     @FXML
     private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
 
     private UUID userUuid;
 
@@ -77,7 +83,7 @@ public class ReplaceCertificateRequestDetailController {
         }
         student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid,requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -98,8 +104,16 @@ public class ReplaceCertificateRequestDetailController {
         secondStatusLabel.setText(replaceCertificateRequest.getSecondStatus());
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!replaceCertificateRequest.getStatus().equals("ใบคำร้องใหม่") && !replaceCertificateRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(replaceCertificateRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(replaceCertificateRequest.getRejectionReason());
         }
     }
 

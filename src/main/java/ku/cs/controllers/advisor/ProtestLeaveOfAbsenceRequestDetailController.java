@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -16,69 +17,40 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 public class ProtestLeaveOfAbsenceRequestDetailController {
-    @FXML
-    private Circle circle;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
+    @FXML private Label dateLabel;
+    @FXML private Label timeLabel;
+    @FXML private Label statusLabel;
+    @FXML private Label secondStatusLabel;
+    @FXML private Label reasonLabel;
+    @FXML private Label numSemesterLabel;
+    @FXML private Label fromSemesterLabel;
+    @FXML private Label fromYearLabel;
+    @FXML private Label toSemesterLabel;
+    @FXML private Label toYearLabel;
+    @FXML private Label presentSemesterLabel;
+    @FXML private Label presentYearLabel;
+    @FXML private Button pdfButton;
 
     @FXML
-    private ImageView KULogoView;
+    private Label rejectionReasonLabel;
 
     @FXML
-    private Label nameLabel;
+    private Label rejectionLabel;
 
-    @FXML
-    private Label roleLabel;
-
-    @FXML
-    private Label dateLabel;
-
-    @FXML
-    private Label timeLabel;
-
-    @FXML
-    private Label statusLabel;
-
-    @FXML
-    private Label secondStatusLabel;
-
-    @FXML
-    private Label reasonLabel;
-
-    @FXML
-    private Label numSemesterLabel;
-
-    @FXML
-    private Label fromSemesterLabel;
-
-    @FXML
-    private Label fromYearLabel;
-
-    @FXML
-    private Label toSemesterLabel;
-
-    @FXML
-    private Label toYearLabel;
-
-    @FXML
-    private Label presentSemesterLabel;
-
-    @FXML
-    private Label presentYearLabel;
-
-    @FXML
-    private TableView<LeaveOfAbsenceRequestCourse> courseTableView;
-
-    @FXML
-    private TableColumn<LeaveOfAbsenceRequestCourse, String> courseCodeColumn;
-
-    @FXML
-    private TableColumn<LeaveOfAbsenceRequestCourse, String> lecturerColumn;
+    @FXML private TableView<LeaveOfAbsenceRequestCourse> courseTableView;
+    @FXML private TableColumn<LeaveOfAbsenceRequestCourse, String> courseCodeColumn;
+    @FXML private TableColumn<LeaveOfAbsenceRequestCourse, String> lecturerColumn;
 
     private UUID userUuid;
 
     private Advisor advisor;
     private Student student;
     private Request request;
-    private LeaveOfAbsenceRequest LeaveOfAbsenceRequest;
+    private LeaveOfAbsenceRequest leaveOfAbsenceRequest;
 
     private AdvisorList advisorList;
     private StudentList studentList;
@@ -91,9 +63,6 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -112,7 +81,7 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
@@ -121,26 +90,49 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         requestList.readRequest();
 
         request = requestList.findLatestRequestByUuid(requestUuid);
-        LeaveOfAbsenceRequest = (LeaveOfAbsenceRequest) request;
+        leaveOfAbsenceRequest = (LeaveOfAbsenceRequest) request;
 
         leaveOfAbsenceRequestListDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
         leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
-        String[] parts = LeaveOfAbsenceRequest.getDate().split("T");
+        pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
+        if(!leaveOfAbsenceRequest.getStatus().equals("ใบคำร้องใหม่") && !leaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
+
+        if(leaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(leaveOfAbsenceRequest.getRejectionReason());
+        }
+
+        String[] parts = leaveOfAbsenceRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
-        statusLabel.setText(LeaveOfAbsenceRequest.getStatus());
-        secondStatusLabel.setText(LeaveOfAbsenceRequest.getSecondStatus());
-        reasonLabel.setText(LeaveOfAbsenceRequest.getReason());
-        numSemesterLabel.setText(LeaveOfAbsenceRequest.getNumSemester());
-        fromSemesterLabel.setText(LeaveOfAbsenceRequest.getFromSemester());
-        fromYearLabel.setText(LeaveOfAbsenceRequest.getFromYear());
-        toSemesterLabel.setText(LeaveOfAbsenceRequest.getToSemester());
-        toYearLabel.setText(LeaveOfAbsenceRequest.getToYear());
-        presentSemesterLabel.setText(LeaveOfAbsenceRequest.getPresentSemester());
-        presentYearLabel.setText(LeaveOfAbsenceRequest.getPresentYear());
+        statusLabel.setText(leaveOfAbsenceRequest.getStatus());
+        secondStatusLabel.setText(leaveOfAbsenceRequest.getSecondStatus());
+        reasonLabel.setText(leaveOfAbsenceRequest.getReason());
+        numSemesterLabel.setText(leaveOfAbsenceRequest.getNumSemester());
+        fromSemesterLabel.setText(leaveOfAbsenceRequest.getFromSemester());
+        fromYearLabel.setText(leaveOfAbsenceRequest.getFromYear());
+        toSemesterLabel.setText(leaveOfAbsenceRequest.getToSemester());
+        toYearLabel.setText(leaveOfAbsenceRequest.getToYear());
+        presentSemesterLabel.setText(leaveOfAbsenceRequest.getPresentSemester());
+        presentYearLabel.setText(leaveOfAbsenceRequest.getPresentYear());
         showTable();
 
+
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID studentUuid = leaveOfAbsenceRequest.getStudentUuid();
+        for (Student st: studentList.getStudents()) {
+            if (st.getUuid().equals(studentUuid)) {
+                student = st;
+            }
+        }
     }
 
     @FXML
@@ -166,13 +158,13 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         lecturerColumn.setCellValueFactory(new PropertyValueFactory<>("lecturer"));
 
         courseTableView.getItems().clear();
-        courseTableView.getItems().addAll(LeaveOfAbsenceRequest.getCourses().getLeaveOfAbsenceRequestCourses());
+        courseTableView.getItems().addAll(leaveOfAbsenceRequest.getCourses().getLeaveOfAbsenceRequestCourses());
 
     }
 
     @FXML
     public void onPdfButtonClick() {
-        String pdfFilePath = "data/request-pdf/" + LeaveOfAbsenceRequest.getUuid().toString() + ".pdf";
+        String pdfFilePath = "data/request-pdf/" + leaveOfAbsenceRequest.getUuid().toString() + ".pdf";
         try {
             PdfReader pdfReader = new PdfReader();
             pdfReader.showPdf(pdfFilePath, 600, 800);
@@ -203,19 +195,9 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal", new PassData(userUuid));
+            FXRouter.goTo("student-personal", new PassData(userUuid, student.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
 }

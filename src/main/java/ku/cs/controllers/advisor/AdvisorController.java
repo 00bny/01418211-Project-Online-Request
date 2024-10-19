@@ -7,10 +7,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -19,6 +17,7 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -55,9 +54,6 @@ public class AdvisorController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -97,77 +93,187 @@ public class AdvisorController {
     }
 
     private void showTable(StudentList studentList) {
+        profileColumn.setCellValueFactory(new PropertyValueFactory<>("profile"));  // ใช้ชื่อฟิลด์ในไฟล์ CSV โดยตรง
+
+        profileColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() { // ต้องเปลี่ยนประเภทของ TableCell ให้ตรงกับประเภทของค่าที่ดึงมา
+                private final ImageView imageView = new ImageView();
+
+                @Override
+                protected void updateItem(String imagePath, boolean empty) { // รับ String เป็น path ของรูป
+                    super.updateItem(imagePath, empty);
+
+                    if (empty || imagePath == null) {
+                        setGraphic(null);
+                    } else {
+                        File file = new File(imagePath);
+                        if (file.exists()) {
+                            Image image = new Image(file.toURI().toString());
+                            imageView.setImage(image);
+                            imageView.setFitHeight(40);
+                            imageView.setFitWidth(40);
+                            imageView.setPreserveRatio(true);
+                            Circle circle = new Circle(20);
+                            circle.setFill(new ImagePattern(image));
+                            setGraphic(circle);
+                            setAlignment(Pos.CENTER);
+                        } else {
+                            setGraphic(null); // ถ้าไม่มีรูปภาพ
+                        }
+                    }
+                }
+            };
+        });
+
         nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        nameColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String name, boolean empty) {
+                    super.updateItem(name, empty);
+                    if (empty || name == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(name);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                    }
+                }
+            };
+        });
+
         studentIdColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getId()));
+        studentIdColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String id, boolean empty) {
+                    super.updateItem(id, empty);
+                    if (empty || id == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(id);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER);
+                    }
+                }
+            };
+        });
 
         facultyColumn.setCellValueFactory(cellData -> {
             UUID facultyUuid = cellData.getValue().getFacultyUuid();
             Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            String facultyName = faculty.getFacultyName();
-            return new SimpleStringProperty(facultyName);
+            return new SimpleStringProperty(faculty != null ? faculty.getFacultyName() : "");
+        });
+        facultyColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String facultyName, boolean empty) {
+                    super.updateItem(facultyName, empty);
+                    if (empty || facultyName == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(facultyName);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER);
+                    }
+                }
+            };
         });
 
         departmentColumn.setCellValueFactory(cellData -> {
             UUID departmentUuid = cellData.getValue().getDepartmentUuid();
             Department department = departmentList.findDepartmentByUuid(departmentUuid);
-            String departmentName = department.getDepartmentName();
-            return new SimpleStringProperty(departmentName);
+            return new SimpleStringProperty(department != null ? department.getDepartmentName() : "");
+        });
+        departmentColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String departmentName, boolean empty) {
+                    super.updateItem(departmentName, empty);
+                    if (empty || departmentName == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(departmentName);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER);
+                    }
+                }
+            };
         });
 
         emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
+        emailColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
 
-        // Create a new mutable ObservableList
-        ObservableList<Student> observableStudentList = FXCollections.observableArrayList(studentList.getStudents());
+                @Override
+                protected void updateItem(String email, boolean empty) {
+                    super.updateItem(email, empty);
+                    if (empty || email == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(email);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER);
+                    }
+                }
+            };
+        });
 
-        // Wrap the ObservableList in a FilteredList
+        ObservableList<Student> observableStudentList = FXCollections.observableArrayList();
+        for (Student student : studentList.getStudents()) {
+            if (student.getAdvisorUuid().equals(advisor.getUuid())) {
+                observableStudentList.add(student);
+            }
+        }
+
         FilteredList<Student> filteredList = new FilteredList<>(observableStudentList, p -> true);
 
-        // Add a listener to the searchField to filter the list as the user types
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(student -> {
-                // If filter text is empty, display all students
                 if (newValue == null || newValue.isEmpty()) {
                     return true;
                 }
+                String lowerCaseFilter = newValue.toLowerCase();
 
-                // Check if the search text matches any of the student's columns
-                if (String.valueOf(student.getId()).contains(newValue)) {
-                    return true; // Matches student ID
-                } else if (student.getName().contains(newValue)) {
-                    return true; // Matches student name
-                } else if (student.getEmail().contains(newValue)) {
-                    return true; // Matches student email
+                if (student.getName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (student.getId().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (student.getEmail().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
                 } else if (facultyList.findFacultyByUuid(student.getFacultyUuid()) != null &&
-                        facultyList.findFacultyByUuid(student.getFacultyUuid()).getFacultyName().contains(newValue)) {
-                    return true; // Matches faculty name
+                        facultyList.findFacultyByUuid(student.getFacultyUuid()).getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
                 } else if (departmentList.findDepartmentByUuid(student.getDepartmentUuid()) != null &&
-                        departmentList.findDepartmentByUuid(student.getDepartmentUuid()).getDepartmentName().contains(newValue)) {
-                    return true; // Matches department name
+                        departmentList.findDepartmentByUuid(student.getDepartmentUuid()).getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
                 }
-
-                return false; // Does not match any column
+                return false;
             });
         });
 
-        // Bind the filtered list to the TableView
-//        studentsTableView.setItems(filteredList);
         studentsTableView.getItems().clear();
-        studentsTableView.getItems().addAll(filteredList);
+        studentsTableView.setItems(filteredList);
     }
 
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
             FXRouter.goTo("student-personal", new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

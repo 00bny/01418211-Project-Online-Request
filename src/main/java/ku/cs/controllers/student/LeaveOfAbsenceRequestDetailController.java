@@ -78,6 +78,12 @@ public class LeaveOfAbsenceRequestDetailController {
     @FXML
     private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     private UUID userUuid;
 
     private Student student;
@@ -106,7 +112,7 @@ public class LeaveOfAbsenceRequestDetailController {
         }
         student = studentList.findStudentByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid,requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
         menuUtil.createContextMenu(circle);
@@ -136,8 +142,16 @@ public class LeaveOfAbsenceRequestDetailController {
         showTable();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!LeaveOfAbsenceRequest.getStatus().equals("ใบคำร้องใหม่") && !LeaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(LeaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(LeaveOfAbsenceRequest.getRejectionReason());
         }
 
     }

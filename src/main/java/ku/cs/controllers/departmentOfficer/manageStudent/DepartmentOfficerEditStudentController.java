@@ -72,7 +72,7 @@ public class DepartmentOfficerEditStudentController {
         }
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, studentUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
         menuUtil.createContextMenu(circle);
@@ -144,6 +144,14 @@ public class DepartmentOfficerEditStudentController {
         }
 
         String id = studentIdTextField.getText();
+
+        for (Student std: studentList.getStudents()) {
+            if (id.equals(std.getId())) {
+                errorAlert.showAlert("Error", "รหัสนิสิตนี้มีอยู่ในระบบแล้ว กรุณาระบุรหัสนิสิตใหม่");
+                return;
+            }
+        }
+
         student.setId(id);
 
         String name = studentNameTextField.getText() + " " + studentSurnameTextField.getText();

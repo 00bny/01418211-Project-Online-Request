@@ -86,33 +86,33 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Button layoutX="872.0" layoutY="677.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
+      <Button layoutX="872.0" layoutY="677.0" mnemonicParsing="false" onAction="#onSaveButtonClick" prefHeight="35.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
       <Circle fx:id="profileNewUserCircle" fill="WHITE" layoutX="266.0" layoutY="409.0" radius="80.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="205.0" layoutY="523.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="รูปภาพโปรไฟล์">
+      <Button layoutX="205.0" layoutY="523.0" mnemonicParsing="false" onAction="#onUploadPictureButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="รูปภาพโปรไฟล์">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <TextField layoutX="483.0" layoutY="262.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อ" style="-fx-background-radius: 20;">
+      <TextField fx:id="nameField" layoutX="483.0" layoutY="262.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อ" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="705.0" layoutY="262.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุนามสกุล" style="-fx-background-radius: 20;">
+      <TextField fx:id="surnameField" layoutX="705.0" layoutY="262.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุนามสกุล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="705.0" layoutY="361.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุอีเมล" style="-fx-background-radius: 20;">
+      <TextField fx:id="emailField" layoutX="705.0" layoutY="361.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุอีเมล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="483.0" layoutY="361.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อบัญชีผู้ใช้งาน" style="-fx-background-radius: 20;">
+      <TextField fx:id="userNameField" layoutX="483.0" layoutY="361.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อบัญชีผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
@@ -122,7 +122,7 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <MenuButton layoutX="706.0" layoutY="542.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="เลือกภาควิชา">
+      <MenuButton fx:id="departmentMenuButton" layoutX="706.0" layoutY="542.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="เลือกภาควิชา">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -131,7 +131,7 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </MenuButton>
-      <MenuButton layoutX="484.0" layoutY="543.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="เลือกคณะ">
+      <MenuButton fx:id="facultyMenuButton" layoutX="484.0" layoutY="543.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="เลือกคณะ">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -145,7 +145,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="485.0" layoutY="453.0" prefHeight="35.0" prefWidth="434.0" promptText="ระบุรหัสผ่านเพื่อเข้าใช้งานครั้งแรก" style="-fx-background-radius: 20;">
+      <TextField fx:id="defaultPasswordField" layoutX="485.0" layoutY="453.0" prefHeight="35.0" prefWidth="434.0" promptText="ระบุรหัสผ่านเพื่อเข้าใช้งานครั้งแรก" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>

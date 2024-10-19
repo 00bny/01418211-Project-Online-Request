@@ -39,12 +39,12 @@
          </font>
       </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="22.0" prefWidth="200.0" text=" nameLabel" textFill="WHITE">
+      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="828.0" layoutY="19.0" prefHeight="22.0" prefWidth="111.0" text=" nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="40.0" prefHeight="22.0" prefWidth="200.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="828.0" layoutY="40.0" prefHeight="22.0" prefWidth="111.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
@@ -65,12 +65,12 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="425.0" layoutY="398.0" text="รหัสประจำตัว">
+      <Label fx:id="id" layoutX="700.0" layoutY="397.0" text="รหัสประจำตัว">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="700.0" layoutY="396.0" text="บทบาท">
+      <Label layoutX="425.0" layoutY="397.0" text="บทบาท">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -80,7 +80,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="700.0" layoutY="490.0" text="ภาควิชา">
+      <Label fx:id="departmentLabel" layoutX="700.0" layoutY="490.0" text="ภาควิชา">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
@@ -101,7 +101,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </TextField>
-      <TextField fx:id="idField" layoutX="425.0" layoutY="444.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
+      <TextField fx:id="idField" layoutX="700.0" layoutY="444.0" prefHeight="35.0" prefWidth="234.0" promptText="แก้ไขรหัสประจำตัว" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -141,10 +141,10 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </MenuButton>
-      <MenuButton fx:id="roleMenuButton" layoutX="700.0" layoutY="442.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="234.0" style="-fx-background-radius: 20;" text="เลือกบทบาท">
+      <Label fx:id="selectedRoleLabel" layoutX="425.0" layoutY="444.0" text="selectedRoleLabel" textFill="#1e6f69">
          <font>
-            <Font name="Sarabun Regular" size="16.0" />
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
-      </MenuButton>
+      </Label>
    </children>
 </AnchorPane>

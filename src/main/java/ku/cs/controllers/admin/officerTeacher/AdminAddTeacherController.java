@@ -1,5 +1,6 @@
 package ku.cs.controllers.admin.officerTeacher;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -61,6 +62,7 @@ public class AdminAddTeacherController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private AdminList adminList;
+    private UserList userList;
 
     private Faculty selectedFaculty;
     private Department selectedDepartment;
@@ -95,6 +97,9 @@ public class AdminAddTeacherController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
         menuUtil.createContextMenu(circle);
+
+        userList = new UserList();
+        userList.readUser();
 
         advisorUuid = UUID.randomUUID();
 
@@ -154,7 +159,7 @@ public class AdminAddTeacherController {
 
     @FXML
     public void onSaveButtonClick() {
-        if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || idField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || defaultPasswordField.getText().isEmpty()) {
+        if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || idField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || defaultPasswordField.getText().isEmpty() || selectedFaculty == null || selectedDepartment == null) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
         }
@@ -164,13 +169,21 @@ public class AdminAddTeacherController {
         String email = emailField.getText();
         String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
+        String defaultPasswordEncrypt = BCrypt.withDefaults().hashToString(12, defaultPassword.toCharArray());
+
+        for(User user : userList.getUsers()){
+            if(user.getUsername().equals(username)){
+                errorAlert.showAlert("Error", "ชื่อบัญชีผู้ใช้มีในระบบแล้ว กรุณาใช้ชื่อบัญชีผู้ใช้อื่น");
+                return;
+            }
+        }
 
         if(uploadedPicturePath == null){
             uploadedPicturePath = "data/image/profile.png";
         }
 
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
+        advisorList.addNewAdvisor(username, defaultPasswordEncrypt, name, null, "ใช้งานได้", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {

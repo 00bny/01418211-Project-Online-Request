@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -9,24 +10,24 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.font.PDType0Font;
+import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralChangeSurnameController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -48,6 +49,8 @@ public class ProtestGeneralChangeSurnameController {
     private Advisor advisor;
     private Request request;
     private Student student;
+    private Faculty faculty;
+    private Department department;
     private ChangeSurnameRequest changeSurnameRequest;
 
     @FXML private Label studentnameLabel;
@@ -70,9 +73,6 @@ public class ProtestGeneralChangeSurnameController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -85,32 +85,39 @@ public class ProtestGeneralChangeSurnameController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        requestList = new RequestList();
-        requestList.readRequest();
+        changeSurnameRequestDatasource = new ChangeSurnameRequestListFileDatasource("data", "request", "change-surname-request.csv");
+        changeSurnameRequestList = changeSurnameRequestDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        if(passData.getData() instanceof UUID) {
+        if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
-        }
-
-        if(passData.getSecondData() instanceof UUID) {
-            studentUuid = (UUID)passData.getSecondData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
         }
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
+
+        requestList = new RequestList();
+        requestList.readRequest();
 
         request = requestList.findRequestByUuid(requestUuid);
         showRequest(request);
 
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(request);
+
+        if(request instanceof ChangeSurnameRequest) {
+            changeSurnameRequest = (ChangeSurnameRequest)request;
+        }
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -121,9 +128,9 @@ public class ProtestGeneralChangeSurnameController {
 
         changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), userUuid, null, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
         changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
-
+        generatedPdf(changeSurnameRequest.getUuid(), currentDateTime, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -147,7 +154,7 @@ public class ProtestGeneralChangeSurnameController {
         changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
 
         try {
-            FXRouter.goTo("protest-reject-page", new PassData(userUuid));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -181,18 +188,16 @@ public class ProtestGeneralChangeSurnameController {
     }
 
     public void showRequest(Request request) {
-        String dateTime = request.getDate(); // Get the full date-time string
-        String[] parts = dateTime.split("T"); // Split the string into date and time components
+        String dateTime = request.getDate();
+        String[] parts = dateTime.split("T");
 
         if (parts.length == 2) {
-            String date = parts[0];  // Extract the date part
-            String time = parts[1];  // Extract the time part
+            String date = parts[0];
+            String time = parts[1];
 
-            // Set the date and time to the respective labels
             requestDateLabel.setText(date);
             requestTimeLabel.setText(time);
         } else {
-            // Handle the case where the date and time format might not be correct
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
@@ -206,17 +211,133 @@ public class ProtestGeneralChangeSurnameController {
 
     public void showStudent(Request request) {
         studentUuid = request.getStudentUuid();
-        Student student = studentList.findStudentByUuid(studentUuid);
+        student = studentList.findStudentByUuid(studentUuid);
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
 
-        Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
+
+        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());
 
-        Department department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
         studentdepartmentLabel.setText(department.getDepartmentName());
 
         studentemailLabel.setText(student.getEmail());
+    }
+
+    public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String oldSurnameThai, String newSurnameThai, String oldSurnameEng, String newSurnameEng) {
+        try {
+            File file = new File("data/request-pdf/General-Request.pdf");
+            PDDocument document = PDDocument.load(file);
+
+            // Get the page you want to modify (0-based index)
+            PDPage page = document.getPage(0);
+
+            File fontFile = new File("data/font/THSarabunNew.ttf");
+            PDType0Font thaiFont = PDType0Font.load(document, fontFile);
+
+            PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
+
+            contentStream.setFont(thaiFont, 12);
+
+            // Selected
+            File imageFile = new File("data/image/selected.png");
+            PDImageXObject pdImage = PDImageXObject.createFromFile(imageFile.getAbsolutePath(), document);
+            contentStream.drawImage(pdImage, 75, 318, 13, 13);
+
+            // Day
+            contentStream.beginText();
+            contentStream.newLineAtOffset(444, 692);
+            contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
+            contentStream.endText();
+
+            // Month
+            contentStream.beginText();
+            contentStream.newLineAtOffset(482, 692);
+            contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
+            contentStream.endText();
+
+            // Year
+            contentStream.beginText();
+            contentStream.newLineAtOffset(539, 692);
+            contentStream.showText(String.valueOf(currentDateTime.getYear()));
+            contentStream.endText();
+
+            // Name
+            contentStream.beginText();
+            contentStream.newLineAtOffset(196, 638);
+            contentStream.showText(student.getName());
+            contentStream.endText();
+
+            // Id
+            int posX = 135;
+            for (char ch : student.getId().toCharArray()) {
+                contentStream.beginText();
+                contentStream.newLineAtOffset(posX, 601);
+                contentStream.showText(String.valueOf(ch));
+                contentStream.endText();
+                posX += 17;
+            }
+
+            // Faculty
+            contentStream.beginText();
+            contentStream.newLineAtOffset(407, 606);
+            contentStream.showText(faculty.getFacultyName());
+            contentStream.endText();
+
+            // Department
+            contentStream.beginText();
+            contentStream.newLineAtOffset(94, 571);
+            contentStream.showText(department.getDepartmentName());
+            contentStream.endText();
+
+            // Email
+            contentStream.beginText();
+            contentStream.newLineAtOffset(452, 571);
+            contentStream.showText(student.getEmail());
+            contentStream.endText();
+
+            // oldSurnameThai
+            contentStream.beginText();
+            contentStream.newLineAtOffset(120, 291);
+            contentStream.showText(oldSurnameThai);
+            contentStream.endText();
+
+            // newSurnameThai
+            contentStream.beginText();
+            contentStream.newLineAtOffset(315, 291);
+            contentStream.showText(newSurnameThai);
+            contentStream.endText();
+
+            // oldSurnameEng
+            contentStream.beginText();
+            contentStream.newLineAtOffset(120, 267);
+            contentStream.showText(oldSurnameEng);
+            contentStream.endText();
+
+            // newSurnameEng
+            contentStream.beginText();
+            contentStream.newLineAtOffset(315, 267);
+            contentStream.showText(newSurnameEng);
+            contentStream.endText();
+
+            contentStream.close();
+
+            document.save("data/request-pdf/" + newRequestUuid.toString() + ".pdf");
+            document.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

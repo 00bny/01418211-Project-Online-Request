@@ -10,24 +10,23 @@ import javafx.scene.shape.Circle;
 import ku.cs.controllers.student.LeaveOfAbsenceRequestDetailController;
 import ku.cs.models.*;
 import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.pdmodel.PDPage;
+import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.font.PDType0Font;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestStudyLeaveController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -50,6 +49,8 @@ public class ProtestStudyLeaveController {
     private LeaveOfAbsenceRequest leaveOfAbsenceRequest;
     private Request request;
     private Student student;
+    private Faculty faculty;
+    private Department department;
 
     @FXML private Label studentnameLabel;
     @FXML private Label studentidLabel;
@@ -79,9 +80,6 @@ public class ProtestStudyLeaveController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -100,17 +98,15 @@ public class ProtestStudyLeaveController {
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        if(passData.getData() instanceof UUID) {
+        if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
-        }
-
-        if(passData.getSecondData() instanceof UUID) {
-            studentUuid = (UUID)passData.getSecondData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
         }
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
@@ -139,9 +135,10 @@ public class ProtestStudyLeaveController {
 
         leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, null, leaveOfAbsenceRequest.getReason(), leaveOfAbsenceRequest.getNumSemester(), leaveOfAbsenceRequest.getFromSemester(), leaveOfAbsenceRequest.getFromYear(), leaveOfAbsenceRequest.getToSemester(), leaveOfAbsenceRequest.getToYear(), leaveOfAbsenceRequest.getPresentSemester(), leaveOfAbsenceRequest.getPresentYear(), leaveOfAbsenceRequest.getCourses());
         leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
+        generatedPdf(leaveOfAbsenceRequest.getUuid(), currentDateTime, leaveOfAbsenceRequest.getReason(), leaveOfAbsenceRequest.getNumSemester(), leaveOfAbsenceRequest.getFromSemester(), leaveOfAbsenceRequest.getFromYear(), leaveOfAbsenceRequest.getToSemester(), leaveOfAbsenceRequest.getToYear(), leaveOfAbsenceRequest.getPresentSemester(), leaveOfAbsenceRequest.getPresentYear());
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -164,7 +161,7 @@ public class ProtestStudyLeaveController {
         leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, rejectReason, leaveOfAbsenceRequest.getReason(), leaveOfAbsenceRequest.getNumSemester(), leaveOfAbsenceRequest.getFromSemester(), leaveOfAbsenceRequest.getFromYear(), leaveOfAbsenceRequest.getToSemester(), leaveOfAbsenceRequest.getToYear(), leaveOfAbsenceRequest.getPresentSemester(), leaveOfAbsenceRequest.getPresentYear(), leaveOfAbsenceRequest.getCourses());
         leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
         try {
-            FXRouter.goTo("protest-reject-page", new PassData(userUuid));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -198,18 +195,16 @@ public class ProtestStudyLeaveController {
     }
 
     public void showRequest(Request request) {
-        String dateTime = request.getDate(); // Get the full date-time string
-        String[] parts = dateTime.split("T"); // Split the string into date and time components
+        String dateTime = request.getDate();
+        String[] parts = dateTime.split("T");
 
         if (parts.length == 2) {
-            String date = parts[0];  // Extract the date part
-            String time = parts[1];  // Extract the time part
+            String date = parts[0];
+            String time = parts[1];
 
-            // Set the date and time to the respective labels
             requestDateLabel.setText(date);
             requestTimeLabel.setText(time);
         } else {
-            // Handle the case where the date and time format might not be correct
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
@@ -228,15 +223,26 @@ public class ProtestStudyLeaveController {
 
     public void showStudent(Request request) {
         studentUuid = request.getStudentUuid();
-        Student student = studentList.findStudentByUuid(studentUuid);
+        student = studentList.findStudentByUuid(studentUuid);
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
 
-        Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
+
+        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());
 
-        Department department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
         studentdepartmentLabel.setText(department.getDepartmentName());
 
         studentemailLabel.setText(student.getEmail());
@@ -248,5 +254,167 @@ public class ProtestStudyLeaveController {
 
         courseTableView.getItems().clear();
         courseTableView.getItems().addAll(((LeaveOfAbsenceRequest)request).getCourses().getLeaveOfAbsenceRequestCourses());
+    }
+
+    public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String reason, String numSemester, String fromSemester, String fromYear, String toSemester, String toYear, String presentSemester, String presentYear) {
+        try {
+            File file = new File("data/request-pdf/Request-for-Leave-of-Absence-Request.pdf");
+            PDDocument document = PDDocument.load(file);
+
+            // Get the page you want to modify (0-based index)
+            PDPage page = document.getPage(0);
+
+            File fontFile = new File("data/font/THSarabunNew.ttf");
+            PDType0Font thaiFont = PDType0Font.load(document, fontFile);
+
+            PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
+
+            contentStream.setFont(thaiFont, 12);
+
+            // Advisor
+            Advisor advisor = advisorList.findAdvisorByUuid(student.getAdvisorUuid());
+            contentStream.beginText();
+            contentStream.newLineAtOffset(79, 715);
+            contentStream.showText(advisor.getName());
+            contentStream.endText();
+
+            // Day
+            contentStream.beginText();
+            contentStream.newLineAtOffset(458, 727);
+            contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
+            contentStream.endText();
+
+            // Month
+            contentStream.beginText();
+            contentStream.newLineAtOffset(493, 727);
+            contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
+            contentStream.endText();
+
+            // Year
+            contentStream.beginText();
+            contentStream.newLineAtOffset(538, 727);
+            contentStream.showText(String.valueOf(currentDateTime.getYear()));
+            contentStream.endText();
+
+            // Name
+            contentStream.beginText();
+            contentStream.newLineAtOffset(191, 680);
+            contentStream.showText(student.getName());
+            contentStream.endText();
+
+            // Id
+            int posX = 123;
+            for (char ch : student.getId().toCharArray()) {
+                contentStream.beginText();
+                contentStream.newLineAtOffset(posX, 646);
+                contentStream.showText(String.valueOf(ch));
+                contentStream.endText();
+                posX += 18;
+            }
+
+            // Faculty
+            contentStream.beginText();
+            contentStream.newLineAtOffset(417, 644);
+            contentStream.showText(faculty.getFacultyName());
+            contentStream.endText();
+
+            // Department
+            contentStream.beginText();
+            contentStream.newLineAtOffset(94, 614);
+            contentStream.showText(department.getDepartmentName());
+            contentStream.endText();
+
+            // Reason
+            contentStream.beginText();
+            contentStream.newLineAtOffset(92, 566);
+            contentStream.showText(reason);
+            contentStream.endText();
+
+            // NumSemester
+            contentStream.beginText();
+            contentStream.newLineAtOffset(212, 531);
+            contentStream.showText(numSemester);
+            contentStream.endText();
+
+            // fromSemester
+            contentStream.beginText();
+            contentStream.newLineAtOffset(334, 531);
+            contentStream.showText(fromSemester);
+            contentStream.endText();
+
+            // fromYear
+            contentStream.beginText();
+            contentStream.newLineAtOffset(412, 531);
+            contentStream.showText(fromYear);
+            contentStream.endText();
+
+            // toSemester
+            contentStream.beginText();
+            contentStream.newLineAtOffset(472, 531);
+            contentStream.showText(toSemester);
+            contentStream.endText();
+
+            // toYear
+            contentStream.beginText();
+            contentStream.newLineAtOffset(547, 531);
+            contentStream.showText(toYear);
+            contentStream.endText();
+
+            // presentSemester
+            contentStream.beginText();
+            contentStream.newLineAtOffset(199, 500);
+            contentStream.showText(presentSemester);
+            contentStream.endText();
+
+            // presentYear
+            contentStream.beginText();
+            contentStream.newLineAtOffset(279, 500);
+            contentStream.showText(presentYear);
+            contentStream.endText();
+
+
+            // Courses
+            int posY = 427;
+            int count = 1;
+            for(LeaveOfAbsenceRequestCourse course : ((LeaveOfAbsenceRequest)request).getCourses().getLeaveOfAbsenceRequestCourses()) {
+                if(count <= 5) {
+                    contentStream.beginText();
+                    contentStream.newLineAtOffset(52, posY);
+                    contentStream.showText(course.getCourseCode());
+                    contentStream.endText();
+
+                    contentStream.beginText();
+                    contentStream.newLineAtOffset(130, posY);
+                    contentStream.showText(course.getLecturer());
+                    contentStream.endText();
+                }
+
+                if(count == 6){
+                    posY = 427;
+                }
+
+                if(count > 5){
+                    contentStream.beginText();
+                    contentStream.newLineAtOffset(317, posY);
+                    contentStream.showText(course.getCourseCode());
+                    contentStream.endText();
+
+                    contentStream.beginText();
+                    contentStream.newLineAtOffset(404, posY);
+                    contentStream.showText(course.getLecturer());
+                    contentStream.endText();
+                }
+
+                posY -= 22;
+                count = count+1;
+            }
+
+            contentStream.close();
+
+            document.save("data/request-pdf/" + newRequestUuid.toString() + ".pdf");
+            document.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

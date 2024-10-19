@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -41,6 +42,13 @@ public class ProtestOtherDetailController {
 
     @FXML
     private Label secondStatusLabel;
+    @FXML private Button pdfButton;
+
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
 
     private UUID userUuid;
 
@@ -56,11 +64,12 @@ public class ProtestOtherDetailController {
     private Datasource<RequestList> requestListDatasource;
     private Datasource<OtherRequestList> otherRequestListDatasource;
 
+    private Student student;
+    private Datasource<StudentList> studentListDatasource;
+    private StudentList studentList;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -76,7 +85,7 @@ public class ProtestOtherDetailController {
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
@@ -90,6 +99,19 @@ public class ProtestOtherDetailController {
         otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","resignation-request.csv");
         otherRequestList = otherRequestListDatasource.readData();
 
+        pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
+        if(!otherRequest.getStatus().equals("ใบคำร้องใหม่") && !otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
+
+        if(otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(otherRequest.getRejectionReason());
+        }
+
         String[] parts = otherRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
         timeLabel.setText(parts[1]);
@@ -98,14 +120,15 @@ public class ProtestOtherDetailController {
         subTypeLabel.setText(type[1]);
         reasonLabel.setText(otherRequest.getReason());
         secondStatusLabel.setText(otherRequest.getSecondStatus());
-    }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID studentUuid = otherRequest.getStudentUuid();
+        for (Student st: studentList.getStudents()) {
+            if (st.getUuid().equals(studentUuid)) {
+                student = st;
+            }
         }
     }
 
@@ -160,7 +183,7 @@ public class ProtestOtherDetailController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal", new PassData(userUuid));
+            FXRouter.goTo("student-personal", new PassData(userUuid, student.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

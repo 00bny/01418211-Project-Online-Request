@@ -77,7 +77,7 @@ public class DepartmentOfficerAddStudentController {
 
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, studentUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
         menuUtil.createContextMenu(circle);
@@ -128,6 +128,13 @@ public class DepartmentOfficerAddStudentController {
         String name = studentNameTextField.getText() + " " + studentSurnameTextField.getText();
         String email = studentEmailTextField.getText();
 
+        for (Student std: studentList.getStudents()) {
+            if (id.equals(std.getId())) {
+                errorAlert.showAlert("Error", "รหัสนิสิตนี้มีอยู่ในระบบแล้ว กรุณาระบุรหัสนิสิตใหม่");
+                return;
+            }
+        }
+
         UUID advisorUuid = null;
         if (selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
             advisorUuid = UUID.fromString("00000000-0000-0000-0000-000000000000");
@@ -140,7 +147,8 @@ public class DepartmentOfficerAddStudentController {
             }
         }
 
-        studentList.addNewStudent(null, null, name, null, "ใช้งานได้", null, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
+        String defaultProfilePath = "data/image/profile.png";
+        studentList.addNewStudent(null, null, name, null, "ใช้งานได้", defaultProfilePath, "นักศึกษา", UUID.randomUUID(), id, departmentOfficer.getFacultyUuid(), departmentOfficer.getDepartmentUuid(), email, advisorUuid);
         studentDatasource.writeData(studentList);
 
         try {
