@@ -235,7 +235,7 @@ public class AdminManageOfficerTeacherController {
         userList.sort(new UserNameComparator());
 
         ObservableList<User> observableUsers = FXCollections.observableArrayList(
-                allUsers.stream().filter(user -> !user.getRole().equals("ผู้ดูแลระบบ")).toList()
+                allUsers.stream().filter(user -> !user.getRole().equals("ผู้ดูแลระบบ") && !user.getRole().equals("นักศึกษา")).toList()
         );
 
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
