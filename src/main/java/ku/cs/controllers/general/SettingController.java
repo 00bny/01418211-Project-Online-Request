@@ -121,6 +121,7 @@ public class SettingController {
     private DepartmentListFileDatasource departmentDatasource;
 
     private CustomAlert alert;
+    private PassData passData;
 
     @FXML
     public void initialize() {
@@ -136,9 +137,10 @@ public class SettingController {
         userList = new UserList();
         userList.readUser();
 
-        PassData passData = (PassData) FXRouter.getData();
+        passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         user = userList.findUserByUuid(userUuid);
+
         showInformation();
 
         alert = new CustomAlert(Alert.AlertType.ERROR);
@@ -146,10 +148,25 @@ public class SettingController {
 
     @FXML
     public void onBackButtonClick() {
-        try {
-            FXRouter.back(new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        if(passData.getData() != null){
+            try {
+                FXRouter.back(new PassData(userUuid, passData.getData()));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else if(passData.getSecondData() != null){
+            try {
+                FXRouter.back(new PassData(userUuid, passData.getData(), passData.getSecondData()));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        else {
+            try {
+                FXRouter.back(new PassData(userUuid));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 

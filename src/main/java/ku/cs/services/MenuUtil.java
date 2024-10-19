@@ -14,9 +14,25 @@ import java.util.UUID;
 
 public class MenuUtil {
     UUID userUuid;
+    Object data;
+    Object secondData;
 
     public MenuUtil(UUID userUuid) {
         this.userUuid = userUuid;
+        this.data = null;
+        this.secondData = null;
+    }
+
+    public MenuUtil(UUID userUuid,Object data) {
+        this.userUuid = userUuid;
+        this.data = data;
+        this.secondData = null;
+    }
+
+    public MenuUtil(UUID userUuid,Object data,Object secondData) {
+        this.userUuid = userUuid;
+        this.data = data;
+        this.secondData = secondData;
     }
 
     // Method to set KU logo in ImageView
@@ -77,10 +93,25 @@ public class MenuUtil {
 
         // Define actions for each menu item
         setting.setOnAction(event -> {
-            try {
-                FXRouter.goTo("setting", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            if(data != null){
+                try {
+                    FXRouter.goTo("setting",new PassData(userUuid, data));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            } else if(secondData != null){
+                try {
+                    FXRouter.goTo("setting",new PassData(userUuid, data, secondData));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            else {
+                try {
+                    FXRouter.goTo("setting",new PassData(userUuid));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
@@ -93,10 +124,25 @@ public class MenuUtil {
         });
 
         about.setOnAction(event -> {
-            try {
-                FXRouter.goTo("aboutus", new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            if(data != null){
+                try {
+                    FXRouter.goTo("aboutus",new PassData(userUuid, data));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            } else if(secondData != null){
+                try {
+                    FXRouter.goTo("aboutus",new PassData(userUuid, data, secondData));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+            else {
+                try {
+                    FXRouter.goTo("aboutus",new PassData(userUuid));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
