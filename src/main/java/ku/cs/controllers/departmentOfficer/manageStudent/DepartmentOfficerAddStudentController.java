@@ -77,7 +77,7 @@ public class DepartmentOfficerAddStudentController {
 
         departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, studentUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
         menuUtil.createContextMenu(circle);
