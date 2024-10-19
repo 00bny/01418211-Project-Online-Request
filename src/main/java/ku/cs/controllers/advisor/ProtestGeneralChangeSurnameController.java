@@ -128,6 +128,7 @@ public class ProtestGeneralChangeSurnameController {
 
         changeSurnameRequestList.addNewChangeSurnameRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", changeSurnameRequest.getType(), changeSurnameRequest.getUuid(), changeSurnameRequest.getStudentUuid(), userUuid, null, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
         changeSurnameRequestDatasource.writeData(changeSurnameRequestList);
+        generatedPdf(changeSurnameRequest.getUuid(), currentDateTime, changeSurnameRequest.getOldSurnameThai(), changeSurnameRequest.getNewSurnameThai(), changeSurnameRequest.getOldSurnameEng(), changeSurnameRequest.getNewSurnameEng());
 
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid, changeSurnameRequest.getUuid()));

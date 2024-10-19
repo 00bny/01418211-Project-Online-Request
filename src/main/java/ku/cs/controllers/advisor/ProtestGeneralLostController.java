@@ -126,6 +126,7 @@ public class ProtestGeneralLostController {
 
         replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), userUuid, null, replaceCertificateRequest.getReason());
         replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
+        generatedPdf(replaceCertificateRequest.getUuid(),currentDateTime,replaceCertificateRequest.getReason());
 
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid, replaceCertificateRequest.getUuid()));

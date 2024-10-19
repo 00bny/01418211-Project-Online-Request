@@ -126,6 +126,7 @@ public class ProtestResignController {
 
         resignRequestList.addNewResignRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), userUuid, null, resignRequest.getReason());
         resignRequestDatasource.writeData(resignRequestList);
+        generatedPdf(resignRequest.getReason(),currentDateTime,resignRequest.getUuid());
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid, resignRequest.getUuid()));
         } catch (IOException e) {

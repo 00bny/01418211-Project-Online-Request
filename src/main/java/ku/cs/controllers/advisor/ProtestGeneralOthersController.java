@@ -126,6 +126,7 @@ public class ProtestGeneralOthersController {
 
         otherRequestList.addNewOtherRequest(formattedDateTime,  "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", otherRequest.getType(), otherRequest.getUuid(), otherRequest.getStudentUuid(), userUuid, null, otherRequest.getReason());
         otherRequestDatasource.writeData(otherRequestList);
+        generatedPdf(otherRequest.getUuid(), currentDateTime, otherRequest.getReason());
 
         try {
             FXRouter.goTo("protest-approve-page", new PassData(userUuid, otherRequest.getUuid()));
