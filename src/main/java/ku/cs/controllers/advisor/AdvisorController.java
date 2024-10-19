@@ -157,7 +157,7 @@ public class AdvisorController {
                         label.setText(id);
                         label.setAlignment(Pos.CENTER);
                         setGraphic(label);
-                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                        setAlignment(Pos.CENTER);
                     }
                 }
             };
@@ -181,7 +181,7 @@ public class AdvisorController {
                         label.setText(facultyName);
                         label.setAlignment(Pos.CENTER);
                         setGraphic(label);
-                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                        setAlignment(Pos.CENTER);
                     }
                 }
             };
@@ -205,7 +205,7 @@ public class AdvisorController {
                         label.setText(departmentName);
                         label.setAlignment(Pos.CENTER);
                         setGraphic(label);
-                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                        setAlignment(Pos.CENTER);
                     }
                 }
             };
@@ -225,7 +225,7 @@ public class AdvisorController {
                         label.setText(email);
                         label.setAlignment(Pos.CENTER);
                         setGraphic(label);
-                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                        setAlignment(Pos.CENTER);
                     }
                 }
             };

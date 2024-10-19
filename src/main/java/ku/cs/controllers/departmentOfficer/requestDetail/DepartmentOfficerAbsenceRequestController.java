@@ -134,7 +134,7 @@ public class DepartmentOfficerAbsenceRequestController {
             requestUuid = new UUID(0L, 0L);;
         }
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
+        MenuUtil menuUtil = new MenuUtil(userUuid, requestUuid);
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
         menuUtil.createContextMenu(circle);
