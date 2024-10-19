@@ -137,7 +137,6 @@ public class AdvisorRequestListController {
                 for (Request req : requestList.getRequests()) {
                     if (req.getStudentUuid().equals(student.getUuid()) &&
                             req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
-                        System.out.println("------------");
                         observableRequests.add(req);
                     }
                 }
