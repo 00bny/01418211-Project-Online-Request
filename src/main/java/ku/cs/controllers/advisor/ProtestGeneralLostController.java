@@ -11,36 +11,31 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralLostController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
-    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestDatasource;
+    private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestDatasource;
 
     private AdvisorList advisorList;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private RequestList requestList;
-    private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
+    private ReplaceCertificateRequestList replaceCertificateRequestList;
 
     private UUID userUuid;
     private UUID requestUuid;
@@ -49,7 +44,7 @@ public class ProtestGeneralLostController {
     private Advisor advisor;
     private Request request;
     private Student student;
-    private LeaveOfAbsenceRequest leaveOfAbsenceRequest;
+    private ReplaceCertificateRequest replaceCertificateRequest;
 
     @FXML private Label studentnameLabel;
     @FXML private Label studentidLabel;
@@ -69,9 +64,6 @@ public class ProtestGeneralLostController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -84,18 +76,16 @@ public class ProtestGeneralLostController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        leaveOfAbsenceRequestDatasource = new LeaveOfAbsenceRequestListFileDatasource("data", "request", "replace-certificate-request");
-        leaveOfAbsenceRequestList = leaveOfAbsenceRequestDatasource.readData();
+        replaceCertificateRequestDatasource = new ReplaceCertificateRequestListFileDatasource("data", "request", "replace-certificate-request");
+        replaceCertificateRequestList = replaceCertificateRequestDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        if(passData.getData() instanceof UUID) {
+        if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
-        }
-
-        if(passData.getSecondData() instanceof UUID) {
-            studentUuid = (UUID)passData.getSecondData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
         }
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
@@ -114,8 +104,8 @@ public class ProtestGeneralLostController {
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(request);
 
-        if(request instanceof LeaveOfAbsenceRequest) {
-            leaveOfAbsenceRequest = (LeaveOfAbsenceRequest) request;
+        if(request instanceof ReplaceCertificateRequest) {
+            replaceCertificateRequest = (ReplaceCertificateRequest) request;
         }
 
         errorAlert = new CustomAlert(Alert.AlertType.ERROR);
@@ -127,11 +117,11 @@ public class ProtestGeneralLostController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
         String formattedDateTime = currentDateTime.format(formatter);
 
-//        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, null, leaveOfAbsenceRequest.getReason());
-//        leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
+        replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), userUuid, null, replaceCertificateRequest.getReason());
+        replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, replaceCertificateRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -151,11 +141,11 @@ public class ProtestGeneralLostController {
             return;
         }
 
-//        leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, rejectReason, leaveOfAbsenceRequest.getReason());
-//        leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
+        replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime, "อนุมัติโดยอาจารย์ที่ปรึกษา", "คำร้องส่งต่อให้หัวหน้าภาควิชา", replaceCertificateRequest.getType(), replaceCertificateRequest.getUuid(), replaceCertificateRequest.getStudentUuid(), userUuid, null, replaceCertificateRequest.getReason());
+       replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
 
         try {
-            FXRouter.goTo("protest-reject-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, replaceCertificateRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -189,18 +179,16 @@ public class ProtestGeneralLostController {
     }
 
     public void showRequest(Request request) {
-        String dateTime = request.getDate(); // Get the full date-time string
-        String[] parts = dateTime.split("T"); // Split the string into date and time components
+        String dateTime = request.getDate();
+        String[] parts = dateTime.split("T");
 
         if (parts.length == 2) {
-            String date = parts[0];  // Extract the date part
-            String time = parts[1];  // Extract the time part
+            String date = parts[0];
+            String time = parts[1];
 
-            // Set the date and time to the respective labels
             requestDateLabel.setText(date);
             requestTimeLabel.setText(time);
         } else {
-            // Handle the case where the date and time format might not be correct
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
@@ -215,6 +203,17 @@ public class ProtestGeneralLostController {
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
+
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());

@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
@@ -10,23 +11,18 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestGeneralOthersController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private  AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -68,9 +64,6 @@ public class ProtestGeneralOthersController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -86,18 +79,13 @@ public class ProtestGeneralOthersController {
         otherRequestDatasource = new OtherRequestListFileDatasource("data", "request", "other-request.csv");
         otherRequestList = otherRequestDatasource.readData();
 
-        requestList = new RequestList();
-        requestList.readRequest();
-
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        if(passData.getData() instanceof UUID) {
+        if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
-        }
-
-        if(passData.getSecondData() instanceof UUID) {
-            studentUuid = (UUID)passData.getSecondData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
         }
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
@@ -107,11 +95,20 @@ public class ProtestGeneralOthersController {
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
 
+        requestList = new RequestList();
+        requestList.readRequest();
+
         request = requestList.findRequestByUuid(requestUuid);
         showRequest(request);
 
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(request);
+
+        if(request instanceof OtherRequest) {
+            otherRequest = (OtherRequest)request;
+        }
+
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
     }
 
     @FXML
@@ -124,7 +121,7 @@ public class ProtestGeneralOthersController {
         otherRequestDatasource.writeData(otherRequestList);
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, otherRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -148,7 +145,7 @@ public class ProtestGeneralOthersController {
         otherRequestDatasource.writeData(otherRequestList);
 
         try {
-            FXRouter.goTo("protest-reject-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, otherRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -208,6 +205,17 @@ public class ProtestGeneralOthersController {
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
+
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());

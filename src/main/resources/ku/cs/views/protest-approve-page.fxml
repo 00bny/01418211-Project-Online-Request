@@ -62,7 +62,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Circle fill="WHITE" layoutX="167.0" layoutY="227.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fx:id="studentProfileCircle" fill="WHITE" layoutX="167.0" layoutY="227.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
       <Label layoutX="454.0" layoutY="140.0" text="ประวัติการส่งรายละเอียดคำร้องของนิสิต" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun SemiBold" size="24.0" />
@@ -79,18 +79,18 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Button layoutX="207.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายละเอียดคำร้อง" textFill="WHITE">
+      <Button layoutX="207.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายละเอียดคำร้อง" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="7.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="nameLabel" layoutX="841.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <Label fx:id="nameLabel" layoutX="810.0" layoutY="10.0" text=" nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="855.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" layoutX="815.0" layoutY="40.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>

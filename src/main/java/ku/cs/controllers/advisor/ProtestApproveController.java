@@ -1,6 +1,8 @@
 package ku.cs.controllers.advisor;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -13,22 +15,17 @@ import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class ProtestApproveController {
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle circle;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -44,6 +41,7 @@ public class ProtestApproveController {
     private Advisor advisor;
     private Request request;
     private Student student;
+    private UUID requestUuid;
 
     @FXML private TableView<Request> requestsTableView;
 
@@ -62,9 +60,6 @@ public class ProtestApproveController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -77,8 +72,6 @@ public class ProtestApproveController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-        showStudent(student);
-
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
@@ -88,6 +81,28 @@ public class ProtestApproveController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
         menuUtil.createContextMenu(circle);
+
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+
+        request = requestList.findRequestByUuid(requestUuid);
+
+        UUID studentUuid = request.getStudentUuid();
+        student = studentList.findStudentByUuid(studentUuid);
+
+        showStudent(student);
+
+        advisor = advisorList.findAdvisorByUuid(userUuid);
+
+        requestList.sort(new RequestDateComparator());
+
+        showTable(requestList);
     }
 
     @FXML
@@ -99,9 +114,29 @@ public class ProtestApproveController {
         }
     }
 
+    @FXML
+    public void onRequestListButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void showStudent(Student student) {
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
+
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());
@@ -110,5 +145,35 @@ public class ProtestApproveController {
         studentdepartmentLabel.setText(department.getDepartmentName());
 
         studentemailLabel.setText(student.getEmail());
+    }
+
+    public void showTable(RequestList requestList) {
+        dateColumn.setCellValueFactory(cellData -> {
+            String dateTime = cellData.getValue().getDate();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[0]);
+        });
+
+        timeColumn.setCellValueFactory(cellData -> {
+            String dateTime = cellData.getValue().getDate();
+            String[] parts = dateTime.split("T");
+            return new SimpleStringProperty(parts[1]);
+        });
+
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        typeColumn.setCellValueFactory(cellData -> {
+            String type = cellData.getValue().getType();
+            String mainType = type.split("T")[0];
+            return new SimpleStringProperty(mainType);
+        });
+
+        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
+        for (Request req : requestList.getRequests()) {
+            if (req.getStudentUuid().equals(student.getUuid()) && req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) { // ตรวจสอบ UUID ของนักเรียน
+                observableRequests.add(req);
+            }
+        }
+        requestsTableView.setItems(observableRequests);
     }
 }

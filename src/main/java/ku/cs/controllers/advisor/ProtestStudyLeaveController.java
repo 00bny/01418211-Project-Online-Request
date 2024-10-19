@@ -11,23 +11,18 @@ import ku.cs.controllers.student.LeaveOfAbsenceRequestDetailController;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class ProtestStudyLeaveController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Circle studentProfileCircle;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
@@ -79,9 +74,6 @@ public class ProtestStudyLeaveController {
 
     @FXML
     private void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -100,12 +92,10 @@ public class ProtestStudyLeaveController {
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
 
-        if(passData.getData() instanceof UUID) {
+        if(passData.getData() instanceof UUID){
             requestUuid = (UUID)passData.getData();
-        }
-
-        if(passData.getSecondData() instanceof UUID) {
-            studentUuid = (UUID)passData.getSecondData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
         }
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
@@ -141,7 +131,7 @@ public class ProtestStudyLeaveController {
         leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, leaveOfAbsenceRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -164,7 +154,7 @@ public class ProtestStudyLeaveController {
         leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", leaveOfAbsenceRequest.getType(), leaveOfAbsenceRequest.getUuid(), leaveOfAbsenceRequest.getStudentUuid(), userUuid, rejectReason, leaveOfAbsenceRequest.getReason(), leaveOfAbsenceRequest.getNumSemester(), leaveOfAbsenceRequest.getFromSemester(), leaveOfAbsenceRequest.getFromYear(), leaveOfAbsenceRequest.getToSemester(), leaveOfAbsenceRequest.getToYear(), leaveOfAbsenceRequest.getPresentSemester(), leaveOfAbsenceRequest.getPresentYear(), leaveOfAbsenceRequest.getCourses());
         leaveOfAbsenceRequestDatasource.writeData(leaveOfAbsenceRequestList);
         try {
-            FXRouter.goTo("protest-reject-page", new PassData(userUuid));
+            FXRouter.goTo("protest-approve-page", new PassData(userUuid, leaveOfAbsenceRequest.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -198,18 +188,16 @@ public class ProtestStudyLeaveController {
     }
 
     public void showRequest(Request request) {
-        String dateTime = request.getDate(); // Get the full date-time string
-        String[] parts = dateTime.split("T"); // Split the string into date and time components
+        String dateTime = request.getDate();
+        String[] parts = dateTime.split("T");
 
         if (parts.length == 2) {
-            String date = parts[0];  // Extract the date part
-            String time = parts[1];  // Extract the time part
+            String date = parts[0];
+            String time = parts[1];
 
-            // Set the date and time to the respective labels
             requestDateLabel.setText(date);
             requestTimeLabel.setText(time);
         } else {
-            // Handle the case where the date and time format might not be correct
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
@@ -232,6 +220,17 @@ public class ProtestStudyLeaveController {
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
+
+        String studentProfilePath;
+        if (student.getProfile() == null || student.getProfile().equals("null")) {
+            studentProfilePath = "data/image/profile.png";
+        } else {
+            studentProfilePath = student.getProfile();
+        }
+
+        File profilePictureFile = new File(studentProfilePath);
+        Image userPicture = new Image(profilePictureFile.toURI().toString());
+        studentProfileCircle.setFill(new ImagePattern(userPicture));
 
         Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());

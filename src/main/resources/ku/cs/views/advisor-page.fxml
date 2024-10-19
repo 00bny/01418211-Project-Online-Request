@@ -41,11 +41,6 @@
          </font>
       </Label>
       <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="27.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="927.0" layoutY="52.0" mnemonicParsing="false" onAction="#onSettingButtonClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="12.0" />
-         </font>
-      </Button>
       <TextField fx:id="searchField" layoutX="76.0" layoutY="172.0" prefHeight="40.0" prefWidth="250.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />

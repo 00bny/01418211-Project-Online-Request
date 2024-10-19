@@ -12,44 +12,20 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class ProtestChangeNameDetailController {
-    @FXML
-    private Circle circle;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
-
-    @FXML
-    private Label dateLabel;
-
-    @FXML
-    private Label timeLabel;
-
-    @FXML
-    private Label statusLabel;
-
-    @FXML
-    private Label subTypeLabel;
-
-    @FXML
-    private Label oldNameThaiLabel;
-
-    @FXML
-    private Label newNameThaiLabel;
-
-    @FXML
-    private Label oldNameEngLabel;
-
-    @FXML
-    private Label newNameEngLabel;
-
-    @FXML
-    private Label secondStatusLabel;
+    @FXML private Label dateLabel;
+    @FXML private Label timeLabel;
+    @FXML private Label statusLabel;
+    @FXML private Label subTypeLabel;
+    @FXML private Label oldNameThaiLabel;
+    @FXML private Label newNameThaiLabel;
+    @FXML private Label oldNameEngLabel;
+    @FXML private Label newNameEngLabel;
+    @FXML private Label secondStatusLabel;
 
     private UUID userUuid;
 
@@ -65,11 +41,12 @@ public class ProtestChangeNameDetailController {
     private Datasource<RequestList> requestListDatasource;
     private Datasource<ChangeNameRequestList> changeNameRequestListDatasource;
 
+    private Student student;
+    private Datasource<StudentList> studentListDatasource;
+    private StudentList studentList;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -110,14 +87,15 @@ public class ProtestChangeNameDetailController {
         oldNameEngLabel.setText(changeNameRequest.getOldNameEng());
         newNameEngLabel.setText(changeNameRequest.getNewNameEng());
         secondStatusLabel.setText(changeNameRequest.getSecondStatus());
-    }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID studentUuid = changeNameRequest.getStudentUuid();
+        for (Student st: studentList.getStudents()) {
+            if (st.getUuid().equals(studentUuid)) {
+                student = st;
+            }
         }
     }
 
@@ -172,7 +150,7 @@ public class ProtestChangeNameDetailController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal", new PassData(userUuid));
+            FXRouter.goTo("student-personal", new PassData(userUuid, student.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

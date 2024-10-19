@@ -56,11 +56,12 @@ public class ProtestOtherDetailController {
     private Datasource<RequestList> requestListDatasource;
     private Datasource<OtherRequestList> otherRequestListDatasource;
 
+    private Student student;
+    private Datasource<StudentList> studentListDatasource;
+    private StudentList studentList;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListDatasource.readData();
 
@@ -98,14 +99,15 @@ public class ProtestOtherDetailController {
         subTypeLabel.setText(type[1]);
         reasonLabel.setText(otherRequest.getReason());
         secondStatusLabel.setText(otherRequest.getSecondStatus());
-    }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListDatasource.readData();
+
+        UUID studentUuid = otherRequest.getStudentUuid();
+        for (Student st: studentList.getStudents()) {
+            if (st.getUuid().equals(studentUuid)) {
+                student = st;
+            }
         }
     }
 
@@ -160,7 +162,7 @@ public class ProtestOtherDetailController {
     @FXML
     public void onSeeStudentPersonalButtonClick() {
         try {
-            FXRouter.goTo("student-personal", new PassData(userUuid));
+            FXRouter.goTo("student-personal", new PassData(userUuid, student.getUuid()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
