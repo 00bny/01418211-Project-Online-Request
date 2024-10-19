@@ -81,33 +81,33 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Button layoutX="858.0" layoutY="680.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
+      <Button layoutX="858.0" layoutY="680.0" mnemonicParsing="false" onAction="#onSaveButtonClick" prefHeight="35.0" prefWidth="82.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 20;" text="บันทึก" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
       <Circle fx:id="profileNewUserCircle" fill="WHITE" layoutX="266.0" layoutY="392.0" radius="80.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="207.0" layoutY="503.0" mnemonicParsing="false" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="รูปภาพโปรไฟล์">
+      <Button layoutX="207.0" layoutY="503.0" mnemonicParsing="false" onAction="#onUploadPictureButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="รูปภาพโปรไฟล์">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <TextField layoutX="471.0" layoutY="280.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อ" style="-fx-background-radius: 20;">
+      <TextField fx:id="nameField" layoutX="471.0" layoutY="280.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อ" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="693.0" layoutY="280.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุนามสกุล" style="-fx-background-radius: 20;">
+      <TextField fx:id="surnameField" layoutX="693.0" layoutY="280.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุนามสกุล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="471.0" layoutY="499.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุรหัสผ่านเพื่อเข้าใช้งานครั้งแรก" style="-fx-background-radius: 20;">
+      <TextField fx:id="defaultPasswordField" layoutX="471.0" layoutY="499.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุรหัสผ่านเพื่อเข้าใช้งานครั้งแรก" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </TextField>
-      <TextField layoutX="471.0" layoutY="391.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อบัญชีผู้ใช้งาน" style="-fx-background-radius: 20;">
+      <TextField fx:id="userNameField" layoutX="471.0" layoutY="391.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุชื่อบัญชีผู้ใช้งาน" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
@@ -117,7 +117,7 @@
             <Font name="Sarabun Regular" size="16.0" />
          </font>
       </Button>
-      <MenuButton layoutX="698.0" layoutY="496.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="เลือกคณะ">
+      <MenuButton fx:id="facultyMenuButton" layoutX="698.0" layoutY="496.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="202.0" style="-fx-background-radius: 20;" text="เลือกคณะ">
          <items>
             <MenuItem mnemonicParsing="false" text="Action 1" />
             <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -131,7 +131,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="693.0" layoutY="391.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุอีเมล" style="-fx-background-radius: 20;">
+      <TextField fx:id="emailField" layoutX="693.0" layoutY="391.0" prefHeight="35.0" prefWidth="202.0" promptText="ระบุอีเมล" style="-fx-background-radius: 20;">
          <font>
             <Font name="Sarabun Regular" size="16.0" />
          </font>
