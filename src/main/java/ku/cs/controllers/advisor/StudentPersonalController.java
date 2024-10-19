@@ -211,14 +211,10 @@ public class StudentPersonalController {
         });
 
         ObservableList<Request> observableRequests = FXCollections.observableArrayList();
-        for (Student student : studentList.getStudents()) {
-            if (student.getAdvisorUuid().equals(userUuid)) {
-                for (Request req : requestList.getRequests()) {
-                    if (req.getStudentUuid().equals(student.getUuid()) &&
-                            req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
-                        observableRequests.add(req);
-                    }
-                }
+        for (Request req : requestList.getRequests()) {
+            if (req.getStudentUuid().equals(student.getUuid()) &&
+                    req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
+                observableRequests.add(req);
             }
         }
 

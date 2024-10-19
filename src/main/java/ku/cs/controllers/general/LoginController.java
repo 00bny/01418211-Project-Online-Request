@@ -105,6 +105,15 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
+            else if(user.getRole().equals("อาจารย์ที่ปรึกษา") && user.getDate().equals("null")) {
+                try {
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
+                    FXRouter.goTo("setting", new PassData(user.getUuid()));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
             else if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
                 try {
                     user.setDate(formattedDateTime);

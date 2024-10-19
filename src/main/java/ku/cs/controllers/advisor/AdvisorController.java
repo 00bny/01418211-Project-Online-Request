@@ -113,7 +113,9 @@ public class AdvisorController {
                             imageView.setFitHeight(40);
                             imageView.setFitWidth(40);
                             imageView.setPreserveRatio(true);
-                            setGraphic(imageView);
+                            Circle circle = new Circle(20);
+                            circle.setFill(new ImagePattern(image));
+                            setGraphic(circle);
                             setAlignment(Pos.CENTER);
                         } else {
                             setGraphic(null); // ถ้าไม่มีรูปภาพ
@@ -232,6 +234,11 @@ public class AdvisorController {
         });
 
         ObservableList<Student> observableStudentList = FXCollections.observableArrayList(studentList.getStudents());
+        for (Student student : studentList.getStudents()) {
+            if (student.getUuid().equals(advisor.getUuid())) {
+                observableStudentList.add(student);
+            }
+        }
 
         FilteredList<Student> filteredList = new FilteredList<>(observableStudentList, p -> true);
 
