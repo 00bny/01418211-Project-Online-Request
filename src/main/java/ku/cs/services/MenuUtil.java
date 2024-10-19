@@ -93,27 +93,19 @@ public class MenuUtil {
 
         // Define actions for each menu item
         setting.setOnAction(event -> {
-            if(data != null){
-                try {
-                    FXRouter.goTo("setting",new PassData(userUuid, data));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
+            try {
+                if (data != null && secondData != null) {
+                    FXRouter.goTo("setting", new PassData(userUuid, data, secondData));
+                } else if (data != null) {
+                    FXRouter.goTo("setting", new PassData(userUuid, data));
+                } else {
+                    FXRouter.goTo("setting", new PassData(userUuid));
                 }
-            } else if(secondData != null){
-                try {
-                    FXRouter.goTo("setting",new PassData(userUuid, data, secondData));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-            else {
-                try {
-                    FXRouter.goTo("setting",new PassData(userUuid));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         });
+
 
         signOut.setOnAction(event -> {
             try {
@@ -124,25 +116,16 @@ public class MenuUtil {
         });
 
         about.setOnAction(event -> {
-            if(data != null){
-                try {
-                    FXRouter.goTo("aboutus",new PassData(userUuid, data));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
+            try {
+                if (data != null && secondData != null) {
+                    FXRouter.goTo("aboutus", new PassData(userUuid, data, secondData));
+                } else if (data != null) {
+                    FXRouter.goTo("aboutus", new PassData(userUuid, data));
+                } else {
+                    FXRouter.goTo("aboutus", new PassData(userUuid));
                 }
-            } else if(secondData != null){
-                try {
-                    FXRouter.goTo("aboutus",new PassData(userUuid, data, secondData));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-            else {
-                try {
-                    FXRouter.goTo("aboutus",new PassData(userUuid));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         });
 

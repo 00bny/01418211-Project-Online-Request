@@ -148,27 +148,23 @@ public class SettingController {
 
     @FXML
     public void onBackButtonClick() {
-        if(passData.getData() != null){
-            try {
-                FXRouter.back(new PassData(userUuid, passData.getData()));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        } else if(passData.getSecondData() != null){
-            try {
-                FXRouter.back(new PassData(userUuid, passData.getData(), passData.getSecondData()));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-        else {
-            try {
+        try {
+            if (passData != null) {
+                if (passData.getData() != null && passData.getSecondData() != null) {
+                    FXRouter.back(new PassData(userUuid, passData.getData(), passData.getSecondData()));
+                } else if (passData.getData() != null) {
+                    FXRouter.back(new PassData(userUuid, passData.getData()));
+                } else {
+                    FXRouter.back(new PassData(userUuid));
+                }
+            } else {
                 FXRouter.back(new PassData(userUuid));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
+
 
     @FXML
     public void onChangePasswordButtonClick() {

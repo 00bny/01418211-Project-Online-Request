@@ -87,15 +87,15 @@ public class AdminEditOfficerTeacherController {
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
         admin = adminList.findAdminByUuid(userUuid);
-
-        MenuUtil menuUtil = new MenuUtil(userUuid);
-        menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
-        menuUtil.createContextMenu(circle);
         // --------------------------------------------------- //
 
         UUID selectedUserUuid = (UUID) passData.getData();
         selectedUser = userList.findUserByUuid(selectedUserUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid, selectedUserUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
 
         if (selectedUser != null) {
             displaySelectedUserData();
