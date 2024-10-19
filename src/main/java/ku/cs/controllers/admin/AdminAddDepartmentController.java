@@ -88,10 +88,12 @@ public class AdminAddDepartmentController {
         // --------------------------------------------------- //
 
         showTable(departmentList);
+        nameOldFacultyLabel.setVisible(false);
 
         // Listener สำหรับเมื่อเลือกแถวใน TableView
         departmentTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
+                nameOldFacultyLabel.setVisible(true);
                 // นำข้อมูลจากแถวที่เลือกมาแสดงใน TextField
                 idOldDepartmentTextField.setText(newSelection.getDepartmentId());
                 nameOldDepartmentTextField.setText(newSelection.getDepartmentName());
@@ -115,13 +117,10 @@ public class AdminAddDepartmentController {
             return new SimpleStringProperty(facultyName);
         });
 
-        // Create ObservableList
         ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
 
-        // Create FilteredList
         FilteredList<Department> filteredList = new FilteredList<>(observableDepartmentList, p -> true);
 
-        // Add a listener for search field
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(department -> {
                 if (newValue == null || newValue.isEmpty()) {
@@ -131,11 +130,11 @@ public class AdminAddDepartmentController {
                 String lowerCaseFilter = newValue.toLowerCase();
 
                 if (department.getDepartmentId().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match department ID
+                    return true;
                 } else if (department.getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match department name
+                    return true;
                 } else if (facultyList.findFacultyByUuid(department.getFacultyUuid()).getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match faculty name
+                    return true;
                 }
                 return false;
             });

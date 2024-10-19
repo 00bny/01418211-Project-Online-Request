@@ -61,6 +61,7 @@ public class AdminAddTeacherController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private AdminList adminList;
+    private UserList userList;
 
     private Faculty selectedFaculty;
     private Department selectedDepartment;
@@ -95,6 +96,9 @@ public class AdminAddTeacherController {
         menuUtil.setKULogo(KULogoView);
         menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
         menuUtil.createContextMenu(circle);
+
+        userList = new UserList();
+        userList.readUser();
 
         advisorUuid = UUID.randomUUID();
 
@@ -154,7 +158,7 @@ public class AdminAddTeacherController {
 
     @FXML
     public void onSaveButtonClick() {
-        if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || idField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || defaultPasswordField.getText().isEmpty()) {
+        if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || idField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || defaultPasswordField.getText().isEmpty() || selectedFaculty == null || selectedDepartment == null) {
             errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
         }
@@ -165,12 +169,19 @@ public class AdminAddTeacherController {
         String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
 
+        for(User user : userList.getUsers()){
+            if(user.getUsername().equals(username)){
+                errorAlert.showAlert("Error", "ชื่อบัญชีผู้ใช้มีในระบบแล้ว กรุณาใช้ชื่อบัญชีผู้ใช้อื่น");
+                return;
+            }
+        }
+
         if(uploadedPicturePath == null){
             uploadedPicturePath = "data/image/profile.png";
         }
 
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
+        advisorList.addNewAdvisor(username, defaultPassword, name, null, "ใช้งานได้", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {

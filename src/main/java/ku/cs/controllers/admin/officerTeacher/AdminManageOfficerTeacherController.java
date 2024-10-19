@@ -113,20 +113,30 @@ public class AdminManageOfficerTeacherController {
         userList = new UserList();
         showTable(userList);
 
+        selectedNameLabel.setVisible(false);
+        selectedNameLabel.setVisible(false);
+        userNameLabel.setVisible(false);
+        selectedRoleLabel.setVisible(false);
+        emailLabel.setVisible(false);
+        facultyLabel.setVisible(false);
+        departmentLabel.setVisible(false);
+
         officerTeacherTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
+                selectedNameLabel.setVisible(true);
+                selectedNameLabel.setVisible(true);
+                userNameLabel.setVisible(true);
+                selectedRoleLabel.setVisible(true);
+                emailLabel.setVisible(true);
+                facultyLabel.setVisible(true);
+                departmentLabel.setVisible(true);
+
                 selectedUser = newValue;
                 selectedNameLabel.setText(newValue.getName());
                 userNameLabel.setText(newValue.getUsername());
                 selectedRoleLabel.setText(newValue.getRole());
 
-                String profilePicturePath;
-                if (selectedUser.getProfile() == null) {
-                    profilePicturePath = "data/image/profile.png";
-                } else {
-                    profilePicturePath = selectedUser.getProfile();
-                }
-                File profilePictureFile = new File(profilePicturePath);
+                File profilePictureFile = new File(newValue.getProfile());
                 Image userPicture = new Image(profilePictureFile.toURI().toString());
                 profileUserCircle.setFill(new ImagePattern(userPicture));
 
@@ -361,7 +371,6 @@ public class AdminManageOfficerTeacherController {
     public void onButtonGoToEditPageClick() {
         if (selectedUser != null) {
             try {
-//                PassData passData = new PassData(userUuid, selectedUser);
                 FXRouter.goTo("admin-edit-officer-teacher", new PassData(userUuid ,selectedUser.getUuid()));
             } catch (IOException e) {
                 throw new RuntimeException(e);

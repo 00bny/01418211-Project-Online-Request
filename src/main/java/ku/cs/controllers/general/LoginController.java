@@ -114,7 +114,7 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
-            else if(user.getRole().equals("เจ้าหน้าที่คณะ") && user.validatePassword("ku1234")) {
+            else if(user.getRole().equals("เจ้าหน้าที่คณะ") && user.getDate().equals("null")) {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);
@@ -132,7 +132,7 @@ public class LoginController {
                     throw new RuntimeException(e);
                 }
             }
-            else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา") && user.validatePassword("ku1234")) {
+            else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา") && user.getDate().equals("null")) {
                 try {
                     user.setDate(formattedDateTime);
                     userList.writeUser(userList);

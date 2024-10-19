@@ -53,6 +53,7 @@ public class AdminAddFacultyOfficerController {
     private FacultyOfficerList facultyOfficerList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private UserList userList;
 
     private UUID userUuid;
     private UUID facultyOfficerUuid;
@@ -76,6 +77,9 @@ public class AdminAddFacultyOfficerController {
 
         facultyOfficerListFileDatasource = new FacultyOfficerListFileDatasource("data","role","faculty-officer.csv");
         facultyOfficerList =  facultyOfficerListFileDatasource.readData();
+
+        userList = new UserList();
+        userList.readUser();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
@@ -152,6 +156,13 @@ public class AdminAddFacultyOfficerController {
         String email = emailField.getText();
         String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
+
+        for(User user : userList.getUsers()){
+            if(user.getUsername().equals(username)){
+                errorAlert.showAlert("Error", "ชื่อบัญชีผู้ใช้มีในระบบแล้ว กรุณาใช้ชื่อบัญชีผู้ใช้อื่น");
+                return;
+            }
+        }
 
         if(uploadedPicturePath == null){
             uploadedPicturePath = "data/image/profile.png";
