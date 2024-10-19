@@ -1,5 +1,6 @@
 package ku.cs.controllers.admin.officerTeacher;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -168,6 +169,7 @@ public class AdminAddTeacherController {
         String email = emailField.getText();
         String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
+        String defaultPasswordEncrypt = BCrypt.withDefaults().hashToString(12, defaultPassword.toCharArray());
 
         for(User user : userList.getUsers()){
             if(user.getUsername().equals(username)){
@@ -181,7 +183,7 @@ public class AdminAddTeacherController {
         }
 
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "ใช้งานได้", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
+        advisorList.addNewAdvisor(username, defaultPasswordEncrypt, name, null, "ใช้งานได้", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {
