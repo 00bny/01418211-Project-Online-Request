@@ -35,6 +35,12 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
     @FXML private Label presentYearLabel;
     @FXML private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     @FXML private TableView<LeaveOfAbsenceRequestCourse> courseTableView;
     @FXML private TableColumn<LeaveOfAbsenceRequestCourse, String> courseCodeColumn;
     @FXML private TableColumn<LeaveOfAbsenceRequestCourse, String> lecturerColumn;
@@ -90,8 +96,16 @@ public class ProtestLeaveOfAbsenceRequestDetailController {
         leaveOfAbsenceRequestList = leaveOfAbsenceRequestListDatasource.readData();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!leaveOfAbsenceRequest.getStatus().equals("ใบคำร้องใหม่") && !leaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(leaveOfAbsenceRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(leaveOfAbsenceRequest.getRejectionReason());
         }
 
         String[] parts = leaveOfAbsenceRequest.getDate().split("T");

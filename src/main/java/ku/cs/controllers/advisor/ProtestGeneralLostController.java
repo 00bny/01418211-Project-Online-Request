@@ -129,7 +129,7 @@ public class ProtestGeneralLostController {
         generatedPdf(replaceCertificateRequest.getUuid(),currentDateTime,replaceCertificateRequest.getReason());
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid, replaceCertificateRequest.getUuid()));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -153,7 +153,7 @@ public class ProtestGeneralLostController {
        replaceCertificateRequestDatasource.writeData(replaceCertificateRequestList);
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid, replaceCertificateRequest.getUuid()));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

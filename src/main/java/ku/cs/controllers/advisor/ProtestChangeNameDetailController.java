@@ -29,6 +29,12 @@ public class ProtestChangeNameDetailController {
     @FXML private Label newNameEngLabel;
     @FXML private Label secondStatusLabel;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     private UUID userUuid;
 
     private Advisor advisor;
@@ -79,8 +85,16 @@ public class ProtestChangeNameDetailController {
         changeNameRequestList = changeNameRequestListDatasource.readData();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!changeNameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeNameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(changeNameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(changeNameRequest.getRejectionReason());
         }
 
         String[] parts = changeNameRequest.getDate().split("T");

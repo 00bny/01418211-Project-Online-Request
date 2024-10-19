@@ -24,6 +24,12 @@ public class ProtestResignPageDetailController {
     @FXML private Label secondStatusLabel;
     @FXML private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     private UUID userUuid;
 
     private Advisor advisor;
@@ -74,8 +80,16 @@ public class ProtestResignPageDetailController {
         resignRequestList = resignRequestListDatasource.readData();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!resignRequest.getStatus().equals("ใบคำร้องใหม่") && !resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(resignRequest.getRejectionReason());
         }
 
         String[] parts = resignRequest.getDate().split("T");

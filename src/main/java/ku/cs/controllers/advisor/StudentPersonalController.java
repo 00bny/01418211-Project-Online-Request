@@ -112,17 +112,17 @@ public class StudentPersonalController {
                     try {
                         String requestType = newValue.getType();
                         if (requestType.equals("คำร้องทั่วไปTใบแทนปริญญาบัตร"))
-                            FXRouter.goTo("protest-replace-certificate-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-replace-certificate-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อตัว"))
-                            FXRouter.goTo("protest-change-name-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-change-name-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTเปลี่ยนชื่อสกุล"))
-                            FXRouter.goTo("protest-change-surname-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-change-surname-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องทั่วไปTอื่นๆ"))
-                            FXRouter.goTo("protest-other-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-other-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องขอลาพักการศึกษา"))
-                            FXRouter.goTo("protest-leave-of-absence-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-leave-of-absence-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                         else if (requestType.equals("คำร้องขอลาออก"))
-                            FXRouter.goTo("protest-resign-page-detail", new PassData(userUuid,newValue.getUuid()));
+                            FXRouter.goTo("protest-resign-page-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                     } catch (IOException e) {
                         e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
                     }
@@ -225,12 +225,11 @@ public class StudentPersonalController {
         });
 
         approvedButton.setOnAction(event -> {
-            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา"));
+            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน"));
         });
 
         pendingButton.setOnAction(event -> {
-            filteredRequests.setPredicate(request -> !request.getSecondStatus().equals("คำร้องส่งต่อให้หัวหน้าภาควิชา")
-                    && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
+            filteredRequests.setPredicate(request -> !request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
         });
 
         rejectedButton.setOnAction(event -> {

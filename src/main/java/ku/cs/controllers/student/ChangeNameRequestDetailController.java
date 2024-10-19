@@ -58,6 +58,12 @@ public class ChangeNameRequestDetailController {
     @FXML
     private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     private UUID userUuid;
 
     private Student student;
@@ -114,8 +120,16 @@ public class ChangeNameRequestDetailController {
         secondStatusLabel.setText(changeNameRequest.getSecondStatus());
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!changeNameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeNameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(changeNameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(changeNameRequest.getRejectionReason());
         }
     }
 

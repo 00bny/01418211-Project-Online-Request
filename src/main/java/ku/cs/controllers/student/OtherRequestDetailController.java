@@ -48,6 +48,12 @@ public class OtherRequestDetailController {
     @FXML
     private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
 
     private UUID userUuid;
 
@@ -101,8 +107,16 @@ public class OtherRequestDetailController {
         secondStatusLabel.setText(otherRequest.getSecondStatus());
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!otherRequest.getStatus().equals("ใบคำร้องใหม่") && !otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(otherRequest.getRejectionReason());
         }
     }
 

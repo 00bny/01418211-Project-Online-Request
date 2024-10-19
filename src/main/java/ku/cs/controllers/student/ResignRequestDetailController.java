@@ -52,6 +52,12 @@ public class ResignRequestDetailController {
     private Label reasonLabel;
 
     @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
+    @FXML
     private Label secondStatusLabel;
 
     @FXML
@@ -110,8 +116,16 @@ public class ResignRequestDetailController {
         secondStatusLabel.setText(resignRequest.getSecondStatus());
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!resignRequest.getStatus().equals("ใบคำร้องใหม่") && !resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(resignRequest.getRejectionReason());
         }
 
     }

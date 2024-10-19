@@ -65,6 +65,11 @@ public class ProtestResignController {
 
     @FXML private Label resignReasonLabel;
     @FXML private TextArea rejectTextArea;
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
 
     private CustomAlert errorAlert;
 
@@ -128,7 +133,7 @@ public class ProtestResignController {
         resignRequestDatasource.writeData(resignRequestList);
         generatedPdf(resignRequest.getReason(),currentDateTime,resignRequest.getUuid());
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid, resignRequest.getUuid()));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -151,7 +156,7 @@ public class ProtestResignController {
         resignRequestList.addNewResignRequest(formattedDateTime, "ปฏิเสธโดยอาจารย์ที่ปรึกษา", "คำร้องถูกปฏิเสธ", resignRequest.getType(), resignRequest.getUuid(), resignRequest.getStudentUuid(), userUuid, rejectReason, resignRequest.getReason());
         resignRequestDatasource.writeData(resignRequestList);
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid, resignRequest.getUuid()));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -38,6 +38,11 @@ public class ProtestChangeSurnameDetailController {
     @FXML private Label newSurnameThaiLabel;
     @FXML private Label oldSurnameEngLabel;
     @FXML private Label newSurnameEngLabel;
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
 
     private UUID userUuid;
 
@@ -97,8 +102,16 @@ public class ProtestChangeSurnameDetailController {
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!changeSurnameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(changeSurnameRequest.getRejectionReason());
         }
 
         String[] parts = changeSurnameRequest.getDate().split("T");

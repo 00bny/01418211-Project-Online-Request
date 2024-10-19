@@ -44,6 +44,12 @@ public class ProtestOtherDetailController {
     private Label secondStatusLabel;
     @FXML private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     private UUID userUuid;
 
     private Advisor advisor;
@@ -94,8 +100,16 @@ public class ProtestOtherDetailController {
         otherRequestList = otherRequestListDatasource.readData();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!otherRequest.getStatus().equals("ใบคำร้องใหม่") && !otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(otherRequest.getRejectionReason());
         }
 
         String[] parts = otherRequest.getDate().split("T");

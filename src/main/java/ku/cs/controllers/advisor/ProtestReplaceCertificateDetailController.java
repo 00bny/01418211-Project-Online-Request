@@ -25,6 +25,12 @@ public class ProtestReplaceCertificateDetailController {
     @FXML private Label secondStatusLabel;
     @FXML private Button pdfButton;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
     private UUID userUuid;
 
     private Advisor advisor;
@@ -75,8 +81,16 @@ public class ProtestReplaceCertificateDetailController {
         replaceCertificateRequestList = replaceCertificateRequestListFileDatasource.readData();
 
         pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
         if(!replaceCertificateRequest.getStatus().equals("ใบคำร้องใหม่") && !replaceCertificateRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
             pdfButton.setVisible(true);
+        }
+
+        if(replaceCertificateRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(replaceCertificateRequest.getRejectionReason());
         }
 
         String[] parts = replaceCertificateRequest.getDate().split("T");

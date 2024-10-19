@@ -129,7 +129,7 @@ public class ProtestGeneralOthersController {
         generatedPdf(otherRequest.getUuid(), currentDateTime, otherRequest.getReason());
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid, otherRequest.getUuid()));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -153,7 +153,7 @@ public class ProtestGeneralOthersController {
         otherRequestDatasource.writeData(otherRequestList);
 
         try {
-            FXRouter.goTo("protest-approve-page", new PassData(userUuid, otherRequest.getUuid()));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -163,15 +163,6 @@ public class ProtestGeneralOthersController {
     public void onBackToAdviserPageButtonClick() {
         try {
             FXRouter.goTo("advisor-page");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
