@@ -17,6 +17,7 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.UUID;
 
 public class AdminManageUserController {
@@ -141,15 +142,15 @@ public class AdminManageUserController {
                 }
 
                 blockButton.setOnAction(event -> {
-                    newValue.setStatus("inactive");
-                    statusLabel.setText("inactive");
+                    newValue.setStatus("ถูกระงับ");
+                    statusLabel.setText("ถูกระงับ");
                     userList.writeUser(userList);
                     userTableView.refresh();
                 });
 
                 unblockButton.setOnAction(event -> {
-                    newValue.setStatus("active");
-                    statusLabel.setText("active");
+                    newValue.setStatus("ใช้งานได้");
+                    statusLabel.setText("ใช้งานได้");
                     userList.writeUser(userList);
                     userTableView.refresh();
                 });
@@ -195,6 +196,8 @@ public class AdminManageUserController {
         });
 
         ArrayList<User> allUsers = userList.readUser();
+
+        userList.sort(new UserDateComparator());
 
         ObservableList<User> observableUsers = FXCollections.observableArrayList(
                 allUsers.stream().filter(user -> !user.getRole().equals("ผู้ดูแลระบบ")).toList()
@@ -324,10 +327,11 @@ public class AdminManageUserController {
         userTableView.setItems(sortedData);
     }
 
+    //Navigation bar
     @FXML
     public void onButtonDashboardClick() {
         try {
-            FXRouter.goTo("dashboard");
+            FXRouter.goTo("dashboard",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -336,7 +340,7 @@ public class AdminManageUserController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user");
+            FXRouter.goTo("admin-manage-user",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -345,7 +349,7 @@ public class AdminManageUserController {
     @FXML
     public void onButtonAddFacultyClick() {
         try {
-            FXRouter.goTo("admin-add-faculty");
+            FXRouter.goTo("admin-add-faculty",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -354,7 +358,7 @@ public class AdminManageUserController {
     @FXML
     public void onButtonAddDepartmentClick() {
         try {
-            FXRouter.goTo("admin-add-department");
+            FXRouter.goTo("admin-add-department",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -363,18 +367,10 @@ public class AdminManageUserController {
     @FXML
     public void onButtonManageOfficerTeacherClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher");
+            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

@@ -111,7 +111,7 @@ public class RegisterController {
         student.setPassword(password);
         student.setUuid(studentUUID);
         student.setDate(formattedDateTime);
-        student.setStatus("active");
+        student.setStatus("ใช้งานได้");
 
         if (uploadedPicturePath != null) {
             student.setProfile(uploadedPicturePath);

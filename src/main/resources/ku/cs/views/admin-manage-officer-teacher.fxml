@@ -43,22 +43,17 @@
          </font>
       </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="nameLabel" layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="22.0" prefWidth="200.0" text=" nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="40.0" prefHeight="22.0" prefWidth="200.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" onAction="#onButtonSettingClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="12.0" />
-         </font>
-      </Button>
+      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
       <TableView fx:id="officerTeacherTableView" layoutX="63.0" layoutY="192.0" prefHeight="496.0" prefWidth="540.0">
          <columns>
             <TableColumn fx:id="userNameColumn" prefWidth="90.0" style="-fx-font-family: Sarabun;" text="ชื่อผู้ใช้" />
@@ -129,7 +124,7 @@
          </font>
       </Label>
       <Circle fx:id="profileUserCircle" fill="WHITE" layoutX="788.0" layoutY="260.0" radius="55.0" stroke="WHITE" strokeType="INSIDE" />
-      <Button layoutX="732.0" layoutY="630.0" mnemonicParsing="false" onAction="#onButtonGoToEditOfficerTeacherPageClick" prefHeight="35.0" prefWidth="122.0" style="-fx-background-color: #3995DB; -fx-background-radius: 20;" text="แก้ไขข้อมูล" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="732.0" layoutY="630.0" mnemonicParsing="false" onAction="#onButtonGoToEditPageClick" prefHeight="35.0" prefWidth="122.0" style="-fx-background-color: #3995DB; -fx-background-radius: 20;" text="แก้ไขข้อมูล" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Bold" size="18.0" />
          </font>

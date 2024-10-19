@@ -55,6 +55,7 @@ public class AdminAddTeacherController {
     private AdvisorListFileDatasource advisorListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
+    private AdminListFileDatasource adminListFileDatasource;
 
     private AdvisorList advisorList;
     private FacultyList facultyList;
@@ -64,20 +65,16 @@ public class AdminAddTeacherController {
     private Faculty selectedFaculty;
     private Department selectedDepartment;
 
+    private UUID userUuid;
     private UUID advisorUuid;
     private String uploadedPicturePath = null;
 
     private CustomAlert errorAlert;
     private CustomAlert alert;
 
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
         advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
         advisorList = advisorListFileDatasource.readData();
 
@@ -87,15 +84,17 @@ public class AdminAddTeacherController {
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
-//        PassData passData = (PassData) FXRouter.getData();
-//        userUuid = passData.getUserUuid();
-//
-//        admin = adminList.findAdminByUuid(userUuid);
-//
-//        MenuUtil menuUtil = new MenuUtil(userUuid);
-//        menuUtil.setKULogo(KULogoView);
-//        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
-//        menuUtil.createContextMenu(circle);
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
 
         advisorUuid = UUID.randomUUID();
 
@@ -166,12 +165,16 @@ public class AdminAddTeacherController {
         String username = userNameField.getText();
         String defaultPassword = defaultPasswordField.getText();
 
+        if(uploadedPicturePath == null){
+            uploadedPicturePath = "data/image/profile.png";
+        }
+
         // localDateTime and profile must be modified later
-        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์", advisorUuid, id, null, null, email);
+        advisorList.addNewAdvisor(username, defaultPassword, name, null, "inactive", uploadedPicturePath, "อาจารย์ที่ปรึกษา", advisorUuid, id, selectedFaculty.getFacultyUuid(), selectedDepartment.getDepartmentUuid(), email);
         advisorListFileDatasource.writeData(advisorList);
 
         try {
-            FXRouter.goTo("admin-manage-officer-teacher");
+            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

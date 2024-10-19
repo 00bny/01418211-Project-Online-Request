@@ -90,7 +90,7 @@ public class LoginController {
         }
 
         if (user != null) {
-            if(user.getStatus().equals("inactive")){
+            if(user.getStatus().equals("ถูกระงับ")){
                 CustomAlert errorAlert = new CustomAlert(Alert.AlertType.ERROR);
                 errorAlert.showAlert("Error","บัญชีผู้ใช้ถูกระงับ");
                 return;
