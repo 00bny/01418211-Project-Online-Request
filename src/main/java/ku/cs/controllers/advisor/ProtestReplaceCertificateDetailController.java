@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -22,6 +23,7 @@ public class ProtestReplaceCertificateDetailController {
     @FXML private Label subTypeLabel;
     @FXML private Label reasonLabel;
     @FXML private Label secondStatusLabel;
+    @FXML private Button pdfButton;
 
     private UUID userUuid;
 
@@ -71,6 +73,11 @@ public class ProtestReplaceCertificateDetailController {
 
         replaceCertificateRequestListFileDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","resignation-request.csv");
         replaceCertificateRequestList = replaceCertificateRequestListFileDatasource.readData();
+
+        pdfButton.setVisible(false);
+        if(!replaceCertificateRequest.getStatus().equals("ใบคำร้องใหม่") && !replaceCertificateRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
 
         String[] parts = replaceCertificateRequest.getDate().split("T");
         dateLabel.setText(parts[0]);

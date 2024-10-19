@@ -6,7 +6,6 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
@@ -183,7 +182,7 @@
                 <TableColumn fx:id="lecturerColumn" prefWidth="372.7999572753906" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
             </columns>
         </TableView>
-        <Button layoutX="333.0" layoutY="103.0" mnemonicParsing="false" onAction="#onPdfButtonClick" prefHeight="38.0" prefWidth="65.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10; -fx-underline: true;" text=".pdf" textAlignment="CENTER" textFill="WHITE">
+        <Button fx:id="pdfButton" layoutX="333.0" layoutY="103.0" mnemonicParsing="false" onAction="#onPdfButtonClick" prefHeight="38.0" prefWidth="65.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10; -fx-underline: true;" text=".pdf" textAlignment="CENTER" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>

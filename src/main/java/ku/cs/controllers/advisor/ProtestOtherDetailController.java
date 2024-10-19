@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -41,6 +42,7 @@ public class ProtestOtherDetailController {
 
     @FXML
     private Label secondStatusLabel;
+    @FXML private Button pdfButton;
 
     private UUID userUuid;
 
@@ -90,6 +92,11 @@ public class ProtestOtherDetailController {
 
         otherRequestListDatasource = new OtherRequestListFileDatasource("data","request","resignation-request.csv");
         otherRequestList = otherRequestListDatasource.readData();
+
+        pdfButton.setVisible(false);
+        if(!otherRequest.getStatus().equals("ใบคำร้องใหม่") && !otherRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
 
         String[] parts = otherRequest.getDate().split("T");
         dateLabel.setText(parts[0]);

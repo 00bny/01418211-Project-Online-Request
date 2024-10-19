@@ -136,7 +136,8 @@ public class AdvisorRequestListController {
             if(student.getAdvisorUuid().equals(userUuid)) {
                 for (Request req : requestList.getRequests()) {
                     if (req.getStudentUuid().equals(student.getUuid()) &&
-                            req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate())) {
+                            req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate()) &&
+                            req.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
                         observableRequests.add(req);
                     }
                 }
@@ -145,30 +146,6 @@ public class AdvisorRequestListController {
 
         FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
         searchRequestWithNoFilter(filteredRequests);
-
-        allButton.setOnAction(event -> {
-            searchTextField.clear();
-            filteredRequests.setPredicate(request -> true);
-            searchRequestWithNoFilter(filteredRequests);
-        });
-
-        approvedButton.setOnAction(event -> {
-            searchTextField.clear();
-            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน"));
-            searchRequestAfterFilter(filteredRequests,"คำร้องดำเนินการครบถ้วน",null,false);
-        });
-
-        pendingButton.setOnAction(event -> {
-            searchTextField.clear();
-            filteredRequests.setPredicate(request -> !request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
-            searchRequestAfterFilter(filteredRequests,"คำร้องดำเนินการครบถ้วน","คำร้องถูกปฏิเสธ",true);
-        });
-
-        rejectedButton.setOnAction(event -> {
-            searchTextField.clear();
-            filteredRequests.setPredicate(request -> request.getSecondStatus().equals("คำร้องถูกปฏิเสธ"));
-            searchRequestAfterFilter(filteredRequests,"คำร้องถูกปฏิเสธ",null,false);
-        });
 
         requestsTableView.setItems(filteredRequests);
     }
@@ -198,35 +175,6 @@ public class AdvisorRequestListController {
                 return false;
             });
         });
-    }
-
-    public void searchRequestAfterFilter(FilteredList<Request> filteredRequests, String filterText, String secondFilterText, boolean except) {
-        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredRequests.setPredicate(request -> {
-                boolean filter;
-                if(!except) {
-                    filter = request.getSecondStatus().equals(filterText) || request.getSecondStatus().equals(secondFilterText);
-                }else{
-                    filter = !request.getSecondStatus().equals(filterText) && !request.getSecondStatus().equals(secondFilterText);
-                }
-
-                if (newValue == null || newValue.isEmpty()) {
-                    return filter;
-                }
-
-                String[] dateTime = request.getDate().toString().split("T");
-                String[] type = request.getType().toString().split("T");
-
-                boolean matchesSearch = dateTime[0].contains(newValue) ||
-                        dateTime[1].contains(newValue) ||
-                        type[0].contains(newValue) ||
-                        request.getSecondStatus().contains(newValue) ||
-                        request.getStatus().contains(newValue);
-
-                return matchesSearch && filter;
-            });
-        });
-
     }
 
     @FXML

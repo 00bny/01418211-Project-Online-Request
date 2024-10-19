@@ -2,6 +2,7 @@ package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -25,6 +26,7 @@ import java.util.UUID;
 public class ProtestChangeSurnameDetailController {
     @FXML private Circle circle;
     @FXML private ImageView KULogoView;
+    @FXML private Button pdfButton;
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
     @FXML private Label dateLabel;
@@ -93,6 +95,11 @@ public class ProtestChangeSurnameDetailController {
 
         changeSurnameRequestListDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-name-request.csv");
         changeSurnameRequestList = changeSurnameRequestListDatasource.readData();
+
+        pdfButton.setVisible(false);
+        if(!changeSurnameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
 
         String[] parts = changeSurnameRequest.getDate().split("T");
         dateLabel.setText(parts[0]);

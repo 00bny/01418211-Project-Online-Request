@@ -223,7 +223,7 @@ public class ProtestStudyLeaveController {
 
     public void showStudent(Request request) {
         studentUuid = request.getStudentUuid();
-        Student student = studentList.findStudentByUuid(studentUuid);
+        student = studentList.findStudentByUuid(studentUuid);
 
         studentnameLabel.setText(student.getName());
         studentidLabel.setText(student.getId());
@@ -239,10 +239,10 @@ public class ProtestStudyLeaveController {
         Image userPicture = new Image(profilePictureFile.toURI().toString());
         studentProfileCircle.setFill(new ImagePattern(userPicture));
 
-        Faculty faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
+        faculty = facultyList.findFacultyByUuid(student.getFacultyUuid());
         studentfacultyLabel.setText(faculty.getFacultyName());
 
-        Department department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
+        department = departmentList.findDepartmentByUuid(student.getDepartmentUuid());
         studentdepartmentLabel.setText(department.getDepartmentName());
 
         studentemailLabel.setText(student.getEmail());

@@ -1,6 +1,7 @@
 package ku.cs.controllers.advisor;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -16,6 +17,7 @@ public class ProtestChangeNameDetailController {
     @FXML private ImageView KULogoView;
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
+    @FXML private Button pdfButton;
 
     @FXML private Label dateLabel;
     @FXML private Label timeLabel;
@@ -75,6 +77,11 @@ public class ProtestChangeNameDetailController {
 
         changeNameRequestListDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeNameRequestList = changeNameRequestListDatasource.readData();
+
+        pdfButton.setVisible(false);
+        if(!changeNameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeNameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
 
         String[] parts = changeNameRequest.getDate().split("T");
         dateLabel.setText(parts[0]);
