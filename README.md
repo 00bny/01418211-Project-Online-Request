@@ -156,4 +156,4 @@
 | เจ้าหน้าทีภาควิชา (department officer) | Pheerawich | 1001 |
 | เจ้าหน้าทีภาควิชา (department officer) | Thanapon | 1111 |
 ## การวางโครงสร้างไฟล์ของโครงงาน
-สามารถดาวน์โหลด UML ได้ที่ https://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=sharing
+สามารถดาวน์โหลด UML ได้ที่ pushhttps://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=sharing
