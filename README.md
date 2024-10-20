@@ -139,10 +139,16 @@
 
 
 ## วิธีการติดตั้งและรันโปรแกรม
-https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=sharing จากลิ้งค์นี้ สามารถดาวน์โหลด
-- ระบบจัดการคำร้อง(KURM) ได้ที่ KURM.zip
-- ตัวอย่างข้อมูล CSV ได้ที่ data.zip
-- คู่มือการใช้งานระบบจัดการคำร้อง ได้ที่ คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf
+https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=drive_link จากลิ้งค์นี้ สามารถ
+
+  ดาวน์โหลด KURM ได้ที่ *KURM.zip*
+
+  ดาวน์โหลดตัวอย่างข้อมูล CSV ได้ที่ *Data.zip* 
+
+  สามารถโหลดคู่มือจากใช้งาน ได้ที่ *คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf*
+
+  วิธีการรันโปรแกรม คือ พิมพ์คำสั่งใน Command Prompt ```java -jar KURM.jar```
+โดยจะต้อง cd เข้าไปอยู่ในโฟล์เดอร์ที่จัดเก็บ KURM ก่อนถึงจะสามารถรันได้
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
 | บทบาท (Role)                |       บัญชีผู้ใช้งาน (Username)        | รหัสผ่าน (Password) |
