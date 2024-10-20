@@ -18,9 +18,6 @@ public class Faculty {
         return this.facultyUuid.equals(uuid);
     }
 
-    public boolean isFacultyName(String facultyName) {
-        return this.facultyName.equals(facultyName);
-    }
 
     public UUID getFacultyUuid() {
         return facultyUuid;
@@ -34,18 +31,6 @@ public class Faculty {
         return facultyName;
     }
 
-    public void setFacultyUuid(UUID facultyUuid) {
-        this.facultyUuid = facultyUuid;
-    }
-
-    public void setFacultyId(String facultyId) {
-        this.facultyId = facultyId;
-    }
-
-    public void setFacultyName(String facultyName) {
-        this.facultyName = facultyName;
-    }
-
     public int getNumDepartments() {
         return numDepartments;
     }
@@ -53,5 +38,4 @@ public class Faculty {
     public void setNumDepartments(int numDepartments) {
         this.numDepartments = numDepartments;
     }
-
 }
