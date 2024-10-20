@@ -15,19 +15,6 @@ public class User {
     private String role;
     private UUID uuid;
 
-//    public User(String name, String username, String role) {
-//        this.name = name;
-//        this.username = username;
-//        this.role = role;
-//        this.password = null;
-//    }
-
-//    public User(String name, String username, String password, String role) {
-//        this(name, username, role);
-//        this.password = password;
-//    }
-
-
     public User(String username, String password, String name, String date, String status, String profile, String role, UUID uuid) {
         this.username = username;
         this.password = password;
@@ -117,4 +104,5 @@ public class User {
     public void setUuid(UUID uuid) {
         this.uuid = uuid;
     }
+
 }

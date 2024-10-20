@@ -26,6 +26,12 @@ public class AdminList {
         }
     }
 
+    public void addNewAdminObject(Admin admin) {
+        if(!admins.contains(admin) && admin != null) {
+            admins.add(admin);
+        }
+    }
+
     public Admin findAdminByUuid(UUID uuid) {
         for (Admin admin : admins) {
             if (admin.isUuid(uuid)) {

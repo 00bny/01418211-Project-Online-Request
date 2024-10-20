@@ -13,34 +13,24 @@
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.advisor.ProtestResignController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-      <Button layoutX="98.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1E6F69;" text="รายชื่อนิสิต" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Button>
-      <Button layoutX="209.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายละเอียดคำร้อง" textFill="WHITE">
+      <Button layoutX="98.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #1e6f69;" text="รายชื่อนิสิต" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="nameLabel" layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="40.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" prefHeight="21.0" prefWidth="199.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="12.0" />
-         </font>
-      </Button>
-      <Circle fill="WHITE" layoutX="185.0" layoutY="175.0" radius="70.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fx:id="studentProfileCircle" fill="WHITE" layoutX="185.0" layoutY="175.0" radius="70.0" stroke="BLACK" strokeType="INSIDE" />
       <Label layoutX="50.0" layoutY="270.0" text="ชื่อ นามสกุล :" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
@@ -141,12 +131,12 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="258.0" prefWidth="603.0">
                <children>
-                  <Label layoutX="25.0" layoutY="20.0" text="&gt; เหตุผลในการลาออก " textFill="#4c7b6f">
+                  <Label layoutX="25.0" layoutY="20.0" text="&gt; สาเหตุในการลาออก " textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="60.0" text="resignreasonLabel" textFill="#4c7b6f">
+                  <Label fx:id="resignReasonLabel" layoutX="25.0" layoutY="60.0" text="resignReasonLabel" textFill="#4c7b6f">
                      <font>
                         <Font name="Sarabun Regular" size="20.0" />
                      </font>
@@ -155,6 +145,11 @@
             </AnchorPane>
         </content>
       </ScrollPane>
-      <TextArea layoutX="372.0" layoutY="512.0" prefHeight="128.0" prefWidth="604.0" />
+      <TextArea fx:id="rejectTextArea" layoutX="372.0" layoutY="512.0" prefHeight="128.0" prefWidth="604.0" />
+      <Button layoutX="228.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายการคำร้อง" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
    </children>
 </AnchorPane>

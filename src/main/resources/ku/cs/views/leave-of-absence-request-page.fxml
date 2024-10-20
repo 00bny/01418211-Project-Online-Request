@@ -25,22 +25,17 @@
             </font>
         </Button>
         <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-        <Label layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+        <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+        <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
         </Label>
-        <Label layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+        <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" prefHeight="21.0" prefWidth="199.0" text="roleLabel" textFill="#e9e9e9">
             <font>
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
         </Label>
-        <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-        <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" onAction="#onSettingButtonClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="12.0" />
-            </font>
-        </Button>
         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eaeaea" height="525.0" layoutX="67.0" layoutY="180.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="893.0" />
         <Label layoutX="67.0" layoutY="130.0" text="คำร้องขอลาพักการศึกษา" textFill="#1e6f69">
             <font>
@@ -52,7 +47,7 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <TextField layoutX="120.0" layoutY="240.0" prefHeight="40.0" prefWidth="775.0" style="-fx-background-radius: 10;">
+        <TextField fx:id="reasonTextField" layoutX="120.0" layoutY="240.0" prefHeight="40.0" prefWidth="775.0" style="-fx-background-radius: 10;">
             <font>
                 <Font size="18.0" />
             </font>
@@ -62,17 +57,17 @@
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Label>
-        <TextField layoutX="120.0" layoutY="330.0" prefHeight="40.0" prefWidth="225.0" style="-fx-background-radius: 10;">
+        <TextField fx:id="numSemesterTextField" layoutX="120.0" layoutY="330.0" prefHeight="40.0" prefWidth="225.0" style="-fx-background-radius: 10;">
             <font>
                 <Font size="18.0" />
             </font>
         </TextField>
-        <Button layoutX="884.0" layoutY="719.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="74.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="ส่ง" textAlignment="CENTER" textFill="WHITE">
+        <Button layoutX="884.0" layoutY="719.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" prefHeight="38.0" prefWidth="74.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="ส่ง" textAlignment="CENTER" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
         </Button>
-        <Button layoutX="773.0" layoutY="718.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ล้างข้อมูล" textAlignment="CENTER" textFill="WHITE">
+        <Button layoutX="773.0" layoutY="718.0" mnemonicParsing="false" onAction="#onClearTextFieldButtonClick" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ล้างข้อมูล" textAlignment="CENTER" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />
             </font>
@@ -87,7 +82,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="389.0" layoutY="329.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
+      <TextField fx:id="fromSemesterTextField" layoutX="389.0" layoutY="329.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
@@ -97,7 +92,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="502.0" layoutY="327.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
+      <TextField fx:id="fromYearTextField" layoutX="502.0" layoutY="327.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
@@ -107,7 +102,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="641.0" layoutY="326.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
+      <TextField fx:id="toSemesterTextField" layoutX="641.0" layoutY="326.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
@@ -117,7 +112,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="754.0" layoutY="324.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
+      <TextField fx:id="toYearTextField" layoutX="754.0" layoutY="324.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
@@ -127,7 +122,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="120.0" layoutY="415.0" prefHeight="40.0" prefWidth="225.0" style="-fx-background-radius: 10;">
+      <TextField fx:id="presentSemesterTextField" layoutX="120.0" layoutY="415.0" prefHeight="40.0" prefWidth="225.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
@@ -137,18 +132,18 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
-      <TextField layoutX="360.0" layoutY="415.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
+      <TextField fx:id="presentYearTextField" layoutX="360.0" layoutY="415.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-radius: 10;">
          <font>
             <Font size="18.0" />
          </font>
       </TextField>
-      <TableView layoutX="121.0" layoutY="485.0" prefHeight="182.0" prefWidth="783.0">
+      <TableView fx:id="courseTableView" layoutX="121.0" layoutY="485.0" prefHeight="182.0" prefWidth="783.0">
         <columns>
-          <TableColumn prefWidth="391.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสวิชา" />
-          <TableColumn prefWidth="391.20000000000005" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
+          <TableColumn fx:id="courseCodeColumn" prefWidth="391.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสวิชา" />
+          <TableColumn fx:id="lecturerColumn" prefWidth="391.20000000000005" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
         </columns>
       </TableView>
-      <Button layoutX="830.0" layoutY="434.0" mnemonicParsing="false" onAction="#onBackButtonClick" prefHeight="38.0" prefWidth="74.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="830.0" layoutY="434.0" mnemonicParsing="false" onAction="#onAddCourseButtonClick" prefHeight="38.0" prefWidth="74.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="+เพิ่ม" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>

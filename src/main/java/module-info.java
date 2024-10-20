@@ -5,6 +5,9 @@ module ku.cs {
     requires java.desktop;
     requires jdk.httpserver;
     requires com.dustinredmond.fxalert;
+    requires org.apache.pdfbox;
+    requires javafx.swing;
+    requires org.apache.fontbox;
 
     opens ku.cs.cs211671project to javafx.fxml;
     exports ku.cs.cs211671project;
@@ -32,10 +35,6 @@ module ku.cs {
     opens ku.cs.controllers.facultyOfficer.requestDetail to javafx.fxml;
     exports ku.cs.controllers.departmentOfficer.manageStudent;
     opens ku.cs.controllers.departmentOfficer.manageStudent to javafx.fxml;
-    exports ku.cs.controllers.admin.department;
-    opens ku.cs.controllers.admin.department to javafx.fxml;
-    exports ku.cs.controllers.admin.faculty;
-    opens ku.cs.controllers.admin.faculty to javafx.fxml;
     exports ku.cs.controllers.admin.officerTeacher;
     opens ku.cs.controllers.admin.officerTeacher to javafx.fxml;
 

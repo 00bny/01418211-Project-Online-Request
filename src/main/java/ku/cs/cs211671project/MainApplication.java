@@ -37,6 +37,7 @@ public class MainApplication extends Application {
         FXRouter.when("replace-certificate-request-detail",viewPath + "replace-certificate-request-detail-page.fxml");
         FXRouter.when("change-name-request-detail",viewPath + "change-name-request-detail-page.fxml");
         FXRouter.when("change-surname-request-detail",viewPath + "change-surname-request-detail-page.fxml");
+        FXRouter.when("leave-of-absence-request-detail",viewPath + "leave-of-absence-request-detail-page.fxml");
 
 //      ADMIN
         FXRouter.when("dashboard", viewPath + "dashboard.fxml");
@@ -44,6 +45,8 @@ public class MainApplication extends Application {
         FXRouter.when("admin-add-faculty", viewPath + "admin-add-faculty.fxml");
         FXRouter.when("admin-add-department", viewPath + "admin-add-department.fxml");
         FXRouter.when("admin-manage-officer-teacher", viewPath + "admin-manage-officer-teacher.fxml");
+        FXRouter.when("admin-add-teacher", viewPath + "admin-add-teacher.fxml");
+        FXRouter.when("admin-add-faculty-officer", viewPath + "admin-add-faculty-officer.fxml");
         FXRouter.when("admin-add-officer-teacher", viewPath + "admin-add-officer-teacher.fxml");
         FXRouter.when("admin-edit-officer-teacher", viewPath + "admin-edit-officer-teacher.fxml");
 
@@ -72,20 +75,23 @@ public class MainApplication extends Application {
         FXRouter.when("department-officer-other-request-page", viewPath + "department-officer-other-request-page.fxml");
         FXRouter.when("department-officer-absence-request-page", viewPath + "department-officer-absence-request-page.fxml");
         FXRouter.when("department-officer-resign-request-page", viewPath + "department-officer-resign-request-page.fxml");
-        FXRouter.when("test","test.fxml");
 
 //      ADVISOR
         FXRouter.when("advisor-page", viewPath + "advisor-page.fxml");
         FXRouter.when("student-personal", viewPath + "student-personal.fxml");
         FXRouter.when("protest-resign-page", viewPath + "protest-resign-page.fxml");
-        FXRouter.when("protest-study-leave-page", viewPath + "protest-study-leave-page.fxml");
+        FXRouter.when("protest-student-leave-page", viewPath + "protest-study-leave-page.fxml");
         FXRouter.when("protest-general-lost-page", viewPath + "protest-general-lost-page.fxml");
-        FXRouter.when("protest-general-damage-page", viewPath + "protest-general-damage-page.fxml");
         FXRouter.when("protest-general-change-name-page", viewPath + "protest-general-change-name-page.fxml");
         FXRouter.when("protest-general-change-surname-page", viewPath + "protest-general-change-surname-page.fxml");
         FXRouter.when("protest-general-others-page", viewPath + "protest-general-others-page.fxml");
-        FXRouter.when("protest-approve-page", viewPath + "protest-approve-page.fxml");
-        FXRouter.when("protest-reject-page", viewPath + "protest-reject-page.fxml");
+        FXRouter.when("advisor-request-list", viewPath + "advisor-request-list.fxml");
+        FXRouter.when("protest-resign-page-detail", viewPath + "protest-resign-page-detail.fxml");
+        FXRouter.when("protest-replace-certificate-detail", viewPath + "protest-replace-certificate-detail.fxml");
+        FXRouter.when("protest-other-detail", viewPath + "protest-other-detail.fxml");
+        FXRouter.when("protest-leave-of-absence-detail", viewPath + "protest-leave-of-absence-datail.fxml");
+        FXRouter.when("protest-change-name-detail", viewPath + "protest-change-name-detail.fxml");
+        FXRouter.when("protest-change-surname-detail", viewPath + "protest-change-surname-detail.fxml");
     }
 
     public static void main(String[] args) {

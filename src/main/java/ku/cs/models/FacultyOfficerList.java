@@ -28,6 +28,12 @@ public class FacultyOfficerList {
 
     }
 
+    public void addNewFacultyOfficerObject(FacultyOfficer facultyOfficer) {
+        if(!facultyOfficers.contains(facultyOfficer) && facultyOfficer != null) {
+            facultyOfficers.add(facultyOfficer);
+        }
+    }
+
     public FacultyOfficer findFacultyOfficerByUuid(UUID uuid) {
         for (FacultyOfficer facultyOfficer : facultyOfficers) {
             if (facultyOfficer.isUuid(uuid)) {
@@ -35,6 +41,16 @@ public class FacultyOfficerList {
             }
         }
         return null;
+    }
+
+    public int countFacultyOfficerByFaculty(UUID uuid) {
+        int count = 0;
+        for (FacultyOfficer facultyOfficer : facultyOfficers) {
+            if (facultyOfficer.getFacultyUuid().equals(uuid)) {
+                count += 1;
+            }
+        }
+        return count;
     }
 
     public ArrayList<FacultyOfficer> getFacultyOfficers() {

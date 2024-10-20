@@ -17,4 +17,11 @@ public class FacultyOfficer extends User {
 
     public String getEmail() { return email; }
 
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setFacultyUuid(UUID facultyUuid) {
+        this.facultyUuid = facultyUuid;
+    }
 }

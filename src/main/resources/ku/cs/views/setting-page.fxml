@@ -5,6 +5,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
@@ -30,31 +31,6 @@
          </font>
       </Label>
       <Label layoutX="550.0" layoutY="260.0" text="ชื่อผู้ใช้งาน" textFill="#1f6e67">
-         <font>
-            <Font name="Sarabun Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label layoutX="550.0" layoutY="326.0" text="รหัสประจำตัว" textFill="#1f6e67">
-         <font>
-            <Font name="Sarabun Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label layoutX="550.0" layoutY="389.0" text="บทบาท" textFill="#1f6e67">
-         <font>
-            <Font name="Sarabun Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label layoutX="550.0" layoutY="448.0" text="คณะ" textFill="#1f6e67">
-         <font>
-            <Font name="Sarabun Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label layoutX="550.0" layoutY="511.0" text="สาขา" textFill="#1f6e67">
-         <font>
-            <Font name="Sarabun Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label layoutX="550.0" layoutY="577.0" text="อีเมล" textFill="#1f6e67">
          <font>
             <Font name="Sarabun Bold" size="22.0" />
          </font>
@@ -109,50 +85,157 @@
             <Font name="Sarabun Regular" size="22.0" />
          </font>
       </Label>
-      <Label fx:id="idLabel" layoutX="730.0" layoutY="326.0" text="idLabel">
-         <font>
-            <Font name="Sarabun Regular" size="22.0" />
-         </font>
-      </Label>
-      <Label fx:id="roleLabel" layoutX="730.0" layoutY="389.0" text="roleLabel">
-         <font>
-            <Font name="Sarabun Regular" size="22.0" />
-         </font>
-      </Label>
-      <Label fx:id="facultyLabel" layoutX="730.0" layoutY="448.0" text="facultyLabel">
-         <font>
-            <Font name="Sarabun Regular" size="22.0" />
-         </font>
-      </Label>
-      <Label fx:id="departmentLabel" layoutX="730.0" layoutY="511.0" text="departmentLabel">
-         <font>
-            <Font name="Sarabun Regular" size="22.0" />
-         </font>
-      </Label>
-      <Label fx:id="emailLabel" layoutX="730.0" layoutY="577.0" text="emailLabel">
-         <font>
-            <Font name="Sarabun Regular" size="22.0" />
-         </font>
-      </Label>
-      <Button layoutX="915.0" layoutY="32.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69; -fx-underline: True;" text="เปลี่ยนธีม" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Button>
-      <Button layoutX="902.0" layoutY="711.0" mnemonicParsing="false" onAction="#onAboutUsButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="เกี่ยวกับเรา">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Button>
       <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onBackButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Button layoutX="624.0" layoutY="655.0" mnemonicParsing="false" onAction="#onLogoutButtonClick" prefHeight="51.0" prefWidth="211.0" style="-fx-background-color: #EE4549; -fx-background-radius: 50;" text="ออกจากระบบ" textAlignment="CENTER" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="24.0" />
-         </font>
-      </Button>
+      <Pane fx:id="advisorDepartmentOfficerPane" layoutX="523.0" layoutY="295.0" prefHeight="311.0" prefWidth="458.0">
+         <children>
+            <Label fx:id="emailLabel" layoutX="208.0" layoutY="211.0" text="emailLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="29.0" layoutY="211.0" text="อีเมล" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="departmentLabel" layoutX="208.0" layoutY="145.0" text="departmentLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="29.0" layoutY="145.0" text="สาขา" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="facultyLabel" layoutX="208.0" layoutY="84.0" text="facultyLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="29.0" layoutY="84.0" text="คณะ" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="29.0" layoutY="26.0" text="บทบาท" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="roleLabel" layoutX="208.0" layoutY="26.0" text="roleLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane fx:id="studentPane" layoutX="530.0" layoutY="305.0" prefHeight="311.0" prefWidth="458.0">
+         <children>
+            <Label fx:id="studentEmailLabel" layoutX="201.0" layoutY="265.0" text="studentEmailLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="22.0" layoutY="265.0" text="อีเมล" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="studentDepartmentLabel" layoutX="201.0" layoutY="199.0" text="studentDepartmentLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="22.0" layoutY="199.0" text="สาขา" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="studentFacultyLabel" layoutX="201.0" layoutY="138.0" text="studentFacultyLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="22.0" layoutY="138.0" text="คณะ" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="22.0" layoutY="80.0" text="บทบาท" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="studentRoleLabel" layoutX="201.0" layoutY="80.0" text="studentRoleLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="22.0" layoutY="20.0" text="รหัสประจำตัว" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="studentIdLabel" layoutX="201.0" layoutY="20.0" text="studentIdLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane fx:id="adminPane" layoutX="525.0" layoutY="300.0" prefHeight="311.0" prefWidth="458.0">
+         <children>
+            <Label layoutX="29.0" layoutY="26.0" text="บทบาท" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="adminRoleLabel" layoutX="208.0" layoutY="26.0" text="adminRoleLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <Pane fx:id="facultyOfficerPane" layoutX="523.0" layoutY="295.0" prefHeight="311.0" prefWidth="458.0">
+         <children>
+            <Label fx:id="facultyOfficerEmailLabel" layoutX="208.0" layoutY="146.0" text="facultyOfficerEmailLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="28.0" layoutY="146.0" text="อีเมล" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="facultyOfficerFacultyLabel" layoutX="208.0" layoutY="84.0" text="facultyOfficerFacultyLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="29.0" layoutY="84.0" text="คณะ" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label layoutX="29.0" layoutY="26.0" text="บทบาท" textFill="#1f6e67">
+               <font>
+                  <Font name="Sarabun Bold" size="22.0" />
+               </font>
+            </Label>
+            <Label fx:id="facultyOfficerRoleLabel" layoutX="208.0" layoutY="26.0" text="facultyOfficerRoleLabel">
+               <font>
+                  <Font name="Sarabun Regular" size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <ImageView fx:id="testPic" fitHeight="150.0" fitWidth="150.0" layoutX="39.0" layoutY="155.0" pickOnBounds="true" preserveRatio="true" />
     </children>
 </AnchorPane>

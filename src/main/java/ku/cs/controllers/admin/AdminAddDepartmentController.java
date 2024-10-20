@@ -1,4 +1,4 @@
-package ku.cs.controllers.admin.department;
+package ku.cs.controllers.admin;
 
 import com.dustinredmond.fxalert.AlertBuilder;
 import com.dustinredmond.fxalert.FXAlert;
@@ -8,28 +8,29 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.DepartmentListFileDatasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.FacultyListFileDatasource;
+import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
+import java.util.Optional;
 import java.util.UUID;
 
 public class AdminAddDepartmentController {
     @FXML
-    private ImageView KULogoImageView;
+    private ImageView KULogoView;
     @FXML
-    private Circle profileCircle;
+    private Circle circle;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
 
     @FXML
     private TableView<Department> departmentTableView;
@@ -39,8 +40,9 @@ public class AdminAddDepartmentController {
     TableColumn<Department, String> nameDepartmentColumn;
     @FXML
     TableColumn<Department, String> nameFacultyColumn;
+
     @FXML
-    TextField nameOldFacultyTextField;
+    private Label nameOldFacultyLabel;
     @FXML
     TextField nameOldDepartmentTextField;
     @FXML
@@ -49,38 +51,57 @@ public class AdminAddDepartmentController {
     @FXML
     TextField searchField;
 
+    @FXML
+    private Button saveButton;
+
+    private AdminListFileDatasource adminListFileDatasource;
     private FacultyListFileDatasource facultyDatasource;
     private DepartmentListFileDatasource departmentDatasource;
 
+    private AdminList adminList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
+    private UUID userUuid;
+    private Admin admin;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
-
         facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
         facultyList = facultyDatasource.readData();
 
         departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
         departmentList = departmentDatasource.readData();
 
+        // -------------------------------------------------- //
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+        // --------------------------------------------------- //
+
         showTable(departmentList);
+        nameOldFacultyLabel.setVisible(false);
 
         // Listener สำหรับเมื่อเลือกแถวใน TableView
         departmentTableView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
+                nameOldFacultyLabel.setVisible(true);
                 // นำข้อมูลจากแถวที่เลือกมาแสดงใน TextField
                 idOldDepartmentTextField.setText(newSelection.getDepartmentId());
                 nameOldDepartmentTextField.setText(newSelection.getDepartmentName());
                 Faculty selectedFaculty = facultyList.findFacultyByUuid(newSelection.getFacultyUuid());
                 if (selectedFaculty != null) {
-                    nameOldFacultyTextField.setText(selectedFaculty.getFacultyName());
+                    nameOldFacultyLabel.setText(selectedFaculty.getFacultyName());
                 }
+                saveButton.setOnAction(event -> onSaveButtonClick(newSelection));
             }
         });
     }
@@ -96,19 +117,10 @@ public class AdminAddDepartmentController {
             return new SimpleStringProperty(facultyName);
         });
 
-        departmentTableView.getItems().clear();
-
-        for (Department d : departmentList.getDepartments()) {
-            departmentTableView.getItems().add(d);
-        }
-
-        // Create ObservableList
         ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
 
-        // Create FilteredList
         FilteredList<Department> filteredList = new FilteredList<>(observableDepartmentList, p -> true);
 
-        // Add a listener for search field
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             filteredList.setPredicate(department -> {
                 if (newValue == null || newValue.isEmpty()) {
@@ -118,24 +130,63 @@ public class AdminAddDepartmentController {
                 String lowerCaseFilter = newValue.toLowerCase();
 
                 if (department.getDepartmentId().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match department ID
+                    return true;
                 } else if (department.getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match department name
+                    return true;
                 } else if (facultyList.findFacultyByUuid(department.getFacultyUuid()).getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true; // Match faculty name
+                    return true;
                 }
                 return false;
             });
         });
 
+        departmentTableView.getItems().clear();
         // Bind filtered list to TableView
         departmentTableView.setItems(filteredList);
     }
 
     @FXML
+    public void onAddNewDepartmentClick() {
+        String[] options = new String[facultyList.getFaculties().size()];
+        int index = 0;
+        for(Faculty faculty : facultyList.getFaculties()) {
+            options[index] = faculty.getFacultyName();
+            index++;
+        }
+
+        CustomDialog dialogWithDropdown = new CustomDialog("เพิ่มภาควิชา", "รหัสภาควิชา", "ชื่อภาควิชา","คณะ","เลือกคณะ");
+        Optional<DialogResult> resultWithDropdown = dialogWithDropdown.showDialog(false, true, options);
+
+        resultWithDropdown.ifPresent(result -> {
+            UUID newDepartmentUuid = UUID.randomUUID();
+            Faculty faculty = facultyList.findFacultyByName(result.getDropdownValue());
+            departmentList.addNewDepartment(newDepartmentUuid,result.getFirstText(), result.getSecondText(), faculty.getFacultyUuid());
+            departmentDatasource.writeData(departmentList);
+            ObservableList<Department> observableDepartmentList = FXCollections.observableArrayList(departmentList.getDepartments());
+            departmentTableView.setItems(observableDepartmentList);
+        });
+    }
+
+    public void onSaveButtonClick(Department department) {
+        String updatedId = idOldDepartmentTextField.getText();
+        String updatedName = nameOldDepartmentTextField.getText();
+
+        department.setDepartmentId(updatedId);
+        department.setDepartmentName(updatedName);
+
+        departmentDatasource.writeData(departmentList);
+
+        departmentTableView.refresh();
+
+        idOldDepartmentTextField.clear();
+        nameOldDepartmentTextField.clear();
+    }
+
+    //Navigation Bar
+    @FXML
     public void onButtonDashboardClick() {
         try {
-            FXRouter.goTo("dashboard");
+            FXRouter.goTo("dashboard",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -144,7 +195,7 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user");
+            FXRouter.goTo("admin-manage-user",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -153,16 +204,7 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonAddFacultyClick() {
         try {
-            FXRouter.goTo("admin-add-faculty");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonAddDepartmentClick() {
-        try {
-            FXRouter.goTo("admin-add-department");
+            FXRouter.goTo("admin-add-faculty",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -171,29 +213,10 @@ public class AdminAddDepartmentController {
     @FXML
     public void onButtonManageOfficerTeacherClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher");
+            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
-    @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onAddNewDepartmentClick() {
-        try {
-            AlertBuilder alert = new AlertBuilder(Alert.AlertType.NONE);
-            alert.withContent(FXMLLoader.load(getClass().getResource("/ku/cs/views/admin-pop-up-add-department.fxml")));
-            alert.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

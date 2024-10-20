@@ -30,22 +30,6 @@
          </font>
       </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="nameLabel" layoutX="843.0" layoutY="12.0" text="nameLabel" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Label>
-      <Label fx:id="roleLabel" layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Label>
-      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-      <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="12.0" />
-         </font>
-      </Button>
       <Button layoutX="340.0" mnemonicParsing="false" onAction="#onManageStudentMenuButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="จัดการข้อมูลนิสิต" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
@@ -55,7 +39,7 @@
          <columns>
             <TableColumn fx:id="idColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="รหัสนิสิต" />
             <TableColumn fx:id="nameColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลของนิสิต" />
-            <TableColumn fx:id="emailColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="อีเมลล์ของนิสิต" />
+            <TableColumn fx:id="emailColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="อีเมลของนิสิต" />
             <TableColumn fx:id="facultyColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
             <TableColumn fx:id="departmentColumn" maxWidth="176.0" minWidth="176.0" prefWidth="176.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
          </columns>
@@ -80,6 +64,17 @@
       <Label alignment="CENTER" contentDisplay="CENTER" layoutX="77.0" layoutY="204.0" text="ค้นหาข้อมูลนิสิตในตาราง" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
+         </font>
+      </Label>
+      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" prefHeight="21.0" prefWidth="199.0" text="roleLabel" textFill="#e9e9e9">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
    </children>

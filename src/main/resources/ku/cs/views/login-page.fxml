@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
@@ -22,7 +23,7 @@
             <Font name="Sarabun Bold" size="24.0" />
          </font>
       </Label>
-      <Button layoutX="434.0" layoutY="654.0" mnemonicParsing="false" onAction="#loginButton" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #1E6F69; -fx-background-radius: 50;" text="เข้าสู่ระบบ" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="434.0" layoutY="654.0" mnemonicParsing="false" onAction="#onLoginButtonClick" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #1E6F69; -fx-background-radius: 50;" text="เข้าสู่ระบบ" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="24.0" />
          </font>
@@ -32,7 +33,7 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <Label layoutX="463.0" layoutY="579.0" text="คุณยังไม่มีบัญใช้ผู้ใช้งานใช่หรือไม่?" textFill="#1e6f69">
+      <Label layoutX="463.0" layoutY="579.0" text="คุณยังไม่มีบัญชีผู้ใช้งานใช่หรือไม่?" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -50,15 +51,19 @@
       <Line endX="153.60000610351562" layoutX="201.0" layoutY="309.0" startX="-100.0" />
       <Line endX="153.60000610351562" layoutX="767.0" layoutY="308.0" startX="-100.0" />
       <PasswordField fx:id="passwordTextField" layoutX="233.0" layoutY="518.0" prefHeight="50.0" prefWidth="574.0" style="-fx-background-radius: 10;" />
-      <Label fx:id="errorUsernameLabel" layoutX="711.0" layoutY="371.0" text="ไม่พบชื่อผู้ใช้" textFill="RED">
-         <font>
-            <Font name="Sarabun Regular" size="18.0" />
-         </font>
-      </Label>
       <Label fx:id="errorPasswordLabel" layoutX="675.0" layoutY="484.0" text="รหัสผ่านไม่ถูกต้อง" textFill="RED">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Label>
+      <StackPane alignment="CENTER_RIGHT" layoutX="427.0" layoutY="367.0" prefHeight="26.0" prefWidth="378.0">
+         <children>
+            <Label fx:id="errorUsernameLabel" alignment="TOP_CENTER" contentDisplay="TOP" text="ไม่พบชื่อผู้ใช้" textAlignment="RIGHT" textFill="RED">
+               <font>
+                  <Font name="Sarabun Regular" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </StackPane>
    </children>
 </AnchorPane>

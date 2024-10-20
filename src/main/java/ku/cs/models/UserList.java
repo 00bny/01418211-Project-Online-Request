@@ -4,6 +4,8 @@ import ku.cs.services.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.UUID;
 
 public class UserList {
@@ -45,6 +47,34 @@ public class UserList {
         return users;
     }
 
+    public void writeUser(UserList userList) {
+        studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
+        advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        facultyOfficerListFileDatasource = new FacultyOfficerListFileDatasource("data","role","faculty-officer.csv");
+        departmentOfficerListFileDatasource = new DepartmentOfficerListFileDatasource("data","role","department-officer.csv");
+        adminListFileDatasource = new AdminListFileDatasource("data","role","admin.csv");
+
+        for(User user : userList.users) {
+            if(user.getRole().equals("นักศึกษา")) {
+                studentList.addNewStudentObject((Student)user);
+            }else if(user.getRole().equals("อาจารย์ที่ปรึกษา")){
+                advisorList.addNewAdvisorObject((Advisor)user);
+            }else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา")){
+                departmentOfficerList.addNewDepartmentOfficerObject((DepartmentOfficer)user);
+            }else if(user.getRole().equals("เจ้าหน้าที่คณะ")){
+                facultyOfficerList.addNewFacultyOfficerObject((FacultyOfficer)user);
+            }else if(user.getRole().equals("ผู้ดูแลระบบ")){
+                adminList.addNewAdminObject((Admin)user);
+            }
+        }
+
+        studentListFileDatasource.writeData(studentList);
+        advisorListFileDatasource.writeData(advisorList);
+        facultyOfficerListFileDatasource.writeData(facultyOfficerList);
+        departmentOfficerListFileDatasource.writeData(departmentOfficerList);
+        adminListFileDatasource.writeData(adminList);
+    }
+
     public User findUserByUsername(String username) {
         for (User user : users) {
             if (user.isUsername(username)) {
@@ -54,24 +84,24 @@ public class UserList {
         return null;
     }
 
-    public boolean isPasswordCorrect(User user, String password) {
-        return user.getPassword().equals(password);
+    public User findUserByUuid(UUID uuid) {
+        for (User user : users) {
+            if (user.isUuid(uuid)) {
+                return user;
+            }
+        }
+        return null;
     }
 
-    public void addUser (String username, String password, String name, String date, String status, String profile, String role, UUID uuid) {
-        User exist = findUserByUsername(username);
-        if (exist == null) {
-            users.add(new User(username, password, name, date, status, profile, role, uuid));
+    public int countUserWithoutAdmin(){
+        int count = 0;
+        for (User user : users) {
+            if(user instanceof Admin) {
+                continue;
+            }
+            count += 1;
         }
-    }
-
-    public boolean changePassword(String username, String oldPassword, String newPassword) {
-        User exist = findUserByUsername(username);
-        if (exist != null && exist.validatePassword(oldPassword)) {
-            exist.setPassword(newPassword);
-            return true;
-        }
-        return false;
+        return count;
     }
 
     public User login(String username, String password) {
@@ -82,7 +112,9 @@ public class UserList {
         return null;
     }
 
-
+    public void sort(Comparator<User> comparator) {
+        Collections.sort(users, comparator);
+    }
 
     public ArrayList<User> getUsers() {
         return users;

@@ -1,18 +1,25 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.ResignRequestListDatasource;
-import ku.cs.services.StudentListFileDatasource;
+import ku.cs.services.*;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.rendering.ImageType;
+import org.apache.pdfbox.rendering.PDFRenderer;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -44,6 +51,20 @@ public class ResignRequestDetailController {
     @FXML
     private Label reasonLabel;
 
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
+    @FXML
+    private Label secondStatusLabel;
+
+    @FXML
+    private Button pdfButton;
+
+    private UUID userUuid;
+
     private Student student;
     private Request request;
     private ResignRequest resignRequest;
@@ -52,33 +73,35 @@ public class ResignRequestDetailController {
     private RequestList requestList;
     private ResignRequestList resignRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ResignRequestList> resignRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ResignRequestListDatasource resignRequestListDatasource;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        student = studentList.findStudentByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid,requestUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         nameLabel.setText(student.getName());
         roleLabel.setText(student.getRole());
 
-        String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
-
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
         request = requestList.findLatestRequestByUuid(requestUuid);
         resignRequest = (ResignRequest) request;
 
@@ -90,21 +113,28 @@ public class ResignRequestDetailController {
         timeLabel.setText(parts[1]);
         statusLabel.setText(resignRequest.getStatus());
         reasonLabel.setText(resignRequest.getReason());
+        secondStatusLabel.setText(resignRequest.getSecondStatus());
+
+        pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
+        if(!resignRequest.getStatus().equals("ใบคำร้องใหม่") && !resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
+
+        if(resignRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(resignRequest.getRejectionReason());
+        }
+
     }
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -113,10 +143,22 @@ public class ResignRequestDetailController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + resignRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 

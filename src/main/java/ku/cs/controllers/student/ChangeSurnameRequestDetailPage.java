@@ -1,6 +1,7 @@
 package ku.cs.controllers.student;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -50,6 +51,20 @@ public class ChangeSurnameRequestDetailPage {
     @FXML
     private Label newSurnameEngLabel;
 
+    @FXML
+    private Label secondStatusLabel;
+
+    @FXML
+    private Button pdfButton;
+
+    @FXML
+    private Label rejectionReasonLabel;
+
+    @FXML
+    private Label rejectionLabel;
+
+    private UUID userUuid;
+
     private Student student;
     private Request request;
     private ChangeSurnameRequest changeSurnameRequest;
@@ -58,33 +73,32 @@ public class ChangeSurnameRequestDetailPage {
     private RequestList requestList;
     private ChangeSurnameRequestList changeSurnameRequestList;
 
-    private Datasource<StudentList> studentListDatasource;
-    private Datasource<RequestList> requestListDatasource;
-    private Datasource<ChangeSurnameRequestList> changeSurnameRequestListDatasource;
+    private StudentListFileDatasource studentListDatasource;
+    private ChangeSurnameRequestListFileDatasource changeSurnameRequestListDatasource;
 
     @FXML
     public void initialize() {
-        Image logoPicture = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(logoPicture);
-
         studentListDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListDatasource.readData();
 
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        student = studentList.findStudentByUuid(uuid);
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID requestUuid;
+        if(passData.getData() instanceof UUID){
+            requestUuid = (UUID)passData.getData();
+        }else{
+            requestUuid = new UUID(0L, 0L);;
+        }
+        student = studentList.findStudentByUuid(userUuid);
 
-        nameLabel.setText(student.getName());
-        roleLabel.setText(student.getRole());
-
-        String profilePicturePath = student.getProfile();
-        File profilePictureFile = new File(profilePicturePath);
-        Image userPicture = new Image(profilePictureFile.toURI().toString());
-        circle.setFill(new ImagePattern(userPicture));
+        MenuUtil menuUtil = new MenuUtil(userUuid,requestUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, student);
+        menuUtil.createContextMenu(circle);
 
         requestList = new RequestList();
         requestList.readRequest();
 
-        UUID requestUuid = (UUID) FXRouter.getData();
         request = requestList.findLatestRequestByUuid(requestUuid);
         changeSurnameRequest = (ChangeSurnameRequest) request;
 
@@ -101,21 +115,26 @@ public class ChangeSurnameRequestDetailPage {
         newSurnameThaiLabel.setText(changeSurnameRequest.getNewSurnameThai());
         oldSurnameEngLabel.setText(changeSurnameRequest.getOldSurnameEng());
         newSurnameEngLabel.setText(changeSurnameRequest.getNewSurnameEng());
-    }
+        secondStatusLabel.setText(changeSurnameRequest.getSecondStatus());
 
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        pdfButton.setVisible(false);
+        rejectionReasonLabel.setVisible(false);
+        rejectionLabel.setVisible(false);
+        if(!changeSurnameRequest.getStatus().equals("ใบคำร้องใหม่") && !changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            pdfButton.setVisible(true);
+        }
+
+        if(changeSurnameRequest.getSecondStatus().equals("คำร้องถูกปฏิเสธ")){
+            rejectionLabel.setVisible(true);
+            rejectionReasonLabel.setVisible(true);
+            rejectionReasonLabel.setText(changeSurnameRequest.getRejectionReason());
         }
     }
 
     @FXML
     public void onCreateRequestButtonClick() {
         try {
-            FXRouter.goTo("create-request");
+            FXRouter.goTo("create-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -124,9 +143,21 @@ public class ChangeSurnameRequestDetailPage {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("track-request");
+            FXRouter.goTo("track-request",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    public void onPdfButtonClick() {
+        String pdfFilePath = "data/request-pdf/" + changeSurnameRequest.getUuid().toString() + ".pdf";
+        try {
+            PdfReader pdfReader = new PdfReader();
+            pdfReader.showPdf(pdfFilePath, 600, 800);
+        }catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

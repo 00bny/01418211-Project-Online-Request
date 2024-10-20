@@ -1,10 +1,7 @@
 package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -42,14 +39,13 @@ public class DepartmentOfficerEditStudentController {
     private AdvisorListFileDatasource advisorDatasource;
     private DepartmentOfficerListFileDatasource departmentOfficerDatasource;
 
+    private UUID userUuid;
+
+    private CustomAlert errorAlert;
+
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoView.setImage(image);
-
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        circle.setFill(new ImagePattern(profile));
-
+        // load the data
         studentDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentDatasource.readData();
 
@@ -65,15 +61,28 @@ public class DepartmentOfficerEditStudentController {
         departmentOfficerDatasource = new DepartmentOfficerListFileDatasource("data", "role", "department-officer.csv");
         departmentOfficerList = departmentOfficerDatasource.readData();
 
-        UUID studentUuid = (UUID) FXRouter.getData();
+        // find current user login and set the menu bar
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        UUID studentUuid;
+        if(passData.getData() instanceof UUID){
+            studentUuid = (UUID)passData.getData();
+        }else{
+            studentUuid = new UUID(0L, 0L);;
+        }
+        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid, studentUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, departmentOfficer);
+        menuUtil.createContextMenu(circle);
+
+        // alert initialization
+        errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+
+        // contents shown in this page
         student = studentList.findStudentByUuid(studentUuid);
         showStudent(student);
-
-        UUID uuid = FXRouter.getCurrentUserUuid();
-        departmentOfficer = departmentOfficerList.findDepartmentOfficerByUuid(uuid);
-
-        nameLabel.setText(departmentOfficer.getName());
-        roleLabel.setText(departmentOfficer.getRole());
 
         showSelectAdvisorMenuButton(advisorList);
     }
@@ -124,7 +133,25 @@ public class DepartmentOfficerEditStudentController {
 
     @FXML
     public void onSaveButtonClick() {
+        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty()) {
+            errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            return;
+        }
+
+        if (studentNameTextField.getText().contains(" ") || studentSurnameTextField.getText().contains(" ")) {
+            errorAlert.showAlert("Error", "กรุณากรอกชื่อและนามสกุล โดยไม่มีเว้นวรรค");
+            return;
+        }
+
         String id = studentIdTextField.getText();
+
+        for (Student std: studentList.getStudents()) {
+            if (id.equals(std.getId())) {
+                errorAlert.showAlert("Error", "รหัสนิสิตนี้มีอยู่ในระบบแล้ว กรุณาระบุรหัสนิสิตใหม่");
+                return;
+            }
+        }
+
         student.setId(id);
 
         String name = studentNameTextField.getText() + " " + studentSurnameTextField.getText();
@@ -148,7 +175,7 @@ public class DepartmentOfficerEditStudentController {
         studentDatasource.writeData(studentList);
 
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -162,7 +189,7 @@ public class DepartmentOfficerEditStudentController {
     @FXML
     public void onRequestListMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-request-list-page");
+            FXRouter.goTo("department-officer-request-list-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -171,7 +198,7 @@ public class DepartmentOfficerEditStudentController {
     @FXML
     public void onApproverMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-approver-page");
+            FXRouter.goTo("department-officer-manage-approver-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -180,7 +207,7 @@ public class DepartmentOfficerEditStudentController {
     @FXML
     public void onManageStudentMenuButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -189,7 +216,7 @@ public class DepartmentOfficerEditStudentController {
     @FXML
     public void onBackButtonClick() {
         try {
-            FXRouter.goTo("department-officer-manage-student-page");
+            FXRouter.goTo("department-officer-manage-student-page",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -13,12 +13,14 @@ public class RequestList {
     private ReplaceCertificateRequestList replaceCertificateRequestList;
     private ChangeNameRequestList changeNameRequestList;
     private ChangeSurnameRequestList changeSurnameRequestList;
+    private LeaveOfAbsenceRequestList leaveOfAbsenceRequestList;
 
     private ResignRequestListDatasource resignRequestListDatasource;
     private OtherRequestListFileDatasource otherRequestListFileDatasource;
     private ReplaceCertificateRequestListFileDatasource replaceCertificateRequestListFileDatasource;
     private ChangeNameRequestListFileDatasource changeNameRequestListFileDatasource;
     private ChangeSurnameRequestListFileDatasource changeSurnameRequestListFileDatasource;
+    private LeaveOfAbsenceRequestListFileDatasource leaveOfAbsenceRequestListFileDatasource;
 
     public RequestList() {
         requests = new ArrayList<>();
@@ -30,26 +32,29 @@ public class RequestList {
         replaceCertificateRequestListFileDatasource = new ReplaceCertificateRequestListFileDatasource("data","request","replace-certificate-request.csv");
         changeNameRequestListFileDatasource = new ChangeNameRequestListFileDatasource("data","request","change-name-request.csv");
         changeSurnameRequestListFileDatasource = new ChangeSurnameRequestListFileDatasource("data","request","change-surname-request.csv");
+        leaveOfAbsenceRequestListFileDatasource = new LeaveOfAbsenceRequestListFileDatasource("data","request","leave-of-absence-request.csv");
 
         resignRequestList = resignRequestListDatasource.readData();
         otherRequestList = otherRequestListFileDatasource.readData();
         replaceCertificateRequestList = replaceCertificateRequestListFileDatasource.readData();
         changeNameRequestList = changeNameRequestListFileDatasource.readData();
         changeSurnameRequestList = changeSurnameRequestListFileDatasource.readData();
+        leaveOfAbsenceRequestList = leaveOfAbsenceRequestListFileDatasource.readData();
 
         requests.addAll(resignRequestList.getResignRequests());
         requests.addAll(otherRequestList.getOtherRequests());
         requests.addAll(replaceCertificateRequestList.getReplaceCertificateRequests());
         requests.addAll(changeNameRequestList.getChangeNameRequests());
         requests.addAll(changeSurnameRequestList.getChangeSurnameRequests());
+        requests.addAll(leaveOfAbsenceRequestList.getLeaveOfAbsenceRequests());
 
         return requests;
     }
 
-    public void addNewRequest(String date, String status, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
+    public void addNewRequest(String date, String status, String secondStatus, String type, UUID uuid, UUID studentUuid, UUID approverUuid, String rejectionReason) {
         Request exist = findRequestByUuid(uuid);
         if(exist == null){
-            requests.add(new Request(date, status, type, uuid, studentUuid, approverUuid, rejectionReason));
+            requests.add(new Request(date, status, secondStatus, type, uuid, studentUuid, approverUuid, rejectionReason));
         }
     }
 
@@ -69,6 +74,59 @@ public class RequestList {
             }
         }
         return null;
+    }
+
+    public int countApproveRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน")) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countApproveRequestByFaculty(UUID faculty, StudentList studentList) {
+        int count = 0;
+        for (Request request : requests) {
+            Student student = studentList.findStudentByUuid(request.getStudentUuid());
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && student.getFacultyUuid().equals(faculty)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countApproveRequestByDepartment(UUID department, StudentList studentList) {
+        int count = 0;
+        for (Request request : requests) {
+            Student student = studentList.findStudentByUuid(request.getStudentUuid());
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && student.getDepartmentUuid().equals(department)) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+
+    public int countInProgressRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (!request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
+    public int countRejectRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+                count += 1;
+            }
+        }
+        return count;
     }
 
     public void sort(Comparator<Request> comparator) {

@@ -1,12 +1,15 @@
 package ku.cs.controllers.admin;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import ku.cs.services.FXRouter;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -14,56 +17,259 @@ import java.util.UUID;
 public class DashboardController {
     @FXML
     private MenuButton facultyMenuButton;
+
     @FXML
-    private MenuButton facultyMenuButton2;
+    private MenuButton departmentMenuButton;
+
     @FXML
-    private ImageView KULogoImageView;
+    private MenuButton facultyRequestMenuButton;
+
     @FXML
-    private Circle profileCircle;
+    private MenuButton departmentRequestMenuButton;
+
+    @FXML
+    private ImageView KULogoView;
+    @FXML
+    private Circle circle;
+    @FXML
+    private Label nameLabel;
+    @FXML
+    private Label roleLabel;
+
+    @FXML
+    private Label numAllUserLabel;
+
+    @FXML
+    private Label numNisitUserLabel;
+
+    @FXML
+    private Label numTeacherUserLabel;
+
+    @FXML
+    private Label numFacultyOfficerUserLabel;
+
+    @FXML
+    private Label numDepartmentOfficerUserLabel;
+
+    @FXML
+    private Label allPetitionLabel;
+
+    @FXML
+    private Label numAllApproveLabel;
+
+    @FXML
+    private Label numAllRejectLabel;
+
+    @FXML
+    private Label numAllWaitingLabel;
+
+    @FXML
+    private Label numApporvedByFacAndDeLabel;
+
+    private UserList userList;
+    private RequestList requestList;
+
+    private AdminListFileDatasource adminListFileDatasource;
+    private DepartmentListFileDatasource departmentListFileDatasource;
+    private DepartmentList departmentList;
+
+    private FacultyListFileDatasource facultyListFileDatasource;
+    private FacultyList facultyList;
+
+    private StudentListFileDatasource studentListFileDatasource;
+    private StudentList studentList;
+
+    private AdvisorListFileDatasource advisorListFileDatasource;
+    private AdvisorList advisorList;
+
+    private DepartmentOfficerListFileDatasource departmentOfficerListFileDatasource;
+    private DepartmentOfficerList departmentOfficerList;
+
+    private FacultyOfficerListFileDatasource facultyOfficerListFileDatasource;
+    private FacultyOfficerList facultyOfficerList;
+
+    private AdminList adminList;
+    private UUID userUuid;
+    private Admin admin;
 
     @FXML
     public void initialize() {
-        Image image = new Image(getClass().getResource("/images/ku-white-logo.png").toString());
-        KULogoImageView.setImage(image);
+        departmentListFileDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
+        departmentList = departmentListFileDatasource.readData();
 
-        Image profile = new Image(getClass().getResource("/images/profile.png").toString());
-        profileCircle.setFill(new ImagePattern(profile));
+        facultyListFileDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
+        facultyList = facultyListFileDatasource.readData();
+
+        studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
+        studentList = studentListFileDatasource.readData();
+
+        advisorListFileDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
+        advisorList = advisorListFileDatasource.readData();
+
+        departmentOfficerListFileDatasource = new DepartmentOfficerListFileDatasource("data","role","department-officer.csv");
+        departmentOfficerList = departmentOfficerListFileDatasource.readData();
+
+        facultyOfficerListFileDatasource = new FacultyOfficerListFileDatasource("data","role","faculty-officer.csv");
+        facultyOfficerList = facultyOfficerListFileDatasource.readData();
+
+        userList = new UserList();
+        userList.readUser();
+
+        // -------------------------------------------------- //
+        adminListFileDatasource = new AdminListFileDatasource("data", "role", "admin.csv");
+        adminList = adminListFileDatasource.readData();
+
+        PassData passData = (PassData) FXRouter.getData();
+        userUuid = passData.getUserUuid();
+        admin = adminList.findAdminByUuid(userUuid);
+
+        MenuUtil menuUtil = new MenuUtil(userUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, admin);
+        menuUtil.createContextMenu(circle);
+        // --------------------------------------------------- //
+
+        requestList = new RequestList();
+        requestList.readRequest();
+
+        showUser();
+        showRequest();
     }
 
-    @FXML
-    private void handleSciFaculty() {
-        facultyMenuButton.setText("คณะวิทยาศาสตร์");
+    public void showUser() {
+        numAllUserLabel.setText(Integer.toString(userList.countUserWithoutAdmin()));
+
+        departmentMenuButton.setDisable(true);
+        numNisitUserLabel.setVisible(false);
+        numTeacherUserLabel.setVisible(false);
+        numDepartmentOfficerUserLabel.setVisible(false);
+        numFacultyOfficerUserLabel.setVisible(false);
+
+        for (Faculty faculty : facultyList.getFaculties()) {
+            MenuItem menuFac = new MenuItem(faculty.getFacultyName());
+            menuFac.setOnAction(fac -> {
+                facultyMenuButton.setText(faculty.getFacultyName());
+                departmentMenuButton.setText("ภาควิชา"); // Reset department selection
+                departmentMenuButton.setDisable(false);
+                numNisitUserLabel.setVisible(true);
+                numTeacherUserLabel.setVisible(true);
+                numDepartmentOfficerUserLabel.setVisible(true);
+                numFacultyOfficerUserLabel.setVisible(true);
+
+                // Update counts for the selected faculty
+                numNisitUserLabel.setText(Integer.toString(studentList.countStudentByFaculty(faculty.getFacultyUuid())));
+                numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByFaculty(faculty.getFacultyUuid())));
+                numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByFaculty(faculty.getFacultyUuid())));
+                numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.countFacultyOfficerByFaculty(faculty.getFacultyUuid())));
+
+                departmentMenuButton.getItems().clear(); // Clear previous department items
+
+                // Add department items based on selected faculty
+                for (Department department : departmentList.getDepartments()) {
+                    if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        MenuItem menuDep = new MenuItem(department.getDepartmentName());
+                        menuDep.setOnAction(dep -> {
+                            numNisitUserLabel.setText(Integer.toString(studentList.countStudentByDepartment(department.getDepartmentUuid())));
+                            numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByDepartment(department.getDepartmentUuid())));
+                            numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByDepartment(department.getDepartmentUuid())));
+                            numFacultyOfficerUserLabel.setText("0");
+                            departmentMenuButton.setText(department.getDepartmentName());
+                        });
+                        departmentMenuButton.getItems().add(menuDep);
+                    }
+                }
+
+                // Add "ทั้งหมด" option for department
+                MenuItem allItemDec = new MenuItem("ทั้งหมด");
+                allItemDec.setOnAction(all -> {
+                    departmentMenuButton.setText("ทั้งหมด");
+                    // Update counts for all departments in the selected faculty
+                    numNisitUserLabel.setText(Integer.toString(studentList.countStudentByFaculty(faculty.getFacultyUuid())));
+                    numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByFaculty(faculty.getFacultyUuid())));
+                    numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByFaculty(faculty.getFacultyUuid())));
+                    numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.countFacultyOfficerByFaculty(faculty.getFacultyUuid())));
+                });
+                departmentMenuButton.getItems().add(allItemDec);
+            });
+            facultyMenuButton.getItems().add(menuFac);
+        }
+
+        // Add "ทั้งหมด" option for faculty
+        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        allItemFac.setOnAction(all -> {
+            departmentMenuButton.setDisable(true);
+            facultyMenuButton.setText("ทั้งหมด");
+            numNisitUserLabel.setText(Integer.toString(studentList.getStudents().size()));
+            numTeacherUserLabel.setText(Integer.toString(advisorList.getAdvisors().size()));
+            numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.getDepartmentOfficers().size()));
+            numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.getFacultyOfficers().size()));
+        });
+        facultyMenuButton.getItems().add(allItemFac);
     }
 
-    @FXML
-    private void handleEngFaculty() {
-        facultyMenuButton.setText("คณะวิศวกรรมศาสตร์");
+
+    public void showRequest() {
+        allPetitionLabel.setText(Integer.toString(requestList.getRequests().size()));
+        numAllApproveLabel.setText(Integer.toString(requestList.countApproveRequest()));
+        numAllWaitingLabel.setText(Integer.toString(requestList.countInProgressRequest()));
+        numAllRejectLabel.setText(Integer.toString(requestList.countRejectRequest()));
+
+        departmentRequestMenuButton.setDisable(true);
+        numApporvedByFacAndDeLabel.setVisible(false);
+
+        for (Faculty faculty : facultyList.getFaculties()) {
+            MenuItem menuFac = new MenuItem(faculty.getFacultyName());
+            menuFac.setOnAction(fac -> {
+                departmentRequestMenuButton.setDisable(false);
+                facultyRequestMenuButton.setText(faculty.getFacultyName());
+                departmentRequestMenuButton.setText("ภาควิชา"); // Reset department selection
+                numApporvedByFacAndDeLabel.setVisible(true);
+
+                // Update counts for the selected faculty
+                numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequestByFaculty(faculty.getFacultyUuid(),studentList)));
+
+                departmentRequestMenuButton.getItems().clear(); // Clear previous department items
+
+                // Add department items based on selected faculty
+                for (Department department : departmentList.getDepartments()) {
+                    if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        MenuItem menuDep = new MenuItem(department.getDepartmentName());
+                        menuDep.setOnAction(dep -> {
+                            numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequestByDepartment(department.getDepartmentUuid(),studentList)));
+
+                            departmentRequestMenuButton.setText(department.getDepartmentName());
+                        });
+                        departmentRequestMenuButton.getItems().add(menuDep);
+                    }
+                }
+
+                // Add "ทั้งหมด" option for department
+                MenuItem allItemDec = new MenuItem("ทั้งหมด");
+                allItemDec.setOnAction(all -> {
+                    departmentRequestMenuButton.setText("ทั้งหมด");
+                    numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequestByFaculty(faculty.getFacultyUuid(),studentList)));
+
+                });
+                departmentRequestMenuButton.getItems().add(allItemDec);
+            });
+            facultyRequestMenuButton.getItems().add(menuFac);
+        }
+
+        // Add "ทั้งหมด" option for faculty
+        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        allItemFac.setOnAction(all -> {
+            departmentRequestMenuButton.setDisable(true);
+            facultyRequestMenuButton.setText("ทั้งหมด");
+            numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequest()));
+        });
+        facultyRequestMenuButton.getItems().add(allItemFac);
     }
 
-    @FXML
-    private void handleHumFaculty() {
-        facultyMenuButton.setText("คณะมนุษยศาสตร์");
-    }
-
-    @FXML
-    private void handleSciFaculty2() {
-        facultyMenuButton2.setText("คณะวิทยาศาสตร์");
-    }
-
-    @FXML
-    private void handleEngFaculty2() {
-        facultyMenuButton2.setText("คณะวิศวกรรมศาสตร์");
-    }
-
-    @FXML
-    private void handleHumFaculty2() {
-        facultyMenuButton2.setText("คณะมนุษยศาสตร์");
-    }
-
+    //Navigation bar
     @FXML
     public void onButtonDashboardClick() {
         try {
-            FXRouter.goTo("dashboard");
+            FXRouter.goTo("dashboard",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -72,7 +278,7 @@ public class DashboardController {
     @FXML
     public void onButtonManageUserClick() {
         try {
-            FXRouter.goTo("admin-manage-user");
+            FXRouter.goTo("admin-manage-user",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -81,7 +287,7 @@ public class DashboardController {
     @FXML
     public void onButtonAddFacultyClick() {
         try {
-            FXRouter.goTo("admin-add-faculty");
+            FXRouter.goTo("admin-add-faculty",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -90,7 +296,7 @@ public class DashboardController {
     @FXML
     public void onButtonAddDepartmentClick() {
         try {
-            FXRouter.goTo("admin-add-department");
+            FXRouter.goTo("admin-add-department",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -99,16 +305,7 @@ public class DashboardController {
     @FXML
     public void onButtonManageOfficerTeacherClick() {
         try {
-            FXRouter.goTo("admin-manage-officer-teacher");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    public void onButtonSettingClick() {
-        try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("admin-manage-officer-teacher",new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

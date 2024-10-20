@@ -19,21 +19,22 @@
                 <Font name="Sarabun Bold" size="24.0" />
             </font>
         </Label>
-        <TableView fx:id="requestsTableView" layoutX="74.5" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="875.0">
+        <TableView fx:id="requestsTableView" layoutX="32.0" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="431.0" prefWidth="960.0">
             <columns>
-                <TableColumn fx:id="dateColumn" prefWidth="115.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="วันที่ยื่นคำร้อง" />
-                <TableColumn fx:id="timeColumn" prefWidth="115.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="เวลาที่ยื่นคำร้อง" />
-                <TableColumn fx:id="senderNameColumn" prefWidth="145.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
-                <TableColumn fx:id="senderFacultyColumn" prefWidth="125.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะของนิสิต" />
-                <TableColumn fx:id="senderDepartmentColumn" prefWidth="125.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ภาควิชาของนิสิต" />
-            <TableColumn fx:id="typeColumn" prefWidth="125.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ประเภทคำร้อง" />
-                <TableColumn fx:id="statusColumn" prefWidth="125.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="สถานะคำร้อง" />
+                <TableColumn fx:id="dateColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="วันที่ดำเนินการ" />
+                <TableColumn fx:id="timeColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="เวลาที่ดำเนินการ" />
+                <TableColumn fx:id="senderNameColumn" prefWidth="140.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
+                <TableColumn fx:id="senderFacultyColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="คณะของนิสิต" />
+                <TableColumn fx:id="senderDepartmentColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="ภาควิชาของนิสิต" />
+            <TableColumn fx:id="typeColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="ประเภทคำร้อง" />
+                <TableColumn fx:id="statusColumn" prefWidth="130.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="สถานะคำร้อง" />
+            <TableColumn fx:id="secondStatusColumn" prefWidth="130.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="สถานะการดำเนินการ" />
             </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
         </TableView>
-        <Label layoutX="77.0" layoutY="556.0" text="ปล. โปรดเลือกข้อมูลจากตารางเพื่อแสดงรายละเอียดของคำร้อง">
+        <Label layoutX="36.0" layoutY="637.0" text="ปล. โปรดเลือกข้อมูลจากตารางเพื่อแสดงรายละเอียดของคำร้อง">
             <font>
                 <Font name="Sarabun Regular" size="13.0" />
             </font>
@@ -48,21 +49,16 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
-      <Label fx:id="nameLabel" layoutX="843.0" layoutY="12.0" text=" nameLabel" textFill="WHITE">
+      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="40.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="roleLabel" layoutX="857.0" layoutY="33.0" text="roleLabel" textFill="#e9e9e9">
+      <Label fx:id="roleLabel" alignment="CENTER_RIGHT" layoutX="740.0" layoutY="40.0" prefHeight="21.0" prefWidth="199.0" text="roleLabel" textFill="#e9e9e9">
          <font>
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="circle" fill="WHITE" layoutX="967.0" layoutY="29.0" radius="21.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
-    <Button layoutX="927.0" layoutY="54.0" mnemonicParsing="false" onAction="#onSettingButtonClick" style="-fx-background-color: #1e6f69;" text="ตั้งค่าโปรไฟล์" textFill="WHITE">
-        <font>
-            <Font name="Sarabun Regular" size="12.0" />
-        </font>
-    </Button>
     </children>
 </AnchorPane>
