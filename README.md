@@ -139,7 +139,10 @@
 
 
 ## วิธีการติดตั้งและรันโปรแกรม
-อธิบายวิธีการติดตั้ง และวิธีการรันโปรแกรม รวมถึงที่อยู่ของไฟล์ pdf
+https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=sharing จากลิ้งค์นี้ สามารถดาวน์โหลด
+- ระบบจัดการคำร้อง(KURM) ได้ที่ KURM.zip
+- ตัวอย่างข้อมูล CSV ได้ที่ data.zip
+- คู่มือการใช้งานระบบจัดการคำร้อง ได้ที่ คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
 | บทบาท (Role)                |       บัญชีผู้ใช้งาน (Username)        | รหัสผ่าน (Password) |
@@ -156,4 +159,5 @@
 | เจ้าหน้าทีภาควิชา (department officer) | Pheerawich | 1001 |
 | เจ้าหน้าทีภาควิชา (department officer) | Thanapon | 1111 |
 ## การวางโครงสร้างไฟล์ของโครงงาน
-สามารถดาวน์โหลด UML ได้ที่ pushhttps://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=sharing
+สามารถดาวน์โหลด UML ได้ที่ 
+https://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=sharing
