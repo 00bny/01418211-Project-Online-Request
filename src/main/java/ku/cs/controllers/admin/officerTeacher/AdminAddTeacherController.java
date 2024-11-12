@@ -132,7 +132,6 @@ public class AdminAddTeacherController {
 
             Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
             profileNewUserCircle.setFill(new ImagePattern(croppedFXImage));
-            circle.setFill(new ImagePattern(croppedFXImage));
 
         } catch (NullPointerException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");

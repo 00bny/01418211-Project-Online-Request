@@ -310,46 +310,47 @@ public class AdminManageOfficerTeacherController {
 
     private void updatePredicate(FilteredList<User> filteredData, Faculty faculty, Department department, String searchText) {
         filteredData.setPredicate(user -> {
-            if (faculty != null) {
-                if (user instanceof Student) {
-                    if (!((Student) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        return false;
-                    }
-                } else if (user instanceof Advisor) {
-                    if (!((Advisor) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        return false;
-                    }
-                } else if (user instanceof FacultyOfficer) {
-                    if (!((FacultyOfficer) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        return false;
-                    }
-                }
-            }
+            boolean dep = true;
+            boolean fac = true;
+            boolean search = true;
 
             if (department != null) {
-                if (user instanceof Student) {
-                    if (!((Student) user).getDepartmentUuid().equals(department.getDepartmentUuid())) {
-                        return false;
-                    }
-                } else if (user instanceof Advisor) {
+                if (user instanceof Advisor) {
                     if (!((Advisor) user).getDepartmentUuid().equals(department.getDepartmentUuid())) {
-                        return false;
+                        dep = false;
                     }
                 } else if (user instanceof DepartmentOfficer) {
                     if (!((DepartmentOfficer) user).getDepartmentUuid().equals(department.getDepartmentUuid())) {
-                        return false;
+                        dep = false;
+                    }
+                }  else if (user instanceof FacultyOfficer) {
+                    dep = false;
+                }
+            }
+
+            if (faculty != null) {
+                if (user instanceof Advisor) {
+                    if (!((Advisor) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        fac = false;
+                    }
+                } else if (user instanceof DepartmentOfficer) {
+                    if (!((DepartmentOfficer) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        fac = false;
+                    }
+                }else if (user instanceof FacultyOfficer) {
+                    if (!((FacultyOfficer) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
+                        fac = false;
                     }
                 }
             }
 
             if (searchText != null && !searchText.isEmpty()) {
-                if (user.getName().toLowerCase().contains(searchText)) {
-                    return true;
+                if (!user.getName().toLowerCase().contains(searchText)) {
+                    search = false;
                 }
-                return false;
             }
 
-            return true;
+            return dep && fac && search;
         });
     }
 
