@@ -146,7 +146,7 @@ public class DepartmentOfficerEditStudentController {
         String id = studentIdTextField.getText();
 
         for (Student std: studentList.getStudents()) {
-            if (id.equals(std.getId())) {
+            if (id.equals(std.getId()) && !id.equals(student.getId())) {
                 errorAlert.showAlert("Error", "รหัสนิสิตนี้มีอยู่ในระบบแล้ว กรุณาระบุรหัสนิสิตใหม่");
                 return;
             }
