@@ -44,6 +44,13 @@ public class MenuUtil {
 
     // Method to set profile image, name, and role for the user
     public void setUserInfo(Circle circle, Label nameLabel, Label roleLabel, User user) {
+        setUserPicture(circle, user);
+        // Set name and role labels
+        nameLabel.setText(user.getName());
+        roleLabel.setText(user.getRole());
+    }
+
+    public void setUserPicture(Circle circle, User user) {
         String profilePicturePath = user.getProfile();
         if (profilePicturePath != null && !profilePicturePath.isEmpty()) {
             try {
@@ -63,10 +70,6 @@ public class MenuUtil {
             Image userPicture = new Image(profilePictureFile.toURI().toString());
             circle.setFill(new ImagePattern(userPicture));
         }
-
-        // Set name and role labels
-        nameLabel.setText(user.getName());
-        roleLabel.setText(user.getRole());
     }
 
     // Method to create, style, and attach the ContextMenu to a Circle

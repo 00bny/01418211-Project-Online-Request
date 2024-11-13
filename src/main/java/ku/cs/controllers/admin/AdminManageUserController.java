@@ -7,6 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
@@ -55,6 +56,8 @@ public class AdminManageUserController {
 
     @FXML
     private TableView<User> userTableView;
+    @FXML
+    private TableColumn<User, String> picImageColumn;
     @FXML
     private TableColumn<User, String> userNameColumn;
     @FXML
@@ -181,6 +184,36 @@ public class AdminManageUserController {
     }
 
     private void showTable(UserList userList) {
+        picImageColumn.setCellValueFactory(new PropertyValueFactory<>("profile"));
+        picImageColumn.setCellFactory(column -> {
+            return new TableCell<User, String>() { // ต้องเปลี่ยนประเภทของ TableCell ให้ตรงกับประเภทของค่าที่ดึงมา
+                private final ImageView imageView = new ImageView();
+
+                @Override
+                protected void updateItem(String imagePath, boolean empty) { // รับ String เป็น path ของรูป
+                    super.updateItem(imagePath, empty);
+
+                    if (empty || imagePath == null) {
+                        setGraphic(null);
+                    } else {
+                        File file = new File(imagePath);
+                        if (file.exists()) {
+                            Image image = new Image(file.toURI().toString());
+                            imageView.setImage(image);
+                            imageView.setFitHeight(40);
+                            imageView.setFitWidth(40);
+                            imageView.setPreserveRatio(true);
+                            Circle circle = new Circle(20);
+                            circle.setFill(new ImagePattern(image));
+                            setGraphic(circle);
+                            setAlignment(Pos.CENTER);
+                        } else {
+                            setGraphic(null); // ถ้าไม่มีรูปภาพ
+                        }
+                    }
+                }
+            };
+        });
         userNameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
