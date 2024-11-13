@@ -31,6 +31,10 @@ public class Faculty {
         return facultyName;
     }
 
+    public boolean isFacultyName(String facultyName) {
+        return this.facultyName.equals(facultyName);
+    }
+
     public int getNumDepartments() {
         return numDepartments;
     }

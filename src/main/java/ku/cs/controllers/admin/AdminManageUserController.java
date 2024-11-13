@@ -6,7 +6,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -19,9 +18,7 @@ import ku.cs.services.*;
 
 import java.io.File;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.UUID;
 
 public class AdminManageUserController {
@@ -37,9 +34,7 @@ public class AdminManageUserController {
     @FXML
     private TextField searchField;
     @FXML
-    private MenuButton filterByFacultyMenuButton;
-    @FXML
-    private MenuButton filterBydepartmentMenuButton;
+    private MenuButton filterByRoleMenuButton;
 
     @FXML
     private Circle profileUserCircle;
@@ -216,7 +211,7 @@ public class AdminManageUserController {
 
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
-        final ObjectProperty<Faculty> selectedFaculty = new SimpleObjectProperty<>(null);
+        final ObjectProperty<Faculty> selectedRole = new SimpleObjectProperty<>(null);
         final ObjectProperty<Department> selectedDepartment = new SimpleObjectProperty<>(null);
 
         filterByFacultyMenuButton.getItems().clear();
@@ -281,8 +276,10 @@ public class AdminManageUserController {
             updatePredicate(filteredData, selectedFaculty.get(), selectedDepartment.get(), newValue);
         });
 
-        userTableView.setItems(filteredData);
+        officerTeacherTableView.setItems(filteredData);
+
     }
+
 
     private void updatePredicate(FilteredList<User> filteredData, Faculty faculty, Department department, String searchText) {
         filteredData.setPredicate(user -> {
