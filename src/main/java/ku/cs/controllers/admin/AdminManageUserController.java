@@ -211,118 +211,60 @@ public class AdminManageUserController {
 
         FilteredList<User> filteredData = new FilteredList<>(observableUsers, p -> true);
 
-        final ObjectProperty<Faculty> selectedRole = new SimpleObjectProperty<>(null);
-        final ObjectProperty<Department> selectedDepartment = new SimpleObjectProperty<>(null);
+        final ObjectProperty<String> selectedRole = new SimpleObjectProperty<>(null);
 
-        filterByFacultyMenuButton.getItems().clear();
-        filterBydepartmentMenuButton.setDisable(true);
 
-        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        filterByRoleMenuButton.getItems().clear();
+
+        MenuItem allItemFac = new MenuItem("บทบาททั้งหมด");
         allItemFac.setOnAction(all -> {
             searchField.clear();
-            selectedFaculty.set(null);
-            selectedDepartment.set(null);
-            filterByFacultyMenuButton.setText("ทั้งหมด");
-            filterBydepartmentMenuButton.setDisable(true);
-            updatePredicate(filteredData, null, null, searchField.getText());
+            selectedRole.set(null);
+            filterByRoleMenuButton.setText("บทบาททั้งหมด");
+            updatePredicate(filteredData, null, searchField.getText());
         });
-        filterByFacultyMenuButton.getItems().add(allItemFac);
+        filterByRoleMenuButton.getItems().add(allItemFac);
 
-        for (Faculty faculty : facultyList.getFaculties()) {
-            String shownFacultyName = faculty.getFacultyName();
-            MenuItem menuItem = new MenuItem(shownFacultyName);
+        ArrayList<String> roles = new ArrayList<>();
+        roles.add("นักศึกษา");
+        roles.add("อาจารย์ที่ปรึกษา");
+        roles.add("เจ้าหน้าที่ภาควิชา");
+        roles.add("เจ้าหน้าที่คณะ");
+
+        for(String role : roles) {
+            MenuItem menuItem = new MenuItem(role);
 
             menuItem.setOnAction(fac -> {
                 searchField.clear();
-                selectedFaculty.set(faculty);
-                selectedDepartment.set(null);
-                filterByFacultyMenuButton.setText(shownFacultyName);
-
-                filterBydepartmentMenuButton.setText("ภาควิชา");
-                filterBydepartmentMenuButton.setDisable(false);
-                filterBydepartmentMenuButton.getItems().clear();
-
-                MenuItem allItemDep = new MenuItem("ทั้งหมด");
+                selectedRole.set(role);
+                filterByRoleMenuButton.setText(role);
+                MenuItem allItemDep = new MenuItem("บทบาททั้งหมด");
                 allItemDep.setOnAction(all -> {
                     searchField.clear();
-                    selectedDepartment.set(null);
-                    filterBydepartmentMenuButton.setText("ทั้งหมด");
-                    updatePredicate(filteredData, selectedFaculty.get(), null, searchField.getText());
+                    updatePredicate(filteredData, selectedRole.get(), searchField.getText());
                 });
-                filterBydepartmentMenuButton.getItems().add(allItemDep);
-
-                for (Department department : departmentList.getDepartments()) {
-                    if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        String shownDepartmentName = department.getDepartmentName();
-                        MenuItem menuItemDep = new MenuItem(shownDepartmentName);
-
-                        menuItemDep.setOnAction(dep -> {
-                            searchField.clear();
-                            selectedDepartment.set(department);
-                            filterBydepartmentMenuButton.setText(shownDepartmentName);
-                            updatePredicate(filteredData, selectedFaculty.get(), selectedDepartment.get(), searchField.getText());
-                        });
-                        filterBydepartmentMenuButton.getItems().add(menuItemDep);
-                    }
-                }
-
-                updatePredicate(filteredData, selectedFaculty.get(), null, searchField.getText());
+                filterByRoleMenuButton.getItems().add(allItemDep);
+                updatePredicate(filteredData, selectedRole.get(), searchField.getText());
             });
 
-            filterByFacultyMenuButton.getItems().add(menuItem);
+            filterByRoleMenuButton.getItems().add(menuItem);
         }
 
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
-            updatePredicate(filteredData, selectedFaculty.get(), selectedDepartment.get(), newValue);
+            updatePredicate(filteredData, selectedRole.get(), newValue);
         });
 
-        officerTeacherTableView.setItems(filteredData);
-
+        userTableView.setItems(filteredData);
     }
 
 
-    private void updatePredicate(FilteredList<User> filteredData, Faculty faculty, Department department, String searchText) {
+    private void updatePredicate(FilteredList<User> filteredData, String role, String searchText) {
         filteredData.setPredicate(user -> {
-            boolean dep = true;
-            boolean fac = true;
+            boolean rol = true;
             boolean search = true;
 
-            if (department != null) {
-                if(user instanceof Student){
-                    if (!((Student) user).getDepartmentUuid().equals(department.getDepartmentUuid())) {
-                        dep = false;
-                    }
-                } else if (user instanceof Advisor) {
-                    if (!((Advisor) user).getDepartmentUuid().equals(department.getDepartmentUuid())) {
-                        dep = false;
-                    }
-                } else if (user instanceof DepartmentOfficer) {
-                    if (!((DepartmentOfficer) user).getDepartmentUuid().equals(department.getDepartmentUuid())) {
-                        dep = false;
-                    }
-                }  else if (user instanceof FacultyOfficer) {
-                    dep = false;
-                }
-            }
-
-            if (faculty != null) {
-                if(user instanceof Student){
-                    if (!((Student) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        fac = false;
-                    }
-                } else if (user instanceof Advisor) {
-                    if (!((Advisor) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        fac = false;
-                    }
-                } else if (user instanceof DepartmentOfficer) {
-                    if (!((DepartmentOfficer) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        fac = false;
-                    }
-                }else if (user instanceof FacultyOfficer) {
-                    if (!((FacultyOfficer) user).getFacultyUuid().equals(faculty.getFacultyUuid())) {
-                        fac = false;
-                    }
-                }
+            if(role != null && !user.getRole().equals(role)) {
+                rol = false;
             }
 
             if (searchText != null && !searchText.isEmpty()) {
@@ -331,7 +273,7 @@ public class AdminManageUserController {
                 }
             }
 
-            return dep && fac && search;
+            return rol && search;
         });
     }
 

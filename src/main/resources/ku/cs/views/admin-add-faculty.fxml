@@ -41,7 +41,7 @@
                   <Font name="Sarabun Regular" size="15.0" />
                </font>
             </Button>
-            <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="KULogoImageView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
             <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="22.0" prefWidth="200.0" text=" nameLabel" textFill="WHITE">
                <font>
                   <Font name="Sarabun Regular" size="15.0" />
@@ -52,7 +52,7 @@
                   <Font name="Sarabun Regular" size="15.0" />
                </font>
             </Label>
-            <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+            <Circle fx:id="profileCircle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
             <TableView fx:id="facultyTableView" layoutX="95.0" layoutY="243.0" prefHeight="418.0" prefWidth="474.0">
                <columns>
                   <TableColumn fx:id="idFacultyColumn" prefWidth="150.0" style="-fx-font-family: Sarabun;" text="รหัสคณะ" />

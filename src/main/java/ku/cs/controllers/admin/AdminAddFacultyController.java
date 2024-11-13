@@ -1,4 +1,4 @@
-package ku.cs.controllers.admin.faculty;
+package ku.cs.controllers.admin;
 
 import com.dustinredmond.fxalert.AlertBuilder;
 import com.dustinredmond.fxalert.FXAlert;

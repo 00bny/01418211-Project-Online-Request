@@ -144,7 +144,7 @@
          </font>
       </Button>
       <Circle fx:id="profileUserCircle" fill="WHITE" layoutX="794.0" layoutY="260.0" radius="50.0" stroke="WHITE" strokeType="INSIDE" />
-      <MenuButton fx:id="filterByRoleMenuButton" layoutX="625.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="343.0" style="-fx-background-radius: 20;" text="บทบาท">
+      <MenuButton fx:id="filterByRoleMenuButton" layoutX="625.0" layoutY="138.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="343.0" style="-fx-background-radius: 20;" text="บทบาททั้งหมด">
         <items>
             <MenuItem mnemonicParsing="false" style="-fx-font-family: Sarabun;" />
         </items>
