@@ -15,14 +15,10 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class FacultyOfficerOtherRequestController {
@@ -38,11 +34,9 @@ public class FacultyOfficerOtherRequestController {
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
 
-    @FXML private Button approveButton;
     @FXML private MenuButton selectApproverMenuButton;
     @FXML private Button addFileButton;
     private File selectedFile;
-    @FXML private Button rejectButton;
     @FXML private TextArea rejectTextArea;
 
     @FXML private Label studentNameLabel;

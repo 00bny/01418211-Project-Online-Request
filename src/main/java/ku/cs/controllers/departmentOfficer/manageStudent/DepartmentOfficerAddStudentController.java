@@ -1,17 +1,13 @@
 package ku.cs.controllers.departmentOfficer.manageStudent;
 
-import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class DepartmentOfficerAddStudentController {
