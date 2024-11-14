@@ -244,12 +244,13 @@ public class AdminManageOfficerTeacherController {
         filterByFacultyMenuButton.getItems().clear();
         filterBydepartmentMenuButton.setDisable(true);
 
-        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        MenuItem allItemFac = new MenuItem("คณะทั้งหมด");
         allItemFac.setOnAction(all -> {
             searchField.clear();
             selectedFaculty.set(null);
             selectedDepartment.set(null);
-            filterByFacultyMenuButton.setText("ทั้งหมด");
+            filterByFacultyMenuButton.setText("คณะทั้งหมด");
+            filterBydepartmentMenuButton.setText("ภาควิชาทั้งหมด");
             filterBydepartmentMenuButton.setDisable(true);
             updatePredicate(filteredData, null, null, searchField.getText());
         });
@@ -265,15 +266,15 @@ public class AdminManageOfficerTeacherController {
                 selectedDepartment.set(null);
                 filterByFacultyMenuButton.setText(shownFacultyName);
 
-                filterBydepartmentMenuButton.setText("ภาควิชา");
+                filterBydepartmentMenuButton.setText("ภาควิชาทั้งหมด");
                 filterBydepartmentMenuButton.setDisable(false);
                 filterBydepartmentMenuButton.getItems().clear();
 
-                MenuItem allItemDep = new MenuItem("ทั้งหมด");
+                MenuItem allItemDep = new MenuItem("ภาควิชาทั้งหมด");
                 allItemDep.setOnAction(all -> {
                     searchField.clear();
                     selectedDepartment.set(null);
-                    filterBydepartmentMenuButton.setText("ทั้งหมด");
+                    filterBydepartmentMenuButton.setText("ภาควิชาทั้งหมด");
                     updatePredicate(filteredData, selectedFaculty.get(), null, searchField.getText());
                 });
                 filterBydepartmentMenuButton.getItems().add(allItemDep);
