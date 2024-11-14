@@ -29,6 +29,11 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Button>
+        <Button layoutX="208.0" layoutY="-2.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1e6f69;" text="รายการคำร้อง" textFill="WHITE">
+            <font>
+                <Font name="Sarabun Regular" size="15.0" />
+            </font>
+        </Button>
       <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
         <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="40.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
         <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
@@ -46,11 +51,6 @@
             <Font size="18.0" />
          </font>
       </TextField>
-      <Button layoutX="208.0" layoutY="-2.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1e6f69;" text="รายการคำร้อง" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Button>
       <Label layoutX="35.0" layoutY="183.0" text="ค้นหา" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="18.0" />

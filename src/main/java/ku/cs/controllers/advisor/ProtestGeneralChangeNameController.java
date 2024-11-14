@@ -182,6 +182,15 @@ public class ProtestGeneralChangeNameController {
         }
     }
 
+    @FXML
+    public void onBackButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void showRequest(Request request) {
         String dateTime = request.getDate();
         String[] parts = dateTime.split("T");

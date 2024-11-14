@@ -177,6 +177,15 @@ public class ProtestGeneralOthersController {
         }
     }
 
+    @FXML
+    public void onBackButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void showRequest(Request request) {
         String dateTime = request.getDate(); // Get the full date-time string
         String[] parts = dateTime.split("T"); // Split the string into date and time components

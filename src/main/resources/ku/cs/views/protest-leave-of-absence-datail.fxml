@@ -12,29 +12,18 @@
 
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.advisor.ProtestLeaveOfAbsenceRequestDetailController">
     <children>
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-        <Button layoutX="98.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #076156;" text="รายชื่อนิสิต" textFill="WHITE">
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" layoutY="-2.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+        <Button layoutX="98.0" layoutY="-2.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #076156;" text="รายชื่อนิสิต" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
         </Button>
-        <Button layoutX="209.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #1e6f69;" text="รายการคำร้อง" textFill="WHITE">
+        <Button layoutX="208.0" layoutY="-2.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1e6f69;" text="รายการคำร้อง" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
         </Button>
-        <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eaeaea" height="551.0" layoutX="67.0" layoutY="154.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="893.0" />
-        <Label layoutX="70.0" layoutY="106.0" text="คำร้องขอลาพักการศึกษา" textFill="#1e6f69">
-            <font>
-                <Font name="Sarabun Bold" size="24.0" />
-            </font>
-        </Label>
-        <Button layoutX="861.0" layoutY="715.0" mnemonicParsing="false" onAction="#onSeeStudentPersonalButtonClick" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ย้อนกลับ" textAlignment="CENTER" textFill="WHITE">
-            <font>
-                <Font name="Sarabun Regular" size="18.0" />
-            </font>
-        </Button>
+        <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
         <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="40.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
         <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
             <font>
@@ -46,6 +35,17 @@
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
         </Label>
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eaeaea" height="551.0" layoutX="67.0" layoutY="154.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="893.0" />
+        <Label layoutX="70.0" layoutY="106.0" text="คำร้องขอลาพักการศึกษา" textFill="#1e6f69">
+            <font>
+                <Font name="Sarabun Bold" size="24.0" />
+            </font>
+        </Label>
+        <Button layoutX="861.0" layoutY="715.0" mnemonicParsing="false" onAction="#onSeeStudentPersonalButtonClick" prefHeight="38.0" prefWidth="98.0" style="-fx-background-color: #1e6f69; -fx-background-radius: 10;" text="ย้อนกลับ" textAlignment="CENTER" textFill="WHITE">
+            <font>
+                <Font name="Sarabun Regular" size="18.0" />
+            </font>
+        </Button>
         <Label layoutX="136.0" layoutY="192.0" text="วัน/เดือน/ปี">
             <font>
                 <Font name="Sarabun Regular" size="18.0" />

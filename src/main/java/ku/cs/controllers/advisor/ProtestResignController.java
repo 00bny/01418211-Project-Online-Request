@@ -172,16 +172,16 @@ public class ProtestResignController {
     }
 
     @FXML
-    public void onSettingButtonClick() {
+    public void onRequestListButtonClick() {
         try {
-            FXRouter.goTo("setting", new PassData(userUuid));
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
     @FXML
-    public void onRequestListButtonClick() {
+    public void onBackButtonClick() {
         try {
             FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
