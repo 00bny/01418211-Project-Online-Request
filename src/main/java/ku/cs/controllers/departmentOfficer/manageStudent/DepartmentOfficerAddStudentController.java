@@ -106,11 +106,16 @@ public class DepartmentOfficerAddStudentController {
                 selectAdvisorMenuButton.getItems().add(menuItem);
             }
         }
+
+        MenuItem noneMenuItem = new MenuItem("ไม่มีอาจารย์ที่ปรึกษา");
+        noneMenuItem.setOnAction(e -> selectAdvisorMenuButton.setText("ไม่มีอาจารย์ที่ปรึกษา"));
+        selectAdvisorMenuButton.getItems().add(noneMenuItem);
+
     }
 
     @FXML
     public void onSaveButtonClick(){
-        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty()) {
+        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty() || selectAdvisorMenuButton.getText().isEmpty()) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
         }
@@ -132,7 +137,7 @@ public class DepartmentOfficerAddStudentController {
         }
 
         UUID advisorUuid = null;
-        if (selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
+        if (selectAdvisorMenuButton.getText().equals("ไม่มีอาจารย์ที่ปรึกษา")) {
             advisorUuid = UUID.fromString("00000000-0000-0000-0000-000000000000");
         } else {
             String advisorName = selectAdvisorMenuButton.getText();
