@@ -23,9 +23,9 @@
             <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
-      <ScrollPane fx:id="pdfScrollPane" fitToWidth="true" hbarPolicy="NEVER" layoutX="283.0" layoutY="125.0" prefHeight="590.0" prefWidth="458.0">
+      <ScrollPane fx:id="pdfScrollPane" fitToWidth="true" hbarPolicy="NEVER" layoutX="117.0" layoutY="104.0" prefHeight="590.0" prefWidth="800.0">
          <content>
-            <VBox fx:id="pdfPagesContainer" spacing="5" prefHeight="590.0" prefWidth="458.0">
+            <VBox fx:id="pdfPagesContainer" prefHeight="590.0" prefWidth="458.0" spacing="5">
             </VBox>
          </content>
       </ScrollPane>

@@ -271,12 +271,6 @@ public class AdminManageUserController {
                 searchField.clear();
                 selectedRole.set(role);
                 filterByRoleMenuButton.setText(role);
-                MenuItem allItemDep = new MenuItem("บทบาททั้งหมด");
-                allItemDep.setOnAction(all -> {
-                    searchField.clear();
-                    updatePredicate(filteredData, selectedRole.get(), searchField.getText());
-                });
-                filterByRoleMenuButton.getItems().add(allItemDep);
                 updatePredicate(filteredData, selectedRole.get(), searchField.getText());
             });
 

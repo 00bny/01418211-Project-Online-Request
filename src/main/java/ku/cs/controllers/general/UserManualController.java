@@ -53,26 +53,26 @@ public class UserManualController {
         }
     }
 
-    // Load more pages when the user scrolls to the bottom
+    // In loadNextPages method, increase the width
     private void loadNextPages() {
         for (int i = currentPageIndex; i < currentPageIndex + 1 && i < document.getNumberOfPages(); i++) {
             Image pdfImage = renderPdfPageAsImage(i);
             if (pdfImage != null) {
                 ImageView imageView = new ImageView(pdfImage);
                 imageView.setPreserveRatio(true);
-                imageView.setFitWidth(458);
+                imageView.setFitWidth(800); // Increase width for larger display
                 pdfPagesContainer.getChildren().add(imageView);
             }
         }
         currentPageIndex += 1;
     }
 
-    // Helper method to render a PDF page to JavaFX Image
+    // In renderPdfPageAsImage method, increase DPI for higher resolution
     private Image renderPdfPageAsImage(int pageIndex) {
         try {
             Path tempFile = Files.createTempFile("pdf_page_" + pageIndex, ".png");
             Files.deleteIfExists(tempFile);
-            javax.imageio.ImageIO.write(renderer.renderImageWithDPI(pageIndex, 150), "png", tempFile.toFile());
+            javax.imageio.ImageIO.write(renderer.renderImageWithDPI(pageIndex, 200), "png", tempFile.toFile()); // Use higher DPI
             return new Image(tempFile.toUri().toString());
         } catch (IOException e) {
             e.printStackTrace();

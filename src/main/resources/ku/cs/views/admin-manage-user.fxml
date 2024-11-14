@@ -61,10 +61,10 @@
       </TextField>
       <TableView fx:id="userTableView" layoutX="66.0" layoutY="192.0" prefHeight="496.0" prefWidth="540.0">
         <columns>
-            <TableColumn fx:id="picImageColumn" minWidth="0.0" prefWidth="70.39999389648438" style="-fx-font-family: Sarabun;" text="ภาพ" />
-          <TableColumn fx:id="userNameColumn" prefWidth="84.79998779296875" style="-fx-font-family: Sarabun;" text="ชื่อผู้ใช้" />
-            <TableColumn fx:id="nameColumn" prefWidth="120.00003051757812" style="-fx-font-family: Sarabun;" text="ชื่อ-สกุล" />
-            <TableColumn fx:id="roleColumn" prefWidth="73.60003662109375" style="-fx-font-family: Sarabun;" text="บทบาท" />
+            <TableColumn fx:id="picImageColumn" minWidth="0.0" prefWidth="70.39999389648438" style="-fx-font-family: Sarabun;" text="โปรไฟล์" />
+          <TableColumn fx:id="userNameColumn" prefWidth="100.0" style="-fx-font-family: Sarabun;" text="ชื่อผู้ใช้" />
+            <TableColumn fx:id="nameColumn" prefWidth="150.0" style="-fx-font-family: Sarabun;" text="ชื่อ-สกุล" />
+            <TableColumn fx:id="roleColumn" prefWidth="110.0" style="-fx-font-family: Sarabun;" text="บทบาท" />
             <TableColumn fx:id="dateColumn" prefWidth="127.19992065429688" style="-fx-font-family: Sarabun;" text="วันที่เข้าใช้งานล่าสุด" />
             <TableColumn fx:id="statusColumn" maxWidth="96.0" prefWidth="64.0" style="-fx-font-family: Sarabun;" text="สถานะ" />
         </columns>
