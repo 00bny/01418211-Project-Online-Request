@@ -91,8 +91,9 @@ public class MenuUtil {
         MenuItem setting = new MenuItem("การตั้งค่า");
         MenuItem signOut = new MenuItem("ออกจากระบบ");
         MenuItem about = new MenuItem("เกี่ยวกับเรา");
+        MenuItem manual = new MenuItem("คู่มือการใช้งาน");
 
-        contextMenu.getItems().addAll(setting, signOut, about);
+        contextMenu.getItems().addAll(setting, about, manual, signOut);
 
         // Define actions for each menu item
         setting.setOnAction(event -> {
@@ -126,6 +127,20 @@ public class MenuUtil {
                     FXRouter.goTo("aboutus", new PassData(userUuid, data));
                 } else {
                     FXRouter.goTo("aboutus", new PassData(userUuid));
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        manual.setOnAction(event -> {
+            try {
+                if (data != null && secondData != null) {
+                    FXRouter.goTo("user-manual", new PassData(userUuid, data, secondData));
+                } else if (data != null) {
+                    FXRouter.goTo("user-manual", new PassData(userUuid, data));
+                } else {
+                    FXRouter.goTo("user-manual", new PassData(userUuid));
                 }
             } catch (IOException e) {
                 throw new RuntimeException(e);
