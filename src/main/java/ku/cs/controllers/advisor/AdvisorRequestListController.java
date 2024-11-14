@@ -131,23 +131,33 @@ public class AdvisorRequestListController {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
-        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
-        for(Student student : studentList.getStudents()) {
-            if(student.getAdvisorUuid().equals(userUuid)) {
-                for (Request req : requestList.getRequests()) {
-                    if (req.getStudentUuid().equals(student.getUuid()) &&
-                            req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate()) &&
-                            req.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
-                        observableRequests.add(req);
-                    }
-                }
+//        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
+//        for(Student student : studentList.getStudents()) {
+//            if(student.getAdvisorUuid().equals(userUuid)) {
+//                for (Request req : requestList.getRequests()) {
+//                    if (req.getStudentUuid().equals(student.getUuid()) &&
+//                            req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate()) &&
+//                            req.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
+//                        observableRequests.add(req);
+//                    }
+//                }
+//            }
+//        }
+        requestsTableView.getItems().clear();
+        for(Request request: requestList.getRequests()) {
+            UUID studentUuid = request.getStudentUuid();
+            Student student = studentList.findStudentByUuid(studentUuid);
+            UUID advisorUuid = student.getAdvisorUuid();
+            if(advisorUuid.equals(userUuid) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+                   && request.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
+                requestsTableView.getItems().add(request);
             }
         }
 
-        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
-        searchRequestWithNoFilter(filteredRequests);
-
-        requestsTableView.setItems(filteredRequests);
+//        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
+//        searchRequestWithNoFilter(filteredRequests);
+//
+//        requestsTableView.setItems(filteredRequests);
     }
 
     public void searchRequestWithNoFilter(FilteredList<Request> filteredRequests) {
