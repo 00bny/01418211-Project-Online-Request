@@ -162,6 +162,15 @@ public class LeaveOfAbsenceRequestController {
     }
 
     @FXML
+    public void onCreateRequestButtonClick() {
+        try {
+            FXRouter.goTo("create-request",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
     public void onBackButtonClick() {
         try {
             FXRouter.goTo("create-request", new PassData(userUuid));

@@ -134,6 +134,15 @@ public class ChangeNameRequestDetailController {
     }
 
     @FXML
+    public void onTrackRequestButtonClick() {
+        try {
+            FXRouter.goTo("track-request", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
     public void onCreateRequestButtonClick() {
         try {
             FXRouter.goTo("create-request",new PassData(userUuid));

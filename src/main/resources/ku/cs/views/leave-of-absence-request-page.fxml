@@ -19,7 +19,7 @@
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
         </Button>
-        <Button layoutX="209.0" mnemonicParsing="false" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="สร้างใบคำร้อง" textFill="WHITE">
+        <Button layoutX="209.0" mnemonicParsing="false" onAction="#onCreateRequestButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="สร้างใบคำร้อง" textFill="WHITE">
             <font>
                 <Font name="Sarabun Regular" size="15.0" />
             </font>
