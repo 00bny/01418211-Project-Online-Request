@@ -103,6 +103,7 @@ public class AdminAddDepartmentOfficerController {
         alert = new CustomAlert(Alert.AlertType.ERROR);
 
         setupFacultyMenuButton();
+        departmentMenuButton.setDisable(true);
     }
 
     @FXML
