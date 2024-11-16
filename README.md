@@ -15,8 +15,7 @@
 |-------------------------------|:---------------------:|--|
 | ความก้าวหน้าของระบบครั้งที่ 1 | 9 ส.ค. 2567 17:00 น.  | https://youtu.be/--YvFc_kWYQ?si=4F6TSu5pUFDFMtXr |
 | ความก้าวหน้าของระบบครั้งที่ 2 | 6 ก.ย. 2567 17:00 น.  | https://youtu.be/OJk9zrRSSmw |
-| ความก้าวหน้าของระบบครั้งที่ 3 | 27 ก.ย. 2567 17:00 น. | https://youtu.be/X2sxTe-nMe8?si=iTSLtN62ooyvV7_5 
-|
+| ความก้าวหน้าของระบบครั้งที่ 3 | 27 ก.ย. 2567 17:00 น. | https://youtu.be/X2sxTe-nMe8?si=iTSLtN62ooyvV7_5 |
 | โครงงานที่สมบูรณ์             | 18 ต.ค. 2567 17:00 น. | https://youtu.be/IWZzHLk8Ubo |
 
 ## สรุปสิ่งที่พัฒนาในแต่ละครั้ง
@@ -151,19 +150,22 @@ https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=dri
 โดยจะต้อง cd เข้าไปอยู่ในโฟล์เดอร์ที่จัดเก็บ KURM ก่อนถึงจะสามารถรันได้
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
-| บทบาท (Role)                |       บัญชีผู้ใช้งาน (Username)        | รหัสผ่าน (Password) |
-|-------------------------------|:---------------------:|:--:|
-| ผู้ดูแลระบบ (admin) | admin | 1234 |
-| นักศึกษา (student) | b6610401009 | ku1234 |
-| นักศึกษา (student) | b661040117 | ku1234 |
-| นักศึกษา (student) | b6610401028 | ku1234 |
-| อาจาารย์ที่ปรึกษา (advisor) | Worayut | ku1234 |
-| อาจาารย์ที่ปรึกษา (advisor) | Prasert | ku1234 |
-| อาจาารย์ที่ปรึกษา (advisor) | Wannapha | 1111 |
-| เจ้าหน้าที่คณะ (faculty officer) | Chainarong | 1001 |
-| เจ้าหน้าที่คณะ (faculty officer) | Nalinthip | ku1234 |
-| เจ้าหน้าทีภาควิชา (department officer) | Pheerawich | 1001 |
-| เจ้าหน้าทีภาควิชา (department officer) | Thanapon | 1111 |
+| บทบาท (Role)          |       คณะ / ภาควิชา       | บัญชีผู้ใช้งาน (Username) |     รหัสผ่าน (Password)     |
+|-----------------------|:-------------------------:|:-------------------------:|:---------------------------:|
+| ผู้ดูแลระบบ (admin)   |             -             |          	admin	          |           ku1234            |
+| นักศึกษา (student)	|    วิทยาการคอมพิวเตอร์    |       	b6610401009	       |           ku1234            |
+| นักศึกษา (student)	|     วิศวกรรมเครื่องกล     |       b6610401017	        |           ku1234            |
+| นักศึกษา (student)	|       สื่อสารมวลชน	       |       b6610401028	        |           ku1234            |
+| อาจารย์ที่ปรึกษา (advisor)	|   วิทยาการคอมพิวเตอร์	    |           Mana	           |           ku1234            |
+| อาจารย์ที่ปรึกษา (advisor)	|    วิศวกรรมเครื่องกล	     |          Pichit	          |           ku1234            |
+| อาจารย์ที่ปรึกษา (advisor)	|       สื่อสารมวลชน	       |         Prasert	          |           ku1234            |
+| เจ้าหน้าที่ภาควิชา (department officer) 	|   วิทยาการคอมพิวเตอร์	    |        Pheerawich	        |           ku1234            |
+| เจ้าหน้าที่ภาควิชา (department officer)	| วิศวกรรมเครื่องกล	|          Narwin	          |              ku1234         |
+| เจ้าหน้าที่ภาควิชา (department officer)	|       สื่อสารมวลชน	       |         Thanapon	         |           ku1234            |
+| เจ้าหน้าที่คณะ (faculty officer)	|       วิทยาศาสตร์	        |        Chainarong	        |           ku1234            |
+| เจ้าหน้าที่คณะ (faculty officer)	|      วิศวกรรมศาสตร์	      |         Phurich	          |           ku1234            |
+| เจ้าหน้าที่คณะ (faculty officer)	|       มนุษยศาสตร์	        |        Nalinthip	         |           ku1234            |
+
 ## การวางโครงสร้างไฟล์ของโครงงาน
 สามารถดาวน์โหลด UML ได้ที่ 
 https://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=sharing
