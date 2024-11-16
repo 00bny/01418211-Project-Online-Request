@@ -76,10 +76,21 @@ public class RequestList {
         return null;
     }
 
+    public int countAllRequest() {
+        int count = 0;
+        for (Request request : requests) {
+            if (request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
+                count += 1;
+            }
+        }
+        return count;
+    }
+
     public int countApproveRequest() {
         int count = 0;
         for (Request request : requests) {
-            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน")) {
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") &&
+                    request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
                 count += 1;
             }
         }
@@ -90,7 +101,9 @@ public class RequestList {
         int count = 0;
         for (Request request : requests) {
             Student student = studentList.findStudentByUuid(request.getStudentUuid());
-            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && student.getFacultyUuid().equals(faculty)) {
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") &&
+                    student.getFacultyUuid().equals(faculty) &&
+                    request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
                 count += 1;
             }
         }
@@ -101,7 +114,9 @@ public class RequestList {
         int count = 0;
         for (Request request : requests) {
             Student student = studentList.findStudentByUuid(request.getStudentUuid());
-            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && student.getDepartmentUuid().equals(department)) {
+            if (request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") &&
+                    student.getDepartmentUuid().equals(department) &&
+                    request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
                 count += 1;
             }
         }
@@ -112,7 +127,9 @@ public class RequestList {
     public int countInProgressRequest() {
         int count = 0;
         for (Request request : requests) {
-            if (!request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") && !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+            if (!request.getSecondStatus().equals("คำร้องดำเนินการครบถ้วน") &&
+                    !request.getSecondStatus().equals("คำร้องถูกปฏิเสธ") &&
+                    request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
                 count += 1;
             }
         }
@@ -122,7 +139,8 @@ public class RequestList {
     public int countRejectRequest() {
         int count = 0;
         for (Request request : requests) {
-            if (request.getSecondStatus().equals("คำร้องถูกปฏิเสธ")) {
+            if (request.getSecondStatus().equals("คำร้องถูกปฏิเสธ") &&
+                    request.getDate().equals(getRequestLatestDate(request.getUuid()).getDate())) {
                 count += 1;
             }
         }
