@@ -220,7 +220,7 @@ public class DashboardController {
         numAllRejectLabel.setText(Integer.toString(requestList.countRejectRequest()));
 
         departmentRequestMenuButton.setDisable(true);
-        numApporvedByFacAndDeLabel.setVisible(false);
+        numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequest()));
 
         // Add "ทั้งหมด" option for faculty
         MenuItem allItemFac = new MenuItem("ทั้งหมด");
