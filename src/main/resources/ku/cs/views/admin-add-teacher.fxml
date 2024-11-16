@@ -49,7 +49,7 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
-      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="22.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="41.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
       <Label layoutX="143.0" layoutY="244.0" prefHeight="51.0" prefWidth="239.0" style="-fx-alignment: center;" text="เพิ่มบัญชีอาจารย์" textFill="#9747ff">
          <font>
             <Font name="Sarabun Bold" size="30.0" />
