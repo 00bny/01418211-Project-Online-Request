@@ -143,8 +143,6 @@ public class ReplaceCertificateRequestController {
             UUID newRequestUuid = UUID.randomUUID();
             UUID defaultUuid = new UUID(0L, 0L);
 
-            generatedPdf(newRequestUuid, currentDateTime, selectedText);
-
             replaceCertificateRequestList.addNewReplaceCertificateRequest(formattedDateTime,"ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องทั่วไปTใบแทนปริญญาบัตร", newRequestUuid, student.getUuid(), defaultUuid,null, selectedText);
             replaceCertificateRequestListDatasource.writeData(replaceCertificateRequestList);
 
@@ -157,116 +155,5 @@ public class ReplaceCertificateRequestController {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
         }
     }
-
-    public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String reason) {
-        try {
-            File file = new File("data/request-pdf/General-Request.pdf");
-            PDDocument document = PDDocument.load(file);
-
-            // Get the page you want to modify (0-based index)
-            PDPage page = document.getPage(0);
-
-            File fontFile = new File("data/font/THSarabunNew.ttf");
-            PDType0Font thaiFont = PDType0Font.load(document, fontFile);
-
-            PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
-
-            contentStream.setFont(thaiFont, 12);
-
-            // Selected
-            File imageFile = new File("data/image/selected.png");
-            PDImageXObject pdImage = PDImageXObject.createFromFile(imageFile.getAbsolutePath(), document);
-            contentStream.drawImage(pdImage, 75, 506, 13, 13);
-
-            // Day
-            contentStream.beginText();
-            contentStream.newLineAtOffset(444, 692);
-            contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
-            contentStream.endText();
-
-            // Month
-            contentStream.beginText();
-            contentStream.newLineAtOffset(482, 692);
-            contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
-            contentStream.endText();
-
-            // Year
-            contentStream.beginText();
-            contentStream.newLineAtOffset(539, 692);
-            contentStream.showText(String.valueOf(currentDateTime.getYear()));
-            contentStream.endText();
-
-            // Name
-            contentStream.beginText();
-            contentStream.newLineAtOffset(196, 638);
-            contentStream.showText(student.getName());
-            contentStream.endText();
-
-            // Id
-            int posX = 135;
-            for (char ch : student.getId().toCharArray()) {
-                contentStream.beginText();
-                contentStream.newLineAtOffset(posX, 601);
-                contentStream.showText(String.valueOf(ch));
-                contentStream.endText();
-                posX += 17;
-            }
-
-            // Faculty
-            contentStream.beginText();
-            contentStream.newLineAtOffset(407, 606);
-            contentStream.showText(faculty.getFacultyName());
-            contentStream.endText();
-
-            // Department
-            contentStream.beginText();
-            contentStream.newLineAtOffset(94, 571);
-            contentStream.showText(department.getDepartmentName());
-            contentStream.endText();
-
-            // Email
-            contentStream.beginText();
-            contentStream.newLineAtOffset(452, 571);
-            contentStream.showText(student.getEmail());
-            contentStream.endText();
-
-            // reason
-            if(reason.equals("สูญหาย")) {
-                contentStream.drawImage(pdImage, 112, 488, 13, 13);
-            } else if(reason.equals("ชำรุด")){
-                contentStream.drawImage(pdImage, 112, 452, 13, 13);
-
-            }
-
-            contentStream.close();
-
-            document.save("data/request-pdf/" + newRequestUuid.toString() + ".pdf");
-            document.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-//    public static void main(String[] args) {
-//        try {
-//            // Load the PDF
-//            PDDocument document = PDDocument.load(new File("data/request-pdf/General-Request-label.pdf"));
-//
-//            // Specify the text you want to find
-//            String searchText = "D";
-//
-//            // Create an instance of MyTextStripper with the text to find
-//            MyTextStripper myStripper = new MyTextStripper(searchText);
-//            myStripper.setSortByPosition(true);
-//
-//            // Extract text and search for the specific text
-//            myStripper.getText(document);
-//
-//            // Close the document
-//            document.close();
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
 }

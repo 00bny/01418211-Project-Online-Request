@@ -86,11 +86,6 @@ public class StudentPersonalController {
 
         advisor = advisorList.findAdvisorByUuid(userUuid);
 
-        MenuUtil menuUtil = new MenuUtil(userUuid);
-        menuUtil.setKULogo(KULogoView);
-        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
-        menuUtil.createContextMenu(circle);
-
         Object routerData = passData.getData();
         if (routerData instanceof UUID) {
             studentUuid = (UUID) routerData;
@@ -99,6 +94,11 @@ public class StudentPersonalController {
                 showStudent(student);
             }
         }
+
+        MenuUtil menuUtil = new MenuUtil(userUuid,studentUuid);
+        menuUtil.setKULogo(KULogoView);
+        menuUtil.setUserInfo(circle, nameLabel, roleLabel, advisor);
+        menuUtil.createContextMenu(circle);
 
         requestList = readRequest();
         requestList.sort(new RequestDateComparator());
