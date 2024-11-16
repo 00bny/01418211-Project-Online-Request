@@ -210,7 +210,7 @@ public class DashboardController {
 
 
     public void showRequest() {
-        allPetitionLabel.setText(Integer.toString(requestList.getRequests().size()));
+        allPetitionLabel.setText(Integer.toString(requestList.countAllRequest()));
         numAllApproveLabel.setText(Integer.toString(requestList.countApproveRequest()));
         numAllWaitingLabel.setText(Integer.toString(requestList.countInProgressRequest()));
         numAllRejectLabel.setText(Integer.toString(requestList.countRejectRequest()));
