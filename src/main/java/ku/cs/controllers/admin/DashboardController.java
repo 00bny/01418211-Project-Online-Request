@@ -140,10 +140,10 @@ public class DashboardController {
         numAllUserLabel.setText(Integer.toString(userList.countUserWithoutAdmin()));
 
         departmentMenuButton.setDisable(true);
-        numNisitUserLabel.setVisible(false);
-        numTeacherUserLabel.setVisible(false);
-        numDepartmentOfficerUserLabel.setVisible(false);
-        numFacultyOfficerUserLabel.setVisible(false);
+        numNisitUserLabel.setText(Integer.toString(studentList.getStudents().size()));
+        numTeacherUserLabel.setText(Integer.toString(advisorList.getAdvisors().size()));
+        numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.getDepartmentOfficers().size()));
+        numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.getFacultyOfficers().size()));
 
         // Add "ทั้งหมด" option for faculty
         MenuItem allItemFac = new MenuItem("ทั้งหมด");
