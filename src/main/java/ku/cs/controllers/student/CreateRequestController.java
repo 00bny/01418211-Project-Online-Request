@@ -64,6 +64,15 @@ public class CreateRequestController {
     }
 
     @FXML
+    public void onCreateRequestButtonClick() {
+        try {
+            FXRouter.goTo("create-request",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
     public void onAddReplaceCertificateRequestButtonClick() {
         UUID defaultUuid = new UUID(0L, 0L);
         if(student.getAdvisorUuid().equals(defaultUuid)){
