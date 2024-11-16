@@ -27,8 +27,6 @@ public class DepartmentOfficerManageStudentController {
     @FXML TableColumn<Student, String> idColumn;
     @FXML TableColumn<Student, String> nameColumn;
     @FXML TableColumn<Student, String> emailColumn;
-    @FXML TableColumn<Student, String> facultyColumn;
-    @FXML TableColumn<Student, String> departmentColumn;
     @FXML TextField searchField;
 
     @FXML private Label nameLabel;
@@ -36,7 +34,6 @@ public class DepartmentOfficerManageStudentController {
 
     private UUID userUuid;
 
-    private Student student;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
@@ -94,24 +91,6 @@ public class DepartmentOfficerManageStudentController {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
-        facultyColumn.setCellValueFactory(cellData -> {
-            UUID facultyUuid = cellData.getValue().getFacultyUuid();
-            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            if (faculty != null) {
-                String facultyName = faculty.getFacultyName();
-                return new SimpleStringProperty(facultyName);
-            }
-            return new SimpleStringProperty("");
-        });
-        departmentColumn.setCellValueFactory(cellData -> {
-            UUID departmentUuid = cellData.getValue().getDepartmentUuid();
-            Department department = departmentList.findDepartmentByUuid(departmentUuid);
-            if (department != null) {
-                String departmentName = department.getDepartmentName();
-                return new SimpleStringProperty(departmentName);
-            }
-            return new SimpleStringProperty("");
-        });
 
         studentTableView.getItems().clear();
 
