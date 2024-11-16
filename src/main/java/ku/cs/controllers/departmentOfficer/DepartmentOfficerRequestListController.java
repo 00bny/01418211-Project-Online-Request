@@ -40,8 +40,6 @@ public class DepartmentOfficerRequestListController {
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
     @FXML TableColumn<Request, String> senderNameColumn;
-    @FXML TableColumn<Request, String> senderFacultyColumn;
-    @FXML TableColumn<Request, String> senderDepartmentColumn;
     @FXML TableColumn<Request, String> typeColumn;
     @FXML TableColumn<Request, String> statusColumn;
     @FXML TableColumn<Request, String> secondStatusColumn;
@@ -124,30 +122,6 @@ public class DepartmentOfficerRequestListController {
             if (student != null) {
                 String studentName = student.getName();
                 return new SimpleStringProperty(studentName);
-            }
-            return new SimpleStringProperty(""); // Return empty string if student is not found
-        });
-
-        senderFacultyColumn.setCellValueFactory(cellData -> {
-            UUID studentUuid = cellData.getValue().getStudentUuid();
-            Student student = studentList.findStudentByUuid(studentUuid);
-            if (student != null) {
-                UUID facultyUuid = student.getFacultyUuid();
-                Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-                String facultyName = faculty.getFacultyName();
-                return new SimpleStringProperty(facultyName);
-            }
-            return new SimpleStringProperty(""); // Return empty string if student is not found
-        });
-
-        senderDepartmentColumn.setCellValueFactory(cellData -> {
-            UUID studentUuid = cellData.getValue().getStudentUuid();
-            Student student = studentList.findStudentByUuid(studentUuid);
-            if (student != null) {
-                UUID departmentUuid = student.getDepartmentUuid();
-                Department department = departmentList.findDepartmentByUuid(departmentUuid);
-                String departmentName = department.getDepartmentName();
-                return new SimpleStringProperty(departmentName);
             }
             return new SimpleStringProperty(""); // Return empty string if student is not found
         });
