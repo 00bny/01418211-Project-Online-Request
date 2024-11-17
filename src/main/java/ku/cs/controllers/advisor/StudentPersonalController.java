@@ -124,7 +124,7 @@ public class StudentPersonalController {
                         else if (requestType.equals("คำร้องขอลาออก"))
                             FXRouter.goTo("protest-resign-page-detail", new PassData(userUuid,newValue.getUuid(),student.getUuid()));
                     } catch (IOException e) {
-                        e.printStackTrace(); // ใช้การพิมพ์ข้อผิดพลาดเพื่อการดีบัก
+                        e.printStackTrace();
                     }
                 }
             }
@@ -133,7 +133,7 @@ public class StudentPersonalController {
 
     public RequestList readRequest() {
         RequestList requests = new RequestList();
-        requests.readRequest();  // เรียกใช้ฟังก์ชันที่อ่านคำร้องทุกประเภท
+        requests.readRequest();
         return requests;
     }
 
@@ -189,7 +189,6 @@ public class StudentPersonalController {
 
     @FXML
     public void showTable(RequestList requestList) {
-        // Date and time column configurations
         dateColumn.setCellValueFactory(cellData -> {
             String dateTime = cellData.getValue().getDate();
             String[] parts = dateTime.split("T");

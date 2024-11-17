@@ -24,11 +24,8 @@ public class ProtestResignPageDetailController {
     @FXML private Label secondStatusLabel;
     @FXML private Button pdfButton;
 
-    @FXML
-    private Label rejectionReasonLabel;
-
-    @FXML
-    private Label rejectionLabel;
+    @FXML private Label rejectionReasonLabel;
+    @FXML private Label rejectionLabel;
 
     private UUID userUuid;
 

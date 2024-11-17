@@ -232,7 +232,6 @@ public class ProtestChangeSurnameDetailController {
             File file = new File("data/request-pdf/General-Request.pdf");
             PDDocument document = PDDocument.load(file);
 
-            // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
             File fontFile = new File("data/font/Sarabun-Regular.ttf");
@@ -242,36 +241,30 @@ public class ProtestChangeSurnameDetailController {
 
             contentStream.setFont(thaiFont, 12);
 
-            // Selected
             File imageFile = new File("data/image/selected.png");
             PDImageXObject pdImage = PDImageXObject.createFromFile(imageFile.getAbsolutePath(), document);
             contentStream.drawImage(pdImage, 75, 318, 13, 13);
 
-            // Day
             contentStream.beginText();
             contentStream.newLineAtOffset(444, 692);
             contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
             contentStream.endText();
 
-            // Month
             contentStream.beginText();
             contentStream.newLineAtOffset(482, 692);
             contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
             contentStream.endText();
 
-            // Year
             contentStream.beginText();
             contentStream.newLineAtOffset(539, 692);
             contentStream.showText(String.valueOf(currentDateTime.getYear()));
             contentStream.endText();
 
-            // Name
             contentStream.beginText();
             contentStream.newLineAtOffset(196, 638);
             contentStream.showText(student.getName());
             contentStream.endText();
 
-            // Id
             int posX = 135;
             for (char ch : student.getId().toCharArray()) {
                 contentStream.beginText();
@@ -281,43 +274,36 @@ public class ProtestChangeSurnameDetailController {
                 posX += 17;
             }
 
-            // Faculty
             contentStream.beginText();
             contentStream.newLineAtOffset(407, 606);
             contentStream.showText(faculty.getFacultyName());
             contentStream.endText();
 
-            // Department
             contentStream.beginText();
             contentStream.newLineAtOffset(94, 571);
             contentStream.showText(department.getDepartmentName());
             contentStream.endText();
 
-            // Email
             contentStream.beginText();
             contentStream.newLineAtOffset(452, 571);
             contentStream.showText(student.getEmail());
             contentStream.endText();
 
-            // oldSurnameThai
             contentStream.beginText();
             contentStream.newLineAtOffset(120, 291);
             contentStream.showText(oldSurnameThai);
             contentStream.endText();
 
-            // newSurnameThai
             contentStream.beginText();
             contentStream.newLineAtOffset(315, 291);
             contentStream.showText(newSurnameThai);
             contentStream.endText();
 
-            // oldSurnameEng
             contentStream.beginText();
             contentStream.newLineAtOffset(120, 267);
             contentStream.showText(oldSurnameEng);
             contentStream.endText();
 
-            // newSurnameEng
             contentStream.beginText();
             contentStream.newLineAtOffset(315, 267);
             contentStream.showText(newSurnameEng);

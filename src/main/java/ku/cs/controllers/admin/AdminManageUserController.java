@@ -6,6 +6,8 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -121,6 +123,9 @@ public class AdminManageUserController {
         departmentLabel.setVisible(false);
         statusLabel.setVisible(false);
 
+        blockButton.setVisible(false);
+        unblockButton.setVisible(false);
+
         userTableView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 selectedNameLabel.setVisible(true);
@@ -166,11 +171,18 @@ public class AdminManageUserController {
                     departmentLabel.setText("-");
                 }
 
+                blockButton.setVisible(true);
+                unblockButton.setVisible(true);
+
                 blockButton.setOnAction(event -> {
                     newValue.setStatus("ถูกระงับ");
                     statusLabel.setText("ถูกระงับ");
                     userList.writeUser(userList);
                     userTableView.refresh();
+                    if (newValue.getStatus().equals("ถูกระงับ")) {
+                        blockButton.setDisable(true);
+                        unblockButton.setDisable(false);
+                    }
                 });
 
                 unblockButton.setOnAction(event -> {
@@ -178,7 +190,20 @@ public class AdminManageUserController {
                     statusLabel.setText("ใช้งานได้");
                     userList.writeUser(userList);
                     userTableView.refresh();
+                    if (newValue.getStatus().equals("ใช้งานได้")) {
+                        blockButton.setDisable(false);
+                        unblockButton.setDisable(true);
+                    }
                 });
+
+                if (newValue.getStatus().equals("ถูกระงับ")) {
+                    blockButton.setDisable(true);
+                    unblockButton.setDisable(false);
+                } else if (newValue.getStatus().equals("ใช้งานได้")) {
+                    blockButton.setDisable(false);
+                    unblockButton.setDisable(true);
+                }
+
             }
       });
     }

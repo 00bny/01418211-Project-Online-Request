@@ -40,8 +40,6 @@ public class FacultyOfficerRequestListController {
     @FXML TableColumn<Request, String> senderNameColumn;
     @FXML TableColumn<Request, String> senderDepartmentColumn;
     @FXML TableColumn<Request, String> typeColumn;
-    @FXML TableColumn<Request, String> statusColumn;
-    @FXML TableColumn<Request, String> secondStatusColumn;
 
     private UUID userUuid;
 
@@ -142,9 +140,6 @@ public class FacultyOfficerRequestListController {
             String mainType = type.split("T")[0];
             return new SimpleStringProperty(mainType);
         });
-
-        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
         requestsTableView.getItems().clear();
         for(Request request: requestList.getRequests()) {
