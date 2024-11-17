@@ -228,6 +228,8 @@ public class SettingController {
 
         } catch (NullPointerException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
+        } catch (IllegalArgumentException e) {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
         } catch (IOException e) {
             alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
         }

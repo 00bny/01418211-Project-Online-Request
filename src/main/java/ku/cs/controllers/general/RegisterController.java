@@ -9,9 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
-import ku.cs.models.PassData;
-import ku.cs.models.Student;
-import ku.cs.models.StudentList;
+import ku.cs.models.*;
 import ku.cs.services.CustomAlert;
 import ku.cs.services.FXRouter;
 import ku.cs.services.StudentListFileDatasource;
@@ -58,6 +56,7 @@ public class RegisterController {
     private Student student;
     private StudentList studentList;
     private StudentListFileDatasource studentListFileDatasource;
+    private UserList userList;
     private CustomAlert alert;
     private String uploadedPicturePath = null;
 
@@ -69,6 +68,9 @@ public class RegisterController {
 
         studentListFileDatasource = new StudentListFileDatasource("data","role","student.csv");
         studentList = studentListFileDatasource.readData();
+
+        userList = new UserList();
+        userList.readUser();
 
         studentUUID = UUID.randomUUID();
 
@@ -92,7 +94,7 @@ public class RegisterController {
         }
 
         if (!password.equals(confirmPassword)) {
-            alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
+            alert.showAlert("Error","ยืนยันรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง");
             return;
         }
 
@@ -101,6 +103,13 @@ public class RegisterController {
         if (student == null || !student.getName().equals(name + " " + surname)  || !student.getId().equals(id) || !student.getEmail().equals(email)) {
             alert.showAlert("Error","ไม่พบข้อมูลในระบบ กรุณาตรวจสอบข้อมูลอีกครั้ง");
             return;
+        }
+
+        for(User user : userList.getUsers()) {
+            if (usernameTextField.getText().equals(user.getUsername())){
+                alert.showAlert("Error","ชื่อบัญชีผู้ใช้งานมีอยู่แล้วในระบบ กรุณาเปลี่ยนชื่อบัญชีผู้ใช้งาน");
+                return;
+            }
         }
 
         LocalDateTime currentDateTime = LocalDateTime.now();
@@ -153,6 +162,8 @@ public class RegisterController {
             circle.setFill(new ImagePattern(croppedFXImage));
 
         } catch (NullPointerException e) {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
+        } catch (IllegalArgumentException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
         } catch (IOException e) {
             alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");
