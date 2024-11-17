@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ku.cs</groupId>
-    <artifactId>cs211-671-project</artifactId>
+    <artifactId>KURM</artifactId>
     <version>1.0</version>
-    <name>cs211-671-project</name>
+    <name>KURM</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
