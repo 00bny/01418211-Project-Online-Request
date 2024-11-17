@@ -23,9 +23,8 @@
         </Label>
         <TableView fx:id="approverTableView" layoutX="112.0" layoutY="196.0" prefHeight="250.0" prefWidth="805.0">
             <columns>
-                <TableColumn fx:id="nameColumn" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ชื่อผู้อนุมัติ" />
-                <TableColumn fx:id="positionColumn" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="ตำแหน่งผู้อนุมัติ" />
-                <TableColumn fx:id="facultyColumn" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 12px;" text="คณะที่ผู้อนุมัติสังกัด" />
+                <TableColumn fx:id="nameColumn" maxWidth="402.5" minWidth="402.5" prefWidth="402.5" style="-fx-font-family: Sarabun; -fx-font-size: 16px;" text="ชื่อ-นามสกุลผู้อนุมัติ" />
+                <TableColumn fx:id="positionColumn" maxWidth="402.5" minWidth="402.5" prefWidth="402.5" style="-fx-font-family: Sarabun; -fx-font-size: 16px;" text="ตำแหน่งผู้อนุมัติ" />
             </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

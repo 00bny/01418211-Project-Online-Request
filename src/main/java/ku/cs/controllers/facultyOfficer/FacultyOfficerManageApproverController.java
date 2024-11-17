@@ -39,7 +39,6 @@ public class FacultyOfficerManageApproverController {
     @FXML private TableView<Approver> approverTableView;
     @FXML TableColumn<Approver, String> nameColumn;
     @FXML TableColumn<Approver, String> positionColumn;
-    @FXML TableColumn<Approver, String> facultyColumn;
 
     private CustomAlert errorAlert;
     private CustomAlert informationAlert;
@@ -156,15 +155,6 @@ public class FacultyOfficerManageApproverController {
     private void showTable(ApproverList approverList) {
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         positionColumn.setCellValueFactory(new PropertyValueFactory<>("position"));
-        facultyColumn.setCellValueFactory(cellData -> {
-            UUID facultyUuid = cellData.getValue().getFacultyUuid();
-            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            if (faculty != null) {
-                String facultyName = faculty.getFacultyName();
-                return new SimpleStringProperty(facultyName);
-            }
-            return new SimpleStringProperty("");
-        });
 
         approverTableView.getItems().clear();
         for (Approver approver : approverList.getApprovers()) {

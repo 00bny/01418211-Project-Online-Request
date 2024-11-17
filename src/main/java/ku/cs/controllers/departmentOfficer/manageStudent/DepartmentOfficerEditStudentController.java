@@ -2,9 +2,7 @@ package ku.cs.controllers.departmentOfficer.manageStudent;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
@@ -110,7 +108,7 @@ public class DepartmentOfficerEditStudentController {
 
         UUID advisorUuid = student.getAdvisorUuid();
         if (advisorList.findAdvisorByUuid(advisorUuid) == null)  {
-            selectAdvisorMenuButton.setText("เลือกอาจารย์ที่ปรึกษา");
+            selectAdvisorMenuButton.setText("ไม่มีอาจารย์ที่ปรึกษา");
         }
         else if (advisorList.findAdvisorByUuid(advisorUuid) != null) {
             Advisor advisorFromUuid = advisorList.findAdvisorByUuid(advisorUuid);
@@ -129,11 +127,16 @@ public class DepartmentOfficerEditStudentController {
                 selectAdvisorMenuButton.getItems().add(menuItem);
             }
         }
+
+        MenuItem noneMenuItem = new MenuItem("ไม่มีอาจารย์ที่ปรึกษา");
+        noneMenuItem.setOnAction(e -> selectAdvisorMenuButton.setText("ไม่มีอาจารย์ที่ปรึกษา"));
+        selectAdvisorMenuButton.getItems().add(noneMenuItem);
+
     }
 
     @FXML
     public void onSaveButtonClick() {
-        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty()) {
+        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty() || selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
         }
@@ -146,7 +149,7 @@ public class DepartmentOfficerEditStudentController {
         String id = studentIdTextField.getText();
 
         for (Student std: studentList.getStudents()) {
-            if (id.equals(std.getId())) {
+            if (id.equals(std.getId()) && !id.equals(student.getId())) {
                 errorAlert.showAlert("Error", "รหัสนิสิตนี้มีอยู่ในระบบแล้ว กรุณาระบุรหัสนิสิตใหม่");
                 return;
             }
@@ -160,8 +163,8 @@ public class DepartmentOfficerEditStudentController {
         String email = studentEmailTextField.getText();
         student.setEmail(email);
 
-        if (selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
-            student.setAdvisorUuid(null);
+        if (selectAdvisorMenuButton.getText().equals("ไม่มีอาจารย์ที่ปรึกษา")) {
+            student.setAdvisorUuid(UUID.fromString("00000000-0000-0000-0000-000000000000"));
         } else {
             String advisorName = selectAdvisorMenuButton.getText();
             for (Advisor advisor : advisorList.getAdvisors()) {

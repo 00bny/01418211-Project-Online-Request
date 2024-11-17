@@ -30,14 +30,9 @@ public class AdvisorController {
 
     private AdvisorListFileDatasource advisorListDatasource;
     private StudentListFileDatasource studentDatasource;
-    private FacultyListFileDatasource facultyDatasource;
-    private DepartmentListFileDatasource departmentDatasource;
 
     private AdvisorList advisorList;
     private StudentList studentList;
-
-    private FacultyList facultyList;
-    private DepartmentList departmentList;
 
     private UUID userUuid;
 
@@ -45,10 +40,8 @@ public class AdvisorController {
 
     @FXML private TableView<Student> studentsTableView;
     @FXML TableColumn<Student, String> profileColumn;
-    @FXML TableColumn<Student, String> nameColumn;
     @FXML TableColumn<Student, String> studentIdColumn;
-    @FXML TableColumn<Student, String> facultyColumn;
-    @FXML TableColumn<Student, String> departmentColumn;
+    @FXML TableColumn<Student, String> nameColumn;
     @FXML TableColumn<Student, String> emailColumn;
     @FXML TextField searchField;
 
@@ -59,12 +52,6 @@ public class AdvisorController {
 
         studentDatasource = new StudentListFileDatasource("data", "role", "student.csv");
         studentList = studentDatasource.readData();
-
-        facultyDatasource = new FacultyListFileDatasource("data", "faculty-and-department", "faculty.csv");
-        facultyList = facultyDatasource.readData();
-
-        departmentDatasource = new DepartmentListFileDatasource("data", "faculty-and-department", "department.csv");
-        departmentList = departmentDatasource.readData();
 
         PassData passData = (PassData) FXRouter.getData();
         userUuid = passData.getUserUuid();
@@ -93,14 +80,14 @@ public class AdvisorController {
     }
 
     private void showTable(StudentList studentList) {
-        profileColumn.setCellValueFactory(new PropertyValueFactory<>("profile"));  // ใช้ชื่อฟิลด์ในไฟล์ CSV โดยตรง
+        profileColumn.setCellValueFactory(new PropertyValueFactory<>("profile"));
 
         profileColumn.setCellFactory(column -> {
-            return new TableCell<Student, String>() { // ต้องเปลี่ยนประเภทของ TableCell ให้ตรงกับประเภทของค่าที่ดึงมา
+            return new TableCell<Student, String>() {
                 private final ImageView imageView = new ImageView();
 
                 @Override
-                protected void updateItem(String imagePath, boolean empty) { // รับ String เป็น path ของรูป
+                protected void updateItem(String imagePath, boolean empty) {
                     super.updateItem(imagePath, empty);
 
                     if (empty || imagePath == null) {
@@ -118,7 +105,7 @@ public class AdvisorController {
                             setGraphic(circle);
                             setAlignment(Pos.CENTER);
                         } else {
-                            setGraphic(null); // ถ้าไม่มีรูปภาพ
+                            setGraphic(null);
                         }
                     }
                 }
@@ -139,7 +126,7 @@ public class AdvisorController {
                         label.setText(name);
                         label.setAlignment(Pos.CENTER);
                         setGraphic(label);
-                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                        setAlignment(Pos.CENTER);
                     }
                 }
             };
@@ -157,54 +144,6 @@ public class AdvisorController {
                         setGraphic(null);
                     } else {
                         label.setText(id);
-                        label.setAlignment(Pos.CENTER);
-                        setGraphic(label);
-                        setAlignment(Pos.CENTER);
-                    }
-                }
-            };
-        });
-
-        facultyColumn.setCellValueFactory(cellData -> {
-            UUID facultyUuid = cellData.getValue().getFacultyUuid();
-            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            return new SimpleStringProperty(faculty != null ? faculty.getFacultyName() : "");
-        });
-        facultyColumn.setCellFactory(column -> {
-            return new TableCell<Student, String>() {
-                private final Label label = new Label();
-
-                @Override
-                protected void updateItem(String facultyName, boolean empty) {
-                    super.updateItem(facultyName, empty);
-                    if (empty || facultyName == null) {
-                        setGraphic(null);
-                    } else {
-                        label.setText(facultyName);
-                        label.setAlignment(Pos.CENTER);
-                        setGraphic(label);
-                        setAlignment(Pos.CENTER);
-                    }
-                }
-            };
-        });
-
-        departmentColumn.setCellValueFactory(cellData -> {
-            UUID departmentUuid = cellData.getValue().getDepartmentUuid();
-            Department department = departmentList.findDepartmentByUuid(departmentUuid);
-            return new SimpleStringProperty(department != null ? department.getDepartmentName() : "");
-        });
-        departmentColumn.setCellFactory(column -> {
-            return new TableCell<Student, String>() {
-                private final Label label = new Label();
-
-                @Override
-                protected void updateItem(String departmentName, boolean empty) {
-                    super.updateItem(departmentName, empty);
-                    if (empty || departmentName == null) {
-                        setGraphic(null);
-                    } else {
-                        label.setText(departmentName);
                         label.setAlignment(Pos.CENTER);
                         setGraphic(label);
                         setAlignment(Pos.CENTER);
@@ -255,12 +194,6 @@ public class AdvisorController {
                     return true;
                 } else if (student.getEmail().toLowerCase().contains(lowerCaseFilter)) {
                     return true;
-                } else if (facultyList.findFacultyByUuid(student.getFacultyUuid()) != null &&
-                        facultyList.findFacultyByUuid(student.getFacultyUuid()).getFacultyName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true;
-                } else if (departmentList.findDepartmentByUuid(student.getDepartmentUuid()) != null &&
-                        departmentList.findDepartmentByUuid(student.getDepartmentUuid()).getDepartmentName().toLowerCase().contains(lowerCaseFilter)) {
-                    return true;
                 }
                 return false;
             });
@@ -274,6 +207,15 @@ public class AdvisorController {
     public void onSeeStudentPersonalButtonClick() {
         try {
             FXRouter.goTo("student-personal", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    public void onBackToAdviserPageButtonClick() {
+        try {
+            FXRouter.goTo("advisor-page");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

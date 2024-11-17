@@ -140,16 +140,30 @@ public class DashboardController {
         numAllUserLabel.setText(Integer.toString(userList.countUserWithoutAdmin()));
 
         departmentMenuButton.setDisable(true);
-        numNisitUserLabel.setVisible(false);
-        numTeacherUserLabel.setVisible(false);
-        numDepartmentOfficerUserLabel.setVisible(false);
-        numFacultyOfficerUserLabel.setVisible(false);
+        numNisitUserLabel.setText(Integer.toString(studentList.getStudents().size()));
+        numTeacherUserLabel.setText(Integer.toString(advisorList.getAdvisors().size()));
+        numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.getDepartmentOfficers().size()));
+        numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.getFacultyOfficers().size()));
+
+        // Add "ทั้งหมด" option for faculty
+        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        allItemFac.setOnAction(all -> {
+            departmentMenuButton.setDisable(true);
+            departmentMenuButton.setText("ทั้งหมด");
+            facultyMenuButton.setText("ทั้งหมด");
+            numAllUserLabel.setText(Integer.toString(userList.countUserWithoutAdmin()));
+            numNisitUserLabel.setText(Integer.toString(studentList.getStudents().size()));
+            numTeacherUserLabel.setText(Integer.toString(advisorList.getAdvisors().size()));
+            numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.getDepartmentOfficers().size()));
+            numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.getFacultyOfficers().size()));
+        });
+        facultyMenuButton.getItems().add(allItemFac);
 
         for (Faculty faculty : facultyList.getFaculties()) {
             MenuItem menuFac = new MenuItem(faculty.getFacultyName());
             menuFac.setOnAction(fac -> {
                 facultyMenuButton.setText(faculty.getFacultyName());
-                departmentMenuButton.setText("ภาควิชา"); // Reset department selection
+                departmentMenuButton.setText("ทั้งหมด"); // Reset department selection
                 departmentMenuButton.setDisable(false);
                 numNisitUserLabel.setVisible(true);
                 numTeacherUserLabel.setVisible(true);
@@ -157,6 +171,7 @@ public class DashboardController {
                 numFacultyOfficerUserLabel.setVisible(true);
 
                 // Update counts for the selected faculty
+                numAllUserLabel.setText(Integer.toString(userList.countUserByFaculty(faculty.getFacultyUuid())));
                 numNisitUserLabel.setText(Integer.toString(studentList.countStudentByFaculty(faculty.getFacultyUuid())));
                 numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByFaculty(faculty.getFacultyUuid())));
                 numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByFaculty(faculty.getFacultyUuid())));
@@ -164,11 +179,25 @@ public class DashboardController {
 
                 departmentMenuButton.getItems().clear(); // Clear previous department items
 
+                // Add "ทั้งหมด" option for department
+                MenuItem allItemDec = new MenuItem("ทั้งหมด");
+                allItemDec.setOnAction(all -> {
+                    departmentMenuButton.setText("ทั้งหมด");
+                    // Update counts for all departments in the selected faculty
+                    numAllUserLabel.setText(Integer.toString(userList.countUserByFaculty(faculty.getFacultyUuid())));
+                    numNisitUserLabel.setText(Integer.toString(studentList.countStudentByFaculty(faculty.getFacultyUuid())));
+                    numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByFaculty(faculty.getFacultyUuid())));
+                    numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByFaculty(faculty.getFacultyUuid())));
+                    numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.countFacultyOfficerByFaculty(faculty.getFacultyUuid())));
+                });
+                departmentMenuButton.getItems().add(allItemDec);
+
                 // Add department items based on selected faculty
                 for (Department department : departmentList.getDepartments()) {
                     if (department.getFacultyUuid().equals(faculty.getFacultyUuid())) {
                         MenuItem menuDep = new MenuItem(department.getDepartmentName());
                         menuDep.setOnAction(dep -> {
+                            numAllUserLabel.setText(Integer.toString(userList.countUserByDepartment(department.getDepartmentUuid())));
                             numNisitUserLabel.setText(Integer.toString(studentList.countStudentByDepartment(department.getDepartmentUuid())));
                             numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByDepartment(department.getDepartmentUuid())));
                             numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByDepartment(department.getDepartmentUuid())));
@@ -178,57 +207,52 @@ public class DashboardController {
                         departmentMenuButton.getItems().add(menuDep);
                     }
                 }
-
-                // Add "ทั้งหมด" option for department
-                MenuItem allItemDec = new MenuItem("ทั้งหมด");
-                allItemDec.setOnAction(all -> {
-                    departmentMenuButton.setText("ทั้งหมด");
-                    // Update counts for all departments in the selected faculty
-                    numNisitUserLabel.setText(Integer.toString(studentList.countStudentByFaculty(faculty.getFacultyUuid())));
-                    numTeacherUserLabel.setText(Integer.toString(advisorList.countAdvisorByFaculty(faculty.getFacultyUuid())));
-                    numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.countDepartmentOfficerByFaculty(faculty.getFacultyUuid())));
-                    numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.countFacultyOfficerByFaculty(faculty.getFacultyUuid())));
-                });
-                departmentMenuButton.getItems().add(allItemDec);
             });
             facultyMenuButton.getItems().add(menuFac);
         }
-
-        // Add "ทั้งหมด" option for faculty
-        MenuItem allItemFac = new MenuItem("ทั้งหมด");
-        allItemFac.setOnAction(all -> {
-            departmentMenuButton.setDisable(true);
-            facultyMenuButton.setText("ทั้งหมด");
-            numNisitUserLabel.setText(Integer.toString(studentList.getStudents().size()));
-            numTeacherUserLabel.setText(Integer.toString(advisorList.getAdvisors().size()));
-            numDepartmentOfficerUserLabel.setText(Integer.toString(departmentOfficerList.getDepartmentOfficers().size()));
-            numFacultyOfficerUserLabel.setText(Integer.toString(facultyOfficerList.getFacultyOfficers().size()));
-        });
-        facultyMenuButton.getItems().add(allItemFac);
     }
 
 
     public void showRequest() {
-        allPetitionLabel.setText(Integer.toString(requestList.getRequests().size()));
+        allPetitionLabel.setText(Integer.toString(requestList.countAllRequest()));
         numAllApproveLabel.setText(Integer.toString(requestList.countApproveRequest()));
         numAllWaitingLabel.setText(Integer.toString(requestList.countInProgressRequest()));
         numAllRejectLabel.setText(Integer.toString(requestList.countRejectRequest()));
 
         departmentRequestMenuButton.setDisable(true);
-        numApporvedByFacAndDeLabel.setVisible(false);
+        numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequest()));
+
+        // Add "ทั้งหมด" option for faculty
+        MenuItem allItemFac = new MenuItem("ทั้งหมด");
+        allItemFac.setOnAction(all -> {
+            departmentRequestMenuButton.setDisable(true);
+            departmentRequestMenuButton.setText("ทั้งหมด");
+            facultyRequestMenuButton.setText("ทั้งหมด");
+            numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequest()));
+        });
+        facultyRequestMenuButton.getItems().add(allItemFac);
 
         for (Faculty faculty : facultyList.getFaculties()) {
             MenuItem menuFac = new MenuItem(faculty.getFacultyName());
             menuFac.setOnAction(fac -> {
                 departmentRequestMenuButton.setDisable(false);
                 facultyRequestMenuButton.setText(faculty.getFacultyName());
-                departmentRequestMenuButton.setText("ภาควิชา"); // Reset department selection
+                departmentRequestMenuButton.setText("ทั้งหมด"); // Reset department selection
                 numApporvedByFacAndDeLabel.setVisible(true);
 
                 // Update counts for the selected faculty
                 numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequestByFaculty(faculty.getFacultyUuid(),studentList)));
 
                 departmentRequestMenuButton.getItems().clear(); // Clear previous department items
+
+                // Add "ทั้งหมด" option for department
+                MenuItem allItemDec = new MenuItem("ทั้งหมด");
+                allItemDec.setOnAction(all -> {
+                    departmentRequestMenuButton.setText("ทั้งหมด");
+                    numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequestByFaculty(faculty.getFacultyUuid(),studentList)));
+
+                });
+                departmentRequestMenuButton.getItems().add(allItemDec);
 
                 // Add department items based on selected faculty
                 for (Department department : departmentList.getDepartments()) {
@@ -242,27 +266,9 @@ public class DashboardController {
                         departmentRequestMenuButton.getItems().add(menuDep);
                     }
                 }
-
-                // Add "ทั้งหมด" option for department
-                MenuItem allItemDec = new MenuItem("ทั้งหมด");
-                allItemDec.setOnAction(all -> {
-                    departmentRequestMenuButton.setText("ทั้งหมด");
-                    numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequestByFaculty(faculty.getFacultyUuid(),studentList)));
-
-                });
-                departmentRequestMenuButton.getItems().add(allItemDec);
             });
             facultyRequestMenuButton.getItems().add(menuFac);
         }
-
-        // Add "ทั้งหมด" option for faculty
-        MenuItem allItemFac = new MenuItem("ทั้งหมด");
-        allItemFac.setOnAction(all -> {
-            departmentRequestMenuButton.setDisable(true);
-            facultyRequestMenuButton.setText("ทั้งหมด");
-            numApporvedByFacAndDeLabel.setText(Integer.toString(requestList.countApproveRequest()));
-        });
-        facultyRequestMenuButton.getItems().add(allItemFac);
     }
 
     //Navigation bar

@@ -177,16 +177,16 @@ public class ProtestStudyLeaveController {
     }
 
     @FXML
-    public void onSettingButtonClick() {
+    public void onRequestListButtonClick() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
     @FXML
-    public void onRequestListButtonClick() {
+    public void onBackButtonClick() {
         try {
             FXRouter.goTo("advisor-request-list", new PassData(userUuid));
         } catch (IOException e) {
@@ -261,7 +261,6 @@ public class ProtestStudyLeaveController {
             File file = new File("data/request-pdf/Request-for-Leave-of-Absence-Request.pdf");
             PDDocument document = PDDocument.load(file);
 
-            // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
             File fontFile = new File("data/font/THSarabunNew.ttf");
@@ -271,38 +270,32 @@ public class ProtestStudyLeaveController {
 
             contentStream.setFont(thaiFont, 12);
 
-            // Advisor
             Advisor advisor = advisorList.findAdvisorByUuid(student.getAdvisorUuid());
             contentStream.beginText();
             contentStream.newLineAtOffset(79, 715);
             contentStream.showText(advisor.getName());
             contentStream.endText();
 
-            // Day
             contentStream.beginText();
             contentStream.newLineAtOffset(458, 727);
             contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
             contentStream.endText();
 
-            // Month
             contentStream.beginText();
             contentStream.newLineAtOffset(493, 727);
             contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
             contentStream.endText();
 
-            // Year
             contentStream.beginText();
             contentStream.newLineAtOffset(538, 727);
             contentStream.showText(String.valueOf(currentDateTime.getYear()));
             contentStream.endText();
 
-            // Name
             contentStream.beginText();
             contentStream.newLineAtOffset(191, 680);
             contentStream.showText(student.getName());
             contentStream.endText();
 
-            // Id
             int posX = 123;
             for (char ch : student.getId().toCharArray()) {
                 contentStream.beginText();
@@ -312,68 +305,56 @@ public class ProtestStudyLeaveController {
                 posX += 18;
             }
 
-            // Faculty
             contentStream.beginText();
             contentStream.newLineAtOffset(417, 644);
             contentStream.showText(faculty.getFacultyName());
             contentStream.endText();
 
-            // Department
             contentStream.beginText();
             contentStream.newLineAtOffset(94, 614);
             contentStream.showText(department.getDepartmentName());
             contentStream.endText();
 
-            // Reason
             contentStream.beginText();
             contentStream.newLineAtOffset(92, 566);
             contentStream.showText(reason);
             contentStream.endText();
 
-            // NumSemester
             contentStream.beginText();
             contentStream.newLineAtOffset(212, 531);
             contentStream.showText(numSemester);
             contentStream.endText();
 
-            // fromSemester
             contentStream.beginText();
             contentStream.newLineAtOffset(334, 531);
             contentStream.showText(fromSemester);
             contentStream.endText();
 
-            // fromYear
             contentStream.beginText();
             contentStream.newLineAtOffset(412, 531);
             contentStream.showText(fromYear);
             contentStream.endText();
 
-            // toSemester
             contentStream.beginText();
             contentStream.newLineAtOffset(472, 531);
             contentStream.showText(toSemester);
             contentStream.endText();
 
-            // toYear
             contentStream.beginText();
             contentStream.newLineAtOffset(547, 531);
             contentStream.showText(toYear);
             contentStream.endText();
 
-            // presentSemester
             contentStream.beginText();
             contentStream.newLineAtOffset(199, 500);
             contentStream.showText(presentSemester);
             contentStream.endText();
 
-            // presentYear
             contentStream.beginText();
             contentStream.newLineAtOffset(279, 500);
             contentStream.showText(presentYear);
             contentStream.endText();
 
-
-            // Courses
             int posY = 427;
             int count = 1;
             for(LeaveOfAbsenceRequestCourse course : ((LeaveOfAbsenceRequest)request).getCourses().getLeaveOfAbsenceRequestCourses()) {

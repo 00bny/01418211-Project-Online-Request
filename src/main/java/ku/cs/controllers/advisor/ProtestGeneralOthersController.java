@@ -177,19 +177,26 @@ public class ProtestGeneralOthersController {
         }
     }
 
+    @FXML
+    public void onBackButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void showRequest(Request request) {
-        String dateTime = request.getDate(); // Get the full date-time string
-        String[] parts = dateTime.split("T"); // Split the string into date and time components
+        String dateTime = request.getDate();
+        String[] parts = dateTime.split("T");
 
         if (parts.length == 2) {
-            String date = parts[0];  // Extract the date part
-            String time = parts[1];  // Extract the time part
+            String date = parts[0];
+            String time = parts[1];
 
-            // Set the date and time to the respective labels
             requestDateLabel.setText(date);
             requestTimeLabel.setText(time);
         } else {
-            // Handle the case where the date and time format might not be correct
             requestDateLabel.setText("Invalid date");
             requestTimeLabel.setText("Invalid time");
         }
@@ -230,7 +237,6 @@ public class ProtestGeneralOthersController {
             File file = new File("data/request-pdf/General-Request.pdf");
             PDDocument document = PDDocument.load(file);
 
-            // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
             File fontFile = new File("data/font/THSarabunNew.ttf");
@@ -240,36 +246,30 @@ public class ProtestGeneralOthersController {
 
             contentStream.setFont(thaiFont, 12);
 
-            // Selected
             File imageFile = new File("data/image/selected.png");
             PDImageXObject pdImage = PDImageXObject.createFromFile(imageFile.getAbsolutePath(), document);
             contentStream.drawImage(pdImage, 75, 244, 13, 13);
 
-            // Day
             contentStream.beginText();
             contentStream.newLineAtOffset(444, 692);
             contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
             contentStream.endText();
 
-            // Month
             contentStream.beginText();
             contentStream.newLineAtOffset(482, 692);
             contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
             contentStream.endText();
 
-            // Year
             contentStream.beginText();
             contentStream.newLineAtOffset(539, 692);
             contentStream.showText(String.valueOf(currentDateTime.getYear()));
             contentStream.endText();
 
-            // Name
             contentStream.beginText();
             contentStream.newLineAtOffset(196, 638);
             contentStream.showText(student.getName());
             contentStream.endText();
 
-            // Id
             int posX = 135;
             for (char ch : student.getId().toCharArray()) {
                 contentStream.beginText();
@@ -279,25 +279,21 @@ public class ProtestGeneralOthersController {
                 posX += 17;
             }
 
-            // Faculty
             contentStream.beginText();
             contentStream.newLineAtOffset(407, 606);
             contentStream.showText(faculty.getFacultyName());
             contentStream.endText();
 
-            // Department
             contentStream.beginText();
             contentStream.newLineAtOffset(94, 571);
             contentStream.showText(department.getDepartmentName());
             contentStream.endText();
 
-            // Email
             contentStream.beginText();
             contentStream.newLineAtOffset(452, 571);
             contentStream.showText(student.getEmail());
             contentStream.endText();
 
-            // reason
             contentStream.beginText();
             contentStream.newLineAtOffset(215, 243);
             contentStream.showText(reason);

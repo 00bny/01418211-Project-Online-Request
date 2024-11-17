@@ -100,6 +100,15 @@ public class ResignRequestController {
     }
 
     @FXML
+    public void onCreateRequestButtonClick() {
+        try {
+            FXRouter.goTo("create-request",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
     public void onBackButtonClick() {
         try {
             FXRouter.goTo("create-request", new PassData(userUuid));
@@ -129,8 +138,6 @@ public class ResignRequestController {
 
         UUID newRequestUuid = UUID.randomUUID();
 
-        generatedPdf(reason, currentDateTime, newRequestUuid);
-
         UUID defaultUuid = new UUID(0L, 0L);
         resignRequestList.addNewResignRequest(formattedDateTime, "ใบคำร้องใหม่", "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาออก", newRequestUuid, student.getUuid(), defaultUuid, null, reason);
         resignRequestListDatasource.writeData(resignRequestList);
@@ -141,88 +148,6 @@ public class ResignRequestController {
         }
     }
 
-    public void generatedPdf(String reason, LocalDateTime currentDateTime, UUID newRequestUuid) {
-        try {
-            File file = new File("data/request-pdf/Resignation-Form.pdf");
-            PDDocument document = PDDocument.load(file);
-
-            // Get the page you want to modify (0-based index)
-            PDPage page = document.getPage(0);
-
-            File fontFile = new File("data/font/THSarabunNew.ttf");
-            PDType0Font thaiFont = PDType0Font.load(document, fontFile);
-
-            PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
-
-            contentStream.setFont(thaiFont, 12);
-
-            // Name
-            contentStream.beginText();
-            contentStream.newLineAtOffset(191, 710);
-            contentStream.showText(student.getName());
-            contentStream.endText();
-
-            // Id
-            int posX = 120;
-            for (char ch : student.getId().toCharArray()) {
-                contentStream.beginText();
-                contentStream.newLineAtOffset(posX, 677);
-                contentStream.showText(String.valueOf(ch));
-                contentStream.endText();
-                posX += 16;
-            }
-
-            // Faculty
-            contentStream.beginText();
-            contentStream.newLineAtOffset(396, 679);
-            contentStream.showText(faculty.getFacultyName());
-            contentStream.endText();
-
-            // Department
-            contentStream.beginText();
-            contentStream.newLineAtOffset(84, 645);
-            contentStream.showText(department.getDepartmentName());
-            contentStream.endText();
-
-            // Reason
-            contentStream.beginText();
-            contentStream.newLineAtOffset(175, 613);
-            contentStream.showText(reason);
-            contentStream.endText();
-
-            // Day
-            contentStream.beginText();
-            contentStream.newLineAtOffset(461, 746);
-            contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
-            contentStream.endText();
-
-            // Month
-            contentStream.beginText();
-            contentStream.newLineAtOffset(494, 746);
-            contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
-            contentStream.endText();
-
-            // Year
-            contentStream.beginText();
-            contentStream.newLineAtOffset(540, 746);
-            contentStream.showText(String.valueOf(currentDateTime.getYear()));
-            contentStream.endText();
-
-            // Advisor
-            Advisor advisor = advisorList.findAdvisorByUuid(student.getAdvisorUuid());
-            contentStream.beginText();
-            contentStream.newLineAtOffset(81, 748);
-            contentStream.showText(advisor.getName());
-            contentStream.endText();
-
-            contentStream.close();
-
-            document.save("data/request-pdf/" + newRequestUuid.toString() + ".pdf");
-            document.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 }
 
 

@@ -1,10 +1,7 @@
 package ku.cs.controllers.admin.officerTeacher;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
@@ -158,7 +155,14 @@ public class AdminEditOfficerTeacherController {
 
     @FXML
     public void onSaveButtonClick() {
+
         if(selectedUser instanceof Advisor) {
+            if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || idField.getText().isEmpty()  || departmentMenuButton.getText().isEmpty() || facultyMenuButton.getText().isEmpty()) {
+                CustomAlert errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+                return;
+            }
+
             String name = nameField.getText() + " " + surnameField.getText();
             String username = userNameField.getText();
             String email = emailField.getText();
@@ -176,6 +180,12 @@ public class AdminEditOfficerTeacherController {
             }
         }
         else if(selectedUser instanceof DepartmentOfficer) {
+            if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty()  || departmentMenuButton.getText().isEmpty() || facultyMenuButton.getText().isEmpty()) {
+                CustomAlert errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+                return;
+            }
+
             String name = nameField.getText() + " " + surnameField.getText();
             String username = userNameField.getText();
             String email = emailField.getText();
@@ -190,6 +200,12 @@ public class AdminEditOfficerTeacherController {
                 ((DepartmentOfficer) selectedUser).setDepartmentUuid(selectedDepartment.getDepartmentUuid());
             }
         }else if(selectedUser instanceof FacultyOfficer) {
+            if (nameField.getText().isEmpty() || surnameField.getText().isEmpty() || userNameField.getText().isEmpty() || emailField.getText().isEmpty() || facultyMenuButton.getText().isEmpty()) {
+                CustomAlert errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+                errorAlert.showAlert("Error", "กรุณากรอกข้อมูลให้ครบทุกช่อง");
+                return;
+            }
+
             String name = nameField.getText() + " " + surnameField.getText();
             String username = userNameField.getText();
             String email = emailField.getText();

@@ -183,7 +183,7 @@ public class SettingController {
         }
 
         if (!newPassword.equals(confirmNewPassword)) {
-            alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
+            alert.showAlert("Error","ยืนยันรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง");
             return;
         }
 
@@ -227,6 +227,8 @@ public class SettingController {
             circle.setFill(new ImagePattern(croppedFXImage));
 
         } catch (NullPointerException e) {
+            alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
+        } catch (IllegalArgumentException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");
         } catch (IOException e) {
             alert.showAlert("Error", "ไม่สามารถบันทึกภาพได้ กรุณาลองอีกครั้ง");

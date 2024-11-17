@@ -91,7 +91,7 @@
             <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Button>
-      <Label layoutX="629.0" layoutY="241.0" prefHeight="51.0" prefWidth="297.0" style="-fx-alignment: center;" text="แก้ไขข้อมูลสาขา" textAlignment="CENTER" textFill="#1e6f69">
+      <Label layoutX="629.0" layoutY="241.0" prefHeight="51.0" prefWidth="297.0" style="-fx-alignment: center;" text="แก้ไขข้อมูลภาควิชา" textAlignment="CENTER" textFill="#1e6f69">
          <font>
             <Font name="Sarabun Bold" size="25.0" />
          </font>

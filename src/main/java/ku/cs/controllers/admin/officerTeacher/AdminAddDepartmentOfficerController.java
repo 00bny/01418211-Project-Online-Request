@@ -103,6 +103,7 @@ public class AdminAddDepartmentOfficerController {
         alert = new CustomAlert(Alert.AlertType.ERROR);
 
         setupFacultyMenuButton();
+        departmentMenuButton.setDisable(true);
     }
 
     @FXML
@@ -127,7 +128,6 @@ public class AdminAddDepartmentOfficerController {
 
             Image croppedFXImage = SwingFXUtils.toFXImage(croppedImage, null);
             profileNewUserCircle.setFill(new ImagePattern(croppedFXImage));
-            circle.setFill(new ImagePattern(croppedFXImage));
 
         } catch (NullPointerException e) {
             alert.showAlert("Error", "ไม่มีการบันทึกภาพ");

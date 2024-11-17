@@ -25,37 +25,26 @@ public class AdvisorRequestListController {
     @FXML
     private ImageView KULogoView;
 
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private UUID userUuid;
     private Advisor advisor;
 
-    private StudentList studentList;
+    private StudentList     studentList;
     private RequestList requestList;
     private AdvisorList advisorList;
 
     private Datasource<StudentList> studentListDatasource;
     private Datasource<AdvisorList> advisorListDatasource;
 
-    @FXML
-    TableColumn<Request, String> dateColumn;
+    @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
-    @FXML TableColumn<Request, String> statusColumn;
-    @FXML TableColumn<Request, String> secondStatusColumn;
+    @FXML TableColumn<Request, String> senderNameColumn;
     @FXML TableColumn<Request, String> typeColumn;
+    @FXML TextField searchTextField;
 
     @FXML private TableView<Request> requestsTableView;
-
-    @FXML private TextField searchTextField;
-
-    @FXML private Button allButton;
-    @FXML private Button approvedButton;
-    @FXML private Button pendingButton;
-    @FXML private Button rejectedButton;
 
     @FXML
     public void initialize() {
@@ -122,26 +111,41 @@ public class AdvisorRequestListController {
             return new SimpleStringProperty(parts[1]);
         });
 
+        senderNameColumn.setCellValueFactory(cellData -> {
+            UUID studentUuid = cellData.getValue().getStudentUuid();
+            Student student = studentList.findStudentByUuid(studentUuid);
+            if (student != null) {
+                String studentName = student.getName();
+                return new SimpleStringProperty(studentName);
+            }
+            return new SimpleStringProperty("");
+        });
+
         typeColumn.setCellValueFactory(cellData -> {
             String type = cellData.getValue().getType();
             String[] parts = type.split("T");
             return new SimpleStringProperty(parts[0]);
         });
 
-        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
+//        requestsTableView.getItems().clear();
+//        for(Request request: requestList.getRequests()) {
+//            UUID studentUuid = request.getStudentUuid();
+//            Student student = studentList.findStudentByUuid(studentUuid);
+//            UUID advisorUuid = student.getAdvisorUuid();
+//            if(advisorUuid.equals(userUuid) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+//                   && request.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
+//                requestsTableView.getItems().add(request);
+//            }
+//        }
 
         ObservableList<Request> observableRequests = FXCollections.observableArrayList();
-        for(Student student : studentList.getStudents()) {
-            if(student.getAdvisorUuid().equals(userUuid)) {
-                for (Request req : requestList.getRequests()) {
-                    if (req.getStudentUuid().equals(student.getUuid()) &&
-                            req.getDate().equals(requestList.getRequestLatestDate(req.getUuid()).getDate()) &&
-                            req.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
-                        observableRequests.add(req);
-                    }
-                }
-            }
+        for(Request request: requestList.getRequests()) {
+            UUID studentUuid = request.getStudentUuid();
+            Student student = studentList.findStudentByUuid(studentUuid);
+            UUID advisorUuid = student.getAdvisorUuid();
+            if(advisorUuid.equals(userUuid) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+                    && request.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
+                observableRequests.add(request);            }
         }
 
         FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
@@ -167,23 +171,16 @@ public class AdvisorRequestListController {
                     return true;
                 }else if(type[0].contains(newValue)){
                     return true;
-                }else if(request.getSecondStatus().contains(newValue)){
-                    return true;
-                }else if(request.getStatus().contains(newValue)){
-                    return true;
+                }else if(studentList.findStudentBySomePartName(newValue) != null){
+                    if(request.getStudentUuid().equals(studentList.findStudentBySomePartName(newValue).getUuid())){
+                        return true;
+                    }else {
+                        return false;
+                    }
                 }
                 return false;
             });
         });
-    }
-
-    @FXML
-    public void onSettingButtonClick() {
-        try {
-            FXRouter.goTo("setting",new PassData(userUuid));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @FXML

@@ -182,6 +182,15 @@ public class ProtestGeneralChangeNameController {
         }
     }
 
+    @FXML
+    public void onBackButtonClick() {
+        try {
+            FXRouter.goTo("advisor-request-list", new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void showRequest(Request request) {
         String dateTime = request.getDate();
         String[] parts = dateTime.split("T");
@@ -236,7 +245,6 @@ public class ProtestGeneralChangeNameController {
             File file = new File("data/request-pdf/General-Request.pdf");
             PDDocument document = PDDocument.load(file);
 
-            // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
             File fontFile = new File("data/font/THSarabunNew.ttf");
@@ -246,36 +254,30 @@ public class ProtestGeneralChangeNameController {
 
             contentStream.setFont(thaiFont, 12);
 
-            // Selected
             File imageFile = new File("data/image/selected.png");
             PDImageXObject pdImage = PDImageXObject.createFromFile(imageFile.getAbsolutePath(), document);
             contentStream.drawImage(pdImage, 75, 390, 13, 13);
 
-            // Day
             contentStream.beginText();
             contentStream.newLineAtOffset(444, 692);
             contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
             contentStream.endText();
 
-            // Month
             contentStream.beginText();
             contentStream.newLineAtOffset(482, 692);
             contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
             contentStream.endText();
 
-            // Year
             contentStream.beginText();
             contentStream.newLineAtOffset(539, 692);
             contentStream.showText(String.valueOf(currentDateTime.getYear()));
             contentStream.endText();
 
-            // Name
             contentStream.beginText();
             contentStream.newLineAtOffset(196, 638);
             contentStream.showText(student.getName());
             contentStream.endText();
 
-            // Id
             int posX = 135;
             for (char ch : student.getId().toCharArray()) {
                 contentStream.beginText();
@@ -285,43 +287,36 @@ public class ProtestGeneralChangeNameController {
                 posX += 17;
             }
 
-            // Faculty
             contentStream.beginText();
             contentStream.newLineAtOffset(407, 606);
             contentStream.showText(faculty.getFacultyName());
             contentStream.endText();
 
-            // Department
             contentStream.beginText();
             contentStream.newLineAtOffset(94, 571);
             contentStream.showText(department.getDepartmentName());
             contentStream.endText();
 
-            // Email
             contentStream.beginText();
             contentStream.newLineAtOffset(452, 571);
             contentStream.showText(student.getEmail());
             contentStream.endText();
 
-            // oldNameThai
             contentStream.beginText();
             contentStream.newLineAtOffset(120, 363);
             contentStream.showText(oldNameThai);
             contentStream.endText();
 
-            // newNameThai
             contentStream.beginText();
             contentStream.newLineAtOffset(315, 363);
             contentStream.showText(newNameThai);
             contentStream.endText();
 
-            // oldNameEng
             contentStream.beginText();
             contentStream.newLineAtOffset(120, 339);
             contentStream.showText(oldNameEng);
             contentStream.endText();
 
-            // newNameEng
             contentStream.beginText();
             contentStream.newLineAtOffset(315, 339);
             contentStream.showText(newNameEng);

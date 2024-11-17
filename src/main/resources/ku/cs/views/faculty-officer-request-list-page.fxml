@@ -19,22 +19,19 @@
                 <Font name="Sarabun Bold" size="24.0" />
             </font>
         </Label>
-        <TableView fx:id="requestsTableView" layoutX="32.0" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="431.0" prefWidth="960.0">
+        <TableView fx:id="requestsTableView" layoutX="102.0" layoutY="196.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="431.0" prefWidth="820.0">
             <columns>
-                <TableColumn fx:id="dateColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="วันที่ดำเนินการ" />
-                <TableColumn fx:id="timeColumn" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="เวลาที่ดำเนินการ" />
-                <TableColumn fx:id="senderNameColumn" prefWidth="140.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
-                <TableColumn fx:id="senderFacultyColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="คณะของนิสิต" />
-                <TableColumn fx:id="senderDepartmentColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="ภาควิชาของนิสิต" />
-            <TableColumn fx:id="typeColumn" prefWidth="120.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="ประเภทคำร้อง" />
-                <TableColumn fx:id="statusColumn" prefWidth="130.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="สถานะคำร้อง" />
-            <TableColumn fx:id="secondStatusColumn" prefWidth="130.0" style="-fx-font-family: Sarabun; -fx-font-weight: bold; -fx-font-size: 11px;" text="สถานะการดำเนินการ" />
+                <TableColumn fx:id="dateColumn" maxWidth="-1.0" minWidth="134.0" prefWidth="134.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="วันที่ดำเนินการ" />
+                <TableColumn fx:id="timeColumn" maxWidth="-1.0" minWidth="124.0" prefWidth="124.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="เวลาที่ดำเนินการ" />
+                <TableColumn fx:id="senderNameColumn" maxWidth="-1.0" minWidth="224.0" prefWidth="224.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="ชื่อ-นามสกุลผู้ยื่นคำร้อง" />
+                <TableColumn fx:id="senderDepartmentColumn" maxWidth="-1.0" minWidth="174.0" prefWidth="174.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="ภาควิชาผู้ยื่นคำร้อง" />
+            <TableColumn fx:id="typeColumn" maxWidth="-1.0" minWidth="164.0" prefWidth="164.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="ประเภทคำร้อง" />
             </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
         </TableView>
-        <Label layoutX="36.0" layoutY="637.0" text="ปล. โปรดเลือกข้อมูลจากตารางเพื่อแสดงรายละเอียดของคำร้อง">
+        <Label layoutX="103.0" layoutY="637.0" text="ปล. โปรดเลือกข้อมูลจากตารางเพื่อแสดงรายละเอียดของคำร้อง">
             <font>
                 <Font name="Sarabun Regular" size="13.0" />
             </font>

@@ -162,6 +162,15 @@ public class LeaveOfAbsenceRequestController {
     }
 
     @FXML
+    public void onCreateRequestButtonClick() {
+        try {
+            FXRouter.goTo("create-request",new PassData(userUuid));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
     public void onBackButtonClick() {
         try {
             FXRouter.goTo("create-request", new PassData(userUuid));
@@ -207,8 +216,6 @@ public class LeaveOfAbsenceRequestController {
         UUID newRequestUuid = UUID.randomUUID();
         UUID defaultUuid = new UUID(0L, 0L);
 
-        generatedPdf(newRequestUuid, currentDateTime, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear);
-
         leaveOfAbsenceRequestList.addNewLeaveOfAbsenceRequest(formattedDateTime, "ใบคำร้องใหม่","คำร้องส่งต่อให้อาจารย์ที่ปรึกษา", "คำร้องขอลาพักการศึกษา", newRequestUuid, student.getUuid(), defaultUuid, null, reason, numSemester, fromSemester, fromYear, toSemester, toYear, presentSemester, presentYear, courses);
         leaveOfAbsenceRequestListDatasource.writeData(leaveOfAbsenceRequestList);
         try {
@@ -249,166 +256,5 @@ public class LeaveOfAbsenceRequestController {
 
     }
 
-    public void generatedPdf(UUID newRequestUuid, LocalDateTime currentDateTime, String reason, String numSemester, String fromSemester, String fromYear, String toSemester, String toYear, String presentSemester, String presentYear) {
-        try {
-            File file = new File("data/request-pdf/Request-for-Leave-of-Absence-Request.pdf");
-            PDDocument document = PDDocument.load(file);
-
-            // Get the page you want to modify (0-based index)
-            PDPage page = document.getPage(0);
-
-            File fontFile = new File("data/font/THSarabunNew.ttf");
-            PDType0Font thaiFont = PDType0Font.load(document, fontFile);
-
-            PDPageContentStream contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.APPEND, true, true);
-
-            contentStream.setFont(thaiFont, 12);
-
-            // Advisor
-            Advisor advisor = advisorList.findAdvisorByUuid(student.getAdvisorUuid());
-            contentStream.beginText();
-            contentStream.newLineAtOffset(79, 715);
-            contentStream.showText(advisor.getName());
-            contentStream.endText();
-
-            // Day
-            contentStream.beginText();
-            contentStream.newLineAtOffset(458, 727);
-            contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
-            contentStream.endText();
-
-            // Month
-            contentStream.beginText();
-            contentStream.newLineAtOffset(493, 727);
-            contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
-            contentStream.endText();
-
-            // Year
-            contentStream.beginText();
-            contentStream.newLineAtOffset(538, 727);
-            contentStream.showText(String.valueOf(currentDateTime.getYear()));
-            contentStream.endText();
-
-            // Name
-            contentStream.beginText();
-            contentStream.newLineAtOffset(191, 680);
-            contentStream.showText(student.getName());
-            contentStream.endText();
-
-            // Id
-            int posX = 123;
-            for (char ch : student.getId().toCharArray()) {
-                contentStream.beginText();
-                contentStream.newLineAtOffset(posX, 646);
-                contentStream.showText(String.valueOf(ch));
-                contentStream.endText();
-                posX += 18;
-            }
-
-            // Faculty
-            contentStream.beginText();
-            contentStream.newLineAtOffset(417, 644);
-            contentStream.showText(faculty.getFacultyName());
-            contentStream.endText();
-
-            // Department
-            contentStream.beginText();
-            contentStream.newLineAtOffset(94, 614);
-            contentStream.showText(department.getDepartmentName());
-            contentStream.endText();
-
-            // Reason
-            contentStream.beginText();
-            contentStream.newLineAtOffset(92, 566);
-            contentStream.showText(reason);
-            contentStream.endText();
-
-            // NumSemester
-            contentStream.beginText();
-            contentStream.newLineAtOffset(212, 531);
-            contentStream.showText(numSemester);
-            contentStream.endText();
-
-            // fromSemester
-            contentStream.beginText();
-            contentStream.newLineAtOffset(334, 531);
-            contentStream.showText(fromSemester);
-            contentStream.endText();
-
-            // fromYear
-            contentStream.beginText();
-            contentStream.newLineAtOffset(412, 531);
-            contentStream.showText(fromSemester);
-            contentStream.endText();
-
-            // toSemester
-            contentStream.beginText();
-            contentStream.newLineAtOffset(472, 531);
-            contentStream.showText(toSemester);
-            contentStream.endText();
-
-            // toYear
-            contentStream.beginText();
-            contentStream.newLineAtOffset(547, 531);
-            contentStream.showText(toYear);
-            contentStream.endText();
-
-            // presentSemester
-            contentStream.beginText();
-            contentStream.newLineAtOffset(199, 500);
-            contentStream.showText(presentSemester);
-            contentStream.endText();
-
-            // presentYear
-            contentStream.beginText();
-            contentStream.newLineAtOffset(279, 500);
-            contentStream.showText(presentSemester);
-            contentStream.endText();
-
-
-            // Courses
-            int posY = 427;
-            int count = 1;
-            for(LeaveOfAbsenceRequestCourse course : courses.getLeaveOfAbsenceRequestCourses()) {
-                if(count <= 5) {
-                    contentStream.beginText();
-                    contentStream.newLineAtOffset(52, posY);
-                    contentStream.showText(course.getCourseCode());
-                    contentStream.endText();
-
-                    contentStream.beginText();
-                    contentStream.newLineAtOffset(130, posY);
-                    contentStream.showText(course.getLecturer());
-                    contentStream.endText();
-                }
-
-                if(count == 6){
-                    posY = 427;
-                }
-
-                if(count > 5){
-                    contentStream.beginText();
-                    contentStream.newLineAtOffset(317, posY);
-                    contentStream.showText(course.getCourseCode());
-                    contentStream.endText();
-
-                    contentStream.beginText();
-                    contentStream.newLineAtOffset(404, posY);
-                    contentStream.showText(course.getLecturer());
-                    contentStream.endText();
-                }
-
-                posY -= 22;
-                count = count+1;
-            }
-
-            contentStream.close();
-
-            document.save("data/request-pdf/" + newRequestUuid.toString() + ".pdf");
-            document.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
 }

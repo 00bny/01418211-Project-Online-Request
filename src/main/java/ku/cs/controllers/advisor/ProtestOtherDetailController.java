@@ -13,42 +13,19 @@ import java.io.IOException;
 import java.util.UUID;
 
 public class ProtestOtherDetailController {
-    @FXML
-    private Circle circle;
-
-    @FXML
-    private ImageView KULogoView;
-
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
-
-    @FXML
-    private Label dateLabel;
-
-    @FXML
-    private Label timeLabel;
-
-    @FXML
-    private Label statusLabel;
-
-    @FXML
-    private Label subTypeLabel;
-
-    @FXML
-    private Label reasonLabel;
-
-    @FXML
-    private Label secondStatusLabel;
+    @FXML private Circle circle;
+    @FXML private ImageView KULogoView;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
+    @FXML private Label dateLabel;
+    @FXML private Label timeLabel;
+    @FXML private Label statusLabel;
+    @FXML private Label subTypeLabel;
+    @FXML private Label reasonLabel;
+    @FXML private Label secondStatusLabel;
     @FXML private Button pdfButton;
-
-    @FXML
-    private Label rejectionReasonLabel;
-
-    @FXML
-    private Label rejectionLabel;
+    @FXML private Label rejectionReasonLabel;
+    @FXML private Label rejectionLabel;
 
     private UUID userUuid;
 

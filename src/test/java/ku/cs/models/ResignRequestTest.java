@@ -1,9 +1,0 @@
-package ku.cs.models;
-
-import static org.junit.jupiter.api.Assertions.*;
-
-class ResignRequestTest {
-    ResignRequest resignRequest;
-
-
-}

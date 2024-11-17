@@ -16,66 +16,66 @@
                 <Font name="Sarabun Bold" size="36.0" />
             </font>
         </Label>
-      <ImageView fx:id="AomsinView" fitHeight="300.0" fitWidth="200.0" layoutX="77.0" layoutY="202.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="115.0" layoutY="513.0" text="ยุพดี ปิยทับทิม">
+      <ImageView fx:id="AomsinView" fitHeight="300.0" fitWidth="200.0" layoutX="36.0" layoutY="202.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="38.0" layoutY="511.0" text="ยุพดี ปิยทับทิม (ออมสิน)">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="120.0" layoutY="551.0" text="6610402191">
+      <Label layoutX="79.0" layoutY="551.0" text="6610402191">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="87.0" layoutY="592.0" text="yuphadee.p@ku.th">
+      <Label layoutX="46.0" layoutY="592.0" text="yuphadee.p@ku.th">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <ImageView fx:id="BenView" fitHeight="300.0" fitWidth="200.0" layoutX="305.0" layoutY="202.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="309.0" layoutY="511.0" text="เบญญภา ประคุณหังสิต ">
+      <ImageView fx:id="BenView" fitHeight="300.0" fitWidth="200.0" layoutX="289.0" layoutY="202.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="266.0" layoutY="511.0" text="เบญญภา ประคุณหังสิต (เบญ) ">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="348.0" layoutY="551.0" text="6610405930">
+      <Label layoutX="332.0" layoutY="551.0" text="6610405930">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="306.0" layoutY="592.0" text="benyapa.praku@ku.th">
+      <Label layoutX="290.0" layoutY="592.0" text="benyapa.praku@ku.th">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <ImageView fx:id="HanaView" fitHeight="300.0" fitWidth="200.0" layoutX="535.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="562.0" layoutY="511.0" text="ฟาร์ฮาน่า มาเหล็ม">
+      <ImageView fx:id="HanaView" fitHeight="300.0" fitWidth="200.0" layoutX="543.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="539.0" layoutY="511.0" text="ฟาร์ฮาน่า มาเหล็ม (ฮาน่า)">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="578.0" layoutY="551.0" text="6610402175">
+      <Label layoutX="586.0" layoutY="551.0" text="6610402175">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="556.0" layoutY="592.0" text="farhana.m@ku.th">
+      <Label layoutX="564.0" layoutY="592.0" text="farhana.m@ku.th">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <ImageView fx:id="MamilkView" fitHeight="300.0" fitWidth="200.0" layoutX="758.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="785.0" layoutY="511.0" text="สรัลรัตน์  สนสุรัตน์">
+      <ImageView fx:id="MamilkView" fitHeight="300.0" fitWidth="200.0" layoutX="791.0" layoutY="205.0" pickOnBounds="true" preserveRatio="true" />
+      <Label layoutX="779.0" layoutY="511.0" text="สรัลรัตน์  สนสุรัตน์ (มะมิลค์)">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="802.0" layoutY="551.0" text="6610402248">
+      <Label layoutX="835.0" layoutY="551.0" text="6610402248">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Label layoutX="777.0" layoutY="592.0" text="saranrat.so@ku.th">
+      <Label layoutX="810.0" layoutY="592.0" text="saranrat.so@ku.th">
          <font>
             <Font name="Sarabun Regular" size="20.0" />
          </font>

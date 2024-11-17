@@ -14,13 +14,8 @@
 
 <AnchorPane prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.advisor.ProtestStudyLeaveController">
    <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
-      <Button layoutX="98.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #1e6f69;" text="รายชื่อนิสิต" textFill="WHITE">
-         <font>
-            <Font name="Sarabun Regular" size="15.0" />
-         </font>
-      </Button>
-      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" layoutY="-2.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />
+      <ImageView fx:id="KULogoView" fitHeight="80.0" fitWidth="80.0" layoutX="9.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
       <Circle fx:id="circle" fill="WHITE" layoutX="979.0" layoutY="40.0" radius="25.0" stroke="WHITE" strokeType="INSIDE" strokeWidth="0.0" />
       <Label fx:id="nameLabel" alignment="CENTER_RIGHT" layoutX="739.0" layoutY="19.0" prefHeight="21.0" prefWidth="200.0" text="nameLabel" textFill="WHITE">
          <font>
@@ -32,41 +27,51 @@
             <Font name="Sarabun Regular" size="15.0" />
          </font>
       </Label>
+      <Button layoutX="208.0" layoutY="-2.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #076156;" text="รายการคำร้อง" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
+      <Button layoutX="98.0" layoutY="-2.0" mnemonicParsing="false" onAction="#onBackToAdviserPageButtonClick" prefHeight="80.0" prefWidth="111.0" style="-fx-background-color: #1e6f69;" text="รายชื่อนิสิต" textFill="WHITE">
+         <font>
+            <Font name="Sarabun Regular" size="15.0" />
+         </font>
+      </Button>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e9e9e9" height="75.0" layoutX="371.0" layoutY="119.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="604.0" />
       <Label layoutX="407.0" layoutY="141.0" text="รายละเอียดคำร้องของนิสิต (คำร้องขอลาพักการศึกษา)" textFill="#4c7b6f">
          <font>
             <Font name="Sarabun Bold" size="24.0" />
          </font>
       </Label>
-      <Circle fx:id="studentProfileCircle" fill="WHITE" layoutX="185.0" layoutY="175.0" radius="70.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fx:id="studentProfileCircle" fill="WHITE" layoutX="185.0" layoutY="175.0" radius="70.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
       <Label layoutX="50.0" layoutY="270.0" text="ชื่อ นามสกุล :" textFill="#4c7b6f">
          <font>
-            <Font name="Sarabun Regular" size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label layoutX="50.0" layoutY="310.0" text="รหัสนิสิต :" textFill="#4c7b6f">
          <font>
-            <Font name="Sarabun Regular" size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label layoutX="50.0" layoutY="350.0" text="คณะ :" textFill="#4c7b6f">
          <font>
-            <Font size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label layoutX="50.0" layoutY="390.0" text="สาขา :" textFill="#4c7b6f">
          <font>
-            <Font size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label layoutX="50.0" layoutY="430.0" text="อีเมล :" textFill="#4c7b6f">
          <font>
-            <Font name="Sarabun Regular" size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label fx:id="studentnameLabel" layoutX="175.0" layoutY="270.0" text="studentnameLabel" textFill="#4c7b6f">
          <font>
-            <Font size="20.0" />
+            <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
       <Label fx:id="studentidLabel" layoutX="150.0" layoutY="310.0" text="studentidLabel" textFill="#4c7b6f">
@@ -76,7 +81,7 @@
       </Label>
       <Label fx:id="studentfacultyLabel" layoutX="115.0" layoutY="350.0" text="studentfacultyLabel" textFill="#4c7b6f">
          <font>
-            <Font size="20.0" />
+            <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
       <Label fx:id="studentdepartmentLabel" layoutX="125.0" layoutY="390.0" text="studentdepartmentLabel" textFill="#4c7b6f">
@@ -91,7 +96,7 @@
       </Label>
       <Label layoutX="50.0" layoutY="470.0" text="วันที่ยื่นคำร้อง :" textFill="#4c7b6f">
          <font>
-            <Font name="Sarabun Regular" size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label fx:id="requestDateLabel" layoutX="180.0" layoutY="470.0" text="requestDateLabel" textFill="#4c7b6f">
@@ -99,7 +104,7 @@
             <Font name="Sarabun Regular" size="20.0" />
          </font>
       </Label>
-      <Button layoutX="128.0" layoutY="695.0" mnemonicParsing="false" onAction="#onApproveProtestButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="อนุมัติ" textAlignment="CENTER" textFill="WHITE">
+      <Button layoutX="769.0" layoutY="695.0" mnemonicParsing="false" onAction="#onApproveProtestButtonClick" prefHeight="19.0" prefWidth="98.0" style="-fx-background-color: #3BB537; -fx-background-radius: 10;" text="อนุมัติ" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="Sarabun Regular" size="18.0" />
          </font>
@@ -111,7 +116,7 @@
       </Button>
       <Label layoutX="50.0" layoutY="510.0" text="เวลาที่ยื่นคำร้อง :" textFill="#4c7b6f">
          <font>
-            <Font name="Sarabun Regular" size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label fx:id="requestTimeLabel" layoutX="195.0" layoutY="510.0" text="requestTimeLabel" textFill="#4c7b6f">
@@ -121,7 +126,7 @@
       </Label>
       <Label layoutX="50.0" layoutY="550.0" text="สถานะปัจจุบันของคำร้อง :" textFill="#4c7b6f">
          <font>
-            <Font name="Sarabun Regular" size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <Label fx:id="requestStatusLabel" layoutX="50.0" layoutY="590.0" text="requestStatusLabel" textFill="#4c7b6f">
@@ -131,102 +136,107 @@
       </Label>
       <ScrollPane layoutX="372.0" layoutY="226.0" prefHeight="258.0" prefWidth="603.0">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="523.0" prefWidth="627.0">
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="490.0" prefWidth="627.0">
                <children>
-                  <Label layoutX="25.0" layoutY="20.0" text="&gt; สาเหตุในการลาพักการศึกษา" textFill="#4c7b6f">
+                  <Label layoutX="25.0" layoutY="20.0" text="สาเหตุในการลาพักการศึกษา" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveReasonLabel" layoutX="300.0" layoutY="20.0" text="studentLeaveReasonLabel" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveReasonLabel" layoutX="24.0" layoutY="62.0" text="studentLeaveReasonLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="60.0" text="มีความประสงค์ของลงพักการศึกษาเป็นจำนวน" textFill="#4c7b6f">
+                  <Label layoutX="24.0" layoutY="101.0" text="มีความประสงค์ของลงพักการศึกษาเป็นจำนวน" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveNumLabel" layoutX="25.0" layoutY="100.0" text="studentLeaveNumLabel" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveNumLabel" layoutX="434.0" layoutY="101.0" text="studentLeaveNumLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="260.0" layoutY="100.0" text="ภาค" textFill="#4c7b6f">
+                  <Label layoutX="512.0" layoutY="101.0" text="ภาค" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="140.0" text="ตั้งแต่ภาค" textFill="#4c7b6f">
+                  <Label layoutX="24.0" layoutY="142.0" text="ตั้งแต่ภาค" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveFirstSemesterLabel" layoutX="210.0" layoutY="138.0" text="studentLeaveFirstSemesterLabel" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveFirstSemesterLabel" layoutX="127.0" layoutY="142.0" text="studentLeaveFirstSemesterLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="180.0" text="ปีการศึกษา" textFill="#4c7b6f">
+                  <Label layoutX="266.0" layoutY="142.0" text="ปีการศึกษา" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveFirstYearLabel" layoutX="150.0" layoutY="180.0" text="studentLeaveFirstYearLabel" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveFirstYearLabel" layoutX="375.0" layoutY="142.0" text="studentLeaveFirstYearLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="220.0" text="ถึงภาค" textFill="#4c7b6f">
+                  <Label layoutX="24.0" layoutY="181.0" text="ถึงภาค" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveLastSemesterLabel" layoutX="100.0" layoutY="220.0" text="studentLeaveLastSemesterLabel" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveLastSemesterLabel" layoutX="100.0" layoutY="180.0" text="studentLeaveLastSemesterLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="260.0" text="ปีการศึกษา" textFill="#4c7b6f">
+                  <Label layoutX="268.0" layoutY="181.0" text="ปีการศึกษา" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveLastYearLabel" layoutX="150.0" layoutY="260.0" text="studentLeaveLastYearLabel" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveLastYearLabel" layoutX="375.0" layoutY="181.0" text="studentLeaveLastYearLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="300.0" text="อนึ่ง ข้าพเจ้าได้ลงทะเบียนเรียนไว้ในภาค" textFill="#4c7b6f">
+                  <Label layoutX="20.0" layoutY="220.0" text="อนึ่ง ข้าพเจ้าได้ลงทะเบียนเรียนไว้ใน" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveRegisterSemesterLabel" layoutX="200.0" layoutY="300.0" text="studentLeaveRegisterSemesterLabel" textFill="#4c7b6f">
+                  <Label layoutX="24.0" layoutY="260.0" text="ภาค" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="25.0" layoutY="340.0" text="ปีการศึกษา" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveRegisterSemesterLabel" layoutX="85.0" layoutY="260.0" text="studentLeaveRegisterSemesterLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <Label fx:id="studentLeaveRegisterYearLabel" layoutX="150.0" layoutY="340.0" text="studentLeaveRegisterYearLabel" textFill="#4c7b6f">
+                  <Label layoutX="268.0" layoutY="260.0" text="ปีการศึกษา" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Label layoutX="480.0" layoutY="340.0" text="ดังนี้" textFill="#4c7b6f">
+                  <Label fx:id="studentLeaveRegisterYearLabel" layoutX="375.0" layoutY="260.0" text="studentLeaveRegisterYearLabel" textFill="#4c7b6f">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="Sarabun Regular" size="20.0" />
                      </font>
                   </Label>
-                  <TableView fx:id="courseTableView" layoutX="24.0" layoutY="381.0" prefHeight="128.0" prefWidth="583.0">
+                  <Label layoutX="512.0" layoutY="260.0" text="ดังนี้" textFill="#4c7b6f">
+                     <font>
+                        <Font name="Sarabun Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="courseTableView" layoutX="24.0" layoutY="300.0" prefHeight="170.0" prefWidth="542.0">
                      <columns>
-                        <TableColumn fx:id="courseCodeColumn" prefWidth="226.04779052734375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสวิชา" />
-                        <TableColumn fx:id="lecturerColumn" prefWidth="355.50006103515625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
+                        <TableColumn fx:id="courseCodeColumn" prefWidth="279.2000541687012" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสวิชา" />
+                        <TableColumn fx:id="lecturerColumn" prefWidth="258.39990234375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่ออาจารย์ประจำวิชา" />
                      </columns>
                   </TableView>
                </children>
@@ -235,13 +245,13 @@
       </ScrollPane>
       <Label layoutX="398.0" layoutY="502.0" text="เหตุผลในการปฏิเสธคำร้อง" textFill="#4c7b6f">
          <font>
-            <Font size="20.0" />
+            <Font name="Sarabun Bold" size="20.0" />
          </font>
       </Label>
       <TextArea fx:id="rejectTextArea" layoutX="372.0" layoutY="540.0" prefHeight="128.0" prefWidth="604.0" />
-      <Button layoutX="228.0" mnemonicParsing="false" onAction="#onRequestListButtonClick" prefHeight="80.0" prefWidth="130.0" style="-fx-background-color: #076156;" text="รายการคำร้อง" textFill="WHITE">
+      <Button layoutX="25.0" layoutY="711.0" mnemonicParsing="false" onAction="#onBackButtonClick" style="-fx-background-color: #f4F4F4; -fx-underline: True;" text="ย้อนกลับ">
          <font>
-            <Font name="Sarabun Regular" size="15.0" />
+            <Font name="Sarabun Regular" size="18.0" />
          </font>
       </Button>
    </children>

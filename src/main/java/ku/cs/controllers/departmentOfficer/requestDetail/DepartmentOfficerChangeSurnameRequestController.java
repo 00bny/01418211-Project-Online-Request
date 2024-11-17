@@ -12,21 +12,13 @@ import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.font.PDType0Font;
-import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class DepartmentOfficerChangeSurnameRequestController {
@@ -42,13 +34,10 @@ public class DepartmentOfficerChangeSurnameRequestController {
     @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
 
-    @FXML private Button approveButton;
     @FXML private MenuButton selectApproverMenuButton;
     @FXML private Button addFileButton;
     private File selectedFile;
-    @FXML private Button rejectButton;
     @FXML private TextArea rejectTextArea;
-    @FXML private Button sendButton;
 
     @FXML private Label studentNameLabel;
     @FXML private Label studentIdLabel;
