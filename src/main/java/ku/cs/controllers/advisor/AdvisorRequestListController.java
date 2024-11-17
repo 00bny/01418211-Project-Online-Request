@@ -31,7 +31,7 @@ public class AdvisorRequestListController {
     private UUID userUuid;
     private Advisor advisor;
 
-    private StudentList studentList;
+    private StudentList     studentList;
     private RequestList requestList;
     private AdvisorList advisorList;
 
@@ -42,6 +42,7 @@ public class AdvisorRequestListController {
     @FXML TableColumn<Request, String> timeColumn;
     @FXML TableColumn<Request, String> senderNameColumn;
     @FXML TableColumn<Request, String> typeColumn;
+    @FXML TextField searchTextField;
 
     @FXML private TableView<Request> requestsTableView;
 
@@ -126,17 +127,60 @@ public class AdvisorRequestListController {
             return new SimpleStringProperty(parts[0]);
         });
 
-        requestsTableView.getItems().clear();
+//        requestsTableView.getItems().clear();
+//        for(Request request: requestList.getRequests()) {
+//            UUID studentUuid = request.getStudentUuid();
+//            Student student = studentList.findStudentByUuid(studentUuid);
+//            UUID advisorUuid = student.getAdvisorUuid();
+//            if(advisorUuid.equals(userUuid) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
+//                   && request.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
+//                requestsTableView.getItems().add(request);
+//            }
+//        }
+
+        ObservableList<Request> observableRequests = FXCollections.observableArrayList();
         for(Request request: requestList.getRequests()) {
             UUID studentUuid = request.getStudentUuid();
             Student student = studentList.findStudentByUuid(studentUuid);
             UUID advisorUuid = student.getAdvisorUuid();
             if(advisorUuid.equals(userUuid) && request.getDate().equals(requestList.getRequestLatestDate(request.getUuid()).getDate())
-                   && request.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
-                requestsTableView.getItems().add(request);
-            }
+                    && request.getSecondStatus().equals("คำร้องส่งต่อให้อาจารย์ที่ปรึกษา")) {
+                observableRequests.add(request);            }
         }
 
+        FilteredList<Request> filteredRequests = new FilteredList<>(observableRequests, p -> true);
+        searchRequestWithNoFilter(filteredRequests);
+
+        requestsTableView.setItems(filteredRequests);
+    }
+
+    public void searchRequestWithNoFilter(FilteredList<Request> filteredRequests) {
+        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredRequests.setPredicate(request -> {
+
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String[] dateTime = request.getDate().toString().split("T");
+                String[] type = request.getType().toString().split("T");
+
+                if(dateTime[0].contains(newValue)){
+                    return true;
+                }else if(dateTime[1].contains(newValue)){
+                    return true;
+                }else if(type[0].contains(newValue)){
+                    return true;
+                }else if(studentList.findStudentBySomePartName(newValue) != null){
+                    if(request.getStudentUuid().equals(studentList.findStudentBySomePartName(newValue).getUuid())){
+                        return true;
+                    }else {
+                        return false;
+                    }
+                }
+                return false;
+            });
+        });
     }
 
     @FXML

@@ -34,6 +34,15 @@ public class StudentList {
         return null;
     }
 
+    public Student findStudentBySomePartName(String name) {
+        for (Student student : students) {
+            if (student.getName().contains(name)) {
+                return student;
+            }
+        }
+        return null;
+    }
+
 
     public Student findStudentById(String id) {
         for (Student student : students) {

@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Circle?>
@@ -43,10 +44,15 @@
                 <TableColumn fx:id="typeColumn" prefWidth="307.5035400390625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ประเภทคำร้อง" />
             </columns>
         </TableView>
-      <Label layoutX="253.0" layoutY="127.0" text="รายการคำร้องจากนิสิตในที่ปรึกษาที่อาจารย์ต้องอนุมัติ " textFill="#1e6f69">
+      <Label layoutX="133.0" layoutY="140.0" text="ค้นหา" textFill="#1e6f69">
          <font>
-            <Font name="Sarabun Bold" size="24.0" />
+            <Font name="Sarabun Bold" size="18.0" />
          </font>
       </Label>
+      <TextField fx:id="searchTextField" layoutX="207.0" layoutY="132.0" prefHeight="40.0" prefWidth="366.0" style="-fx-background-radius: 10;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
     </children>
 </AnchorPane>

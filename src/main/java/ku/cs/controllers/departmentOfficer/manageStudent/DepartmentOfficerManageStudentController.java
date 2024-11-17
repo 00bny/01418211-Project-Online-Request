@@ -212,12 +212,6 @@ public class DepartmentOfficerManageStudentController {
                     return true; // Matches student name
                 } else if (student.getEmail().contains(newValue)) {
                     return true; // Matches student email
-                } else if (facultyList.findFacultyByUuid(student.getFacultyUuid()) != null &&
-                        facultyList.findFacultyByUuid(student.getFacultyUuid()).getFacultyName().contains(newValue)) {
-                    return true; // Matches faculty name
-                } else if (departmentList.findDepartmentByUuid(student.getDepartmentUuid()) != null &&
-                        departmentList.findDepartmentByUuid(student.getDepartmentUuid()).getDepartmentName().contains(newValue)) {
-                    return true; // Matches department name
                 }
 
                 return false; // Does not match any column
