@@ -67,9 +67,10 @@
       </Label>
       <TableView fx:id="studentTableView" layoutX="112.0" layoutY="255.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="805.0">
          <columns>
-            <TableColumn fx:id="idColumn" maxWidth="268.33" minWidth="268.33" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="รหัสนิสิต" />
-            <TableColumn fx:id="nameColumn" maxWidth="268.33" minWidth="268.33" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="ชื่อ-นามสกุลของนิสิต" />
-            <TableColumn fx:id="emailColumn" maxWidth="268.33" minWidth="268.33" prefWidth="268.33" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="อีเมลของนิสิต" />
+            <TableColumn fx:id="profileColumn" maxWidth="145.0" minWidth="145.0" prefWidth="145.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="โปรไฟล์" />
+            <TableColumn fx:id="idColumn" maxWidth="220.0" minWidth="220.0" prefWidth="220.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="รหัสนิสิต" />
+            <TableColumn fx:id="nameColumn" maxWidth="220.0" minWidth="220.0" prefWidth="220.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="ชื่อ-นามสกุล" />
+            <TableColumn fx:id="emailColumn" maxWidth="220.0" minWidth="220.0" prefWidth="220.0" style="-fx-font-family: Sarabun; -fx-font-size: 15px;" text="อีเมล" />
          </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
