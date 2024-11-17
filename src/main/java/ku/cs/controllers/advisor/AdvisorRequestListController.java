@@ -45,8 +45,6 @@ public class AdvisorRequestListController {
 
     @FXML private TableView<Request> requestsTableView;
 
-    @FXML private TextField searchTextField;
-
     @FXML
     public void initialize() {
         advisorListDatasource = new AdvisorListFileDatasource("data","role","advisor.csv");
@@ -139,33 +137,6 @@ public class AdvisorRequestListController {
             }
         }
 
-    }
-
-    public void searchRequestWithNoFilter(FilteredList<Request> filteredRequests) {
-        searchTextField.textProperty().addListener((observable, oldValue, newValue) -> {
-            filteredRequests.setPredicate(request -> {
-
-                if (newValue == null || newValue.isEmpty()) {
-                    return true;
-                }
-
-                String[] dateTime = request.getDate().toString().split("T");
-                String[] type = request.getType().toString().split("T");
-
-                if(dateTime[0].contains(newValue)){
-                    return true;
-                }else if(dateTime[1].contains(newValue)){
-                    return true;
-                }else if(type[0].contains(newValue)){
-                    return true;
-                }else if(request.getSecondStatus().contains(newValue)){
-                    return true;
-                }else if(request.getStatus().contains(newValue)){
-                    return true;
-                }
-                return false;
-            });
-        });
     }
 
     @FXML
