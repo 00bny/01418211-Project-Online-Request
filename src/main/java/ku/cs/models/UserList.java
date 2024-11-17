@@ -104,6 +104,58 @@ public class UserList {
         return count;
     }
 
+    public int countUserByFaculty(UUID facultyUuid){
+        int count = 0;
+        for (User user : users) {
+            if(user instanceof Admin) {
+                count += 0;
+            } else if(user instanceof Student) {
+                if(((Student)user).getFacultyUuid().equals(facultyUuid)){
+                    count += 1;
+                }
+            } else if(user instanceof Advisor) {
+                if(((Advisor)user).getFacultyUuid().equals(facultyUuid)){
+                    count += 1;
+                }
+            } else if(user instanceof DepartmentOfficer) {
+                if(((DepartmentOfficer)user).getFacultyUuid().equals(facultyUuid)){
+                    count += 1;
+                }
+            } else if(user instanceof FacultyOfficer) {
+                if(((FacultyOfficer)user).getFacultyUuid().equals(facultyUuid)){
+                    count += 1;
+                }
+            }
+
+        }
+        return count;
+    }
+
+    public int countUserByDepartment(UUID departmentUuid){
+        int count = 0;
+        for (User user : users) {
+            if(user instanceof Admin) {
+                count += 0;
+            } else if(user instanceof Student) {
+                if(((Student)user).getDepartmentUuid().equals(departmentUuid)){
+                    count += 1;
+                }
+            } else if(user instanceof Advisor) {
+                if(((Advisor)user).getDepartmentUuid().equals(departmentUuid)){
+                    count += 1;
+                }
+            } else if(user instanceof DepartmentOfficer) {
+                if(((DepartmentOfficer)user).getDepartmentUuid().equals(departmentUuid)){
+                    count += 1;
+                }
+            } else if(user instanceof FacultyOfficer) {
+                count += 0;
+            }
+
+        }
+        return count;
+    }
+
     public User login(String username, String password) {
         User exist = findUserByUsername(username);
         if(exist != null && exist.validatePassword(password)) {

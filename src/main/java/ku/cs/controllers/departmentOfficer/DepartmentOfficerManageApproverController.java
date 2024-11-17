@@ -41,8 +41,6 @@ public class DepartmentOfficerManageApproverController {
     @FXML private TableView<Approver> approverTableView;
     @FXML TableColumn<Approver, String> nameColumn;
     @FXML TableColumn<Approver, String> positionColumn;
-    @FXML TableColumn<Approver, String> facultyColumn;
-    @FXML TableColumn<Approver, String> departmentColumn;
 
     private UUID userUuid;
 
@@ -150,24 +148,6 @@ public class DepartmentOfficerManageApproverController {
     private void showTable(ApproverList approverList) {
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         positionColumn.setCellValueFactory(new PropertyValueFactory<>("position"));
-        facultyColumn.setCellValueFactory(cellData -> {
-            UUID facultyUuid = cellData.getValue().getFacultyUuid();
-            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            if (faculty != null) {
-                String facultyName = faculty.getFacultyName();
-                return new SimpleStringProperty(facultyName);
-            }
-            return new SimpleStringProperty("");
-        });
-        departmentColumn.setCellValueFactory(cellData -> {
-            UUID departmentUuid = cellData.getValue().getDepartmentUuid();
-            Department department = departmentList.findDepartmentByUuid(departmentUuid);
-            if (department != null) {
-                String departmentName = department.getDepartmentName();
-                return new SimpleStringProperty(departmentName);
-            }
-            return new SimpleStringProperty("");
-        });
 
         approverTableView.getItems().clear();
         for (Approver approver : approverList.getApprovers()) {

@@ -8,16 +8,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import ku.cs.models.PassData;
-import ku.cs.models.User;
-import ku.cs.models.UserList;
-import ku.cs.services.CustomAlert;
-import ku.cs.services.FXRouter;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 public class LoginController {
     @FXML
@@ -106,13 +104,7 @@ public class LoginController {
                 }
             }
             else if(user.getRole().equals("อาจารย์ที่ปรึกษา") && user.getDate().equals("null")) {
-                try {
-                    user.setDate(formattedDateTime);
-                    userList.writeUser(userList);
-                    FXRouter.goTo("setting", new PassData(user.getUuid()));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                changePasswordForFirstLogin(user);
             }
             else if(user.getRole().equals("อาจารย์ที่ปรึกษา")) {
                 try {
@@ -124,13 +116,7 @@ public class LoginController {
                 }
             }
             else if(user.getRole().equals("เจ้าหน้าที่คณะ") && user.getDate().equals("null")) {
-                try {
-                    user.setDate(formattedDateTime);
-                    userList.writeUser(userList);
-                    FXRouter.goTo("setting", new PassData(user.getUuid()));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                changePasswordForFirstLogin(user);
             }
             else if(user.getRole().equals("เจ้าหน้าที่คณะ")) {
                 try {
@@ -142,13 +128,7 @@ public class LoginController {
                 }
             }
             else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา") && user.getDate().equals("null")) {
-                try {
-                    user.setDate(formattedDateTime);
-                    userList.writeUser(userList);
-                    FXRouter.goTo("setting", new PassData(user.getUuid()));
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                changePasswordForFirstLogin(user);
             }
             else if(user.getRole().equals("เจ้าหน้าที่ภาควิชา")) {
                 try {
@@ -178,6 +158,43 @@ public class LoginController {
             }
         }
     }
+
+    private void changePasswordForFirstLogin(User user) {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss");
+        String formattedDateTime = currentDateTime.format(formatter);
+
+        CustomDialog changePassword = new CustomDialog("เปลี่ยนรหัสผ่าน", "รหัสผ่านใหม่", "ยืนยันรหัสผ่าน", null, null);
+        CustomAlert errorAlert = new CustomAlert(Alert.AlertType.ERROR);
+        boolean passwordsMatch = false;
+
+        while (!passwordsMatch) {
+            Optional<DialogResult> result = changePassword.showDialog(false, false, null);
+
+            if (result.isPresent()) {
+                DialogResult c = result.get();
+                String newPassword = c.getFirstText();
+                String confirmPassword = c.getSecondText();
+
+                if (!newPassword.equals(confirmPassword)) {
+                    errorAlert.showAlert("Error", "ยืนยันรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง");
+                } else if (user.validatePassword(newPassword)) {
+                    errorAlert.showAlert("Error", "กรุณากำหนดรหัสผ่านใหม่ที่แตกต่างจากรหัสผ่านเริ่มต้น");
+                } else {
+                    user.setPassword(newPassword);
+                    user.setDate(formattedDateTime);
+                    userList.writeUser(userList);
+
+                    passwordsMatch = true;
+                    usernameTextField.clear();
+                    passwordTextField.clear();
+                }
+            } else {
+                break;
+            }
+        }
+    }
+
 
 
 }

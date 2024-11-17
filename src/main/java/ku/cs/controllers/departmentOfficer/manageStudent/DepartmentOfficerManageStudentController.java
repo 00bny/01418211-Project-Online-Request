@@ -7,16 +7,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
@@ -24,11 +25,10 @@ public class DepartmentOfficerManageStudentController {
     @FXML private ImageView KULogoView;
     @FXML private Circle circle;
     @FXML private TableView<Student> studentTableView;
+    @FXML TableColumn<Student, String> profileColumn;
     @FXML TableColumn<Student, String> idColumn;
     @FXML TableColumn<Student, String> nameColumn;
     @FXML TableColumn<Student, String> emailColumn;
-    @FXML TableColumn<Student, String> facultyColumn;
-    @FXML TableColumn<Student, String> departmentColumn;
     @FXML TextField searchField;
 
     @FXML private Label nameLabel;
@@ -36,7 +36,6 @@ public class DepartmentOfficerManageStudentController {
 
     private UUID userUuid;
 
-    private Student student;
     private StudentList studentList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
@@ -91,26 +90,97 @@ public class DepartmentOfficerManageStudentController {
     }
 
     private void showTable(StudentList studentList) {
-        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
-        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
-        facultyColumn.setCellValueFactory(cellData -> {
-            UUID facultyUuid = cellData.getValue().getFacultyUuid();
-            Faculty faculty = facultyList.findFacultyByUuid(facultyUuid);
-            if (faculty != null) {
-                String facultyName = faculty.getFacultyName();
-                return new SimpleStringProperty(facultyName);
-            }
-            return new SimpleStringProperty("");
+        profileColumn.setCellValueFactory(new PropertyValueFactory<>("profile"));
+
+        profileColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final ImageView imageView = new ImageView();
+
+                @Override
+                protected void updateItem(String imagePath, boolean empty) {
+                    super.updateItem(imagePath, empty);
+
+                    if (empty || imagePath == null) {
+                        setGraphic(null);
+                    } else {
+                        File file = new File(imagePath);
+                        if (file.exists()) {
+                            Image image = new Image(file.toURI().toString());
+                            imageView.setImage(image);
+                            imageView.setFitHeight(40);
+                            imageView.setFitWidth(40);
+                            imageView.setPreserveRatio(true);
+                            Circle circle = new Circle(20);
+                            circle.setFill(new ImagePattern(image));
+                            setGraphic(circle);
+                            setAlignment(Pos.CENTER);
+                        } else {
+                            setGraphic(null);
+                        }
+                    }
+                }
+            };
         });
-        departmentColumn.setCellValueFactory(cellData -> {
-            UUID departmentUuid = cellData.getValue().getDepartmentUuid();
-            Department department = departmentList.findDepartmentByUuid(departmentUuid);
-            if (department != null) {
-                String departmentName = department.getDepartmentName();
-                return new SimpleStringProperty(departmentName);
-            }
-            return new SimpleStringProperty("");
+
+//        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        idColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getId()));
+        idColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String id, boolean empty) {
+                    super.updateItem(id, empty);
+                    if (empty || id == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(id);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER);
+                    }
+                }
+            };
+        });
+//        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        nameColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String name, boolean empty) {
+                    super.updateItem(name, empty);
+                    if (empty || name == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(name);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER); // จัดให้ตรงกลาง
+                    }
+                }
+            };
+        });
+//        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+        emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
+        emailColumn.setCellFactory(column -> {
+            return new TableCell<Student, String>() {
+                private final Label label = new Label();
+
+                @Override
+                protected void updateItem(String email, boolean empty) {
+                    super.updateItem(email, empty);
+                    if (empty || email == null) {
+                        setGraphic(null);
+                    } else {
+                        label.setText(email);
+                        label.setAlignment(Pos.CENTER);
+                        setGraphic(label);
+                        setAlignment(Pos.CENTER);
+                    }
+                }
+            };
         });
 
         studentTableView.getItems().clear();

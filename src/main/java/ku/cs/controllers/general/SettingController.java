@@ -183,7 +183,7 @@ public class SettingController {
         }
 
         if (!newPassword.equals(confirmNewPassword)) {
-            alert.showAlert("Error","รหัสผ่านใหม่ไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง");
+            alert.showAlert("Error","ยืนยันรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง");
             return;
         }
 

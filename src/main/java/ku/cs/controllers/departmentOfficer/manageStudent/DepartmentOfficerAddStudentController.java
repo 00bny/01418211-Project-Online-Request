@@ -115,7 +115,7 @@ public class DepartmentOfficerAddStudentController {
 
     @FXML
     public void onSaveButtonClick(){
-        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty() || selectAdvisorMenuButton.getText().isEmpty()) {
+        if (studentIdTextField.getText().isEmpty() || studentNameTextField.getText().isEmpty() || studentSurnameTextField.getText().isEmpty() || studentEmailTextField.getText().isEmpty() || selectAdvisorMenuButton.getText().equals("เลือกอาจารย์ที่ปรึกษา")) {
             errorAlert.showAlert("Error","กรุณากรอกข้อมูลให้ครบทุกช่อง");
             return;
         }
