@@ -25,11 +25,8 @@ public class AdvisorRequestListController {
     @FXML
     private ImageView KULogoView;
 
-    @FXML
-    private Label nameLabel;
-
-    @FXML
-    private Label roleLabel;
+    @FXML private Label nameLabel;
+    @FXML private Label roleLabel;
 
     private UUID userUuid;
     private Advisor advisor;
@@ -41,21 +38,14 @@ public class AdvisorRequestListController {
     private Datasource<StudentList> studentListDatasource;
     private Datasource<AdvisorList> advisorListDatasource;
 
-    @FXML
-    TableColumn<Request, String> dateColumn;
+    @FXML TableColumn<Request, String> dateColumn;
     @FXML TableColumn<Request, String> timeColumn;
-    @FXML TableColumn<Request, String> statusColumn;
-    @FXML TableColumn<Request, String> secondStatusColumn;
+    @FXML TableColumn<Request, String> senderNameColumn;
     @FXML TableColumn<Request, String> typeColumn;
 
     @FXML private TableView<Request> requestsTableView;
 
     @FXML private TextField searchTextField;
-
-    @FXML private Button allButton;
-    @FXML private Button approvedButton;
-    @FXML private Button pendingButton;
-    @FXML private Button rejectedButton;
 
     @FXML
     public void initialize() {
@@ -122,14 +112,21 @@ public class AdvisorRequestListController {
             return new SimpleStringProperty(parts[1]);
         });
 
+        senderNameColumn.setCellValueFactory(cellData -> {
+            UUID studentUuid = cellData.getValue().getStudentUuid();
+            Student student = studentList.findStudentByUuid(studentUuid);
+            if (student != null) {
+                String studentName = student.getName();
+                return new SimpleStringProperty(studentName);
+            }
+            return new SimpleStringProperty("");
+        });
+
         typeColumn.setCellValueFactory(cellData -> {
             String type = cellData.getValue().getType();
             String[] parts = type.split("T");
             return new SimpleStringProperty(parts[0]);
         });
-
-        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        secondStatusColumn.setCellValueFactory(new PropertyValueFactory<>("secondStatus"));
 
         requestsTableView.getItems().clear();
         for(Request request: requestList.getRequests()) {

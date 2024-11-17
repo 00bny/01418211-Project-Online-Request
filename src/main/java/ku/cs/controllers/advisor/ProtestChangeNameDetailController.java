@@ -29,11 +29,8 @@ public class ProtestChangeNameDetailController {
     @FXML private Label newNameEngLabel;
     @FXML private Label secondStatusLabel;
 
-    @FXML
-    private Label rejectionReasonLabel;
-
-    @FXML
-    private Label rejectionLabel;
+    @FXML private Label rejectionReasonLabel;
+    @FXML private Label rejectionLabel;
 
     private UUID userUuid;
 

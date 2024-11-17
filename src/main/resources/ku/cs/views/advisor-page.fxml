@@ -16,11 +16,9 @@
         <TableView fx:id="studentsTableView" layoutX="24.0" layoutY="247.0" prefHeight="418.0" prefWidth="981.0">
             <columns>
                 <TableColumn fx:id="profileColumn" maxWidth="150.0" minWidth="80.0" prefWidth="100.0" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="โปรไฟล์" />
-                <TableColumn fx:id="nameColumn" maxWidth="183.611328125" minWidth="80.0" prefWidth="167.3459014892578" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่อ นามสกุล" />
-                <TableColumn fx:id="studentIdColumn" maxWidth="179.095703125" minWidth="16.388702392578125" prefWidth="169.24981689453125" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสนิสิต" />
-                <TableColumn fx:id="facultyColumn" maxWidth="249.34518432617188" minWidth="28.724822998046875" prefWidth="170.88427734375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="คณะ" />
-                <TableColumn fx:id="departmentColumn" maxWidth="259.74908447265625" minWidth="2.681915283203125" prefWidth="186.21136474609375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="สาขา" />
-                <TableColumn fx:id="emailColumn" prefWidth="188.78863525390625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อีเมล" />
+                <TableColumn fx:id="studentIdColumn" maxWidth="279.4548110961914" minWidth="80.0" prefWidth="258.9560317993164" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="รหัสนิสิต" />
+                <TableColumn fx:id="nameColumn" maxWidth="407.6012268066406" minWidth="16.388702392578125" prefWidth="316.54400634765625" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="ชื่อ นามสกุล" />
+                <TableColumn fx:id="emailColumn" prefWidth="304.8988037109375" style="-fx-font-family: Sarabun; -fx-font-size: 16;" text="อีเมล" />
             </columns>
         </TableView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1e6f69" height="81.0" layoutY="-2.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1024.0" />

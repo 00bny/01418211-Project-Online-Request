@@ -65,11 +65,8 @@ public class ProtestResignController {
 
     @FXML private Label resignReasonLabel;
     @FXML private TextArea rejectTextArea;
-    @FXML
-    private Label rejectionReasonLabel;
-
-    @FXML
-    private Label rejectionLabel;
+    @FXML private Label rejectionReasonLabel;
+    @FXML private Label rejectionLabel;
 
     private CustomAlert errorAlert;
 
@@ -240,7 +237,6 @@ public class ProtestResignController {
             File file = new File("data/request-pdf/Resignation-Form.pdf");
             PDDocument document = PDDocument.load(file);
 
-            // Get the page you want to modify (0-based index)
             PDPage page = document.getPage(0);
 
             File fontFile = new File("data/font/THSarabunNew.ttf");
@@ -250,13 +246,11 @@ public class ProtestResignController {
 
             contentStream.setFont(thaiFont, 12);
 
-            // Name
             contentStream.beginText();
             contentStream.newLineAtOffset(191, 710);
             contentStream.showText(student.getName());
             contentStream.endText();
 
-            // Id
             int posX = 120;
             for (char ch : student.getId().toCharArray()) {
                 contentStream.beginText();
@@ -266,43 +260,36 @@ public class ProtestResignController {
                 posX += 16;
             }
 
-            // Faculty
             contentStream.beginText();
             contentStream.newLineAtOffset(396, 679);
             contentStream.showText(faculty.getFacultyName());
             contentStream.endText();
 
-            // Department
             contentStream.beginText();
             contentStream.newLineAtOffset(84, 645);
             contentStream.showText(department.getDepartmentName());
             contentStream.endText();
 
-            // Reason
             contentStream.beginText();
             contentStream.newLineAtOffset(175, 613);
             contentStream.showText(reason);
             contentStream.endText();
 
-            // Day
             contentStream.beginText();
             contentStream.newLineAtOffset(461, 746);
             contentStream.showText(String.valueOf(currentDateTime.getDayOfMonth()));
             contentStream.endText();
 
-            // Month
             contentStream.beginText();
             contentStream.newLineAtOffset(494, 746);
             contentStream.showText(String.valueOf(currentDateTime.getMonthValue()));
             contentStream.endText();
 
-            // Year
             contentStream.beginText();
             contentStream.newLineAtOffset(540, 746);
             contentStream.showText(String.valueOf(currentDateTime.getYear()));
             contentStream.endText();
 
-            // Advisor
             Advisor advisor = advisorList.findAdvisorByUuid(student.getAdvisorUuid());
             contentStream.beginText();
             contentStream.newLineAtOffset(81, 748);
