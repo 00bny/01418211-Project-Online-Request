@@ -120,9 +120,9 @@ public class ChangeSurnameRequestController {
     @FXML
     public void onClearTextFieldButtonClick() {
         oldSurnameEngTextField.clear();
-        oldSurnameEngTextField.clear();
+        oldSurnameThaiTextField.clear();
         newSurnameEngTextField.clear();
-        newSurnameEngTextField.clear();
+        newSurnameThaiTextField.clear();
     }
 
     @FXML
