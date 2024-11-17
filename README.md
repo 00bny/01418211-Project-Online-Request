@@ -94,7 +94,7 @@
     * ทำให้สามารถเลือกข้อมูลจากตารางและให้มาขึ้นแสดงที่ Label ด้านข้างได้
     * ออกแบบหน้าเพิ่มบัญชิเจ้าหน้าที่และอาจารย์ใหม่ทั้งหมด และเขียนโค้ดในบางส่วน 
     * ทำบางส่วนของการ เลือกข้อมูลจากตารางแสดงเจ้าหน้าที่และอาจารย์แล้วสามารถส่งต่อข้อมูลไปยังหน้าแก้ไขได้
-    * เรียบเรียงและปรับปรุง เอกสารคู่มือการใช้งานระบบ
+    * เรียบเรียงและปรับปรุง เอกสารคู่มือการใช้งานระบบทั้งหมด
     * สร้าง UML ของระบบทั้งหมด
     * ตัดต่อวิดีโอ
 2. เบญญภา ประคุณหังสิต (เบญ)
@@ -141,16 +141,13 @@
 
 
 ## วิธีการติดตั้งและรันโปรแกรม
-https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=drive_link จากลิ้งค์นี้ สามารถ
+   https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=sharing จากลิ้งค์นี้ 
 
-  ดาวน์โหลด KURM ได้ที่ *KURM.zip*
-
-  ดาวน์โหลดตัวอย่างข้อมูล CSV ได้ที่ *Data.zip* 
-
-  สามารถโหลดคู่มือจากใช้งาน ได้ที่ *คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf*
-
-  วิธีการรันโปรแกรม คือ พิมพ์คำสั่งใน Command Prompt ```java -jar KURM.jar```
-โดยจะต้อง cd เข้าไปอยู่ในโฟล์เดอร์ที่จัดเก็บ KURM ก่อนถึงจะสามารถรันได้
+  - มีโปรแกรม executable file (.jar) ในทั้งเวอร์ชัน MacOs และ Windows ที่อยู่ในโฟล์เดอร์ Jar-file
+  - ดาวน์โหลดตัวอย่างข้อมูล CSV ได้ที่ *Data.zip* 
+  - สามารถโหลดคู่มือจากใช้งาน ได้ที่ *คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf*
+  - วิธีการรันโปรแกรม คือ พิมพ์คำสั่งใน Command Prompt ```java -jar KURM.jar```
+    โดยจะต้อง cd เข้าไปอยู่ในโฟล์เดอร์ที่จัดเก็บ KURM ก่อนถึงจะสามารถรันได้
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
 | บทบาท (Role)          |       คณะ / ภาควิชา       | บัญชีผู้ใช้งาน (Username) |     รหัสผ่าน (Password)     |
@@ -170,5 +167,5 @@ https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=dri
 | เจ้าหน้าที่คณะ (faculty officer)	|       มนุษยศาสตร์	        |        Nalinthip	         |           ku1234            |
 
 ## การวางโครงสร้างไฟล์ของโครงงาน
-สามารถดาวน์โหลด UML ได้ที่ 
-https://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=sharing
+สามารถดาวน์โหลด UML ได้ที่
+https://drive.google.com/drive/folders/18NfeiI3DePSG4ZqoyvwhI15yUtzLS7Dq?usp=drive_link
