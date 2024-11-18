@@ -141,13 +141,19 @@
 
 
 ## วิธีการติดตั้งและรันโปรแกรม
-   https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=sharing จากลิ้งค์นี้ 
+วิธีที่ 1: https://drive.google.com/drive/folders/1zSv5yLn8boPTF5fhqOXkm4-Qaumx12lW?usp=sharing จากลิ้งค์นี้
+- มีโปรแกรม executable file (.jar) ในทั้งเวอร์ชัน MacOs และ Windows ที่อยู่ในโฟล์เดอร์ Jar-file
+- ดาวน์โหลดตัวอย่างข้อมูล CSV ได้ที่ *data.zip*
+- สามารถโหลดคู่มือจากใช้งาน ได้ที่ *คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf*
+- วิธีการรันโปรแกรม คือ ดับเบิ้ลคลิกที่ KURM-shaded-arm-64.jar เพื่อรันบนระบบปฏิบัติการ Mac OS M1
+  หรือ ดับเบิ้ลคลิกที่ KURM-shaded-Windows11.jar เพื่อรันบนระบบปฏิบัติการ Windows 11
 
-  - มีโปรแกรม executable file (.jar) ในทั้งเวอร์ชัน MacOs และ Windows ที่อยู่ในโฟล์เดอร์ Jar-file
-  - ดาวน์โหลดตัวอย่างข้อมูล CSV ได้ที่ *Data.zip* 
-  - สามารถโหลดคู่มือจากใช้งาน ได้ที่ *คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf*
-  - วิธีการรันโปรแกรม คือ พิมพ์คำสั่งใน Command Prompt ```java -jar KURM.jar```
-    โดยจะต้อง cd เข้าไปอยู่ในโฟล์เดอร์ที่จัดเก็บ KURM ก่อนถึงจะสามารถรันได้
+วิธีที่ 2: ดาวน์โหลดไฟล์ KURM.zip จากนั้นแตกไฟล์
+- มีโปรแกรม executable file (.jar) ในทั้งเวอร์ชัน MacOs และ Windows ในโฟลเดอร์ *KURM*
+- ตัวอย่างข้อมูล CSV จะอยู่ในโฟลเดอร์ *data*
+- สามารถดูคู่มือการใช้งาน ได้ที่ *คู่มือการใช้งานระบบจัดการคำร้อง (KURM) โดยกลุ่ม bham-am.pdf*
+- วิธีการรันโปรแกรม คือ ดับเบิ้ลคลิกที่ KURM-shaded-arm-64.jar เพื่อรันบนระบบปฏิบัติการ Mac OS M1
+  หรือ ดับเบิ้ลคลิกที่ KURM-shaded-Windows11.jar เพื่อรันบนระบบปฏิบัติการ Windows 11
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
 | บทบาท (Role)          |       คณะ / ภาควิชา       | บัญชีผู้ใช้งาน (Username) |     รหัสผ่าน (Password)     |
